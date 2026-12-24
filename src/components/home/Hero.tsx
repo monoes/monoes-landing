@@ -3,11 +3,9 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { hero, heroDesks } from "@/content/home";
-
-const DESK_COUNT = 72;
-const WAKE_RADIUS = 150;
-const IDLE_MS = 2500;
+import { hero } from "@/content/home";
+import type { SunriseScene } from "./plan/SunriseScene";
+import { hasWebGL2 } from "./plan/webgl";
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -19,95 +17,17 @@ export function Hero() {
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
-      const camera = q(".hero-camera");
-      const floor = q(".hero-floor");
-      const light = q(".hero-light");
-      const sun = q(".hero-sun");
-      const copy = q(".hero-copy");
-      const finale = q(".hero-finale");
-        const tag = q(".hero-boundary-tag");
-      const counter = q(".hero-count");
-      const all = Array.from(floor.children) as HTMLElement[];
-
-      let desks: HTMLElement[] = [];
-      let centers: number[][] = [];
-      let rank: number[] = [];
-      let state: boolean[] = [];
-      let woke: boolean[] = [];
-      let progress = 0;
-      let visible = true;
-
-      const measure = () => {
-        desks = all.filter((d) => d.offsetParent !== null);
-        centers = desks.map((d) => [d.offsetLeft + d.offsetWidth / 2, d.offsetTop + d.offsetHeight / 2]);
-        const ox = floor.offsetWidth / 2;
-        const oy = floor.offsetHeight * 1.1;
-        const dist = centers.map(([x, y]) => Math.hypot(x - ox, (y - oy) * 1.4));
-        const sorted = [...dist].sort((a, b) => a - b);
-        rank = dist.map((d) => sorted.indexOf(d) / Math.max(1, desks.length - 1));
-        state = desks.map(() => false);
-        woke = desks.map(() => false);
-        apply();
-      };
-
-      const apply = () => {
-        let n = 0;
-        desks.forEach((d, i) => {
-          const on = woke[i] || rank[i] <= progress * 1.02;
-          if (on) n++;
-          if (on !== state[i]) {
-            state[i] = on;
-            d.classList.toggle("on", on);
-          }
-        });
-        counter.firstChild!.nodeValue = `${n} / ${desks.length}`;
-      };
-
-      let tx = 0;
-      let ty = 0;
-      let x = 0;
-      let y = 0;
-      let lastMove = -IDLE_MS;
-      const onMove = (e: PointerEvent) => {
-        const r = floor.getBoundingClientRect();
-        const s = r.width / floor.offsetWidth;
-        tx = (e.clientX - r.left) / s;
-        ty = (e.clientY - r.top) / s;
-        lastMove = performance.now();
-      };
-      el.addEventListener("pointermove", onMove);
-
-      const tick = () => {
-        if (!visible) return;
-        const now = performance.now();
-        if (now - lastMove > IDLE_MS) {
-          const t = now / 1000;
-          tx = floor.offsetWidth * (0.5 + 0.42 * Math.sin(t * 0.45));
-          ty = floor.offsetHeight * (0.5 + 0.38 * Math.sin(t * 0.31 + 1));
-        }
-        x += (tx - x) * 0.08;
-        y += (ty - y) * 0.08;
-        light.style.transform = `translate3d(${x}px,${y}px,0)`;
-        let changed = false;
-        for (let i = 0; i < desks.length; i++) {
-          if (woke[i]) continue;
-          const dx = centers[i][0] - x;
-          const dy = centers[i][1] - y;
-          if (dx * dx + dy * dy < WAKE_RADIUS * WAKE_RADIUS) {
-            woke[i] = true;
-            changed = true;
-          }
-        }
-        if (changed) apply();
-      };
-
-      measure();
-      x = tx = floor.offsetWidth * 0.62;
-      y = ty = floor.offsetHeight * 0.3;
-      gsap.ticker.add(tick);
-      window.addEventListener("resize", measure);
-      document.fonts.ready.then(measure);
+      if (!hasWebGL2()) {
+        el.dataset.static = "";
+        ScrollTrigger.refresh();
+        return () => delete el.dataset.static;
+      }
+      let scene: SunriseScene | null = null;
+      let gone = false;
+      let onScreen = true;
+      const canvas = document.createElement("canvas");
+      canvas.className = "hero-canvas";
+      canvas.setAttribute("aria-hidden", "true");
 
       const tl = gsap.timeline({
         defaults: { ease: "none" },
@@ -115,32 +35,76 @@ export function Hero() {
           trigger: el,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.6,
-          onUpdate: (self) => {
-            progress = self.progress;
-            apply();
-          },
-          onToggle: (self) => {
-            visible = self.isActive || self.progress === 0;
-          },
+          scrub: true,
+          onUpdate: (self) => scene?.setProgress(self.progress),
         },
       });
-      tl.to(camera, { scale: 0.88, duration: 1 }, 0)
-        .fromTo(sun, { yPercent: 38, scale: 0.7, opacity: 0.55 }, { yPercent: -12, scale: 1.4, opacity: 1, duration: 1 }, 0)
-        .to(copy, { yPercent: -14, autoAlpha: 0, ease: "power2.in", duration: 0.32 }, 0.22)
-        .to(floor, { opacity: 0.38, duration: 0.3 }, 0.62)
-        .fromTo(tag, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, ease: "power2.out", duration: 0.25 }, 0.7)
-          .fromTo(finale, { autoAlpha: 0, y: 48 }, { autoAlpha: 1, y: 0, ease: "power2.out", duration: 0.3 }, 0.62);
+      const q = (s: string) => el.querySelector(s);
+      tl.to(q(".hero-copy"), { y: -90, autoAlpha: 0, ease: "power1.in", duration: 0.2 }, 0.03)
+        .to(q(".hero-sun"), { yPercent: 70, duration: 0.45 }, 0.05)
+        // through dusk, not straight to black: fading a pale sky to black turns it grey
+        .to(q(".hero-night"), { opacity: 1, duration: 0.16 }, 0.05)
+        .fromTo(q(".hero-night"), { backgroundColor: "#c4531b" }, { backgroundColor: "#0d0804", duration: 0.3 }, 0.1)
+        .to(q(".hero-shade"), { opacity: 1, duration: 0.3 }, 0.3)
+        .fromTo(q(".hero-outro"), { y: 44, autoAlpha: 0 }, { y: 0, autoAlpha: 1, ease: "power2.out", duration: 0.2 }, 0.62)
+        .set({}, {}, 1);
+
+      const sync = () => scene?.setRunning(onScreen && !document.hidden);
+      const visible = new IntersectionObserver((entries) => {
+        onScreen = entries[entries.length - 1].isIntersecting;
+        sync();
+      });
+      visible.observe(el);
+
+      // the headline and the sunrise are plain HTML and CSS; the crew joins once the page itself has loaded
+      const start = async () => {
+        try {
+          const { SunriseScene } = await import("./plan/SunriseScene");
+          if (gone) return;
+          q(".hero-night")!.after(canvas);
+          scene = new SunriseScene({
+            canvas,
+            lite: matchMedia("(pointer: coarse), (max-width: 900px)").matches,
+            onReady: () => (el.dataset.ready = ""),
+          });
+          scene.setProgress(tl.scrollTrigger!.progress);
+          await scene.load();
+          if (!gone) sync();
+        } catch (error) {
+          if (gone) return;
+          console.error("sunrise scene unavailable", error);
+          scene?.dispose();
+          scene = null;
+          canvas.remove();
+          tl.scrollTrigger?.kill();
+          tl.pause(0);
+          el.dataset.static = "";
+          ScrollTrigger.refresh();
+        }
+      };
+      if (document.readyState === "complete") start();
+      else window.addEventListener("load", start, { once: true });
+
+      const onMove = (e: PointerEvent) => {
+        if (e.pointerType === "mouse") scene?.setPointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
+      };
+      const onResize = () => scene?.resize();
+      el.addEventListener("pointermove", onMove);
+      window.addEventListener("resize", onResize);
+      document.addEventListener("visibilitychange", sync);
 
       return () => {
-        gsap.ticker.remove(tick);
+        gone = true;
+        visible.disconnect();
+        window.removeEventListener("load", start);
         el.removeEventListener("pointermove", onMove);
-        window.removeEventListener("resize", measure);
+        window.removeEventListener("resize", onResize);
+        document.removeEventListener("visibilitychange", sync);
+        scene?.dispose();
+        canvas.remove();
+        delete el.dataset.ready;
+        delete el.dataset.static;
       };
-    });
-
-    mm.add("(prefers-reduced-motion: reduce)", () => {
-      el.querySelectorAll(".hero-floor > *").forEach((d) => d.classList.add("on"));
     });
 
     return () => mm.revert();
@@ -150,66 +114,36 @@ export function Hero() {
     <section ref={root} className="hero" aria-labelledby="hero-title">
       <div className="hero-stick">
         <div className="hero-sun" aria-hidden="true" />
-        <div className="hero-camera" aria-hidden="true">
-          <div className="hero-boundary">
-            <span className="hero-boundary-label">{hero.boundary.label}</span>
-            <span className="hero-boundary-tag">{hero.boundary.finale}</span>
-          </div>
-          <div className="hero-floor">
-            {Array.from({ length: DESK_COUNT }, (_, i) => (
-              <div
-                key={i}
-                className="desk"
-                style={{ "--d": `${(i * 37) % 11}` } as React.CSSProperties}
-              >
-                {heroDesks[(i * 7) % heroDesks.length]}
-              </div>
-            ))}
-          </div>
-          <div className="hero-light" />
-        </div>
-        <div className="hero-grain" aria-hidden="true" />
-        <div className="hero-inner">
-          <div className="hero-copy">
-            <h1 id="hero-title">
-              <span className="hl hl-1">{hero.lead}</span>
-              <span className="hl hl-2">
-                <b>{hero.strong}</b> {hero.connector}
-              </span>
-              <span className="hl hl-3">
-                <b className="accent">{hero.accent}</b>
-              </span>
-            </h1>
-            <p className="hero-sub">{hero.sub}</p>
-            <div className="hero-ctas">
-              <a className="btn btn-primary" href={hero.primary.href} data-magnetic>
-                {hero.primary.label} <span aria-hidden="true">→</span>
-              </a>
-              <a className="btn btn-blue" href={hero.secondary.href} data-magnetic>
-                {hero.secondary.label}
-              </a>
-            </div>
-            <p className="hero-claim">{hero.claim}</p>
-          </div>
-          <div className="hero-finale">
-            <p className="hero-finale-title">
-              {hero.finale.lead} <b className="accent">{hero.finale.accent}</b>
-            </p>
-            <p className="hero-finale-sub">{hero.finale.sub}</p>
-            <div className="hero-ctas">
-              <a className="btn btn-primary" href={hero.primary.href}>
-                {hero.primary.label} <span aria-hidden="true">→</span>
-              </a>
-              <a className="btn btn-blue" href={hero.secondary.href}>
-                {hero.secondary.label}
-              </a>
-            </div>
+        <div className="hero-night" aria-hidden="true" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- images are unoptimized here; only the static layout shows this */}
+        <img className="hero-poster" src="/images/sunrise-crew.webp" alt={hero.posterAlt} width={1600} height={900} loading="lazy" />
+        <div className="hero-shade" aria-hidden="true" />
+        <div className="hero-copy">
+          <h1 id="hero-title">
+            <span className="hl hl-1">{hero.lead}</span>{" "}
+            <span className="hl hl-2">
+              <b>{hero.strong}</b> {hero.connector}
+            </span>{" "}
+            <span className="hl hl-3">
+              <b className="accent">{hero.accent}</b>
+            </span>
+          </h1>
+          <p className="hero-sub">{hero.sub}</p>
+          <div className="hero-ctas">
+            <a className="btn btn-primary" href={hero.primary.href} data-magnetic>
+              {hero.primary.label} <span aria-hidden="true">→</span>
+            </a>
+            <a className="btn btn-line" href={hero.secondary.href} data-magnetic>
+              {hero.secondary.label}
+            </a>
           </div>
         </div>
-        <p className="hero-meta" aria-hidden="true">
-          Desks staffed <b className="hero-count">{`0 / ${DESK_COUNT}`}</b>
-          <span className="hero-hint"> · move your pointer, then scroll</span>
-        </p>
+        <div className="hero-outro">
+          <p className="hero-outro-title">
+            {hero.outro.lead} <b>{hero.outro.accent}</b>
+          </p>
+          <p>{hero.outro.sub}</p>
+        </div>
       </div>
     </section>
   );

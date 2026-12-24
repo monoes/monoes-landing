@@ -1,5 +1,5 @@
 import localFont from "next/font/local";
-import { JetBrains_Mono } from "next/font/google";
+import { Architects_Daughter, JetBrains_Mono } from "next/font/google";
 
 export const satoshi = localFont({
   src: [
@@ -34,4 +34,12 @@ export const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains",
   display: "swap",
+});
+
+/** Drafting hand for the plan drawn in the homepage 3D scene. Canvas-only, so it is not preloaded. */
+export const draftingHand = Architects_Daughter({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
 });

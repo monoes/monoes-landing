@@ -1,27 +1,29 @@
-/* Trace */
+/* Trace: a plan on paper that agents carry out. Static layout first; the pinned 3D scene layers on top. */
 .lp .trace {
+  --night: #0d0804;
   position: relative;
-  height: 320svh;
-  background: linear-gradient(180deg, var(--surface), var(--raised));
+  background: var(--night);
+  color: #fffff0;
 }
-.lp .trace-stick {
-  position: sticky;
-  top: 0;
-  min-height: 100svh;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  padding: 100px 0 48px;
+.lp .trace-stick { position: relative; padding: 120px 0 96px; }
+.lp .trace-canvas, .lp .trace-scrim, .lp .trace-rail { display: none; }
+.lp .trace-poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 40px 0 48px;
+  border-radius: 20px;
 }
-.lp .trace-inner { width: 100%; min-width: 0; }
-.lp .trace h2 { font-size: clamp(2.3rem, 5.6vw, 5rem); max-width: 20ch; }
-.lp .trace h2 span { display: block; }
+.lp .trace .kicker { color: var(--gold); }
+.lp .trace h2 { font-size: clamp(2.1rem, 4.4vw, 4.2rem); max-width: 20ch; }
+.lp .trace h2 span, .lp .trace h2 b { display: block; }
+.lp .trace-note { margin-top: 20px; font: 400 13px / 1.4 var(--font-code); color: #cbb592; }
 .lp .trace-tabs {
   display: flex;
   gap: 8px;
   margin: 0 0 28px;
   overflow-x: auto;
-  padding: 2px 2px 6px;
+  padding: 4px 4px 6px;
   scrollbar-width: none;
 }
 .lp .trace-tabs::-webkit-scrollbar { display: none; }
@@ -30,106 +32,163 @@
   min-height: 44px;
   padding: 0 18px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--raised);
-  color: var(--ink-muted);
+  border: 1px solid color-mix(in srgb, var(--gold) 38%, transparent);
+  background: color-mix(in srgb, var(--night) 82%, transparent);
+  color: #e9dcc4;
   font: 600 15px / 1 var(--font-text);
   cursor: pointer;
   transition: background 0.3s var(--ease), color 0.3s, border-color 0.3s;
 }
-.lp .trace-tabs button:hover { border-color: var(--accent-2); color: var(--ink); }
-.lp .trace-tabs button[aria-selected="true"] {
-  background: var(--espresso);
-  border-color: var(--espresso);
-  color: #fffff0;
-}
+.lp .trace-tabs button:hover { border-color: var(--gold); color: #fffff0; }
+.lp .trace-tabs button[aria-selected="true"] { background: #f4ecd9; border-color: #f4ecd9; color: var(--ink); }
+.lp .trace :focus-visible { outline-color: var(--gold); }
 .lp .trace-swap { animation: lp-swap 0.55s var(--ease) both; }
 @keyframes lp-swap { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.lp .step-text { display: grid; justify-items: center; align-self: start; gap: 10px; min-width: 0; }
-.lp .trace-note { margin-top: 20px; font: 400 13px / 1 var(--font-code); color: var(--ink-muted); }
-.lp .trace-track {
-  --p: 0;
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
-  margin-top: clamp(40px, 8vh, 88px);
-}
-.lp .trace-rail {
-  position: absolute;
-  top: 27px;
-  left: 10%;
-  right: 10%;
-  height: 2px;
-  background: var(--line);
-}
-.lp .trace-fill {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
-  transform: scaleX(var(--p));
-  transform-origin: left;
-}
-.lp .trace-chip {
-  position: absolute;
-  top: 1px;
-  left: calc(var(--p) * 100%);
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--accent-1);
-  color: var(--raised);
-  font: 700 15px / 1 var(--font-code);
-  box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent-1) 18%, transparent);
-}
-.lp .step { position: relative; text-align: center; display: grid; justify-items: center; align-content: start; gap: 10px; min-width: 0; }
-.lp .step .node {
-  position: relative;
-  z-index: 1;
-  width: 54px;
-  height: 54px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--raised);
-  border: 2px solid var(--line);
-  font: 600 16px / 1 var(--font-code);
-  color: var(--ink-muted);
-  transition: border-color 0.5s var(--ease), background 0.5s, color 0.5s, transform 0.5s var(--ease);
-}
-.lp .step.active .node { border-color: var(--accent-2); color: var(--accent-2); transform: scale(1.1); }
-.lp .step.gate .node { font-size: 22px; }
-.lp .step.gate.active .node { border-color: var(--accent-1); background: color-mix(in srgb, var(--accent-1) 10%, var(--raised)); }
-.lp .step h3 { font: 700 22px / 1.1 var(--font-display); }
-.lp .step p { color: var(--ink-muted); font-size: 16px; max-width: 24ch; }
+.lp .trace-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px 28px; }
+.lp .step h3 { font: 700 24px / 1.1 var(--font-display); margin-bottom: 10px; }
+.lp .step p { color: #e0d2b8; max-width: 34ch; }
 .lp .gate-tag {
-  font: 600 12px / 1 var(--font-code);
-  padding: 8px 12px;
+  display: inline-block;
+  margin-top: 16px;
+  font: 600 13px / 1 var(--font-code);
+  padding: 9px 13px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--accent-1) 12%, var(--raised));
-  color: #9a3412;
+  background: var(--accent-1);
+  color: #fff;
 }
-@media (max-width: 760px) {
-  .lp .trace-stick { padding-top: 84px; }
-  .lp .trace-track { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; }
-  .lp .trace-rail { top: 27px; bottom: 27px; left: 26px; right: auto; width: 2px; height: auto; }
-  .lp .trace-fill { transform: scaleY(var(--p)); transform-origin: top; }
-  .lp .trace-chip { top: calc(var(--p) * 100%); left: 1px; }
-  .lp .trace h2 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
-  .lp .trace-tabs { margin-bottom: 18px; }
-  .lp .step-text { justify-items: start; gap: 2px; }
-  .lp .step p { max-width: none; }
-  .lp .step { grid-template-columns: 54px 1fr; text-align: left; justify-items: start; column-gap: 16px; row-gap: 2px; }
-  .lp .step .node { grid-row: 1; }
-  .lp .step p { max-width: none; font-size: 15px; }
-  .lp .step h3 { font-size: 19px; }
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .lp .trace:not([data-static]) {
+    height: 680svh;
+
+    .trace-stick {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      min-height: 560px;
+      padding: 0;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .trace-poster { display: none; }
+    .trace-canvas {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1.2s var(--ease);
+    }
+    &[data-ready] .trace-canvas { opacity: 1; }
+    .trace-scrim, .trace-scrim::before, .trace-scrim::after { display: block; position: absolute; inset: 0; pointer-events: none; }
+    .trace-scrim { z-index: -1; background: linear-gradient(180deg, var(--night) 0, transparent 14%), linear-gradient(0deg, color-mix(in srgb, var(--night) 82%, transparent) 0, transparent 20%); }
+    .trace-scrim::before, .trace-scrim::after { content: ""; transition: opacity 0.9s var(--ease); }
+    .trace-scrim::before {
+      background: linear-gradient(90deg, color-mix(in srgb, var(--night) 95%, transparent) 0, color-mix(in srgb, var(--night) 88%, transparent) 20%, color-mix(in srgb, var(--night) 68%, transparent) 30%, color-mix(in srgb, var(--night) 34%, transparent) 40%, color-mix(in srgb, var(--night) 10%, transparent) 50%, transparent 58%);
+    }
+    .trace-scrim::after {
+      opacity: 0;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--night) 86%, transparent) 0, color-mix(in srgb, var(--night) 62%, transparent) 26%, transparent 46%);
+    }
+    &[data-phase="done"] .trace-scrim::before { opacity: 0; }
+    &[data-phase="done"] .trace-scrim::after { opacity: 1; }
+    .trace-inner { height: 100%; max-width: none; padding: 0 clamp(20px, 5vw, 88px); }
+    .trace-tabs { position: absolute; top: 96px; left: clamp(16px, calc(5vw - 4px), 84px); right: 0; margin: 0; }
+    .kicker { position: absolute; top: 172px; }
+    #trace-panel, .step {
+      position: absolute;
+      top: 52%;
+      width: min(31vw, 480px);
+      translate: 0 -50%;
+      transition: opacity 0.45s var(--ease), transform 0.7s var(--ease), visibility 0s;
+    }
+    h2 { font-size: clamp(2.1rem, 3.4vw, 3.7rem); line-height: 1; }
+    &[data-phase="done"] h2 { font-size: clamp(2.4rem, 5vw, 5rem); }
+    h2 span { margin-bottom: 0.18em; }
+    .trace-track { display: block; }
+    .step { opacity: 0; visibility: hidden; transform: translateY(28px); transition-delay: 0s, 0s, 0.45s; }
+    .step.active { transform: translateY(-28px); }
+    &[data-phase="steps"] .step.current { opacity: 1; visibility: visible; transform: none; transition-delay: 0.12s, 0.12s, 0s; }
+    .step h3 { font-size: clamp(2.6rem, 5vw, 5rem); line-height: 0.95; letter-spacing: -0.04em; margin-bottom: 20px; }
+    .step p { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.5; color: #f1e6d0; }
+    &[data-phase="steps"] #trace-panel { opacity: 0; visibility: hidden; transform: translateY(-28px); transition-delay: 0s, 0s, 0.45s; }
+    &[data-phase="done"] h2 span { display: none; }
+    &[data-phase="done"] h2 { max-width: none; }
+    &[data-phase="done"] #trace-panel { top: 172px; width: auto; left: clamp(20px, 5vw, 88px); right: 0; translate: none; }
+    &[data-phase="done"] .kicker { visibility: hidden; }
+
+    .trace-rail {
+      position: absolute;
+      left: clamp(20px, 5vw, 88px);
+      right: clamp(20px, 5vw, 88px);
+      bottom: 26px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .trace-rail button {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      padding: 14px 0 0;
+      border: 0;
+      background: linear-gradient(var(--accent-hot) 0 0) 0 0 / calc(var(--fill, 0) * 100%) 3px no-repeat,
+        linear-gradient(color-mix(in srgb, var(--gold) 38%, transparent) 0 0) 0 1px / 100% 1px no-repeat;
+      --accent-hot: #e0571f;
+      color: #cbb592;
+      font: 500 15px / 1.2 var(--font-text);
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .trace-rail button:hover, .trace-rail button[aria-current] { color: #fffff0; }
+  }
 }
-@media (prefers-reduced-motion: reduce) {
-  .lp .trace { height: auto; }
-  .lp .trace-stick { position: relative; padding: 120px 0; }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (max-width: 900px) and (max-aspect-ratio: 1/1) {
+  .lp .trace:not([data-static]) {
+    height: 600svh;
+
+    .trace-scrim { background: linear-gradient(180deg, color-mix(in srgb, var(--night) 75%, transparent) 0, transparent 24%); }
+    .trace-scrim::before, .trace-scrim::after { opacity: 1; background: linear-gradient(0deg, var(--night) 0, var(--night) 230px, color-mix(in srgb, var(--night) 86%, transparent) 270px, transparent 400px); }
+    .trace-scrim::after { display: none; }
+    &[data-phase="done"] .trace-scrim::before { opacity: 1; }
+    &[data-phase="done"] #trace-panel { top: auto; right: clamp(20px, 5vw, 88px); }
+    .trace-tabs { top: 84px; padding-right: 20px; }
+    .kicker { display: none; }
+    #trace-panel, .step { top: auto; bottom: 92px; width: auto; left: clamp(20px, 5vw, 88px); right: clamp(20px, 5vw, 88px); translate: none; }
+    .step { min-height: 176px; }
+    h2 { font-size: clamp(1.9rem, 8.2vw, 3rem); }
+    .step h3 { font-size: clamp(2.2rem, 10vw, 3.4rem); margin-bottom: 10px; }
+    .step p { font-size: 17px; max-width: 46ch; }
+    .trace-rail { bottom: 18px; gap: 6px; }
+    .trace-rail button { font-size: 13px; padding-top: 12px; overflow: hidden; text-overflow: ellipsis; }
+  }
+}
+
+@media (max-width: 350px) { .lp .trace:not([data-static]) .trace-rail { gap: 4px; button { font-size: 11.5px; } } }
+
+/* Phones on their side: text stays left of the action, everything tightens to fit the height */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  .lp .trace:not([data-static]) {
+    height: 600svh;
+
+    .trace-stick { min-height: 0; }
+    .kicker { display: none; }
+    .trace-tabs { top: 78px; }
+    #trace-panel, .step { top: calc(50% + 34px); width: min(37vw, 400px); }
+    h2, &[data-phase="done"] h2 { font-size: clamp(1.5rem, 3.6vw, 2.2rem); }
+    .trace-note { margin-top: 10px; }
+    &[data-phase="done"] .trace-note { display: none; }
+    .trace-scrim { background: linear-gradient(0deg, var(--night) 0, color-mix(in srgb, var(--night) 78%, transparent) 15%, transparent 34%); }
+    .step h3 { font-size: clamp(1.8rem, 4.6vw, 2.6rem); margin-bottom: 8px; }
+    .step p { font-size: 15px; line-height: 1.4; }
+    .gate-tag { margin-top: 10px; padding: 7px 11px; }
+    &[data-phase="done"] #trace-panel { top: 136px; }
+    .trace-rail { bottom: 4px; }
+    .trace-rail button { font-size: 13px; padding-top: 10px; }
+  }
 }
 
 /* Roster */
