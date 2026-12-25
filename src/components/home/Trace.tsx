@@ -11,12 +11,22 @@ import { hasWebGL2 } from "./plan/webgl";
 
 const sheetCopy = (c: TraceCase) => ({ label: c.label, steps: c.steps, gateNote: trace.gateNote });
 
+/** Why the section is a still picture, in the visitor's words, and what a tap can do about it. */
+const STILL = {
+  motion: { why: "Your device asks websites for less motion, so this is a still picture.", button: "Play the animation" },
+  failed: { why: "The 3D scene did not load, so this is a still picture.", button: "Try again" },
+  webgl: { why: "3D graphics are turned off in this browser, so this is a still picture.", button: null },
+};
+
 export function Trace() {
   const root = useRef<HTMLElement>(null);
   const scene = useRef<PlanScene | null>(null);
   const [activeId, setActiveId] = useState(trace.defaultId);
   const active = trace.cases.find((c) => c.id === activeId) ?? trace.cases[0];
   const activeRef = useRef(active);
+  const [still, setStill] = useState<keyof typeof STILL | null>(null);
+  /** Times the visitor asked for the animation. Asking outranks the device's motion setting. */
+  const [asked, setAsked] = useState(0);
   const scrollTrigger = useRef<ScrollTrigger | null>(null);
 
   useEffect(() => {
@@ -46,13 +56,20 @@ export function Trace() {
       });
     };
 
+    const holdStill = (why: keyof typeof STILL) => {
+      el.dataset.static = why;
+      steps.forEach((li) => li.classList.add("active"));
+      setStill(why);
+      ScrollTrigger.refresh();
+    };
+
     const mm = gsap.matchMedia();
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      if (!hasWebGL2()) {
-        el.dataset.static = "";
-        steps.forEach((li) => li.classList.add("active"));
-        ScrollTrigger.refresh();
+    mm.add({ calm: "(prefers-reduced-motion: reduce)", lively: "(prefers-reduced-motion: no-preference)" }, (context) => {
+      setStill(null);
+      const why = !hasWebGL2() ? "webgl" : context.conditions?.calm && !asked ? "motion" : null;
+      if (why) {
+        holdStill(why);
         return () => delete el.dataset.static;
       }
       let gone = false;
@@ -69,6 +86,11 @@ export function Trace() {
         },
       });
       scrollTrigger.current = st;
+      if (asked) {
+        // the section just became several screens tall: start at its top
+        ScrollTrigger.refresh();
+        window.scrollTo({ top: st.start, behavior: "instant" });
+      }
 
       const sync = () => scene.current?.setRunning(onScreen && !document.hidden);
       const visible = new IntersectionObserver((entries) => {
@@ -96,8 +118,7 @@ export function Trace() {
           if (gone || !loading) return;
           console.error("paper plan scene unavailable", error);
           drop(canvas);
-          el.dataset.static = "";
-          ScrollTrigger.refresh();
+          holdStill("failed");
         };
         // phones take graphics memory back when they run short; build the scene again, but not forever
         canvas.addEventListener("webglcontextlost", (e) => {
@@ -163,12 +184,8 @@ export function Trace() {
       };
     });
 
-    mm.add("(prefers-reduced-motion: reduce)", () => {
-      steps.forEach((li) => li.classList.add("active"));
-    });
-
     return () => mm.revert();
-  }, []);
+  }, [asked]);
 
   const jump = (i: number) => {
     const st = scrollTrigger.current;
@@ -207,6 +224,16 @@ export function Trace() {
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element -- images are unoptimized here; only the static layout shows this */}
           <img className="trace-poster" src="/images/paper-plan.jpg" alt={trace.posterAlt} width={1600} height={900} loading="lazy" />
+          {still && (
+            <div className="trace-still">
+              {STILL[still].button && (
+                <button type="button" className="btn btn-primary" onClick={() => setAsked((n) => n + 1)}>
+                  {STILL[still].button}
+                </button>
+              )}
+              <p>{STILL[still].why}</p>
+            </div>
+          )}
           <ol className="trace-track">
             {active.steps.map((s, i) => (
               <li key={i} className="step">
