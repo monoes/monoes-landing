@@ -21,6 +21,8 @@ export interface PlanSceneOptions {
   font: string;
   copy: SheetCopy;
   lite: boolean;
+  /** After a crash: no shadows, no smoothing, fewer pixels. */
+  safe?: boolean;
   onReady: () => void;
   onFail: (error: unknown) => void;
 }
@@ -145,17 +147,17 @@ export class PlanScene {
 
   constructor(private opts: PlanSceneOptions) {
     const { canvas, lite } = opts;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: lite, powerPreference: "high-performance" });
-    this.renderer.shadowMap.enabled = true;
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: lite && !opts.safe, powerPreference: opts.safe ? "default" : "high-performance" });
+    this.renderer.shadowMap.enabled = !opts.safe;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.toneMappingExposure = 1;
-    this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    this.dpr = Math.min(window.devicePixelRatio || 1, opts.safe ? 1 : 1.5);
     if (!lite) this.lens = new Lens(this.renderer);
     this.scene.background = new THREE.Color(0x0d0804);
     this.scene.fog = new THREE.Fog(0x0d0804, 34, 80);
 
-    this.drawing = new SheetDrawing(lite ? 2048 : 4096, opts.font);
+    this.drawing = new SheetDrawing(opts.safe ? 1024 : lite ? 2048 : 4096, opts.font);
     this.drawing.draw(opts.copy);
     this.inkTex = new THREE.CanvasTexture(this.drawing.ink);
     this.inkTex.anisotropy = this.renderer.capabilities.getMaxAnisotropy();

@@ -11,11 +11,11 @@ import { hasWebGL2 } from "./plan/webgl";
 
 const sheetCopy = (c: TraceCase) => ({ label: c.label, steps: c.steps, gateNote: trace.gateNote });
 
-/** Why the section is a still picture, in the visitor's words, and what a tap can do about it. */
+/** Why the section is not live 3D, in the visitor's words, and what a tap can do about it. */
 const STILL = {
   motion: { why: "Your device asks websites for less motion, so this is a still picture.", button: "Play the animation" },
-  failed: { why: "The 3D scene did not load, so this is a still picture.", button: "Try again" },
-  webgl: { why: "3D graphics are turned off in this browser, so this is a still picture.", button: null },
+  failed: { why: "This browser could not run the live 3D, so this is a recording of it.", button: "Try the live 3D" },
+  webgl: { why: "3D graphics are turned off in this browser, so this is a recording.", button: null },
 };
 
 export function Trace() {
@@ -27,6 +27,9 @@ export function Trace() {
   const [still, setStill] = useState<keyof typeof STILL | null>(null);
   /** Times the visitor asked for the animation. Asking outranks the device's motion setting. */
   const [asked, setAsked] = useState(0);
+  /** What went wrong, shown small: on a phone nobody can open a console to tell us. */
+  const [fault, setFault] = useState("");
+  const crashed = useRef(false);
   const scrollTrigger = useRef<ScrollTrigger | null>(null);
 
   useEffect(() => {
@@ -67,7 +70,7 @@ export function Trace() {
 
     mm.add({ calm: "(prefers-reduced-motion: reduce)", lively: "(prefers-reduced-motion: no-preference)" }, (context) => {
       setStill(null);
-      const why = !hasWebGL2() ? "webgl" : context.conditions?.calm && !asked ? "motion" : null;
+      const why = context.conditions?.calm && !asked ? "motion" : !hasWebGL2() ? "webgl" : null;
       if (why) {
         holdStill(why);
         return () => delete el.dataset.static;
@@ -117,13 +120,16 @@ export function Trace() {
         const fail = (error: unknown) => {
           if (gone || !loading) return;
           console.error("paper plan scene unavailable", error);
+          crashed.current = true;
+          setFault(error instanceof Error ? error.message : String(error));
           drop(canvas);
           holdStill("failed");
         };
         // phones take graphics memory back when they run short; build the scene again, but not forever
         canvas.addEventListener("webglcontextlost", (e) => {
           if (gone || !canvas.isConnected) return;
-          if (++losses > 2) return fail(e);
+          crashed.current = true;
+          if (++losses > 2) return fail(`graphics context lost ${losses} times ${(e as WebGLContextEvent).statusMessage}`);
           drop(canvas);
           retry = window.setTimeout(() => {
             loading = false;
@@ -134,7 +140,7 @@ export function Trace() {
         canvas.setAttribute("aria-hidden", "true");
         try {
           const font = draftingHand.style.fontFamily;
-          const [{ PlanScene }] = await Promise.all([import("./plan/PlanScene"), document.fonts.load(`40px ${font}`)]);
+          const [{ PlanScene }] = await Promise.all([import("./plan/PlanScene"), document.fonts.load(`40px ${font}`).catch(() => null)]);
           if (gone) return;
           el.querySelector(".trace-stick")!.prepend(canvas);
           const plan = new PlanScene({
@@ -142,6 +148,7 @@ export function Trace() {
             font,
             copy: sheetCopy(activeRef.current),
             lite: matchMedia("(pointer: coarse), (max-width: 900px)").matches,
+            safe: crashed.current,
             onReady: () => (el.dataset.ready = ""),
             onFail: fail,
           });
@@ -222,8 +229,12 @@ export function Trace() {
             </h2>
             <p className="trace-note">{active.note}</p>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element -- images are unoptimized here; only the static layout shows this */}
-          <img className="trace-poster" src="/images/paper-plan.jpg" alt={trace.posterAlt} width={1600} height={900} loading="lazy" />
+          {still && still !== "motion" ? (
+            <video className="trace-poster" src="/videos/paper-plan.mp4" aria-label={trace.posterAlt} width={800} height={600} autoPlay muted loop playsInline controls />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element -- images are unoptimized here; only the static layout shows this
+            <img className="trace-poster" src="/images/paper-plan.jpg" alt={trace.posterAlt} width={1600} height={900} loading="lazy" />
+          )}
           {still && (
             <div className="trace-still">
               {STILL[still].button && (
@@ -231,7 +242,10 @@ export function Trace() {
                   {STILL[still].button}
                 </button>
               )}
-              <p>{STILL[still].why}</p>
+              <p>
+                {STILL[still].why}
+                {still === "failed" && fault && <small>Reason: {fault}</small>}
+              </p>
             </div>
           )}
           <ol className="trace-track">

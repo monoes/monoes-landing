@@ -165,7 +165,8 @@ test.describe("the 3D plan on a phone", () => {
     await page.route("**/paper-plan.glb", (r) => r.abort());
     await open(page);
     await expect(page.locator(".trace")).toHaveAttribute("data-static", "failed");
-    await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Try the live 3D" })).toBeVisible();
+    await expect(page.locator(".trace-still small")).toContainText("Reason:");
     await expect(page.locator(".trace-poster")).toBeVisible();
     await expect(page.locator(".trace-canvas")).toHaveCount(0);
   });

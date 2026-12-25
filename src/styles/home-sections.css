@@ -16,6 +16,8 @@
 }
 .lp .trace-still { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: -20px 0 48px; }
 .lp .trace-still p { font-size: 16px; color: #cbb592; }
+.lp .trace-still small { display: block; margin-top: 6px; font: 400 13px / 1.4 var(--font-code); overflow-wrap: anywhere; }
+.lp video.trace-poster { max-width: 800px; margin-inline: auto; }
 .lp .trace .kicker { color: var(--gold); }
 .lp .trace h2 { font-size: clamp(2.1rem, 4.4vw, 4.2rem); max-width: 20ch; }
 .lp .trace h2 span, .lp .trace h2 b { display: block; }
