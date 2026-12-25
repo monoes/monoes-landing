@@ -36,6 +36,22 @@ test.describe("homepage", () => {
     await expect.poll(() => page.locator(".hero-poster").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
     await expect(page.locator(".hero-canvas")).toHaveCount(0);
     await expect(page.locator(".trace-track .step.active")).toHaveCount(5);
+    await expect(page.locator(".trace-poster")).toBeVisible();
+    await expect(page.locator(".trace-canvas")).toHaveCount(0);
+  });
+
+  test("a device that asks for less motion can still play the plan", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Play the animation" }).click();
+    const trace = page.locator(".trace");
+    await expect(trace).toHaveAttribute("data-ready", "");
+    await expect(page.locator(".trace-still")).toHaveCount(0);
+    await expect.poll(() => trace.evaluate((e) => Math.round(e.getBoundingClientRect().top))).toBe(0);
+    await page.mouse.wheel(0, 2200);
+    await expect(trace).toHaveAttribute("data-phase", "steps");
+    await expect(page.locator(".trace-track .step.current h3")).toBeVisible();
   });
 
   test("the sunrise crew loads", async ({ page }) => {
@@ -116,7 +132,7 @@ test.describe("homepage", () => {
       } as typeof original;
     });
     await page.goto("/");
-    await expect(page.locator(".trace")).toHaveAttribute("data-static", "");
+    await expect(page.locator(".trace")).toHaveAttribute("data-static", "webgl");
     await expect(page.locator(".trace-poster")).toBeVisible();
     for (const step of await page.locator(".trace-track .step").all()) await expect(step).toBeVisible();
   });
@@ -148,7 +164,8 @@ test.describe("the 3D plan on a phone", () => {
   test("shows the readable version when the model cannot load", async ({ page }) => {
     await page.route("**/paper-plan.glb", (r) => r.abort());
     await open(page);
-    await expect(page.locator(".trace")).toHaveAttribute("data-static", "");
+    await expect(page.locator(".trace")).toHaveAttribute("data-static", "failed");
+    await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
     await expect(page.locator(".trace-poster")).toBeVisible();
     await expect(page.locator(".trace-canvas")).toHaveCount(0);
   });
