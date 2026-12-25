@@ -37,19 +37,19 @@ export default function MonoAgentArchitecturePage() {
           <div className="flex items-center gap-3 whitespace-nowrap">
             <Link
               href="/projects/mono-agent"
-              className="text-xs uppercase tracking-label font-medium text-espresso/40 hover:text-espresso transition-colors"
+              className="text-xs font-medium text-espresso/70 hover:text-espresso transition-colors"
             >
               ← Mono Agent
             </Link>
-            <span className="text-espresso/20">/</span>
-            <span className="text-xs uppercase tracking-label font-medium text-espresso/60">Architecture</span>
+            <span className="text-espresso/70">/</span>
+            <span className="text-xs font-medium text-espresso/75">Architecture</span>
           </div>
           <nav className="hidden xl:flex items-center gap-4">
             {sectionNav.map((s) => (
               <a
                 key={s}
                 href={`#${s.toLowerCase()}`}
-                className="text-xs whitespace-nowrap uppercase tracking-label font-medium text-espresso/40 hover:text-espresso transition-colors"
+                className="text-xs whitespace-nowrap font-medium text-espresso/70 hover:text-espresso transition-colors"
               >
                 {s}
               </a>
@@ -61,20 +61,20 @@ export default function MonoAgentArchitecturePage() {
       <section className="px-8 py-24 md:py-28 bg-ivory-warm border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
           <div
-            className="inline-block mb-6 text-xs font-semibold uppercase tracking-label px-3 py-1 rounded-full border"
+            className="inline-block mb-6 text-xs font-semibold px-3 py-1 rounded-full border"
             style={{ color: accentText, borderColor: `${accent}60`, background: `${accent}18` }}
           >
-            v{ARCH_VERSION} · Go · One static binary
+            v{ARCH_VERSION} · One static binary
           </div>
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-semibold text-espresso tracking-tight leading-none mb-6">
             How <span style={{ color: accentText }}>Mono Agent</span>
             <br />
             Is Actually Built
           </h1>
-          <p className="text-lg md:text-xl text-espresso/55 font-light leading-relaxed max-w-2xl mb-16">
-            A local-first workflow engine in a single Go binary: 168 node types, your own Chrome as the browser,
-            AI that runs on the agent CLIs you already have, and a durable human-approval queue. Every number below was
-            measured against the v{ARCH_VERSION} source and the installed binary.
+          <p className="text-lg md:text-xl text-espresso/75 leading-relaxed max-w-2xl mb-16">
+            A local-first workflow engine in a single binary: 400+ node types, your own Chrome as the browser, AI that
+            runs on the agent CLIs you already have, and a durable human-approval queue. The counts come from the
+            command-line tool&apos;s own listings.
           </p>
           <div className="inline-flex flex-wrap gap-px overflow-hidden rounded-xl border border-espresso/10 bg-espresso/5">
             {heroStats.map(({ value, label }) => (
@@ -82,7 +82,7 @@ export default function MonoAgentArchitecturePage() {
                 <span className="text-2xl font-semibold leading-none tracking-tight" style={{ color: accentText }}>
                   {value}
                 </span>
-                <span className="text-[10px] uppercase tracking-label font-medium text-espresso/45">{label}</span>
+                <span className="text-xs font-medium text-espresso/70">{label}</span>
               </div>
             ))}
           </div>
@@ -95,7 +95,7 @@ export default function MonoAgentArchitecturePage() {
             accent={accentText}
             eyebrow="Architecture"
             title="System Overview"
-            intro="The workflow engine is the centre. Triggers feed its queue, it dispatches to the node registry, and browser steps go out through the extension bridge to your own Chrome. AI steps are handed to agent CLIs through monomind."
+            intro="The workflow engine is the centre. Triggers feed its queue, it runs each node, and browser steps go out through the extension bridge to your own Chrome. AI steps are handed to agent CLIs through monomind."
           />
           <div className="rounded-2xl border border-espresso/10 bg-white shadow-soft overflow-hidden p-6">
             <svg
@@ -118,22 +118,22 @@ export default function MonoAgentArchitecturePage() {
               <text x="80" y="36" textAnchor="middle" fill="#2A2318" fontSize="10" fontWeight="700">Manual</text>
               <text x="80" y="52" textAnchor="middle" fill="rgba(42,35,24,0.4)" fontSize="9">CLI · UI · MCP · API</text>
               <rect x="145" y="18" width="100" height="44" rx="8" fill="rgba(200,169,126,0.1)" stroke="#C8A97E" strokeWidth="1.3" />
-              <text x="195" y="36" textAnchor="middle" fill="#2A2318" fontSize="10" fontWeight="700">Cron</text>
+              <text x="195" y="36" textAnchor="middle" fill="#2A2318" fontSize="10" fontWeight="700">Schedule</text>
               <text x="195" y="52" textAnchor="middle" fill="rgba(42,35,24,0.4)" fontSize="9">daemon</text>
               <rect x="260" y="18" width="100" height="44" rx="8" fill="rgba(200,169,126,0.1)" stroke="#C8A97E" strokeWidth="1.3" />
               <text x="310" y="36" textAnchor="middle" fill="#2A2318" fontSize="10" fontWeight="700">Webhook</text>
               <text x="310" y="52" textAnchor="middle" fill="rgba(42,35,24,0.4)" fontSize="9">127.0.0.1:9321</text>
               <rect x="110" y="95" width="270" height="65" rx="12" fill="rgba(200,169,126,0.12)" stroke="#C8A97E" strokeWidth="2" />
               <text x="245" y="120" textAnchor="middle" fill="#2A2318" fontSize="13" fontWeight="700">Workflow engine</text>
-              <text x="245" y="138" textAnchor="middle" fill="#8B6914" fontSize="10" fontWeight="600">DAG · queue 1,000 · 3 workers (max 20)</text>
-              <text x="245" y="152" textAnchor="middle" fill="rgba(42,35,24,0.4)" fontSize="9">topological order · resume state · HIL pause</text>
+              <text x="245" y="138" textAnchor="middle" fill="#8B6914" fontSize="10" fontWeight="600">graph · queue · 3 runs at once by default</text>
+              <text x="245" y="152" textAnchor="middle" fill="rgba(42,35,24,0.4)" fontSize="9">retries · sub-workflows · durable waits</text>
               <rect x="420" y="95" width="200" height="65" rx="10" fill="rgba(184,149,106,0.1)" stroke="#B8956A" strokeWidth="1.5" />
-              <text x="520" y="118" textAnchor="middle" fill="#2A2318" fontSize="12" fontWeight="700">Action executor</text>
-              <text x="520" y="135" textAnchor="middle" fill="#8B6914" fontSize="10">~38 step types</text>
+              <text x="520" y="118" textAnchor="middle" fill="#2A2318" fontSize="12" fontWeight="700">Browser automations</text>
+              <text x="520" y="135" textAnchor="middle" fill="#8B6914" fontSize="10">record and replay</text>
               <text x="520" y="150" textAnchor="middle" fill="rgba(42,35,24,0.4)" fontSize="9">library packages from monoes.me</text>
               <rect x="640" y="95" width="220" height="65" rx="10" fill="rgba(160,120,64,0.1)" stroke="#A07840" strokeWidth="1.5" />
-              <text x="750" y="118" textAnchor="middle" fill="#2A2318" fontSize="12" fontWeight="700">Expression engine</text>
-              <text x="750" y="135" textAnchor="middle" fill="#8B6914" fontSize="10">text/template · FuncMap</text>
+              <text x="750" y="118" textAnchor="middle" fill="#2A2318" fontSize="12" fontWeight="700">Expressions</text>
+              <text x="750" y="135" textAnchor="middle" fill="#8B6914" fontSize="10">values from earlier steps</text>
               <text x="750" y="150" textAnchor="middle" fill="rgba(42,35,24,0.4)" fontSize="9">{`{{$json.*}} · {{$node["…"].json.*}}`}</text>
               <rect x="30" y="198" width="130" height="58" rx="9" fill="rgba(139,115,85,0.08)" stroke="#8B7355" strokeWidth="1.2" />
               <text x="95" y="221" textAnchor="middle" fill="#2A2318" fontSize="11" fontWeight="700">Browser</text>
@@ -141,7 +141,7 @@ export default function MonoAgentArchitecturePage() {
               <text x="95" y="250" textAnchor="middle" fill="rgba(42,35,24,0.4)" fontSize="8.5">your own Chrome</text>
               <rect x="173" y="198" width="130" height="58" rx="9" fill="rgba(200,169,126,0.08)" stroke="#C8A97E" strokeWidth="1.2" />
               <text x="238" y="221" textAnchor="middle" fill="#2A2318" fontSize="11" fontWeight="700">Social</text>
-              <text x="238" y="238" textAnchor="middle" fill="#8B6914" fontSize="9">60 nodes</text>
+              <text x="238" y="238" textAnchor="middle" fill="#8B6914" fontSize="9">library packages</text>
               <text x="238" y="250" textAnchor="middle" fill="rgba(42,35,24,0.4)" fontSize="8.5">IG · LI · X · TikTok · HN · PH</text>
               <rect x="316" y="198" width="130" height="58" rx="9" fill="rgba(160,120,64,0.08)" stroke="#A07840" strokeWidth="1.2" />
               <text x="381" y="221" textAnchor="middle" fill="#2A2318" fontSize="11" fontWeight="700">AI</text>
@@ -149,7 +149,7 @@ export default function MonoAgentArchitecturePage() {
               <text x="381" y="250" textAnchor="middle" fill="rgba(42,35,24,0.4)" fontSize="8.5">via monomind runner</text>
               <rect x="459" y="198" width="130" height="58" rx="9" fill="rgba(184,149,106,0.08)" stroke="#B8956A" strokeWidth="1.2" />
               <text x="524" y="221" textAnchor="middle" fill="#2A2318" fontSize="11" fontWeight="700">Services</text>
-              <text x="524" y="238" textAnchor="middle" fill="#8B6914" fontSize="9">36 nodes</text>
+              <text x="524" y="238" textAnchor="middle" fill="#8B6914" fontSize="9">240+ apps</text>
               <text x="524" y="250" textAnchor="middle" fill="rgba(42,35,24,0.4)" fontSize="8.5">GitHub · Gmail · Slack · …</text>
               <rect x="602" y="198" width="130" height="58" rx="9" fill="rgba(139,115,85,0.08)" stroke="#8B7355" strokeWidth="1.2" />
               <text x="667" y="221" textAnchor="middle" fill="#2A2318" fontSize="11" fontWeight="700">Core</text>
@@ -160,8 +160,8 @@ export default function MonoAgentArchitecturePage() {
               <text x="805" y="238" textAnchor="middle" fill="#8B6914" fontSize="9">durable pause</text>
               <text x="805" y="250" textAnchor="middle" fill="rgba(42,35,24,0.4)" fontSize="8.5">approve · edit · reject</text>
               <rect x="30" y="295" width="835" height="50" rx="10" fill="rgba(42,35,24,0.03)" stroke="rgba(42,35,24,0.08)" strokeWidth="1.2" />
-              <text x="447" y="315" textAnchor="middle" fill="rgba(42,35,24,0.45)" fontSize="11" fontWeight="700">Storage (modernc.org/sqlite · pure Go · no CGO) · ~/.monoagent/monoagent.db</text>
-              <text x="447" y="333" textAnchor="middle" fill="rgba(42,35,24,0.3)" fontSize="9.5">workflows · executions · people · tasks · publications · messages · secrets (AES-256-GCM, OS keyring)</text>
+              <text x="447" y="315" textAnchor="middle" fill="rgba(42,35,24,0.45)" fontSize="11" fontWeight="700">Local storage · SQLite · ~/.monoagent</text>
+              <text x="447" y="333" textAnchor="middle" fill="rgba(42,35,24,0.3)" fontSize="9.5">workflows · runs · people · tasks · messages · secrets (AES-256-GCM, OS keyring)</text>
               {[80, 195, 310].map((x) => (
                 <line key={x} x1={x} y1="62" x2={245} y2="95" stroke="#C8A97E" strokeWidth="1.2" markerEnd="url(#arr3-acc)" strokeOpacity="0.5" />
               ))}
@@ -175,7 +175,7 @@ export default function MonoAgentArchitecturePage() {
               ))}
               <rect x="30" y="375" width="190" height="40" rx="8" fill="rgba(42,35,24,0.03)" stroke="rgba(42,35,24,0.08)" strokeWidth="1" />
               <text x="125" y="391" textAnchor="middle" fill="rgba(42,35,24,0.4)" fontSize="10" fontWeight="600">Your Chrome + MonoAgent Bridge</text>
-              <text x="125" y="407" textAnchor="middle" fill="rgba(42,35,24,0.25)" fontSize="9">loopback WebSocket :9222 · shared secret</text>
+              <text x="125" y="407" textAnchor="middle" fill="rgba(42,35,24,0.25)" fontSize="9">127.0.0.1:9222 · pairing secret</text>
               <rect x="240" y="375" width="150" height="40" rx="8" fill="rgba(42,35,24,0.03)" stroke="rgba(42,35,24,0.08)" strokeWidth="1" />
               <text x="315" y="391" textAnchor="middle" fill="rgba(42,35,24,0.4)" fontSize="10" fontWeight="600">External APIs</text>
               <text x="315" y="407" textAnchor="middle" fill="rgba(42,35,24,0.25)" fontSize="9">Slack · GitHub · Gmail · …</text>
@@ -200,30 +200,26 @@ export default function MonoAgentArchitecturePage() {
         <div className="mx-auto max-w-6xl">
           <SectionHead
             accent={accentText}
-            eyebrow="Internal Packages"
+            eyebrow="Modules"
             title="9 Building Blocks"
-            intro="About 244,000 lines of Go in 1,197 files, plus roughly the same again in tests. `internal/` holds 88 top-level packages, so these cards group them by job."
+            intro="What Mono Agent is made of, grouped by job."
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {modules.map((m) => (
               <div
                 key={m.name}
                 className="rounded-2xl border border-espresso/10 bg-white p-5 shadow-soft hover:shadow-soft-lg hover:border-espresso/20 transition-all duration-200"
-                style={{ borderTop: `3px solid ${m.color}` }}
               >
                 <div className="text-2xl mb-3">{m.icon}</div>
-                <p className="text-[10px] uppercase tracking-label font-semibold mb-1" style={{ color: accentText }}>
-                  {m.subtitle}
-                </p>
-                <h3 className="text-xs font-semibold text-espresso mb-2 font-mono">{m.name}</h3>
-                <p className="text-xs text-espresso/60 leading-relaxed mb-4">
+                <h3 className="text-sm font-semibold text-espresso mb-2">{m.name}</h3>
+                <p className="text-xs text-espresso/75 leading-relaxed mb-4">
                   <Rich text={m.description} />
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {m.tags.map((t) => (
                     <span
                       key={t}
-                      className="text-[10px] font-medium px-2 py-0.5 rounded-full border"
+                      className="text-xs font-medium px-2 py-0.5 rounded-full border"
                       style={{ color: accentText, borderColor: `${m.color}60`, background: `${m.color}12` }}
                     >
                       {t}
@@ -242,7 +238,7 @@ export default function MonoAgentArchitecturePage() {
             accent={accentText}
             eyebrow="Execution"
             title="Workflow Execution Flow"
-            intro="From trigger to result in 8 steps. Executions are sequential per run, durable across restarts, and pausable for a human."
+            intro="From trigger to result in 8 steps. Waiting runs survive a restart, and a run can pause for a person."
           />
           <div className="flex flex-col gap-4">
             {executionFlow.map((step) => (
@@ -255,11 +251,11 @@ export default function MonoAgentArchitecturePage() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <h4 className="text-sm font-semibold text-espresso mb-2">{step.title}</h4>
-                  <p className="text-sm text-espresso/60 leading-relaxed mb-3">
+                  <p className="text-sm text-espresso/75 leading-relaxed mb-3">
                     <Rich text={step.body} />
                   </p>
                   {step.code && (
-                    <pre className="text-xs bg-ivory-warm border border-espresso/10 rounded-lg px-4 py-3 text-espresso/70 font-mono leading-relaxed overflow-x-auto">
+                    <pre className="text-xs bg-ivory-warm border border-espresso/10 rounded-lg px-4 py-3 text-espresso/75 font-mono leading-relaxed overflow-x-auto">
                       {step.code}
                     </pre>
                   )}
@@ -274,9 +270,9 @@ export default function MonoAgentArchitecturePage() {
         <div className="mx-auto max-w-6xl">
           <SectionHead
             accent={accentText}
-            eyebrow="Node Registry"
-            title="168 Node Types"
-            intro="Counted from `monoagentcli node list`, grouped here by job. A `-tags nosocial` build leaves out the social nodes and keeps 107."
+            eyebrow="Nodes"
+            title="400+ Node Types"
+            intro="Counted from `monoagentcli node list` and grouped by job. Social platform nodes for Instagram, TikTok, LinkedIn, X, Hacker News and Product Hunt come as library packages and are not in these counts. Seven listed nodes are deprecated."
           />
           <div className="flex flex-col gap-4">
             {nodeGroups.map((nt) => (
@@ -293,7 +289,7 @@ export default function MonoAgentArchitecturePage() {
                     {nt.examples.map((e) => (
                       <span
                         key={e}
-                        className="text-[11px] font-medium px-2.5 py-1 rounded-lg border"
+                        className="text-xs font-medium px-2.5 py-1 rounded-lg border"
                         style={{ color: accentText, borderColor: `${nt.color}60`, background: `${nt.color}12` }}
                       >
                         {e}
@@ -313,7 +309,7 @@ export default function MonoAgentArchitecturePage() {
             accent={accentText}
             eyebrow="Browser"
             title="Your Own Chrome, Not a Hidden One"
-            intro="Mono Agent no longer launches its own browser. It works inside the Chrome you already use, through an extension you install."
+            intro="Mono Agent does not launch a hidden browser. It works inside the Chrome you already use, through an extension you install."
           />
           <FactList facts={browserFacts} />
         </div>
@@ -325,7 +321,7 @@ export default function MonoAgentArchitecturePage() {
             accent={accentText}
             eyebrow="AI"
             title="AI Runs on the Agent CLIs You Already Have"
-            intro="There is no model provider to configure. Mono Agent hands each AI step to your installed agent CLI through the monomind runner."
+            intro="For text AI there is no model provider to configure. Mono Agent hands each AI step to your installed agent CLI through the monomind runner."
           />
           <FactList facts={aiFacts} />
         </div>
@@ -349,7 +345,7 @@ export default function MonoAgentArchitecturePage() {
             accent={accentText}
             eyebrow="Security and Privacy"
             title="Local by Default, With the Limits Stated"
-            intro="All data lives under ~/.monoagent. These are the guarantees from SECURITY.md and the code, including what does leave your machine."
+            intro="All data lives under ~/.monoagent. Here is what is protected, and what does leave your machine."
           />
           <FactList facts={securityFacts} />
         </div>
@@ -361,28 +357,28 @@ export default function MonoAgentArchitecturePage() {
             accent={accentText}
             eyebrow="Benchmarks"
             title="Measured, Not Promised"
-            intro="These are the only numbers the project has actually measured."
+            intro="A few engine timings from our own benchmark run."
           />
           <div className="rounded-2xl border border-espresso/10 bg-white shadow-soft overflow-hidden">
             <dl>
               {benchmarks.map((b) => (
                 <div key={b.op} className="grid gap-1 md:grid-cols-[1fr_220px] px-6 py-4 border-b last:border-b-0 border-espresso/5">
-                  <dt className="text-sm text-espresso/70">{b.op}</dt>
+                  <dt className="text-sm text-espresso/75">{b.op}</dt>
                   <dd className="text-sm font-semibold text-espresso font-mono">{b.val}</dd>
                 </div>
               ))}
             </dl>
           </div>
-          <p className="mt-4 text-xs text-espresso/50 leading-relaxed max-w-3xl">
+          <p className="mt-4 text-xs text-espresso/75 leading-relaxed max-w-3xl">
             <Rich text={benchmarkNote} />
           </p>
         </div>
       </section>
 
       <footer className="border-t border-ivory-linen bg-ivory-parchment px-8 py-10 text-center">
-        <p className="text-xs text-espresso/35">
+        <p className="text-xs text-espresso/70">
           Mono Agent v{ARCH_VERSION} · Architecture · {ARCH_DATE} ·{" "}
-          <Link href="/projects/mono-agent" className="hover:text-espresso/60 transition-colors">
+          <Link href="/projects/mono-agent" className="hover:text-espresso/75 transition-colors">
             ← Back to Mono Agent
           </Link>
         </p>

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Quickstart" };
 export default function QuickstartPage() {
   return (
     <div className="max-w-[70ch]">
-      <p className="mb-2 font-mono text-xs uppercase tracking-wide text-gold-dark">Quickstart</p>
+      <p className="mb-2 font-mono text-xs text-gold-dark">Quickstart</p>
       <h1 className="mb-4 text-3xl font-semibold tracking-tight text-espresso">
         Add &quot;Connect to monoes&quot; to your site
       </h1>
@@ -98,7 +98,7 @@ const { access_token, refresh_token } = await res.json();
 // { id, username, name, avatarUrl }`}
       />
 
-      <p className="mt-8 text-sm text-espresso/60">
+      <p className="mt-8 text-sm text-espresso/75">
         No browser available? See the{" "}
         <Link href="/docs/authentication#headless-agents-no-browser" className="text-gold-dark hover:underline">
           headless agent flow

@@ -2,7 +2,7 @@
 
 @theme inline {
   /* Colors */
-  --color-ivory: #FFFFF0;
+  --color-ivory: #FFFDF9;  /* was #FFFFF0, which read as yellow next to the homepage */
   --color-ivory-warm: #FAF7F0;
   --color-ivory-parchment: #F5F0E8;
   --color-ivory-linen: #EDE5D8;
@@ -12,7 +12,9 @@
   --color-gold-dark: #8B6914;
   --color-gold-bronze: #7D6549;  /* Darkened from #8B7355 for 4.89:1 ratio (was 4.47:1) */
   --color-gold-warm: #B8956A;
-  --color-gold-muted: #A07840;
+  --color-gold-muted: #8A6533;  /* text use: 4.9:1 on ivory */
+  --color-ember: #C2410C;       /* the one action color, same as the homepage */
+  --color-ember-deep: #9A330A;
 
   /* Semantic text colors for WCAG AA compliance */
   --color-gold-text: #8B6914;  /* For text on light backgrounds - 7.08:1 AAA */

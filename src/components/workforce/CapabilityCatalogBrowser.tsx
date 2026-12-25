@@ -20,7 +20,7 @@ const quickPicks: { label: string; keywords: string[] }[] = [
 
 function shortlistHref(shortlist: string[]) {
   const subject = `Workforce Discovery - interested in ${shortlist.length} worker${shortlist.length === 1 ? "" : "s"}`;
-  const body = `I'd like to explore automating these processes:\n\n${shortlist.map((s) => `• ${s}`).join("\n")}\n\n- Company name:\n- Team size:\n- Systems you run (ERP / CRM / email):\n- Preferred Discovery package (1-Day $3,000 / 5-Day $12,000):\n`;
+  const body = `I'd like to explore automating these processes:\n\n${shortlist.map((s) => `• ${s}`).join("\n")}\n\n- Company name:\n- Team size:\n- Systems you run (ERP / CRM / email):\n- Preferred Discovery package (1-Day / 5-Day):\n`;
   return `mailto:${discoveryContactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
@@ -74,16 +74,16 @@ export function CapabilityCatalogBrowser() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search a process or department…"
-              className="w-full rounded-full border border-espresso/15 bg-white px-5 py-3 text-sm text-espresso placeholder:text-espresso/35 outline-none transition-colors focus:border-gold-dark/50"
+              className="w-full rounded-full border border-espresso/15 bg-white px-5 py-3 text-sm text-espresso placeholder:text-espresso/70 outline-none transition-colors focus:border-gold-dark/50"
             />
           </div>
-          <p className="font-mono text-xs text-espresso/35">
+          <p className="font-mono text-xs text-espresso/70">
             {visibleCount} of {totalAgents} workers
           </p>
         </div>
 
         <div className="mb-8 flex flex-wrap items-center gap-2">
-          <span className="text-xs text-espresso/40 mr-1">Quick-pick:</span>
+          <span className="text-xs text-espresso/70 mr-1">Quick-pick:</span>
           {quickPicks.map((pick) => (
             <button
               key={pick.label}
@@ -96,7 +96,7 @@ export function CapabilityCatalogBrowser() {
         </div>
 
         {filtered.length === 0 ? (
-          <p className="text-sm text-espresso/50 py-12 text-center">
+          <p className="text-sm text-espresso/75 py-12 text-center">
             No match for &quot;{query}&quot;. Try a broader term, or{" "}
             <a href="#book-a-call" className="text-gold-dark underline underline-offset-2">
               ask us directly
@@ -126,9 +126,9 @@ export function CapabilityCatalogBrowser() {
                         key={agent}
                         onClick={() => toggleAgent(agent)}
                         aria-pressed={selected}
-                        className={`text-[11px] font-medium px-2.5 py-1 rounded-full border transition-colors ${
+                        className={`text-xs font-medium px-2.5 py-1 rounded-full border transition-colors ${
                           selected
-                            ? "border-gold-dark bg-gold-dark text-white"
+                            ? "border-ember bg-ember text-white"
                             : "border-gold-dark/25 text-gold-dark bg-gold-dark/5 hover:bg-gold-dark/15"
                         }`}
                       >
@@ -153,7 +153,7 @@ export function CapabilityCatalogBrowser() {
               </span>
               <button
                 onClick={clearShortlist}
-                className="text-xs text-espresso/40 underline underline-offset-2 hover:text-espresso"
+                className="text-xs text-espresso/70 underline underline-offset-2 hover:text-espresso"
               >
                 clear
               </button>
@@ -167,7 +167,7 @@ export function CapabilityCatalogBrowser() {
               </a>
               <a
                 href={shortlistHref(shortlist)}
-                className="rounded-full bg-gold-dark px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-espresso"
+                className="rounded-full bg-ember px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ember-deep"
               >
                 Email us this list →
               </a>

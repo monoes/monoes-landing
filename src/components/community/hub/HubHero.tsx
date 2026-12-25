@@ -24,7 +24,7 @@ export function HubHero({ nodes, signedIn }: { nodes: ConstellationNode[]; signe
 
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-14 sm:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10 lg:py-20">
         <div>
-          <p className={`${styles.rise} font-mono text-xs tracking-[0.2em] text-gold`} style={delay(0)}>
+          <p className={`${styles.rise} font-mono text-xs text-gold`} style={delay(0)}>
             MONOES COMMUNITY
           </p>
           <h1
@@ -45,7 +45,7 @@ export function HubHero({ nodes, signedIn }: { nodes: ConstellationNode[]; signe
           <div className={`${styles.rise} mt-8 flex flex-wrap items-center gap-3`} style={delay(440)}>
             <Link
               href={signedIn ? "/library/upload" : "/community/register"}
-              className="rounded-full bg-gold px-6 py-3 text-sm font-semibold text-espresso-deep transition-colors duration-200 hover:bg-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="rounded-full bg-ember px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-ember-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               {signedIn ? "Share your work" : "Join the community"}
             </Link>

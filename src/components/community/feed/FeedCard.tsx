@@ -64,7 +64,7 @@ export function FeedCard({
     >
       <div className="flex items-start gap-4">
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-espresso/65">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-espresso/75">
             <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-medium ${TYPE_STYLE[item.type]}`}>
               <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
                 {TYPE_GLYPH[item.type]}
@@ -72,7 +72,7 @@ export function FeedCard({
               {TYPE_LABEL[item.type]}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded-full bg-espresso text-[10px] font-semibold text-gold">
+              <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded-full bg-espresso text-xs font-semibold text-gold">
                 {initial(item.authorUsername)}
               </span>
               {item.authorUsername ?? "unknown"}

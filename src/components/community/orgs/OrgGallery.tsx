@@ -144,7 +144,7 @@ export function OrgGallery({
         {orgs.map((org) => (
           <OrgCard key={org.id} org={org} onVote={handleVote} voting={votingIds.has(org.id)} />
         ))}
-        {orgs.length === 0 && <p className="text-sm text-espresso/55">No orgs uploaded yet. Be the first!</p>}
+        {orgs.length === 0 && <p className="text-sm text-espresso/75">No orgs uploaded yet. Be the first!</p>}
       </div>
     </div>
   );

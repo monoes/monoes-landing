@@ -12,7 +12,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
     <nav className="space-y-6">
       {DOCS_NAV.map((section) => (
         <div key={section.label}>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-espresso/45">{section.label}</p>
+          <p className="mb-2 text-xs font-semibold text-espresso/70">{section.label}</p>
           <ul className="space-y-0.5">
             {section.items.map((item) => {
               const active = pathname === item.href;
@@ -22,7 +22,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
                     href={item.href}
                     onClick={onNavigate}
                     className={`block rounded-md px-3 py-1.5 text-sm transition-colors duration-150 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-dark ${
-                      active ? "bg-gold/12 font-medium text-gold-dark" : "text-espresso/70 hover:bg-ivory-parchment hover:text-espresso"
+                      active ? "bg-gold/12 font-medium text-gold-dark" : "text-espresso/75 hover:bg-ivory-parchment hover:text-espresso"
                     }`}
                   >
                     {item.label}
@@ -43,7 +43,7 @@ export function DocsSidebar() {
   return (
     <>
       <div className="flex items-center justify-between border-b border-ivory-linen px-4 py-3 md:hidden">
-        <span className="font-mono text-xs uppercase tracking-wide text-espresso/55">Menu</span>
+        <span className="font-mono text-xs text-espresso/75">Menu</span>
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}

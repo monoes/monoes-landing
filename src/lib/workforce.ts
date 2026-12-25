@@ -89,7 +89,6 @@ export const engagementPhases: EngagementPhase[] = [
 export interface DiscoveryPackage {
   id: string;
   name: string;
-  price: string;
   duration: string;
   description: string;
   deliverables: string[];
@@ -101,7 +100,6 @@ export const discoveryPackages: DiscoveryPackage[] = [
   {
     id: "1-day",
     name: "1-Day Discovery",
-    price: "$3,000",
     duration: "1 day",
     description:
       "A focused look at a single team or process. We spend a day with the people who do the work, then deliver the research and the automations.",
@@ -118,7 +116,6 @@ export const discoveryPackages: DiscoveryPackage[] = [
   {
     id: "5-day",
     name: "5-Day Discovery",
-    price: "$12,000",
     duration: "5 days",
     description:
       "The same research across departments. We interview managers and staff, then deliver the findings and the automations.",
@@ -136,10 +133,9 @@ export const discoveryPackages: DiscoveryPackage[] = [
   {
     id: "sme",
     name: "SME Discovery",
-    price: "From $15,000",
     duration: "Scoped to your business",
     description:
-      "For small and mid-sized businesses. We discover how your business really runs and chart all of it. The price scales with the number of processes in scope. Research only: no bottleneck analysis, solutions or automations.",
+      "For small and mid-sized businesses. We discover how your business really runs and chart all of it. The scope follows the number of processes. Research only: no bottleneck analysis, solutions or automations.",
     deliverables: [
       "Discovery of your processes: every process in scope identified and described",
       "A chart of every process, end to end",
@@ -257,10 +253,10 @@ export const deliveryPacks: DeliveryPack[] = [
 export const discoveryContactEmail = "hello@monoes.me";
 
 export const pilotBracketNote =
-  "SME Discovery starts at $15,000 and scales with the number of processes in scope. It is a fixed price agreed before work starts and, like the others, paid after delivery. Implementation is scoped and quoted after the research is delivered - no open-ended billing.";
+  "Every Discovery has a fixed price, agreed before work starts and paid after delivery. Implementation is scoped and quoted after the research is delivered - no open-ended billing.";
 
 export const discoveryEmailBody =
-  "Tell us a little about your business and the process you'd like to automate:\n\n- Company name:\n- Team size:\n- Systems you run (ERP / CRM / email):\n- The process that eats the most time:\n- Preferred Discovery package (1-Day $3,000 / 5-Day $12,000 / SME Discovery from $15,000):\n";
+  "Tell us a little about your business and the process you'd like to automate:\n\n- Company name:\n- Team size:\n- Systems you run (ERP / CRM / email):\n- The process that eats the most time:\n- Preferred Discovery package (1-Day / 5-Day / SME Discovery):\n";
 
 export interface HumanInLoopLevel {
   level: number;

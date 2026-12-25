@@ -10,7 +10,7 @@ function Row({ href, label, open, hint }: { href: string; label: string; open: n
       >
         <span>
           <span className="block text-sm font-medium text-espresso">{label}</span>
-          <span className="block text-xs text-espresso/65">{hint}</span>
+          <span className="block text-xs text-espresso/75">{hint}</span>
         </span>
         <span className="shrink-0 rounded-full bg-espresso px-2.5 py-0.5 font-mono text-xs text-ivory">{open} open</span>
       </Link>
@@ -24,8 +24,8 @@ export function HubAside({ openFeatures, openBugs }: { openFeatures: number; ope
     <aside className="order-first space-y-5 sm:grid sm:grid-cols-2 sm:gap-5 sm:space-y-0 lg:order-none lg:sticky lg:top-[140px] lg:block lg:space-y-5 lg:self-start" aria-label="Get involved">
       <section aria-labelledby="roadmap-title" className="overflow-hidden rounded-2xl border border-ivory-linen bg-ivory">
         <Image
-          src="/images/community/roadmap.webp"
-          alt="The Monoes monkey holding a clipboard, giving a thumbs up"
+          src="/images/community/robot-roadmap.webp"
+          alt="A small robot with a signpost, giving a thumbs up"
           width={640}
           height={349}
           className="h-40 w-full object-cover object-[center_30%]"

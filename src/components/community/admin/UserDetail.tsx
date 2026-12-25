@@ -16,7 +16,7 @@ function formatBytes(bytes: number): string {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-8">
-      <p className="mb-2 text-xs uppercase tracking-label text-gold-dark font-medium">{title}</p>
+      <p className="mb-2 text-xs text-gold-dark font-medium">{title}</p>
       {children}
     </section>
   );
@@ -25,13 +25,13 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <dt className="text-xs text-espresso/55">{label}</dt>
+      <dt className="text-xs text-espresso/75">{label}</dt>
       <dd className="mt-0.5 break-words text-sm text-espresso">{children}</dd>
     </div>
   );
 }
 
-const EMPTY = <p className="text-sm text-espresso/55">None.</p>;
+const EMPTY = <p className="text-sm text-espresso/75">None.</p>;
 
 export function UserDetail({ detail }: { detail: AdminUserDetail }) {
   const { profile, accounts, sessions, connectedApps, counts, timeline } = detail;
@@ -55,13 +55,13 @@ export function UserDetail({ detail }: { detail: AdminUserDetail }) {
           // eslint-disable-next-line @next/next/no-img-element -- avatar bytes are served from our own R2-backed route or the OAuth provider
           <img src={profile.avatarUrl} alt="" className="h-16 w-16 rounded-full object-cover" />
         ) : (
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-ivory-parchment text-xl font-medium text-espresso/70">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-ivory-parchment text-xl font-medium text-espresso/75">
             {(profile.name || profile.email).charAt(0).toUpperCase()}
           </span>
         )}
         <div className="min-w-0">
           <h1 className="text-3xl font-semibold text-espresso tracking-tight">{profile.name}</h1>
-          <p className="text-sm text-espresso/55">
+          <p className="text-sm text-espresso/75">
             {profile.email}
             {profile.username && (
               <>
@@ -125,20 +125,20 @@ export function UserDetail({ detail }: { detail: AdminUserDetail }) {
           {stats.map((s) => (
             <div key={s.label} className="rounded-lg border border-ivory-linen bg-ivory-warm p-4 text-center">
               <p className="text-2xl font-semibold text-espresso">{s.value}</p>
-              <p className="mt-1 text-xs text-espresso/55">{s.label}</p>
+              <p className="mt-1 text-xs text-espresso/75">{s.label}</p>
             </div>
           ))}
         </div>
       </Section>
 
       <Section title="Sessions & devices">
-        <p className="mb-2 text-xs text-espresso/55">Signing out deletes a session, so this shows only sessions still stored.</p>
+        <p className="mb-2 text-xs text-espresso/75">Signing out deletes a session, so this shows only sessions still stored.</p>
         {sessions.length === 0 ? (
           EMPTY
         ) : (
           <div className="overflow-x-auto rounded-lg border border-ivory-linen">
             <table className="w-full text-left text-sm">
-              <thead className="bg-ivory-parchment text-espresso/55">
+              <thead className="bg-ivory-parchment text-espresso/75">
                 <tr>
                   <th className="px-4 py-2">Device</th>
                   <th className="px-4 py-2">IP address</th>
@@ -153,10 +153,10 @@ export function UserDetail({ detail }: { detail: AdminUserDetail }) {
                     <td className="px-4 py-2 text-espresso" title={s.userAgent ?? undefined}>
                       {s.device}
                     </td>
-                    <td className="px-4 py-2 font-mono text-xs text-espresso/70">{s.ipAddress ?? "—"}</td>
-                    <td className="px-4 py-2 text-espresso/55">{formatDateTime(s.signedInAt)}</td>
-                    <td className="px-4 py-2 text-espresso/55">{formatDateTime(s.lastSeenAt)}</td>
-                    <td className="px-4 py-2 text-espresso/55">{formatDateTime(s.expiresAt)}</td>
+                    <td className="px-4 py-2 font-mono text-xs text-espresso/75">{s.ipAddress ?? "—"}</td>
+                    <td className="px-4 py-2 text-espresso/75">{formatDateTime(s.signedInAt)}</td>
+                    <td className="px-4 py-2 text-espresso/75">{formatDateTime(s.lastSeenAt)}</td>
+                    <td className="px-4 py-2 text-espresso/75">{formatDateTime(s.expiresAt)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -171,7 +171,7 @@ export function UserDetail({ detail }: { detail: AdminUserDetail }) {
         ) : (
           <div className="overflow-x-auto rounded-lg border border-ivory-linen">
             <table className="w-full text-left text-sm">
-              <thead className="bg-ivory-parchment text-espresso/55">
+              <thead className="bg-ivory-parchment text-espresso/75">
                 <tr>
                   <th className="px-4 py-2">App</th>
                   <th className="px-4 py-2">Scopes</th>
@@ -184,10 +184,10 @@ export function UserDetail({ detail }: { detail: AdminUserDetail }) {
                 {connectedApps.map((a) => (
                   <tr key={a.clientId} className="border-t border-ivory-linen">
                     <td className="px-4 py-2 text-espresso">{a.name}</td>
-                    <td className="px-4 py-2 text-xs text-espresso/70">{a.scopes.join(", ") || "—"}</td>
-                    <td className="px-4 py-2 text-espresso/55">{formatDateTime(a.authorizedAt)}</td>
+                    <td className="px-4 py-2 text-xs text-espresso/75">{a.scopes.join(", ") || "—"}</td>
+                    <td className="px-4 py-2 text-espresso/75">{formatDateTime(a.authorizedAt)}</td>
                     <td className="px-4 py-2 text-right text-espresso">{a.tokensIssued}</td>
-                    <td className="px-4 py-2 text-espresso/55">{formatDateTime(a.lastTokenAt)}</td>
+                    <td className="px-4 py-2 text-espresso/75">{formatDateTime(a.lastTokenAt)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -213,9 +213,9 @@ export function UserDetail({ detail }: { detail: AdminUserDetail }) {
                       item.label
                     )}
                   </p>
-                  {item.detail && <p className="break-words text-xs text-espresso/55">{item.detail}</p>}
+                  {item.detail && <p className="break-words text-xs text-espresso/75">{item.detail}</p>}
                 </div>
-                <time dateTime={item.at} className="shrink-0 text-xs text-espresso/55">
+                <time dateTime={item.at} className="shrink-0 text-xs text-espresso/75">
                   {formatDateTime(item.at)}
                 </time>
               </li>

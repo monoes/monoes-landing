@@ -69,7 +69,7 @@ export function KanbanSync() {
 
   return (
     <div className="w-full rounded-2xl bg-ivory-warm border border-ivory-linen p-3 sm:p-4">
-      <p className="text-xs tracking-label text-gold-bronze uppercase mb-3 sm:mb-4">
+      <p className="text-xs text-gold-bronze uppercase mb-3 sm:mb-4">
         P2P CRDT Sync
       </p>
 
@@ -126,7 +126,7 @@ function PeerBoard({ label, cards, onMove, showMoveButtons, ripple }: PeerBoardP
           return (
             <div key={col.key} className="flex-1 min-w-[90px] sm:min-w-0">
               <div
-                className="text-[10px] font-medium mb-1.5 px-1"
+                className="text-xs font-medium mb-1.5 px-1"
                 style={{ color: COL_COLORS[col.key] }}
               >
                 {col.label}
@@ -151,7 +151,7 @@ function PeerBoard({ label, cards, onMove, showMoveButtons, ripple }: PeerBoardP
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.9 }}
                         transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="relative rounded-md px-2 py-1.5 text-[10px] text-espresso font-medium break-words"
+                        className="relative rounded-md px-2 py-1.5 text-xs text-espresso font-medium break-words"
                         style={{
                           background: "#FFFFF0",
                           border: "1px solid rgba(237,229,216,0.7)",
@@ -174,7 +174,7 @@ function PeerBoard({ label, cards, onMove, showMoveButtons, ripple }: PeerBoardP
                         {canMove && (
                           <button
                             onClick={() => onMove?.(card.id)}
-                            className="mt-1 text-[9px] px-1.5 py-0.5 rounded transition-colors"
+                            className="mt-1 text-xs px-1.5 py-0.5 rounded transition-colors"
                             style={{
                               background: "rgba(200,169,126,0.12)",
                               color: "#8B7355",
@@ -190,7 +190,7 @@ function PeerBoard({ label, cards, onMove, showMoveButtons, ripple }: PeerBoardP
                 </AnimatePresence>
 
                 {colCards.length === 0 && (
-                  <div className="text-[9px] text-gold-bronze/40 text-center py-2">
+                  <div className="text-xs text-gold-bronze/40 text-center py-2">
                     empty
                   </div>
                 )}

@@ -65,14 +65,14 @@ export function UsersPanel({ initialUsers, now }: { initialUsers: AdminUserSumma
           <option value="active">Recently active</option>
           <option value="contributions">Most contributions</option>
         </select>
-        <span className="text-xs text-espresso/55">
+        <span className="text-xs text-espresso/75">
           {visible.length} of {users.length}
         </span>
       </div>
 
       <div className="overflow-x-auto rounded-lg border border-ivory-linen">
         <table className="w-full text-left text-sm">
-          <thead className="bg-ivory-parchment text-espresso/55">
+          <thead className="bg-ivory-parchment text-espresso/75">
             <tr>
               <th className="px-4 py-2">User</th>
               <th className="px-4 py-2">Sign-in</th>
@@ -94,26 +94,26 @@ export function UsersPanel({ initialUsers, now }: { initialUsers: AdminUserSumma
                       // eslint-disable-next-line @next/next/no-img-element -- avatar bytes are served from our own R2-backed route or the OAuth provider
                       <img src={u.avatarUrl} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" />
                     ) : (
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ivory-parchment text-xs font-medium text-espresso/70">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ivory-parchment text-xs font-medium text-espresso/75">
                         {(u.name || u.email).charAt(0).toUpperCase()}
                       </span>
                     )}
                     <span className="min-w-0">
                       <span className="block text-espresso">{u.name}</span>
-                      <span className="block text-xs text-espresso/55">
+                      <span className="block text-xs text-espresso/75">
                         {u.email}
                         {u.username ? ` · @${u.username}` : ""}
                       </span>
                     </span>
                   </Link>
                 </td>
-                <td className="px-4 py-2 text-xs text-espresso/70">
+                <td className="px-4 py-2 text-xs text-espresso/75">
                   {u.providers.map((p) => PROVIDER_LABEL[p] ?? p).join(", ") || "—"}
                 </td>
-                <td className="px-4 py-2 text-espresso/55">{formatDate(u.createdAt)}</td>
-                <td className="px-4 py-2 text-espresso/55">{formatRelativeTime(u.lastActiveAt, now)}</td>
+                <td className="px-4 py-2 text-espresso/75">{formatDate(u.createdAt)}</td>
+                <td className="px-4 py-2 text-espresso/75">{formatRelativeTime(u.lastActiveAt, now)}</td>
                 <td className="px-4 py-2 text-right text-espresso">{u.contributionCount}</td>
-                <td className="px-4 py-2 text-right text-espresso/70">{u.voteCount}</td>
+                <td className="px-4 py-2 text-right text-espresso/75">{u.voteCount}</td>
                 <td className="px-4 py-2">
                   <select
                     value={u.role}
@@ -129,7 +129,7 @@ export function UsersPanel({ initialUsers, now }: { initialUsers: AdminUserSumma
                   {u.blockedAt ? (
                     <span className="text-red-700">blocked</span>
                   ) : (
-                    <span className="text-espresso/70">active</span>
+                    <span className="text-espresso/75">active</span>
                   )}
                 </td>
                 <td className="px-4 py-2">

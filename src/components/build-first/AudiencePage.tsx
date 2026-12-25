@@ -36,19 +36,19 @@ function Hero({ c }: { c: BuildFirstContent }) {
           <br />
           <span className="text-gold">{c.heroAccent}</span>
         </h1>
-        <p className="mb-6 max-w-2xl text-lg font-light leading-relaxed text-ivory/80 md:text-xl">{c.heroSub}</p>
+        <p className="mb-6 max-w-2xl text-lg leading-relaxed text-ivory/80 md:text-xl">{c.heroSub}</p>
         <p className="mb-10 max-w-2xl font-medium text-ivory">
           {c.audience === "startups" ? OFFER_LINE_EQUITY : OFFER_LINE}
         </p>
         <div className="flex flex-wrap items-center gap-4">
-          <a href="#apply" className={`rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-espresso transition-colors hover:bg-gold-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory`}>
+          <a href="#apply" className={`rounded-full bg-ember px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ember-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory`}>
             Apply for a build slot →
           </a>
           <a href="#spec" className="rounded-full border border-gold/50 px-7 py-3.5 text-sm font-semibold text-ivory transition-colors hover:border-gold hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory">
             See what a Spec looks like
           </a>
         </div>
-        <Terms className="mt-8 text-ivory/70 [&_a]:text-gold" />
+        <Terms className="mt-8 text-ivory/75 [&_a]:text-gold" />
       </div>
     </section>
   );
@@ -206,10 +206,10 @@ function FinalCta({ c }: { c: BuildFirstContent }) {
       <div className="mx-auto flex max-w-2xl flex-col items-center">
         <h2 id="final-title" className="mb-5 text-balance text-4xl font-semibold tracking-tight text-ivory md:text-5xl">{c.finalHeadline}</h2>
         <p className="mb-10 leading-relaxed text-ivory/80">{c.finalBody}</p>
-        <a href="#apply" className="rounded-full bg-gold px-8 py-4 text-sm font-semibold text-espresso transition-colors hover:bg-gold-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory">
+        <a href="#apply" className="rounded-full bg-ember px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-ember-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory">
           Apply for a build slot →
         </a>
-        <Terms className="mt-8 text-ivory/70 [&_a]:text-gold" />
+        <Terms className="mt-8 text-ivory/75 [&_a]:text-gold" />
       </div>
     </section>
   );

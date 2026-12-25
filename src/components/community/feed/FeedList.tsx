@@ -124,7 +124,7 @@ export function FeedList({
             onClick={() => handleSortChange(mode)}
             aria-pressed={sortMode === mode}
             className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-dark ${
-              sortMode === mode ? "bg-espresso text-ivory" : "text-espresso/70 hover:text-espresso"
+              sortMode === mode ? "bg-espresso text-ivory" : "text-espresso/75 hover:text-espresso"
             }`}
           >
             {mode === "latest" ? "Latest" : "Popular"}
@@ -143,7 +143,7 @@ export function FeedList({
           <FeedCard key={`${sortMode}-${item.type}-${item.id}`} item={item} index={i % 20} onVote={handleVote} voting={votingIds.has(item.id)} />
         ))}
         {items.length === 0 && (
-          <p className="rounded-lg border border-dashed border-espresso/20 px-5 py-8 text-center text-sm text-espresso/70">
+          <p className="rounded-lg border border-dashed border-espresso/20 px-5 py-8 text-center text-sm text-espresso/75">
             Nothing here yet. Be the first!
           </p>
         )}

@@ -56,7 +56,7 @@ export function PostDetail({ post }: { post: PostDetailData }) {
         <div className="min-w-0">
           <h1 className="text-2xl font-semibold text-espresso">{post.title}</h1>
           <p className="mt-2 whitespace-pre-wrap text-espresso/80">{post.body}</p>
-          <p className="mt-4 text-xs text-espresso/55">
+          <p className="mt-4 text-xs text-espresso/75">
             {post.authorUsername ? (
               <Link href={`/community/u/${post.authorUsername}`} className="hover:underline">
                 {post.authorUsername}

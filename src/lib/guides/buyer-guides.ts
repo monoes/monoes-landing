@@ -36,9 +36,9 @@ export const buyerGuides: Guide[] = [
         ],
       },
       {
-        heading: "What it costs to start",
+        heading: "How you start",
         paragraphs: [
-          "Engagements begin with a Discovery audit: $3,000 for one process in one day, or $12,000 for a five-day multi-department audit. You pay after delivery, not before, and each audit delivers process documentation, org charts, the bottlenecks, a suggested solution for each and an automation for each. Small and mid-sized businesses can choose SME Discovery instead: process discovery and charting only, from $15,000 depending on the number of processes, agreed before work starts and also paid after delivery. Implementation is scoped and quoted after the research.",
+          "Engagements begin with a Discovery audit: one process in one day, or five days across departments. The price is agreed before work starts. You pay after delivery, not before, and each audit delivers process documentation, org charts, the bottlenecks, a suggested solution for each and an automation for each. Small and mid-sized businesses can choose SME Discovery instead: process discovery and charting only, also paid after delivery. Implementation is scoped and quoted after the research.",
         ],
       },
     ],
@@ -83,7 +83,7 @@ export const buyerGuides: Guide[] = [
         heading: "Managed or self-hosted",
         paragraphs: [
           "Monoes Workforce's Sales & CRM workers cover lead follow-up, pipeline hygiene and quote generation, deployed and monitored for you.",
-          "Mono Agent (free of charge, proprietary license, monoes.me sign-in required) ships HubSpot, Salesforce, Google Sheets, Gmail and Outlook nodes plus a human-in-the-loop node. It suits small volumes where every message is reviewed; it has no CRM-event triggers, so it runs on a schedule.",
+          "Mono Agent (free of charge, proprietary license, monoes.me sign-in required) ships HubSpot, Salesforce, Google Sheets, Gmail and Outlook nodes plus a human-in-the-loop node. It suits small volumes where every message is reviewed; you can start it on a schedule, or from a webhook your CRM sends.",
         ],
       },
     ],

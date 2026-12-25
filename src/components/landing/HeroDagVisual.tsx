@@ -137,7 +137,7 @@ export function HeroDagVisual() {
           </g>
         ))}
       </svg>
-      <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/30">
+      <p className="mt-3 text-center font-mono text-xs text-ivory/65">
         Mono Agent → AI step on the Monomind runner → Monomind org
       </p>
     </div>

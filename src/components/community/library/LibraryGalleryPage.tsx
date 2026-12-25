@@ -53,11 +53,11 @@ export async function LibraryGalleryPage({ kind, searchParams }: { kind: "workfl
   return (
     <main className="bg-ivory-warm px-4 pt-24 pb-16 sm:px-8">
       <div className="mx-auto max-w-3xl">
-        <p className="mb-2 text-xs uppercase tracking-label text-gold-dark font-medium">Community</p>
+        <p className="mb-2 text-xs text-gold-dark font-medium">Community</p>
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl font-semibold text-espresso tracking-tight">{copy.title}</h1>
-            <p className="mt-2 max-w-xl text-sm text-espresso/70">{copy.blurb}</p>
+            <p className="mt-2 max-w-xl text-sm text-espresso/75">{copy.blurb}</p>
           </div>
           <Link
             href={uploadHref}
@@ -77,7 +77,7 @@ export async function LibraryGalleryPage({ kind, searchParams }: { kind: "workfl
             name="q"
             defaultValue={q}
             placeholder="Search by name or description"
-            className="min-w-0 flex-1 rounded-md border border-ivory-linen bg-ivory px-3 py-2 text-sm text-espresso placeholder:text-espresso/40 focus:border-gold-dark focus:outline-none"
+            className="min-w-0 flex-1 rounded-md border border-ivory-linen bg-ivory px-3 py-2 text-sm text-espresso placeholder:text-espresso/70 focus:border-gold-dark focus:outline-none"
           />
           <button type="submit" className="rounded-md border border-espresso/20 px-4 py-2 text-sm text-espresso transition-colors hover:border-espresso/40">
             Search
@@ -94,7 +94,7 @@ export async function LibraryGalleryPage({ kind, searchParams }: { kind: "workfl
         </nav>
 
         {items.length === 0 ? (
-          <p className="text-sm text-espresso/70">{q ? `Nothing matches “${q}”.` : copy.empty}</p>
+          <p className="text-sm text-espresso/75">{q ? `Nothing matches “${q}”.` : copy.empty}</p>
         ) : (
           <LibraryGallery key={`${sort}-${q}-${page}`} initialItems={items} loggedIn={!!viewer} />
         )}
@@ -102,14 +102,14 @@ export async function LibraryGalleryPage({ kind, searchParams }: { kind: "workfl
         {pages > 1 && (
           <nav aria-label="Pages" className="mt-8 flex items-center justify-between text-sm">
             {page > 1 ? <Link href={href(base, q, sort, page - 1)} className="text-gold-dark hover:underline">← Previous</Link> : <span />}
-            <span className="text-espresso/55">
+            <span className="text-espresso/75">
               Page {page} of {pages}
             </span>
             {page < pages ? <Link href={href(base, q, sort, page + 1)} className="text-gold-dark hover:underline">Next →</Link> : <span />}
           </nav>
         )}
 
-        <p className="mt-10 text-sm text-espresso/60">
+        <p className="mt-10 text-sm text-espresso/75">
           Also in the community:{" "}
           <Link href="/community/orgs" className="text-gold-dark hover:underline">Org gallery</Link>
           {kind === "workflow" ? (

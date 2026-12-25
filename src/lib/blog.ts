@@ -63,7 +63,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/reputation-panel-cover.jpg",
@@ -209,7 +209,7 @@ monomind org run reputation-panel --task "Profile <public figure>, as of today"`
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/helix-cover.jpg",
@@ -404,7 +404,7 @@ npx monomind browse screenshot "$RUN/checkpoints/03/screens/build-mobile.png" --
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/gemini_1788597011_0.png",
@@ -546,7 +546,7 @@ type ProtocolError struct {
     author: {
       name: "Monoes Team",
       role: "mono-agent Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/gemini_1788597021_0.png",
@@ -713,7 +713,7 @@ monoagentcli httpapi  # starts HTTP API server for external agents`,
     author: {
       name: "Monoes Team",
       role: "mono-clip Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/gemini_1788597031_0.png",
@@ -830,7 +830,7 @@ mclip folder create "AI Prompts"`,
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/gemini_1786531382_0.png",
@@ -1082,7 +1082,7 @@ npx monomind@latest org run my-planner --goal "<your objective>"`,
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/agent-network-architecture.jpg",
@@ -1204,7 +1204,7 @@ npx monomind@latest org run my-planner --goal "<your objective>"`,
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     tags: ["Release", "v2.3", "Memory", "Local-First"],
     featured: false,
@@ -1305,7 +1305,7 @@ npx monomind@latest memory stats`,
     readTime: "6 min read",
     featured: false,
     tags: ["Release", "v2.5", "Second Brain", "RAG"],
-    author: { name: "Monoes Team", role: "Monomind Core", avatar: "/images/monkey/welcoming-arms.png" },
+    author: { name: "Monoes Team", role: "Monomind Core", avatar: "/images/community/robot-avatar.webp" },
     coverImage: {
       src: "/images/blog/gemini_1786353879_0.png",
       alt: "Abstract visualization of documents flowing into a searchable knowledge index",
@@ -1426,7 +1426,7 @@ monomind doc list`,
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/gemini_1786354047_0.png",
@@ -1522,7 +1522,7 @@ monomind init --kimicode`,
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     tags: ["Release", "v2.9", "Security", "Reliability"],
     featured: false,
@@ -1631,7 +1631,7 @@ monomind init --kimicode`,
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/autonomous-network-harmony.jpg",
@@ -1755,7 +1755,7 @@ monomind init --kimicode`,
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     tags: ["Open Source", "Monomind", "Privacy"],
     featured: false,
@@ -1862,7 +1862,7 @@ npx monomind@latest memory list --namespace patterns --limit 10`,
     author: {
       name: "Monoes Team",
       role: "Monoes Workforce",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/gemini_1786440191_0.png",
@@ -1943,8 +1943,8 @@ npx monomind@latest memory list --namespace patterns --limit 10`,
           heading: "3. How an Engagement Is Actually Scoped and Priced",
           subheading: "Discovery and Expand - a fixed, itemized path rather than open-ended billing",
           paragraphs: [
-            "An engagement starts with Discovery, and you pay for it after delivery, not before. A 1-Day Discovery ($3,000) studies a single process and delivers process documentation, an org chart, a ranked bottleneck report, a suggested solution for each bottleneck and an automation for each. A 5-Day Discovery ($12,000) delivers the same across departments, plus a ranked opportunity backlog and an implementation roadmap.",
-            "Small and mid-sized businesses can instead choose SME Discovery (from $15,000, scaling with the number of processes): process discovery and charting only, at a fixed price agreed before work starts and also paid after delivery. Discovery then moves into Expand & Build Trust (roughly one to three months, taking the automations live and raising the human-in-the-loop level as warranted), and eventually Scale, as an ongoing engagement. Implementation is always quoted as a fixed, itemized amount, never open-ended time-and-materials billing.",
+            "An engagement starts with Discovery, and you pay for it after delivery, not before. A 1-Day Discovery studies a single process and delivers process documentation, an org chart, a ranked bottleneck report, a suggested solution for each bottleneck and an automation for each. A 5-Day Discovery delivers the same across departments, plus a ranked opportunity backlog and an implementation roadmap.",
+            "Small and mid-sized businesses can instead choose SME Discovery: process discovery and charting only, at a fixed price agreed before work starts and also paid after delivery. Discovery then moves into Expand & Build Trust (roughly one to three months, taking the automations live and raising the human-in-the-loop level as warranted), and eventually Scale, as an ongoing engagement. Implementation is always quoted as a fixed, itemized amount, never open-ended time-and-materials billing.",
             "We're currently running this as a founding client program: three slots, 20% off implementation, and direct access to the person building it - no account-manager layer - in exchange for being a named reference once the first worker is live. We're upfront that we don't have a completed case study yet, because we haven't built one; the founding client program is how the first ones get built, honestly.",
           ],
           image: {
@@ -1953,8 +1953,8 @@ npx monomind@latest memory list --namespace patterns --limit 10`,
             caption: "Implementation is scoped from the Discovery report into a fixed, itemized quote - not open-ended billing.",
           },
           keyTakeaways: [
-            "Discovery is paid after delivery: 1-Day ($3,000) covers one process; 5-Day ($12,000) covers departments and adds a ranked backlog and roadmap.",
-            "SME Discovery (from $15,000) covers process discovery and charting only, paid after delivery; implementation is scoped from the research as a fixed, itemized quote - never open-ended.",
+            "Discovery is paid after delivery: 1-Day covers one process; 5-Day covers departments and adds a ranked backlog and roadmap.",
+            "SME Discovery covers process discovery and charting only, paid after delivery; implementation is scoped from the research as a fixed, itemized quote - never open-ended.",
             "The founding client program trades a discount and direct access for being a named reference once a worker is live.",
           ],
         },

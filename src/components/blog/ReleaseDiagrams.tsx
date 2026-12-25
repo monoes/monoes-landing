@@ -38,7 +38,7 @@ function GraphEngineeringDiagram() {
     <div className="my-8 rounded-2xl bg-espresso-deep border border-gold/30 p-6 sm:p-8 text-ivory shadow-soft-lg">
       <div className="flex items-center justify-between border-b border-gold/20 pb-4 mb-6">
         <div>
-          <span className="text-xs font-mono text-gold uppercase tracking-wider">
+          <span className="text-xs font-mono text-gold ">
             Graph Engineering Playbook - Monomind Adaptation
           </span>
           <h4 className="text-lg font-bold text-ivory">
@@ -78,7 +78,7 @@ function GraphEngineeringDiagram() {
         <span>
           circuit_breaker (enforced) &rarr; failure_routing (configured, not yet enforced)
         </span>
-        <span className="text-ivory/60">Apache-2.0 &nbsp;·&nbsp; orgrt/</span>
+        <span className="text-ivory/75">Apache-2.0 &nbsp;·&nbsp; orgrt/</span>
       </div>
     </div>
   );
@@ -89,7 +89,7 @@ function V22OrgRuntimeDiagram() {
     <div className="my-8 rounded-2xl bg-espresso-deep border border-gold/30 p-6 sm:p-8 text-ivory shadow-soft-lg">
       <div className="flex items-center justify-between border-b border-gold/20 pb-4 mb-6">
         <div>
-          <span className="text-xs font-mono text-gold uppercase tracking-wider">
+          <span className="text-xs font-mono text-gold ">
             Monomind v2.2 Release Architecture
           </span>
           <h4 className="text-lg font-bold text-ivory">
@@ -103,25 +103,25 @@ function V22OrgRuntimeDiagram() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
         <div className="p-4 rounded-xl bg-espresso border border-gold/20 space-y-2">
-          <div className="text-xs font-mono text-gold/70">ORGDAEMON</div>
+          <div className="text-xs font-mono text-gold/80">ORGDAEMON</div>
           <div className="text-sm font-bold text-ivory">One process, many orgs</div>
-          <div className="text-[11px] font-mono text-gold/60">
+          <div className="text-xs font-mono text-gold/80">
             Each role gets its own real agent session
           </div>
         </div>
 
         <div className="p-4 rounded-xl bg-espresso border border-gold/20 space-y-2">
-          <div className="text-xs font-mono text-gold/70">ORGBUS</div>
+          <div className="text-xs font-mono text-gold/80">ORGBUS</div>
           <div className="text-sm font-bold text-ivory">Append-only JSONL log</div>
-          <div className="text-[11px] font-mono text-gold/60">
+          <div className="text-xs font-mono text-gold/80">
             In-process fanout to dashboard &amp; history
           </div>
         </div>
 
         <div className="p-4 rounded-xl bg-espresso border border-gold/20 space-y-2">
-          <div className="text-xs font-mono text-gold/70">POLICYENGINE</div>
+          <div className="text-xs font-mono text-gold/80">POLICYENGINE</div>
           <div className="text-sm font-bold text-ivory">Per-role governance</div>
-          <div className="text-[11px] font-mono text-gold/60">
+          <div className="text-xs font-mono text-gold/80">
             Tool allow/deny, file scope, token budget, audit trail
           </div>
         </div>
@@ -145,7 +145,7 @@ function V23LocalMemoryDiagram() {
     <div className="my-8 rounded-2xl bg-espresso-deep border border-gold/30 p-6 sm:p-8 text-ivory shadow-soft-lg">
       <div className="flex items-center justify-between border-b border-gold/20 pb-4 mb-6">
         <div>
-          <span className="text-xs font-mono text-gold uppercase tracking-wider">
+          <span className="text-xs font-mono text-gold ">
             Monomind v2.3.1 Engine Architecture
           </span>
           <h4 className="text-lg font-bold text-ivory">
@@ -199,7 +199,7 @@ function V25SecondBrainDiagram() {
     <div className="my-8 rounded-2xl bg-espresso-deep border border-gold/30 p-6 sm:p-8 text-ivory shadow-soft-lg">
       <div className="flex items-center justify-between border-b border-gold/20 pb-4 mb-6">
         <div>
-          <span className="text-xs font-mono text-gold uppercase tracking-wider">
+          <span className="text-xs font-mono text-gold ">
             Monomind v2.5 Feature Architecture
           </span>
           <h4 className="text-lg font-bold text-ivory">
@@ -251,7 +251,7 @@ function V28AntigravityDiagram() {
     <div className="my-8 rounded-2xl bg-espresso-deep border border-gold/30 p-6 sm:p-8 text-ivory shadow-soft-lg">
       <div className="flex items-center justify-between border-b border-gold/20 pb-4 mb-6">
         <div>
-          <span className="text-xs font-mono text-gold uppercase tracking-wider">
+          <span className="text-xs font-mono text-gold ">
             Monomind v2.8 Platform Architecture
           </span>
           <h4 className="text-lg font-bold text-ivory">
@@ -265,27 +265,27 @@ function V28AntigravityDiagram() {
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center text-xs font-mono">
         <div className="p-4 rounded-xl bg-espresso border border-gold/20 space-y-2">
-          <div className="text-gold/60">DEFAULT</div>
+          <div className="text-gold/80">DEFAULT</div>
           <div className="font-bold text-ivory">Claude Code</div>
-          <div className="text-[10px] text-emerald-400">Primary target</div>
+          <div className="text-xs text-emerald-400">Primary target</div>
         </div>
 
         <div className="p-4 rounded-xl bg-espresso border border-gold/20 space-y-2">
-          <div className="text-gold/60">DEFAULT (NEW)</div>
+          <div className="text-gold/80">DEFAULT (NEW)</div>
           <div className="font-bold text-ivory">Antigravity</div>
-          <div className="text-[10px] text-emerald-400">GEMINI.md, .gemini/rules/</div>
+          <div className="text-xs text-emerald-400">GEMINI.md, .gemini/rules/</div>
         </div>
 
         <div className="p-4 rounded-xl bg-espresso border border-gold/20 space-y-2">
-          <div className="text-gold/60">OPT-IN</div>
+          <div className="text-gold/80">OPT-IN</div>
           <div className="font-bold text-ivory">opencode</div>
-          <div className="text-[10px] text-gold/80">--opencode flag</div>
+          <div className="text-xs text-gold/80">--opencode flag</div>
         </div>
 
         <div className="p-4 rounded-xl bg-espresso border border-gold/20 space-y-2">
-          <div className="text-gold/60">OPT-IN</div>
+          <div className="text-gold/80">OPT-IN</div>
           <div className="font-bold text-ivory">Kimi Code</div>
-          <div className="text-[10px] text-gold/80">--kimicode flag</div>
+          <div className="text-xs text-gold/80">--kimicode flag</div>
         </div>
       </div>
     </div>
@@ -297,7 +297,7 @@ function V29HardeningDiagram() {
     <div className="my-8 rounded-2xl bg-espresso-deep border border-gold/30 p-6 sm:p-8 text-ivory shadow-soft-lg">
       <div className="flex items-center justify-between border-b border-gold/20 pb-4 mb-6">
         <div>
-          <span className="text-xs font-mono text-gold uppercase tracking-wider">
+          <span className="text-xs font-mono text-gold ">
             Monomind v2.9.0 Review Release
           </span>
           <h4 className="text-lg font-bold text-ivory">

@@ -45,7 +45,7 @@ export function LoginForm() {
   return (
     <div className="mx-auto max-w-sm space-y-4">
       <GoogleSignInButton callbackURL={next} />
-      <div className="flex items-center gap-3 text-xs text-espresso/45">
+      <div className="flex items-center gap-3 text-xs text-espresso/70">
         <span className="h-px flex-1 bg-ivory-linen" />
         or
         <span className="h-px flex-1 bg-ivory-linen" />
@@ -79,7 +79,7 @@ export function LoginForm() {
             <label htmlFor="password" className="block text-sm font-medium text-espresso">
               Password
             </label>
-            <Link href="/community/forgot-password" className="text-xs text-espresso/55 underline">
+            <Link href="/community/forgot-password" className="text-xs text-espresso/75 underline">
               Forgot password?
             </Link>
           </div>

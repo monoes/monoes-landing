@@ -23,7 +23,7 @@ export function ProjectPageLayout({
       {/* Demo, dark so canvas/widget stands out naturally */}
       <section className="bg-espresso px-4 sm:px-6 md:px-8 py-12 sm:py-16">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-6 text-xs uppercase tracking-label font-medium" style={{ color: project.accent }}>
+          <p className="mb-6 text-xs font-medium" style={{ color: project.accent }}>
             Interactive Demo
           </p>
           {demo}
@@ -37,7 +37,7 @@ export function ProjectPageLayout({
       {/* Install */}
       <section className="bg-espresso-deep px-4 sm:px-6 md:px-8 py-16 sm:py-20 border-t border-gold/15">
         <div className="mx-auto max-w-4xl">
-          <p className="mb-2 text-xs uppercase tracking-label font-medium text-gold">Get Started</p>
+          <p className="mb-2 text-xs font-medium text-gold">Get Started</p>
           <h2 className="mb-8 text-2xl font-semibold text-ivory tracking-tight">
             Up and running in seconds.
           </h2>

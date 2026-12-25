@@ -41,7 +41,7 @@ export default async function OrgRunFilePage({ params }: { params: Promise<{ fil
   return (
     <main className="bg-ivory-warm px-8 pt-24 pb-16">
       <div className="mx-auto max-w-3xl">
-        <p className="mb-2 text-xs uppercase tracking-label text-gold-dark font-medium">Output file</p>
+        <p className="mb-2 text-xs text-gold-dark font-medium">Output file</p>
         <p className="mb-6 font-medium text-espresso">{fileRow.filename}</p>
         <div
           className="markdown-body max-w-none rounded-lg border border-ivory-linen bg-ivory p-5"

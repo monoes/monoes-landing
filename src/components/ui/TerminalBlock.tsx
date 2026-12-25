@@ -91,7 +91,7 @@ export function TerminalBlock({ lines, className = "" }: TerminalBlockProps) {
           {line.command && (
             <div className="flex">
               <span className="text-gold">$ </span>
-              <span className="text-gold/70">
+              <span className="text-gold/80">
                 {line.command.slice(0, visibleChars[i])}
               </span>
               {i === currentLine &&
@@ -101,7 +101,7 @@ export function TerminalBlock({ lines, className = "" }: TerminalBlockProps) {
             </div>
           )}
           {line.output && showOutput[i] && (
-            <div className="text-gold/40 transition-opacity duration-300">
+            <div className="text-gold/80 transition-opacity duration-300">
               {line.output}
             </div>
           )}

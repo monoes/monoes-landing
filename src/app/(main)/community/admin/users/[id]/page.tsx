@@ -28,7 +28,7 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
   return (
     <main className="bg-ivory-warm px-8 pt-24 pb-16">
       <div className="mx-auto max-w-5xl">
-        <Link href="/community/admin" className="mb-2 inline-block text-xs uppercase tracking-label text-gold-dark font-medium hover:underline">
+        <Link href="/community/admin" className="mb-2 inline-block text-xs text-gold-dark font-medium hover:underline">
           ← Admin
         </Link>
         <UserDetail detail={detail} />

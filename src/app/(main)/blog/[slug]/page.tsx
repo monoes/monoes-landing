@@ -102,7 +102,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           {post.tags.map((tag) => (
             <span
               key={tag}
-              className="px-2.5 py-1 rounded bg-gold-pale text-xs font-mono text-gold-dark border border-gold/30 uppercase tracking-wider"
+              className="px-2.5 py-1 rounded bg-gold-pale text-xs font-mono text-gold-dark border border-gold/30 "
             >
               #{tag}
             </span>
@@ -184,7 +184,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             </h2>
 
             {section.subheading && (
-              <h3 className="text-base font-mono text-gold-dark uppercase tracking-wider font-semibold -mt-2">
+              <h3 className="text-base font-mono text-gold-dark font-semibold -mt-2">
                 {section.subheading}
               </h3>
             )}
@@ -222,7 +222,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 {section.codeBlock.filename && (
                   <div className="px-4 py-2 bg-espresso border-b border-gold/20 flex items-center justify-between text-xs font-mono text-gold/80">
                     <span>{section.codeBlock.filename}</span>
-                    <span className="uppercase text-[10px] text-gold-bronze">
+                    <span className="uppercase text-xs text-gold-bronze">
                       {section.codeBlock.language}
                     </span>
                   </div>
@@ -250,7 +250,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             {/* Key Takeaways if specified */}
             {section.keyTakeaways && (
               <div className="my-6 p-6 rounded-xl bg-ivory-parchment border border-gold/30 space-y-3">
-                <h4 className="text-xs font-mono uppercase tracking-wider text-gold-dark font-bold flex items-center gap-2">
+                <h4 className="text-xs font-mono text-gold-dark font-bold flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-gold-dark" />
                   Key Takeaways
                 </h4>
@@ -284,7 +284,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         {/* Call to action card */}
         <div className="p-8 rounded-2xl bg-espresso-deep border border-gold/40 text-ivory shadow-soft-lg space-y-4">
-          <div className="text-xs font-mono text-gold uppercase tracking-wider">
+          <div className="text-xs font-mono text-gold ">
             Ready to Automate Enterprise Workflows?
           </div>
           <h4 className="text-2xl font-bold text-ivory">
@@ -298,13 +298,13 @@ export default async function BlogPostPage({ params }: PageProps) {
               href="https://github.com/monoes/monomind"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-full bg-gold text-espresso font-semibold text-xs uppercase tracking-wider hover:bg-gold-warm transition-colors"
+              className="px-5 py-2.5 rounded-full bg-ember text-white font-semibold text-xs hover:bg-ember-deep transition-colors"
             >
               Get Monomind on GitHub →
             </Link>
             <Link
               href="/workforce"
-              className="px-5 py-2.5 rounded-full border border-gold/40 text-gold font-semibold text-xs uppercase tracking-wider hover:bg-gold/10 transition-colors"
+              className="px-5 py-2.5 rounded-full border border-gold/40 text-gold font-semibold text-xs hover:bg-gold/10 transition-colors"
             >
               Explore Workforce Managed Service
             </Link>

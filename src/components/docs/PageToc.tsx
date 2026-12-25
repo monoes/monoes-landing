@@ -34,14 +34,14 @@ export function PageToc() {
   return (
     <aside className="hidden shrink-0 xl:block xl:w-52">
       <nav className="sticky top-24 border-l border-ivory-linen pl-4">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-espresso/45">On this page</p>
+        <p className="mb-2 text-xs font-semibold text-espresso/70">On this page</p>
         <ul className="space-y-1.5 text-[13px]">
           {headings.map((h) => (
             <li key={h.id}>
               <a
                 href={`#${h.id}`}
                 className={`block truncate transition-colors ${
-                  activeId === h.id ? "font-medium text-gold-dark" : "text-espresso/55 hover:text-espresso"
+                  activeId === h.id ? "font-medium text-gold-dark" : "text-espresso/75 hover:text-espresso"
                 }`}
               >
                 {h.text}

@@ -50,7 +50,7 @@ export function OnboardingForm() {
           aria-describedby="username-hint"
           className="w-full rounded-md border border-espresso/30 px-3 py-2 text-sm"
         />
-        <p id="username-hint" className="mt-1 text-xs text-espresso/55">
+        <p id="username-hint" className="mt-1 text-xs text-espresso/75">
           3-24 characters: letters, numbers, underscore, hyphen.
         </p>
       </div>

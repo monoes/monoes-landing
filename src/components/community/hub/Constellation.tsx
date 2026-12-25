@@ -125,7 +125,7 @@ export function Constellation({ nodes }: { nodes: ConstellationNode[] }) {
         ))}
       </svg>
       <Image
-        src="/images/community/mascot-jump.webp"
+        src="/images/community/robot-jump.webp"
         alt=""
         width={560}
         height={560}

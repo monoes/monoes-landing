@@ -32,7 +32,7 @@ export function RegisterForm() {
   return (
     <div className="mx-auto max-w-sm space-y-4">
       <GoogleSignInButton />
-      <div className="flex items-center gap-3 text-xs text-espresso/45">
+      <div className="flex items-center gap-3 text-xs text-espresso/70">
         <span className="h-px flex-1 bg-ivory-linen" />
         or
         <span className="h-px flex-1 bg-ivory-linen" />
@@ -65,7 +65,7 @@ export function RegisterForm() {
             aria-describedby="password-hint"
             className="w-full rounded-md border border-espresso/30 px-3 py-2 text-sm"
           />
-          <p id="password-hint" className="mt-1 text-xs text-espresso/55">
+          <p id="password-hint" className="mt-1 text-xs text-espresso/75">
             At least 8 characters.
           </p>
         </div>

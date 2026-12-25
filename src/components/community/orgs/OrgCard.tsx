@@ -25,7 +25,7 @@ export const TOPOLOGY_LABEL: Record<string, string> = {
 export const TOPOLOGY_COLOR: Record<string, string> = {
   mesh: "text-gold-dark",
   star: "text-green-700",
-  hierarchical: "text-espresso/70",
+  hierarchical: "text-espresso/75",
 };
 
 const GOAL_TRUNCATE_LENGTH = 150;
@@ -48,10 +48,10 @@ export function OrgCard({
         <Link href={`/community/orgs/${org.slug ?? org.id}`} className="min-w-0 flex-1">
           <p className="font-medium text-espresso">{org.name}</p>
           {org.tagline && <p className="mt-1 text-sm font-medium text-gold-dark">{org.tagline}</p>}
-          {displayedGoal && <p className="mt-1 text-sm text-espresso/70">{displayedGoal}</p>}
-          <p className="mt-2 text-xs text-espresso/55">
+          {displayedGoal && <p className="mt-1 text-sm text-espresso/75">{displayedGoal}</p>}
+          <p className="mt-2 text-xs text-espresso/75">
             {org.uploaderUsername ?? "unknown"} · {org.roleCount} role{org.roleCount === 1 ? "" : "s"} ·{" "}
-            <span className={TOPOLOGY_COLOR[topologyKey] ?? "text-espresso/70"}>
+            <span className={TOPOLOGY_COLOR[topologyKey] ?? "text-espresso/75"}>
               {TOPOLOGY_LABEL[topologyKey] ?? topologyKey}
             </span>{" "}
             · {formatDate(org.createdAt)}

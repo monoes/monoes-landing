@@ -25,7 +25,7 @@ export function OverviewPanel({ users, now }: { users: User[]; now: number }) {
       {stats.map((s) => (
         <div key={s.label} className="rounded-lg border border-ivory-linen bg-ivory-warm p-4 text-center">
           <p className="text-2xl font-semibold text-espresso">{s.value}</p>
-          <p className="mt-1 text-xs text-espresso/55">{s.label}</p>
+          <p className="mt-1 text-xs text-espresso/75">{s.label}</p>
         </div>
       ))}
     </div>

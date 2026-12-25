@@ -42,13 +42,13 @@ function GalleryCard({
           <p className="flex flex-wrap items-center gap-2 font-medium text-espresso">
             {item.name}
             {item.visibility === "official" && (
-              <span className="rounded border border-gold-dark/30 bg-gold/10 px-1.5 py-0.5 text-[11px] font-medium uppercase tracking-wide text-gold-dark">
+              <span className="rounded border border-gold-dark/30 bg-gold/10 px-1.5 py-0.5 text-xs font-medium text-gold-dark">
                 Official
               </span>
             )}
           </p>
-          {description && <p className="mt-1 text-sm text-espresso/70">{description}</p>}
-          <p className="mt-2 text-xs text-espresso/55">
+          {description && <p className="mt-1 text-sm text-espresso/75">{description}</p>}
+          <p className="mt-2 text-xs text-espresso/75">
             {item.owner.username ?? item.owner.name} · v{item.version} · {summary(item)} ·{" "}
             {formatDate(item.created_at)}
           </p>

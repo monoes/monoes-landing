@@ -68,7 +68,7 @@ export function RoleModal({ role, onClose }: { role: ModalRole; onClose: () => v
             <p id="role-modal-title" className="font-medium text-espresso">
               {role.title || role.id}
             </p>
-            <p className="mt-1 text-xs text-espresso/55">
+            <p className="mt-1 text-xs text-espresso/75">
               id: {role.id} · {role.type}
             </p>
           </div>
@@ -77,40 +77,40 @@ export function RoleModal({ role, onClose }: { role: ModalRole; onClose: () => v
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded px-2 py-1 text-sm text-espresso/55 hover:text-espresso"
+            className="rounded px-2 py-1 text-sm text-espresso/75 hover:text-espresso"
           >
             ×
           </button>
         </div>
 
         {role.reports_to && (
-          <p className="mb-3 text-xs text-espresso/70">
+          <p className="mb-3 text-xs text-espresso/75">
             Reports to: <span className="text-espresso">{role.reports_to}</span>
           </p>
         )}
 
         {role.model && (
-          <p className="mb-3 text-xs text-espresso/70">
+          <p className="mb-3 text-xs text-espresso/75">
             Model: <span className="text-espresso">{role.model}</span>
           </p>
         )}
 
         {role.gitAccess && (
-          <p className="mb-3 text-xs text-espresso/70">
+          <p className="mb-3 text-xs text-espresso/75">
             Git access: <span className="text-espresso">{role.gitAccess}</span>
           </p>
         )}
 
         {(role.allowToolsCount !== undefined || role.denyToolsCount !== undefined) && (
-          <p className="mb-3 text-xs text-espresso/70">
+          <p className="mb-3 text-xs text-espresso/75">
             Tools: <span className="text-espresso">{role.allowToolsCount ?? 0} allowed, {role.denyToolsCount ?? 0} denied</span>
           </p>
         )}
 
         {role.responsibilities.length > 0 && (
           <div>
-            <p className="mb-1 text-xs uppercase tracking-label text-gold-dark font-medium">Responsibilities</p>
-            <ul className="list-disc space-y-1 pl-5 text-sm text-espresso/70">
+            <p className="mb-1 text-xs text-gold-dark font-medium">Responsibilities</p>
+            <ul className="list-disc space-y-1 pl-5 text-sm text-espresso/75">
               {role.responsibilities.map((r, i) => (
                 <li key={i}>{r}</li>
               ))}

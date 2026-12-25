@@ -50,7 +50,7 @@ export function RunFileViewer({ file }: { file: RunFile }) {
   }
 
   if (markdownHtml === null) {
-    return <p className="text-sm text-espresso/55">Loading…</p>;
+    return <p className="text-sm text-espresso/75">Loading…</p>;
   }
 
   return (

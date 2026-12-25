@@ -56,14 +56,14 @@ export function OAuthConsentForm() {
 
   return (
     <div className="w-full max-w-sm">
-      <p className="mb-2 text-xs uppercase tracking-label text-gold-dark font-medium">Community</p>
+      <p className="mb-2 text-xs text-gold-dark font-medium">Community</p>
       <h1 className="mb-2 text-2xl font-semibold text-espresso tracking-tight">Authorize access</h1>
-      <p className="mb-6 text-sm text-espresso/70">
+      <p className="mb-6 text-sm text-espresso/75">
         <span className="font-medium">{clientName ?? clientId ?? "This application"}</span> wants to:
       </p>
       <ul className="mb-6 space-y-2">
         {scopes.map((s) => (
-          <li key={s} className="text-sm text-espresso/70">
+          <li key={s} className="text-sm text-espresso/75">
             • {SCOPE_DESCRIPTIONS[s] ?? s}
           </li>
         ))}

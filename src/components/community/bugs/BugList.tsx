@@ -288,7 +288,7 @@ export function BugList({
         {filtered.map((b) => (
           <BugCard key={b.id} bug={b} onVote={handleVote} voting={votingIds.has(b.id)} />
         ))}
-        {filtered.length === 0 && <p className="text-sm text-espresso/55">No bug reports match these filters.</p>}
+        {filtered.length === 0 && <p className="text-sm text-espresso/75">No bug reports match these filters.</p>}
       </div>
     </div>
   );

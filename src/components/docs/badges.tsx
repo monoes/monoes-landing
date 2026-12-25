@@ -11,7 +11,7 @@ const METHOD_STYLES: Record<Endpoint["method"], string> = {
 export function MethodBadge({ method }: { method: Endpoint["method"] }) {
   return (
     <span
-      className={`inline-flex w-[4.5rem] shrink-0 items-center justify-center rounded border px-2 py-0.5 font-mono text-[11px] font-bold tracking-wide ${METHOD_STYLES[method]}`}
+      className={`inline-flex w-[4.5rem] shrink-0 items-center justify-center rounded border px-2 py-0.5 font-mono text-xs font-bold tracking-wide ${METHOD_STYLES[method]}`}
     >
       {method}
     </span>
@@ -25,7 +25,7 @@ function authLabel(auth: AuthRequirement): string {
 }
 
 const AUTH_STYLES: Record<AuthRequirement["kind"], string> = {
-  public: "bg-ivory-parchment text-espresso/60 border-ivory-linen",
+  public: "bg-ivory-parchment text-espresso/75 border-ivory-linen",
   scope: "bg-espresso/8 text-espresso/80 border-espresso/15",
   role: "bg-red-50 text-red-700 border-red-200",
 };
@@ -33,7 +33,7 @@ const AUTH_STYLES: Record<AuthRequirement["kind"], string> = {
 export function AuthBadge({ auth }: { auth: AuthRequirement }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center rounded border px-2 py-0.5 font-mono text-[11px] ${AUTH_STYLES[auth.kind]}`}
+      className={`inline-flex shrink-0 items-center rounded border px-2 py-0.5 font-mono text-xs ${AUTH_STYLES[auth.kind]}`}
     >
       {authLabel(auth)}
     </span>

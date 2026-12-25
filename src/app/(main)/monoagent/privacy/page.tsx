@@ -65,7 +65,7 @@ export default function MonoAgentPrivacyPage() {
   return (
     <div className="bg-ivory">
       <main className="px-6 md:px-12 lg:px-24 py-24 md:py-32 max-w-3xl mx-auto">
-        <span className="text-xs uppercase tracking-[0.25em] font-semibold text-gold-dark mb-6 block">Legal</span>
+        <span className="text-xs font-semibold text-gold-dark mb-6 block">Legal</span>
         <h1 className="text-4xl md:text-5xl font-semibold text-espresso tracking-tight mb-3">Privacy Policy</h1>
         <p className="text-sm text-gold-bronze mb-2">MonoAgent and MonoAgent Bridge, by Monoes</p>
         <p className="text-sm text-gold-bronze mb-8">Last updated: October 20, 2026</p>
@@ -84,7 +84,7 @@ export default function MonoAgentPrivacyPage() {
           </ul>
         </nav>
 
-        <div className="space-y-16 text-gold-bronze leading-relaxed font-light">
+        <div className="space-y-16 text-gold-bronze leading-relaxed ">
           <section>
             <h2 className={H2}>Summary</h2>
             <ul className={LIST}>

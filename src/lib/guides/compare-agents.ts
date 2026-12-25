@@ -26,7 +26,7 @@ export const agentComparisons: Guide[] = [
         ["Codebase knowledge graph", "Yes (Monograph, tree-sitter, 25 file types)", "Not built in"],
         ["Memory", "Local SQLite + local embeddings, HNSW index", "Built-in memory, local storage by default"],
         ["Background agent teams", "Org daemon with per-role policies, budgets, approvals, dashboard", "Crews run from your code"],
-        ["LLM choice", "Via coding-agent runtimes (Claude Agent SDK, Codex, OpenCode, and 11 more)", "Any LLM provider"],
+        ["LLM choice", "Via coding-agent runtimes (18+, such as Claude Agent SDK, Codex and OpenCode)", "Any LLM provider"],
         ["License", "Apache 2.0", "MIT"],
       ],
     },
@@ -34,9 +34,9 @@ export const agentComparisons: Guide[] = [
       {
         heading: "Where Monomind is stronger",
         bullets: [
-          "Zero-code: it plugs into the assistant you already use and adds ready-made agents, skills and 40+ workflow commands.",
+          "Zero-code: it plugs into the assistant you already use and adds ready-made agents, skills and 40 workflow commands.",
           "Knows your codebase: callers, callees and blast radius of a change before the assistant edits it.",
-          "Local memory and document search (Markdown, PDF, DOCX) ready out of the box.",
+          "Local memory and document search (Markdown, PDF, DOCX). The embedding model downloads on first use.",
           "Long-running orgs with per-role tool allow/deny lists, file scopes, token budgets, audit trails and human approval gates.",
         ],
       },
@@ -100,7 +100,7 @@ export const agentComparisons: Guide[] = [
     description:
       "What Monomind adds on top of Claude Code's built-in subagents, skills and hooks, what it costs, and when plain Claude Code is enough.",
     summary:
-      "Claude Code already has subagents, custom agents, skills, slash commands, hooks and MCP support. Monomind adds what it lacks: memory that persists across sessions in local SQLite, a codebase knowledge graph for impact analysis, document retrieval injected into prompts, ready-made agents and 40+ workflows, background agent orgs that keep running after you close the session, and a prompt-injection gate. Small projects often don't need it.",
+      "Claude Code already has subagents, custom agents, skills, slash commands, hooks and MCP support. Monomind adds what it lacks: memory that persists across sessions in local SQLite, a codebase knowledge graph for impact analysis, document retrieval injected into prompts, ready-made agents and 40 workflow commands, agent orgs that run as their own process outside the session, and a prompt-injection gate. Small projects often don't need it.",
     updated: UPDATED,
     sections: [
       {
@@ -111,14 +111,14 @@ export const agentComparisons: Guide[] = [
           "Second Brain: your Markdown, PDF and DOCX files searched and injected into relevant prompts.",
           "Org Runtime: policy-gated role hierarchies that run as a daemon with a live dashboard, budgets and approvals.",
           "MonoFence: local prompt-injection and jailbreak detection as a pre-bash / pre-write gate.",
-          "One monomind init configures Claude Code, OpenCode, Antigravity, Kimi Code and Codex the same way.",
+          "One monomind init sets up Claude Code, OpenCode, Antigravity, Kimi Code and Codex. Antigravity gets rules only, with no MCP config or commands.",
         ],
       },
       {
         heading: "What it costs",
         bullets: [
           "More hooks, MCP tools and context in every session.",
-          "Node.js 22.12+ and native dependencies (better-sqlite3, tree-sitter).",
+          "Node.js 22.22+ and a native SQLite dependency (better-sqlite3, with a WASM fallback).",
           "A larger surface to learn.",
         ],
       },

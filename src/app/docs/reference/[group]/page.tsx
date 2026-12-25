@@ -21,7 +21,7 @@ export default async function ApiGroupPage({ params }: { params: Promise<{ group
 
   return (
     <div className="max-w-[80ch]">
-      <p className="mb-2 font-mono text-xs uppercase tracking-wide text-gold-dark">
+      <p className="mb-2 font-mono text-xs text-gold-dark">
         <Link href="/docs/reference" className="hover:underline">API reference</Link>
       </p>
       <h1 className="mb-2 text-3xl font-semibold tracking-tight text-espresso">{found.name}</h1>

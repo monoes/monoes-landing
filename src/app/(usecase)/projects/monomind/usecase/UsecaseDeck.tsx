@@ -1007,13 +1007,13 @@ export default function LandingPage({
               <div className="cap-card game-frame">
                 <span className="cap-num">02 · Memory</span>
                 <div className="cap-title">Local SQLite memory, no cloud vector DB</div>
-                <p className="cap-body">Local embeddings, local SQLite storage: every decision, pattern, and correction stored and retrieved on your own machine. An HNSW index switches on automatically once memory passes 5,000 entries, and a pure-WASM SQLite fallback runs if the native driver can&apos;t load.</p>
+                <p className="cap-body">Local embeddings, local SQLite storage: every decision, pattern, and correction stored and retrieved on your own machine. An HNSW index switches on automatically once memory passes 100,000 entries, and a pure-WASM SQLite fallback runs if the native driver can&apos;t load.</p>
                 <div className="cap-code">/mastermind:memory search &quot;auth patterns&quot;<br /><span style={{color:'rgba(200,220,200,0.7)'}}>↳ 12 results · top score 0.97 · 3ms</span></div>
               </div>
               <div className="cap-card game-frame">
                 <span className="cap-num">03 · Automation</span>
                 <div className="cap-title">28 hooks · 9 workers</div>
-                <p className="cap-body">Hooks run on every prompt, edit, shell command, task, and session: they suggest the best-fit agent or skill for each prompt, block risky shell commands and file writes, and log edit and routing outcomes to a local pattern store that biases future agent picks. 9 background workers handle health checks, security scanning, code mapping, and audit consolidation, refreshing at every session start.</p>
+                <p className="cap-body">Hooks run on every prompt, edit, shell command, task, and session: they suggest the best-fit agent or skill for each prompt, block destructive shell commands and writes that contain secrets, and log edit and routing outcomes to a local pattern store that biases future agent picks. 9 workers handle health checks, security scanning, code mapping, and audit consolidation. Some run at session start when their output is stale, and the rest run on demand.</p>
                 <div className="cap-code">/mastermind:review --tillend<br /><span style={{color:'rgba(200,220,200,0.7)'}}>→ 23 files · 0 secrets · 94% coverage</span><br /><span style={{color:'rgba(200,220,200,0.7)'}}>✓ spec → tests → impl → PR #47 · 28s</span></div>
               </div>
               <div className="cap-card game-frame">
@@ -1358,7 +1358,7 @@ export default function LandingPage({
               <div className="org-role"><span className="org-role-icon">⚖️</span><span className="org-role-dept">Legal</span><div className="org-role-title">Compliance Checker</div><p className="org-role-sub">ToS drafts, GDPR review, license audits, compliance monitoring across stack.</p><span className="org-role-badge">legal-compliance · auditor</span></div>
             </div>
             <div className="org-summary slide-in">
-              <div className="org-stat"><span className="org-stat-num" data-count="90">90+</span><span className="org-stat-label">Agent roles</span></div>
+              <div className="org-stat"><span className="org-stat-num" data-count="80">80+</span><span className="org-stat-label">Agent roles</span></div>
               <div className="org-stat"><span className="org-stat-num" data-count="247">24/7</span><span className="org-stat-label">Autonomous execution</span></div>
               <div className="org-stat"><span className="org-stat-num" data-count="0">$0</span><span className="org-stat-label">Payroll</span></div>
               <div className="org-stat"><span className="org-stat-num" data-count="1">1</span><span className="org-stat-label">Developer needed</span></div>

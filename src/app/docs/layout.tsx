@@ -15,12 +15,12 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-ivory-linen bg-ivory/95 px-6 py-3 backdrop-blur-sm">
         <Link href="/docs" className="flex items-center gap-2">
           <span className="font-mono text-sm font-semibold tracking-wide text-espresso">monoes</span>
-          <span className="rounded bg-ivory-parchment px-1.5 py-0.5 font-mono text-[11px] text-espresso/55">docs</span>
+          <span className="rounded bg-ivory-parchment px-1.5 py-0.5 font-mono text-xs text-espresso/75">docs</span>
         </Link>
         <div className="flex items-center gap-4 text-sm">
           <a
             href="/api/openapi.json"
-            className="hidden text-espresso/60 hover:text-espresso sm:inline"
+            className="hidden text-espresso/75 hover:text-espresso sm:inline"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -30,7 +30,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
             href="https://github.com/monoes"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden text-espresso/60 hover:text-espresso sm:inline"
+            className="hidden text-espresso/75 hover:text-espresso sm:inline"
           >
             GitHub
           </a>
@@ -40,12 +40,12 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
         </div>
       </header>
 
-      <div className="mx-auto flex max-w-7xl md:gap-10 md:px-6">
+      <div className="mx-auto flex max-w-7xl flex-col md:flex-row md:gap-10 md:px-6">
         <DocsSidebar />
         <main id="docs-main" className="min-w-0 flex-1 px-6 py-10 md:px-0">
           {children}
         </main>
-        <div className="py-10 pr-6">
+        <div className="hidden py-10 pr-6 md:block">
           <PageToc />
         </div>
       </div>

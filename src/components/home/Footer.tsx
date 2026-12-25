@@ -1,45 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
+import { FOOTER_GROUPS } from "@/lib/footer-links";
 import { SOCIAL_LINKS } from "@/lib/social-links";
-
-const groups = [
-  {
-    title: "Build",
-    links: [
-      { label: "Monomind", href: "/projects/monomind" },
-      { label: "Mono Agent", href: "/projects/mono-agent" },
-      { label: "MonoClip", href: "/projects/mono-clip" },
-      { label: "MonoTask", href: "/projects/monotask" },
-    ],
-  },
-  {
-    title: "Hire",
-    links: [
-      { label: "Workforce", href: "/workforce" },
-      { label: "How it works", href: "/workforce/how-it-works" },
-      { label: "Meet the workers", href: "/workforce/capabilities" },
-      { label: "Request a worker", href: "/workforce/request" },
-    ],
-  },
-  {
-    title: "Read",
-    links: [
-      { label: "Whitepaper", href: "/whitepaper" },
-      { label: "Blog", href: "/blog" },
-      { label: "Docs", href: "/docs" },
-      { label: "Community", href: "/community" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { label: "Security", href: "/security" },
-      { label: "Privacy", href: "/privacy" },
-      { label: "MonoAgent privacy", href: "/monoagent/privacy" },
-      { label: "Terms", href: "/terms" },
-    ],
-  },
-];
 
 export function Footer() {
   return (
@@ -55,7 +17,7 @@ export function Footer() {
           />
           <p>Autonomous AI teams. Run them free, or hire us to run them.</p>
         </div>
-        {groups.map((g) => (
+        {FOOTER_GROUPS.map((g) => (
           <div key={g.title}>
             <h2>{g.title}</h2>
             <ul>

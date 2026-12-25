@@ -3,7 +3,7 @@ import type { SpecRow } from "@/lib/build-first-content";
 const STATUS_STYLE: Record<SpecRow["status"], string> = {
   Pass: "border-ivory/40 text-ivory",
   Fail: "border-gold text-gold",
-  "Not run": "border-ivory/20 text-ivory/60",
+  "Not run": "border-ivory/20 text-ivory/75",
 };
 
 export function SpecTable({ rows, caption }: { rows: SpecRow[]; caption: string }) {
@@ -18,7 +18,7 @@ export function SpecTable({ rows, caption }: { rows: SpecRow[]; caption: string 
         <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
           <caption className="sr-only">{caption}</caption>
           <thead>
-            <tr className="border-b border-ivory/15 text-ivory/70">
+            <tr className="border-b border-ivory/15 text-ivory/75">
               <th scope="col" className="px-4 py-3 font-mono text-xs font-medium">ID</th>
               <th scope="col" className="px-4 py-3 font-medium">Requirement</th>
               <th scope="col" className="px-4 py-3 font-medium">Test steps</th>
@@ -43,7 +43,7 @@ export function SpecTable({ rows, caption }: { rows: SpecRow[]; caption: string 
           </tbody>
         </table>
       </div>
-      <figcaption className="mt-4 text-sm text-ivory/70">{caption}</figcaption>
+      <figcaption className="mt-4 text-sm text-ivory/75">{caption}</figcaption>
     </figure>
   );
 }

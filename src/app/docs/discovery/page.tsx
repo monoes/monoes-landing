@@ -57,7 +57,7 @@ const WELL_KNOWN: WellKnown[] = [
 export default function DiscoveryPage() {
   return (
     <div className="max-w-[70ch]">
-      <p className="mb-2 font-mono text-xs uppercase tracking-wide text-gold-dark">Discovery</p>
+      <p className="mb-2 font-mono text-xs text-gold-dark">Discovery</p>
       <h1 className="mb-4 text-3xl font-semibold tracking-tight text-espresso">Auto-configuration for clients</h1>
       <p className="text-[15px] leading-relaxed text-espresso/75">
         Everything below is a static, unauthenticated GET request. A client integrating with monoes.me shouldn&apos;t
@@ -68,18 +68,18 @@ export default function DiscoveryPage() {
         {WELL_KNOWN.map((w) => (
           <div key={w.path} className="rounded-lg border border-ivory-linen p-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex w-[4.5rem] shrink-0 items-center justify-center rounded border border-ivory-linen bg-ivory-parchment px-2 py-0.5 font-mono text-[11px] font-bold tracking-wide text-espresso">
+              <span className="inline-flex w-[4.5rem] shrink-0 items-center justify-center rounded border border-ivory-linen bg-ivory-parchment px-2 py-0.5 font-mono text-xs font-bold tracking-wide text-espresso">
                 {w.method}
               </span>
               <code className="font-mono text-[13px] text-espresso">{w.path}</code>
               {w.rfc && (
-                <span className="ml-auto inline-flex items-center rounded border border-espresso/15 bg-espresso/8 px-2 py-0.5 font-mono text-[11px] text-espresso/70">
+                <span className="ml-auto inline-flex items-center rounded border border-espresso/15 bg-espresso/8 px-2 py-0.5 font-mono text-xs text-espresso/75">
                   {w.rfc}
                 </span>
               )}
             </div>
             <p className="mt-2.5 text-sm text-espresso/80">{w.summary}</p>
-            <p className="mt-2 text-[12.5px] text-espresso/55">{w.why}</p>
+            <p className="mt-2 text-[12.5px] text-espresso/75">{w.why}</p>
           </div>
         ))}
       </div>
@@ -100,7 +100,7 @@ const metadata = await fetch(asUrl).then((r) => r.json());
 // are now known without hardcoding anything beyond the hostname.`}
       />
 
-      <p className="mt-6 text-sm text-espresso/60">
+      <p className="mt-6 text-sm text-espresso/75">
         Ready to register a client? See{" "}
         <Link href="/docs/authentication" className="text-gold-dark hover:underline">
           Authentication

@@ -179,7 +179,7 @@ export function WorkflowBuilder() {
             <span className="h-3 w-3 rounded-full bg-ivory/10" />
             <span className="h-3 w-3 rounded-full bg-ivory/10" />
           </div>
-          <p className="text-xs uppercase tracking-label text-ivory/40 font-medium ml-2">
+          <p className="text-xs text-ivory/65 font-medium ml-2">
             Workflow DAG: Morning Briefing
           </p>
         </div>
@@ -278,11 +278,11 @@ export function WorkflowBuilder() {
           { label: "Status", value: running ? "Executing" : runIdx >= RUN_SEQ.length - 1 && runIdx > 0 ? "Complete" : "Idle" },
         ].map(({ label, value }) => (
           <div key={label} className="flex items-center gap-2">
-            <span className="text-xs text-ivory/30">{label}</span>
-            <span className="text-xs font-mono font-medium text-ivory/60">{value}</span>
+            <span className="text-xs text-ivory/65">{label}</span>
+            <span className="text-xs font-mono font-medium text-ivory/75">{value}</span>
           </div>
         ))}
-        <div className="ml-auto text-xs text-ivory/25">
+        <div className="ml-auto text-xs text-ivory/65">
           {running ? `Step ${Math.min(runIdx + 1, RUN_SEQ.length)} / ${RUN_SEQ.length}` : "Click ▶ to execute"}
         </div>
       </div>

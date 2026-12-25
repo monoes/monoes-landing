@@ -105,7 +105,7 @@ export function CommunityNav({ pathname }: { pathname: string }) {
           ))}
           <Link
             href={me ? "/library/upload" : "/community/login"}
-            className="ml-1 rounded-full bg-gold-dark px-4 py-1.5 text-sm font-medium text-ivory transition-colors hover:bg-espresso focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-dark"
+            className="ml-1 rounded-full bg-ember px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-ember-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-dark"
           >
             {me ? "Share" : "Log in"}
           </Link>

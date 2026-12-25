@@ -38,9 +38,9 @@ export function ProfileCard({ profile }: { profile: Profile }) {
         </div>
       )}
       <h1 className="text-2xl font-semibold text-espresso">{profile.name}</h1>
-      <p className="text-sm text-espresso/55">@{profile.username}</p>
+      <p className="text-sm text-espresso/75">@{profile.username}</p>
       {profile.tagline && <p className="mt-3 text-espresso">{profile.tagline}</p>}
-      {careerLine && <p className="mt-1 text-sm text-espresso/70">{careerLine}</p>}
+      {careerLine && <p className="mt-1 text-sm text-espresso/75">{careerLine}</p>}
       {profile.tags.length > 0 && (
         <div className="mt-4 flex flex-wrap justify-center gap-2">
           {profile.tags.map((tag) => (
@@ -53,22 +53,22 @@ export function ProfileCard({ profile }: { profile: Profile }) {
       {(profile.githubUrl || profile.twitterUrl || profile.linkedinUrl || profile.websiteUrl) && (
         <div className="mt-5 flex justify-center gap-4 text-sm">
           {profile.githubUrl && (
-            <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" className="text-espresso/70 hover:text-espresso">
+            <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" className="text-espresso/75 hover:text-espresso">
               GitHub
             </a>
           )}
           {profile.twitterUrl && (
-            <a href={profile.twitterUrl} target="_blank" rel="noopener noreferrer" className="text-espresso/70 hover:text-espresso">
+            <a href={profile.twitterUrl} target="_blank" rel="noopener noreferrer" className="text-espresso/75 hover:text-espresso">
               X / Twitter
             </a>
           )}
           {profile.linkedinUrl && (
-            <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-espresso/70 hover:text-espresso">
+            <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-espresso/75 hover:text-espresso">
               LinkedIn
             </a>
           )}
           {profile.websiteUrl && (
-            <a href={profile.websiteUrl} target="_blank" rel="noopener noreferrer" className="text-espresso/70 hover:text-espresso">
+            <a href={profile.websiteUrl} target="_blank" rel="noopener noreferrer" className="text-espresso/75 hover:text-espresso">
               Website
             </a>
           )}

@@ -83,7 +83,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
     return (
       <main className="bg-ivory-warm px-8 pt-24 pb-16">
         <div className="mx-auto max-w-xl rounded-xl border border-ivory-linen bg-ivory p-8 text-center">
-          <p className="text-sm text-espresso/55">@{result.username}</p>
+          <p className="text-sm text-espresso/75">@{result.username}</p>
           <p className="mt-3 text-espresso">This account has been suspended.</p>
         </div>
       </main>

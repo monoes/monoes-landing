@@ -20,7 +20,7 @@ export function FooterSocialLinks() {
               rel="noopener noreferrer"
               aria-label={`Monoes on ${link.name}`}
               title={link.name}
-              className="text-ivory/60 transition-colors hover:text-gold"
+              className="text-ivory/75 transition-colors hover:text-gold"
             >
               <Icon className="h-5 w-5" />
             </a>
@@ -30,7 +30,7 @@ export function FooterSocialLinks() {
           type="button"
           onClick={() => setExpanded((value) => !value)}
           aria-expanded={expanded}
-          className="text-xs text-ivory/40 transition-colors hover:text-gold"
+          className="text-xs text-ivory/65 transition-colors hover:text-gold"
         >
           {expanded ? "Less" : "More"}
         </button>
@@ -45,7 +45,7 @@ export function FooterSocialLinks() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-xs text-ivory/40 transition-colors hover:text-gold"
+                className="flex items-center gap-1.5 text-xs text-ivory/65 transition-colors hover:text-gold"
               >
                 <Icon className="h-3.5 w-3.5" />
                 {link.name}

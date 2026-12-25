@@ -10,41 +10,24 @@ function formatDate(iso: string): string {
   });
 }
 
-export function ReleaseEntry({ release }: { release: Release }) {
-  const bodyHtml = release.body.trim() ? renderSafeMarkdown(release.body) : "";
-  const showName = release.name !== release.tag && release.name !== `v${release.version}`;
+export function ReleaseEntry({ release, open }: { release: Release; open?: boolean }) {
+  // Release notes bring their own headings; push them below the page's h1, h2 and the release itself.
+  const bodyHtml = release.body.trim() ? renderSafeMarkdown(release.body).replace(/<(\/?)h[1-4]>/g, "<$1h4>") : "";
 
   return (
-    <article className="rounded-xl border border-gold/20 bg-ivory-warm p-5 sm:p-6">
-      <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h3 className="text-lg font-bold text-espresso">v{release.version}</h3>
-        {release.prerelease && (
-          <span className="rounded-full border border-gold/40 bg-gold-pale px-2 py-0.5 text-[11px] font-mono uppercase tracking-wider text-gold-dark">
-            Pre-release
-          </span>
-        )}
-        {release.publishedAt && (
-          <time dateTime={release.publishedAt} className="text-xs font-mono text-gold-bronze">
-            {formatDate(release.publishedAt)}
-          </time>
-        )}
-        <a
-          href={release.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ml-auto text-xs font-mono text-gold-dark underline underline-offset-2 hover:text-espresso"
-        >
-          View on GitHub
-        </a>
-      </header>
-      {showName && <p className="mt-1 text-sm text-espresso/70">{release.name}</p>}
-      {bodyHtml && (
-        <div
-          className="markdown-body mt-4 max-w-none overflow-x-auto break-words"
-          // bodyHtml is produced by renderMarkdown, which sanitizes via isomorphic-dompurify
-          dangerouslySetInnerHTML={{ __html: bodyHtml }}
-        />
-      )}
-    </article>
+    <details className="st-more" open={open}>
+      <summary>
+        <b>{release.version}</b>
+        <span>
+          {release.prerelease && "Pre-release, "}
+          {release.publishedAt && <time dateTime={release.publishedAt}>{formatDate(release.publishedAt)}</time>}
+        </span>
+      </summary>
+      {/* bodyHtml comes from renderSafeMarkdown, which escapes raw HTML and unsafe links */}
+      {bodyHtml && <div className="markdown-body st-notes" dangerouslySetInnerHTML={{ __html: bodyHtml }} />}
+      <a className="st-link" href={release.url} target="_blank" rel="noopener noreferrer">
+        View on GitHub →
+      </a>
+    </details>
   );
 }

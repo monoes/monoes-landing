@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Evidence } from "@/lib/worker-schema";
 import { requestHref } from "@/lib/workers";
 
-export const DISCOVERY_NOTE = "$3,000 for one day. You pay after we deliver.";
+export const DISCOVERY_NOTE = "You pay after we deliver.";
 
 export function JsonLd({ data }: { data: object }) {
   // "<" is escaped so no text can close the script element
@@ -70,7 +70,7 @@ export function Sources({ items }: { items: Evidence[] }) {
   );
 }
 
-/** The offer, the same everywhere: what one day looks at, what comes out, what it costs. */
+/** The offer, the same everywhere: what one day looks at, what comes out, when you pay. */
 export function Discovery({ name, looks, title }: { name?: string; looks: string[]; title: React.ReactNode }) {
   return (
     <section className="wk-offer" aria-labelledby="offer">
@@ -78,7 +78,7 @@ export function Discovery({ name, looks, title }: { name?: string; looks: string
         <div className="wk-offer-head">
           <h2 id="offer">{title}</h2>
           <p className="wk-price">
-            <b>$3,000</b> <span>one day, paid after delivery</span>
+            <b>One day</b> <span>paid after delivery</span>
           </p>
         </div>
         <div className="wk-offer-body">
