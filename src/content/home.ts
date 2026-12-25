@@ -1,4 +1,4 @@
-import { capabilityCatalog, humanInLoopLevels, engagementPhases } from "@/lib/workforce";
+import { humanInLoopLevels, engagementPhases } from "@/lib/workforce";
 
 export const PLACEHOLDER_COPY = "src/content/home.ts";
 
@@ -7,21 +7,12 @@ export const hero = {
   strong: "staffed",
   connector: "by",
   accent: "sunrise.",
-  sub: "AI workers that finish your real business processes, from invoices to onboarding. Hire us to run them for you, or run them yourself for free.",
+  sub: "AI workers that finish your real business processes, from invoices to onboarding, inside your own environment.",
   primary: { label: "Hire your AI team", href: "#hire" },
   secondary: { label: "Run it yourself, free", href: "/product#projects" },
-  claim: "Runs in your environment, on-prem or your own cloud. Your memory and audit trail stay with you, and only model calls leave, to a provider you choose or not at all with a local model.",
-  boundary: { label: "Your environment", finale: "Your memory and audit trail never left." },
-  finale: {
-    lead: "AI workers for",
-    accent: "every department.",
-    sub: "Finance, HR, sales, support, operations. Pick how you want them.",
-  },
+  outro: { lead: "AI workers for", accent: "every department.", sub: "Here is how they work." },
+  posterAlt: "Six small robot agents with coloured bandanas standing on a walnut desk in front of a rising orange sun, one holding an approved document.",
 };
-
-export const heroDesks = capabilityCatalog.flatMap((c) =>
-  c.agents.map((a) => a.replace(/ Agent$/, "")),
-);
 
 export interface TraceStep {
   name: string;
@@ -34,13 +25,14 @@ export interface TraceCase {
   label: string;
   title: [string, string];
   note: string;
-  chip: string;
   steps: TraceStep[];
 }
 
 export const trace = {
   kicker: "Show the work",
-  boundary: "Inside your environment · you choose what leaves",
+  gateNote: "A person decides",
+  posterAlt:
+    "A process drawn on a sheet of paper, standing up in 3D: small robot agents carry a document past a mail shelf, a magnifier, a desk, an approval gate and a launch ramp.",
   defaultId: "sales",
   cases: [
     {
@@ -48,7 +40,6 @@ export const trace = {
       label: "Sales follow-up",
       title: ["A new lead comes in.", "A booked meeting comes out."],
       note: "Illustrative flow · Sales & CRM",
-      chip: "✦",
       steps: [
         { name: "Capture", body: "The lead arrives from your form or inbox and is matched against your CRM so nobody is contacted twice." },
         { name: "Enrich", body: "Company, role and fit are filled in from public data, then scored against your ideal customer." },
@@ -62,7 +53,6 @@ export const trace = {
       label: "Invoice processing",
       title: ["An invoice goes in.", "A posted, approved entry comes out."],
       note: "Illustrative flow · Accounts payable",
-      chip: "✦",
       steps: [
         { name: "Receive", body: "An invoice lands in the shared AP inbox. A worker picks it up in seconds." },
         { name: "Extract", body: "Supplier, line items, tax and totals are read straight off the PDF." },
@@ -76,7 +66,6 @@ export const trace = {
       label: "Employee onboarding",
       title: ["A new hire signs.", "A ready-to-work employee shows up."],
       note: "Illustrative flow · HR onboarding",
-      chip: "✦",
       steps: [
         { name: "Receive", body: "The signed offer lands from recruiting. A worker opens the onboarding case in seconds." },
         { name: "Collect", body: "ID, bank details and tax forms are gathered from the new hire and checked for gaps." },
@@ -90,7 +79,6 @@ export const trace = {
       label: "Support triage",
       title: ["A ticket arrives.", "The right answer reaches the customer."],
       note: "Illustrative flow · Customer service",
-      chip: "✦",
       steps: [
         { name: "Receive", body: "The ticket arrives from email or chat and is linked to the customer's history." },
         { name: "Classify", body: "Topic, urgency and sentiment are read, and angry or urgent cases jump the queue." },
@@ -104,7 +92,6 @@ export const trace = {
       label: "Purchase requests",
       title: ["A purchase request is filed.", "An approved order reaches the supplier."],
       note: "Illustrative flow · Procurement",
-      chip: "✦",
       steps: [
         { name: "Request", body: "A team member files what they need, in plain words, from wherever they already work." },
         { name: "Check", body: "Budget and your approved-supplier list are checked before anyone spends time on it." },

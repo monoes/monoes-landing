@@ -1,0 +1,572 @@
+{
+  "department": "Legal, Compliance & Risk",
+  "headline": "The dates and evidence are ready before your lawyer sits down.",
+  "sub": "Four AI workers that read contracts for dates and duties, check your obligations, keep risk scores honest and test controls. They prepare the file. Your lawyers, compliance officer and auditors decide.",
+  "heard": [
+    "Which one is the signed version, and is there an amendment",
+    "We found out it had renewed when the invoice came in",
+    "They closed the finding by sending me the policy again",
+    "Everything in the risk register is amber and has been for years"
+  ],
+  "today": {
+    "title": "Small team, and everybody's deadline.",
+    "body": "Legal finds out about a contract when it goes wrong. The signed copy is in someone's mailbox, the amendment is in someone else's, and the notice period sits in clause 14.3 of a scan nobody can search. Compliance runs on a spreadsheet of due dates kept by one careful person. Risk owners update their scores the week before the committee meets, by copying last quarter's. Audit asks for evidence and gets a screenshot without a date. None of this is legal work, yet it is what fills the week of the people you hired for their judgment."
+  },
+  "start": {
+    "worker": "Contract Lifecycle Agent",
+    "why": "Missed notice dates cost money you can count, and the fix does not need anyone to trust a machine with a legal question. It reads the contracts you have already signed, lists dates and duties with the clause beside each one, and your lawyer checks the list."
+  },
+  "relay": [
+    {
+      "from": "Contract Lifecycle Agent",
+      "to": "Compliance Monitoring Agent",
+      "what": "Duties you agreed to in contracts, such as yearly insurance proof or breach notice within 48 hours"
+    },
+    {
+      "from": "Compliance Monitoring Agent",
+      "to": "Risk Scoring Agent",
+      "what": "Failed checks and lapsed certificates, so the score moves when the facts do"
+    },
+    {
+      "from": "Risk Scoring Agent",
+      "to": "Internal Audit Agent",
+      "what": "The areas where the rating rose or was overridden, as input to the audit plan"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does any of these workers give legal advice?",
+      "a": "No. They find clauses, compare them with positions your lawyers wrote down, count days and collect evidence. What a clause means, whether to accept a risk and what to tell a regulator stay with a qualified person. The page, clause and source are always shown, so your lawyer reads the original."
+    },
+    {
+      "q": "What happens to privilege and confidentiality?",
+      "a": "Documents, memory and logs stay in your environment. Only model calls leave, to a provider you pick, or none with a local model. Whether a given use affects privilege in your jurisdiction is a question for your counsel, and we suggest settling it before the first privileged file is touched."
+    },
+    {
+      "q": "How do we know it did not invent a clause?",
+      "a": "You click through to it. Each extracted date or duty is tied to a page and a quoted passage, and one that cannot be tied to a passage is shown as not found. Your team checks a sample against the originals before anyone relies on the list."
+    },
+    {
+      "q": "We already pay for a CLM or GRC tool. Is this instead of it?",
+      "a": "No, it works in the tool you have. Most of those tools hold whatever someone typed in, and the typing is what falls behind. If you have no such tool, a shared folder and a register are enough to start."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "WorldCC research puts the average value erosion in contracts, the deviation from expected results, at 8.6%.",
+      "source": "World Commerce & Contracting, Contract Management whitepaper",
+      "url": "https://info.worldcc.com/contract-management-aug-2025",
+      "year": 2025
+    },
+    {
+      "claim": "The share of North American internal audit functions reporting staff cuts rose from 11% to 18% between 2024 and 2025 in a survey of 373 audit leaders by the Internal Audit Foundation, sponsored by Optro (formerly AuditBoard), which sells audit software.",
+      "source": "Internal Audit Foundation, 2026 North American Pulse of Internal Audit",
+      "url": "https://www.theiia.org/en/content/communications/press-releases/2026/march/internal-audit-is-being-asked-to-do-more-with-less-according-to-new-report-from-the-internal-audit-foundation/",
+      "year": 2026
+    }
+  ],
+  "seo": {
+    "title": "AI workers for legal, compliance and risk teams",
+    "description": "Four AI workers for contract dates, compliance checks, risk scores and control testing. They prepare the evidence. Your lawyers and auditors decide."
+  },
+  "workers": [
+    {
+      "name": "Contract Lifecycle Agent",
+      "headline": "Know the notice date before the contract renews itself.",
+      "sub": "It follows a contract from request to expiry: checks drafts against your playbook, reads what was signed, and puts notice, renewal and price dates in front of the right person.",
+      "today": {
+        "title": "The contract was read once, on the day it was signed.",
+        "body": "Sales wants the NDA back today. Procurement signed something on the supplier's paper. You keep a renewal spreadsheet, filled in from the master agreement, and nobody added the second amendment that moved the notice period. Clause 14 says notice must arrive by courier at an address the supplier left two years ago. The reminder goes to a colleague who has since moved to another job.",
+        "signs": [
+          "A contract you meant to leave has renewed for another year",
+          "Finding the signed version means asking three people",
+          "Nobody claims the volume rebate, because nobody remembers it is there",
+          "Lawyers spend mornings on NDAs that all end up the same"
+        ]
+      },
+      "caseTitle": "A 96,000 a year software deal, and an amendment that moved the date",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Builds the contract family: master, order forms, amendments and side letters, and says what is missing or unsigned.",
+          "log": "Corvane: master, 1 order form, amendments 1 and 2. All signed. Term ends 31 December."
+        },
+        {
+          "name": "Read",
+          "body": "Finds term, notice, price changes and duties, quotes the clause and works out which document prevails.",
+          "log": "Master 14.3: 60 days' notice. Amendment 2, clause 4: 90 days, and it prevails."
+        },
+        {
+          "name": "Calendar",
+          "body": "Turns clauses into dates, works back from how notice has to be served, and warns the business owner early.",
+          "log": "Notice due by 2 October, not 1 November. Courier only. Register was wrong."
+        },
+        {
+          "name": "Decide",
+          "body": "Puts the choice to the owner and your lawyer with usage, price and clause. Counsel approves any wording before it leaves.",
+          "log": "120 seats paid, 71 used. Notice drafted from your template. Waiting for counsel."
+        },
+        {
+          "name": "Follow",
+          "body": "Records proof of delivery, tracks the new terms and keeps the register in line with what was signed.",
+          "log": "Counsel approved. Notice delivered by courier 18 September, receipt filed; 80-seat talks open."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Amendment 2 needs 90 days' notice. Send Corvane the drafted non-renewal letter before 2 October?",
+        "rejected": "No letter sent. Your comments went to the business owner, and 2 October stays open on the calendar."
+      },
+      "motion": {
+        "act": "schedule",
+        "cards": ["Notice date", "Renewal", "Price review"],
+        "result": "No missed date"
+      },
+      "exceptions": [
+        {
+          "when": "Two documents contradict each other and neither says which prevails",
+          "then": "It shows both clauses side by side and stops there. Your lawyer interprets. Until then it works to the earlier of the two dates, so no option is lost."
+        },
+        {
+          "when": "The signed copy cannot be found",
+          "then": "It lists the contract as unproven, searches the mailboxes and folders you allow, and drafts a request to the other side. Dates from an unsigned draft are never treated as final."
+        },
+        {
+          "when": "A draft contains a clause your playbook does not cover",
+          "then": "It marks the clause as new and sends it to a lawyer with no suggested answer. It does not improvise a position or accept one."
+        },
+        {
+          "when": "The contract is in a language or law your team does not practise",
+          "then": "It extracts dates with the original text beside a working translation, and marks the file for local counsel. The translation is never the basis for a notice."
+        }
+      ],
+      "keeps": [
+        "Interpreting a clause and accepting a position outside the playbook",
+        "Approving and sending any notice, redline or signature copy",
+        "Deciding whether to renew, renegotiate or leave"
+      ],
+      "notFor": "If you have forty contracts and one person who knows them all, a well-kept register with calendar reminders does the job. If no one has agreed your standard positions yet, write the playbook first.",
+      "systems": [
+        "Contract repository or CLM, such as Ironclad or DocuSign CLM",
+        "Shared drives and SharePoint",
+        "ERP and CRM, for spend and counterparty",
+        "e-signature tool",
+        "Legal intake mailbox"
+      ],
+      "calc": { "unit": "contracts handled", "volume": 80, "minutes": 50 },
+      "measures": [
+        {
+          "name": "Notice dates decided on time",
+          "why": "Counts choices somebody made. A renewal you chose is fine, one you slept through is not."
+        },
+        {
+          "name": "Contracts with a complete signed family",
+          "why": "A register built on missing amendments gives you wrong dates with great confidence."
+        },
+        {
+          "name": "Clauses sent back by lawyers",
+          "why": "Shows where the playbook is unclear, or where the worker misreads your paper."
+        }
+      ],
+      "discovery": [
+        "Pull a sample of signed contracts and compare their real notice dates with your register",
+        "Write down who asks Legal for what, and how a request reaches a lawyer today",
+        "Sort your drafts into those that need a lawyer and those that follow the same path each time"
+      ],
+      "faqs": [
+        {
+          "q": "Can it negotiate or redline by itself?",
+          "a": "It can prepare a redline from positions your lawyers approved, for instance on a standard NDA. A lawyer releases it. Anything outside those positions goes to the lawyer as a question. Nothing is sent to the other side on the worker's own decision."
+        },
+        {
+          "q": "Our old contracts are bad scans. Will it read them?",
+          "a": "Most of them. Where the scan is poor it marks the passage as unclear and shows you the image, because a 30 read as an 80 matters in a notice clause. Expect to check the worst ones by hand."
+        },
+        {
+          "q": "Who is responsible if a date is wrong?",
+          "a": "You remain responsible for your contracts, so treat the list as prepared work that a person confirms. Each date carries its clause and the calculation behind it. We suggest a lawyer or contract manager signs off the critical ones once, at the start."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "On average, contract-related data is scattered across 24 different systems, according to World Commerce & Contracting.",
+          "source": "World Commerce & Contracting, Contract Management whitepaper",
+          "url": "https://info.worldcc.com/contract-management-aug-2025",
+          "year": 2025
+        }
+      ],
+      "related": ["Supplier Contract Agent", "e-Signature Agent", "Sales Contract Agent"],
+      "seo": {
+        "title": "Contract Lifecycle Agent: no renewal by accident",
+        "description": "An AI worker that reads signed contracts and amendments, works out notice dates with the clause beside them, and leaves the decision to your lawyer."
+      }
+    },
+    {
+      "name": "Compliance Monitoring Agent",
+      "headline": "Sanctions list updates trigger a check on your open orders.",
+      "sub": "It runs the checks your compliance calendar calls for: list screening, licences, training, filings. It stores dated proof and brings the doubtful ones to your compliance officer.",
+      "today": {
+        "title": "Compliance is one spreadsheet and one careful person.",
+        "body": "The calendar lists what is due: training refreshers, permit renewals, policy sign-offs, the quarterly screening. Chasing takes longer than checking. A customer was screened when the account was opened in 2021 and never since, though two of its owners have changed. When the auditor asks for proof that a check was done in March, you find a green cell. Nobody knows who coloured it, or what they looked at.",
+        "signs": [
+          "Proof is put together after the auditor asks for it",
+          "Customers were screened at onboarding and not again",
+          "New rules arrive as a law firm newsletter that nobody turns into tasks",
+          "The same people ignore the training reminder each quarter"
+        ]
+      },
+      "caseTitle": "Two owners of a distributor land on a sanctions list, 55% between them",
+      "steps": [
+        {
+          "name": "Watch",
+          "body": "Follows the lists, permits and deadlines you named and notices when one of them changes.",
+          "log": "OFAC list updated. 41 new names loaded. Rescreening 2,318 customers and owners."
+        },
+        {
+          "name": "Check",
+          "body": "Compares names, birth dates, countries and ownership with your records. A name match alone is not treated as a hit.",
+          "log": "Tarvex Trading: 2 shareholders match on name, birth date and country."
+        },
+        {
+          "name": "Hold",
+          "body": "Applies the precaution you set in advance, such as stopping shipment, and tells the people affected why.",
+          "log": "Owners hold 30% and 25%. Order 7719 put on hold under your screening rule."
+        },
+        {
+          "name": "Decide",
+          "body": "Hands the compliance officer the match, the ownership chart and the list entry. That person decides, with counsel when needed.",
+          "log": "55% together, above the 50% line. File sent to R. Okafor, Compliance."
+        },
+        {
+          "name": "Prove",
+          "body": "Stores what was checked, against which list version, who decided and on what grounds.",
+          "log": "Hold confirmed by R. Okafor. File passed to outside counsel; list version and evidence stored."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Two newly listed owners hold 55% of Tarvex between them. Keep the hold and send the file to counsel?",
+        "rejected": "Order stays on hold. The match goes back for another check with your questions, and only you can lift the hold."
+      },
+      "motion": {
+        "act": "watch",
+        "cards": ["Sanctions", "Licences", "Training"],
+        "result": "Dated proof"
+      },
+      "exceptions": [
+        {
+          "when": "A common name matches a list entry and nothing else fits",
+          "then": "It records why the match is weak and puts it in a review list for a person to clear. It does not clear a sanctions match itself, and does not stop shipments unless your rule says so."
+        },
+        {
+          "when": "A new regulation may apply to you",
+          "then": "It summarises the text, links the source and asks your counsel whether it applies. A duty enters the calendar only after a lawyer confirms it."
+        },
+        {
+          "when": "The proof someone uploads is undated or a screenshot",
+          "then": "It rejects it as evidence, says what is missing and asks again. The check stays open and shows as open in the report."
+        }
+      ],
+      "keeps": [
+        "Deciding whether a rule applies to your company",
+        "Clearing or confirming a sanctions match",
+        "Speaking to a regulator, and any decision to self-report"
+      ],
+      "notFor": "If you have a dozen yearly obligations and one owner, a shared calendar will do. Banks and payment firms with licensed screening engines should keep them. This worker would only support the casework around them.",
+      "systems": [
+        "Official sanctions and watch lists",
+        "ERP and CRM master data",
+        "Learning system, for training records",
+        "GRC tool or compliance register",
+        "Permit and licence folders"
+      ],
+      "calc": { "unit": "checks", "volume": 400, "minutes": 10 },
+      "measures": [
+        {
+          "name": "Checks closed with valid proof",
+          "why": "A tick without evidence will not survive an audit, so it does not count here."
+        },
+        {
+          "name": "False matches per real one",
+          "why": "Too many and people start clearing them without reading. Then the real one goes through."
+        },
+        {
+          "name": "Age of open items by owner",
+          "why": "Shows which departments treat a compliance date as a suggestion."
+        }
+      ],
+      "discovery": [
+        "List your obligations, who owns each, and what proof exists for the last time it was met",
+        "Test how customers, suppliers and their owners are screened after the first day",
+        "Agree which checks may trigger a hold at once and who can lift it"
+      ],
+      "faqs": [
+        {
+          "q": "Will it tell us which laws apply to us?",
+          "a": "No. That is legal advice and belongs with your counsel. The worker follows the sources your lawyers choose, points out changes and prepares the text. Once a lawyer says a rule applies, the worker tracks the duties that follow from it."
+        },
+        {
+          "q": "Can it stop an order without asking anyone?",
+          "a": "Only where you have written that rule in advance. Many teams want an immediate hold on a strong sanctions match, since a shipment cannot be called back. Lifting the hold always takes a named person."
+        },
+        {
+          "q": "Would an auditor or regulator accept its records?",
+          "a": "Nobody can promise that for them. What you can show is what was checked, when, against which version of the list, what was found and who decided. Ask your auditor early what form they want it in."
+        }
+      ],
+      "evidence": [],
+      "related": ["Risk Scoring Agent", "Certification Renewal Agent", "Customs Documentation Agent"],
+      "seo": {
+        "title": "Compliance Monitoring Agent: checks with dated proof",
+        "description": "An AI worker that rescreens customers when a list changes, tracks licences and training, and brings doubtful cases to your compliance officer with proof."
+      }
+    },
+    {
+      "name": "Risk Scoring Agent",
+      "headline": "A risk score you can explain, line by line, to the committee.",
+      "sub": "It rebuilds each supplier or register score from current evidence and your own scoring rules, shows what moved it, and asks the risk owner before a rating changes.",
+      "today": {
+        "title": "Last quarter's scores, with this quarter's date.",
+        "body": "Suppliers fill in a 180-question form and answer yes to nearly all of it. Someone files the SOC report without opening it. Risk owners score impact and likelihood from 1 to 5 by feel, and most settle on 3, because a 4 means writing an action plan. The heat map goes to the committee with everything in the amber middle. Then a supplier you rated Medium has an outage on payday.",
+        "signs": [
+          "Most of the register sits in the same two boxes of the heat map",
+          "Inherent and residual scores are the same number",
+          "Supplier questionnaires are collected but never compared with evidence",
+          "Nobody can say why a rating went down"
+        ]
+      },
+      "caseTitle": "A payroll provider rated Medium three years in a row",
+      "steps": [
+        {
+          "name": "Gather",
+          "body": "Collects the questionnaire, audit reports, incidents, spend and contract for each supplier or risk.",
+          "log": "Paylane: questionnaire, SOC 1 report, 2 incidents this year. Pays 640 staff."
+        },
+        {
+          "name": "Test",
+          "body": "Reads the evidence for scope, dates and gaps. A report earns points only for what it covers.",
+          "log": "SOC 1 is Type 1: design on a single day. No test that the controls worked."
+        },
+        {
+          "name": "Score",
+          "body": "Applies your scale the same way to everyone and shows the points each fact added or removed.",
+          "log": "Impact stays 4. Likelihood 2 to 4: weak report, 2 late pay files. Score 8 to 16."
+        },
+        {
+          "name": "Challenge",
+          "body": "Asks the risk owner to accept or dispute the new rating. An override is allowed, and needs a written reason.",
+          "log": "Medium to High proposed (score 16). HR disputes the 2 late files; sent to Risk Chair."
+        },
+        {
+          "name": "Update",
+          "body": "Changes the register, opens the agreed action and sets the event or date that triggers the next look.",
+          "log": "Risk Chair confirmed High. SOC 1 Type 2 requested; rescore due on receipt or in 90 days."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Paylane scores 16 instead of 8; HR blames bank errors for the two late files. Raise it to High?",
+        "rejected": "Rating stays Medium. Your reason and the disputed files are on record, and it is scored again in 90 days."
+      },
+      "motion": {
+        "act": "forecast",
+        "cards": ["Impact", "Likelihood", "Controls"],
+        "result": "Current rating"
+      },
+      "exceptions": [
+        {
+          "when": "The supplier refuses to share a report",
+          "then": "It scores the control as unproven, never as failed, and records the refusal. It drafts a request that cites your audit clause, if the contract has one."
+        },
+        {
+          "when": "Two facts pull the score in opposite directions",
+          "then": "It shows both with their weight and does not average the conflict away. If your rules give no order of priority, the risk owner is asked."
+        },
+        {
+          "when": "The score would be about a person",
+          "then": "It stops. Scoring employees or private individuals carries legal limits of its own, so nothing runs until your counsel has approved the purpose and the data."
+        }
+      ],
+      "keeps": [
+        "Setting risk appetite and the scoring scale",
+        "Accepting a risk, or overriding a rating with a reason",
+        "Ending or keeping a supplier relationship"
+      ],
+      "notFor": "If you have twenty suppliers that matter, get the owners in a room twice a year. And if nobody acts on a red rating today, faster scoring changes nothing. Agree what happens at High before you automate the way there.",
+      "systems": [
+        "Risk register or GRC tool",
+        "Supplier master data in the ERP",
+        "Questionnaires and audit reports, such as SOC 1 and SOC 2",
+        "Incident and ticket records",
+        "Contract repository"
+      ],
+      "calc": { "unit": "risk reviews", "volume": 60, "minutes": 75 },
+      "measures": [
+        {
+          "name": "Ratings backed by current evidence",
+          "why": "The share of the register you could defend if someone asked today."
+        },
+        {
+          "name": "Overrides, with reasons",
+          "why": "Many in one direction mean the scale is wrong, or an owner is protecting something."
+        },
+        {
+          "name": "Days from event to new score",
+          "why": "A supplier incident in March should not wait for the review in September."
+        }
+      ],
+      "discovery": [
+        "Rescore ten suppliers from their evidence and compare the result with the register",
+        "Write down what impact 4 or likelihood 2 really means, with examples your owners agree on",
+        "Trace what happened after the last three High ratings"
+      ],
+      "faqs": [
+        {
+          "q": "Is this a black box that hands us a number?",
+          "a": "No. The scale and the weights are yours, written as fixed rules. The AI reads documents and picks out facts. The arithmetic is plain, and each point links to the page it came from, so two people can rebuild the same score."
+        },
+        {
+          "q": "Can it predict which supplier will fail?",
+          "a": "No, and be wary of anyone who says so. It tells you where the evidence is weak, old or getting worse. That is a reason to look closer. It is not a forecast of failure."
+        },
+        {
+          "q": "Our scoring method is not very good. Do we fix that first?",
+          "a": "Fix the definitions first, yes. They do not have to be perfect. Discovery tests your scale on real cases and shows where two people score the same facts differently, which is usually where the wording needs work."
+        }
+      ],
+      "evidence": [],
+      "related": ["Vendor Scorecard Agent", "Compliance Monitoring Agent", "Internal Audit Agent"],
+      "seo": {
+        "title": "Risk Scoring Agent: ratings backed by evidence",
+        "description": "An AI worker that scores suppliers and risks by your own rules, reads the evidence behind each answer and asks the risk owner before a rating changes."
+      }
+    },
+    {
+      "name": "Internal Audit Agent",
+      "headline": "Test all 84 leavers, and spend your time on the two that matter.",
+      "sub": "It pulls the full population, compares it with the control as written, and drafts the workpaper. Your auditor judges each exception and signs the conclusion.",
+      "today": {
+        "title": "Two weeks of asking for files, two days of auditing.",
+        "body": "The request list goes out. IT sends an export with no date and no query attached, so you cannot show it is complete. You pick 25 items, tick them in Excel and paste screenshots into the workpaper. In the follow-up round, management marks a finding as closed and attaches the new policy. The policy was never the problem. Before the audit committee, someone counts overdue actions by hand.",
+        "signs": [
+          "You sample 25 because the whole population would take a month",
+          "The same finding comes back the year after it was closed",
+          "Evidence arrives as screenshots with no source and no date",
+          "The action tracker is only right in the week of the audit committee"
+        ]
+      },
+      "caseTitle": "A closed finding on leaver access, tested against 84 leavers",
+      "steps": [
+        {
+          "name": "Scope",
+          "body": "Takes the control, the risk and the test steps from your audit programme and lists the data they need.",
+          "log": "Finding 24-07: access removed within 1 business day of leaving. Marked closed in May."
+        },
+        {
+          "name": "Pull",
+          "body": "Gets the data through read-only access, records query, time and row count, and checks that nothing is missing.",
+          "log": "84 leavers in Q3 from HR. Agrees with the payroll count. ERP and directory logs read."
+        },
+        {
+          "name": "Test",
+          "body": "Runs the test on each item where the data allows it, and keeps the working for every exception.",
+          "log": "81 on time, 3 late. One of the 3 was rehired as a contractor, with approval."
+        },
+        {
+          "name": "Judge",
+          "body": "Lays out each exception with its evidence. The auditor decides what it means and how serious it is.",
+          "log": "2 true exceptions: ERP open 19 and 33 days. No logins after leaving. Sent to lead."
+        },
+        {
+          "name": "Follow up",
+          "body": "Drafts the workpaper, tracks the agreed action and tests again before anything is called closed.",
+          "log": "Lead reopened finding 24-07 (ERP outside HR offboarding). Retest scheduled for Q4 leavers."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Two of 84 leavers kept ERP access for 19 and 33 days, with no logins. Reopen finding 24-07?",
+        "rejected": "Finding stays closed on the lead's judgment. Both exceptions and the reason are kept in the workpaper."
+      },
+      "motion": {
+        "act": "match",
+        "cards": ["Leaver list", "Access log", "Control rule"],
+        "result": "Tested control"
+      },
+      "exceptions": [
+        {
+          "when": "The export cannot be shown to be complete",
+          "then": "It does not test. It names the gap, such as 84 leavers in HR and 79 in the file, and asks for the source query. Testing on part of the data would prove nothing."
+        },
+        {
+          "when": "An exception looks like fraud",
+          "then": "It stops contacting the department, limits the file to the head of audit and keeps the evidence unchanged. No interview or question goes out from the worker."
+        },
+        {
+          "when": "The control needs judgment, such as a review meeting",
+          "then": "It collects minutes, attendance and what was challenged, and leaves the assessment to the auditor. A signature on an agenda is not reported as an effective review."
+        }
+      ],
+      "keeps": [
+        "Rating a finding and signing the opinion",
+        "Interviews, and anything that touches suspected fraud",
+        "Choosing what goes into the audit plan"
+      ],
+      "notFor": "If your audits are mostly interviews and site visits, there is little here to test by data. The same goes if you cannot get read-only access to the systems. Sort that out with IT first.",
+      "systems": [
+        "ERP and HR system, read-only",
+        "Directory, such as Entra ID or Active Directory",
+        "Audit tool, such as TeamMate or Optro",
+        "Action tracker",
+        "Shared evidence folder"
+      ],
+      "calc": { "unit": "control tests", "volume": 30, "minutes": 180 },
+      "measures": [
+        {
+          "name": "Tests run on the full population",
+          "why": "Tells the committee how much of your assurance still rests on a sample."
+        },
+        {
+          "name": "Findings that come back",
+          "why": "A repeat finding means the action was closed on paper."
+        },
+        {
+          "name": "Days waiting for evidence",
+          "why": "Usually the longest part of an audit, and the easiest to show to management."
+        }
+      ],
+      "discovery": [
+        "Take one recent audit and mark the hours spent on requests, testing, judgment and writing",
+        "Pick the controls whose data can be read in full, and test one of them on the day",
+        "Check a few closed findings for what was accepted as proof"
+      ],
+      "faqs": [
+        {
+          "q": "Does this affect the independence of internal audit?",
+          "a": "Not if audit owns the setup. Give the worker its own read-only account, with rules set by the head of audit and logs kept under your existing access controls. It should never operate a control and test that same control."
+        },
+        {
+          "q": "Will our external auditors rely on its work?",
+          "a": "That is their decision, so ask them before the season starts. They will want to see the source of the data, the logic of the test and who reviewed it. The workpaper holds all three. Do not plan fee savings on it."
+        },
+        {
+          "q": "Can it write the audit report?",
+          "a": "It drafts the factual parts: scope, test, population, exceptions and evidence. Cause, rating and opinion are written by your auditor. Its draft says what was not tested, because a missing line there does the most harm."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "ACCA's guide to follow-up says internal audit cannot rely on management informing it that an action is done, and must obtain suitable evidence to confirm it.",
+          "source": "ACCA, A brief guide to follow up",
+          "url": "https://www.accaglobal.com/gb/en/member/sectors/internal-audit/learn/management-actions.html",
+          "year": 2025
+        }
+      ],
+      "related": ["Access Provisioning Agent", "Audit Trail Agent", "Quality Audit Agent"],
+      "seo": {
+        "title": "Internal Audit Agent: full tests, real follow-up",
+        "description": "An AI worker that tests whole populations against your controls, drafts the workpaper and retests closed findings. Your auditor judges and signs."
+      }
+    }
+  ]
+}

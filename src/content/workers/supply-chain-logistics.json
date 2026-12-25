@@ -1,0 +1,878 @@
+{
+  "department": "Supply Chain & Logistics",
+  "headline": "Hear about the late container before your customer does",
+  "sub": "Six workers for the planning desk: forecast, supplier dates, freight, allocation, customs papers and tracking. Your planners keep the trade-offs and the relationships.",
+  "heard": [
+    "The supplier said it shipped, but nobody has a tracking number",
+    "Sales wants a date, and I have three different ones",
+    "It is sitting at the port because the weights do not match",
+    "I spend the morning on carrier websites and the afternoon apologising"
+  ],
+  "today": {
+    "title": "The plan is a spreadsheet. The truth is in the inbox.",
+    "body": "The supplier moved a date in the fourth paragraph of an email. The forwarder rolled the container and changed the ETA on a portal nobody opened. The ERP still shows the date from the day the order was placed, and the promise to the customer was built on it. Your planners are the link between all of this. They copy dates, chase confirmations and find out on Thursday what was already known on Monday."
+  },
+  "start": {
+    "worker": "Shipment Tracking Agent",
+    "why": "It mostly reads, so there is little to go wrong, and your team can check it against the portals they already open each morning. It also shows which lanes, forwarders and suppliers cause the late news, which tells you where to go next."
+  },
+  "relay": [
+    {
+      "from": "Demand Planning Agent",
+      "to": "Supplier Collaboration Agent",
+      "what": "The agreed forecast by item and month, for suppliers who need to see ahead"
+    },
+    {
+      "from": "Customs Documentation Agent",
+      "to": "Shipment Tracking Agent",
+      "what": "Entry status and any hold, so the delivery date takes the clearance into account"
+    },
+    {
+      "from": "Distribution Planning Agent",
+      "to": "Transportation Agent",
+      "what": "Approved quantities per warehouse with ship dates, ready to be built into loads"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "We have a TMS and a forwarder portal. What is left for this to do?",
+      "a": "The work between them. Someone still reads the emails, copies dates into the ERP, compares the freight bill with the quote and tells sales. If your TMS already does all of that for all your carriers, you do not need us for it."
+    },
+    {
+      "q": "Do our suppliers and carriers have to join a platform?",
+      "a": "No. The workers use the channels your partners use today: email, attachments, EDI if you have it, and portals where you hold an account and the terms allow it. A supplier who replies with one line and no order number still gets handled."
+    },
+    {
+      "q": "What if it gives a customer the wrong date?",
+      "a": "Then you want to know who approved it, so begin with a person approving each customer message. The draft shows where the date came from and how old it is. Later you can let routine updates go out and keep changed promises for a named planner."
+    },
+    {
+      "q": "Can it deal with a strike, a storm or a closed canal?",
+      "a": "It can tell you quickly which orders are affected and what stock covers them. It cannot find a vessel that does not exist or judge how long a strike will last. The choice between waiting, rerouting and paying for air is yours."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Truck drivers reported being detained in 39% of all stops in 2023, according to a 2024 study by the American Transportation Research Institute.",
+      "source": "Heavy Duty Trucking, reporting on ATRI research",
+      "url": "https://www.truckinginfo.com/news/truck-driver-detention-study-shows-some-improvement",
+      "year": 2024
+    }
+  ],
+  "seo": {
+    "title": "AI workers for supply chain and logistics | Monoes",
+    "description": "Six AI workers for forecasts, supplier dates, freight, allocation, customs papers and tracking. They run on your ERP, and your planners decide."
+  },
+  "workers": [
+    {
+      "name": "Demand Planning Agent",
+      "headline": "A forecast that remembers why last June was high",
+      "sub": "It cleans one-off orders and stock-outs from your history, builds a baseline per item, and keeps the numbers people add by hand separate, with a name on each.",
+      "today": {
+        "title": "Everyone changes the forecast. Nobody signs it.",
+        "body": "The system projects last year, including the export order that will never come back and the week you had nothing to sell. Sales adds a bit for the new listing. Finance takes some off. By the time the file is called final_v7, nobody can say which part is history and which part is hope. When it turns out wrong, the meeting is about whose number it was.",
+        "signs": [
+          "Stock-out weeks count as low demand in the history",
+          "Overrides carry no name and no reason",
+          "The plan is made by item group and falls apart by item",
+          "New items copy the curve of whatever launched last"
+        ]
+      },
+      "caseTitle": "Hose reel, June: history says 4,300 and sales wants 5,000",
+      "steps": [
+        {
+          "name": "Clean",
+          "body": "Separates one-off orders, promotions and stock-out days from normal demand, and shows each correction.",
+          "log": "Last June sold 4,300. One export order of 1,300 removed. Five days without stock."
+        },
+        {
+          "name": "Forecast",
+          "body": "Fits a baseline for each item and location, and picks the method that did best on past months it had not seen.",
+          "log": "3,000 across 25 in-stock days, plus 600 for 5 lost days. June baseline is 3,600."
+        },
+        {
+          "name": "Question",
+          "body": "Collects input from sales and marketing, and asks what stands behind each number that moves the plan.",
+          "log": "Sales asks for 5,000 because of a new retail listing. No order or date yet."
+        },
+        {
+          "name": "Decide",
+          "body": "Puts the open gaps in front of the demand planner with the evidence on both sides and the cost in stock.",
+          "log": "Gap of 1,400 reels sent to the planner. The supplier needs a figure by Friday."
+        },
+        {
+          "name": "Release",
+          "body": "Writes the agreed plan to the ERP and stores each layer, so it can later show which one helped.",
+          "log": "June released at 3,600. Listing volume of 1,400 on watch until an order arrives."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Plan June at 3,600 and leave the 1,400 for the unconfirmed retail listing out?",
+        "rejected": "Adds the 1,400 as its own line under your name and reason, and checks it against real orders in July."
+      },
+      "motion": {
+        "act": "forecast",
+        "cards": [
+          "History",
+          "Baseline",
+          "Sales input"
+        ],
+        "result": "June plan 3,600"
+      },
+      "exceptions": [
+        {
+          "when": "An item is new and has no history",
+          "then": "It proposes two or three similar items and shows how each one started. A person picks the closest, and the plan is checked weekly until real sales take over."
+        },
+        {
+          "when": "Demand comes in lumps, with months of zero",
+          "then": "It stops drawing a smooth line through it. You get a range and the typical order size, and the item is marked for a stocking decision."
+        },
+        {
+          "when": "A customer orders ahead of a price increase",
+          "then": "It treats the extra volume as pulled forward and lowers the following months, once the account manager confirms that this is what happened."
+        }
+      ],
+      "keeps": [
+        "Agreeing the final number between sales, operations and finance",
+        "Judging launches, listings and lost customers",
+        "Deciding how much stock risk to carry"
+      ],
+      "notFor": "If you build to order with firm schedules from your customers, plan from those. With less than a year of clean sales history, a planner who talks to customers will beat any model.",
+      "systems": [
+        "ERP sales and order history",
+        "CRM pipeline",
+        "Promotion and launch calendar",
+        "Planning spreadsheets"
+      ],
+      "calc": {
+        "unit": "item forecasts",
+        "volume": 1200,
+        "minutes": 3
+      },
+      "measures": [
+        {
+          "name": "Forecast error by item and month",
+          "why": "Measure it at the lead time you buy on. Being right one week out does not help if the goods take twelve."
+        },
+        {
+          "name": "Bias, high or low",
+          "why": "A plan that is always too high fills the warehouse, even when the average error looks fine."
+        },
+        {
+          "name": "Value added by overrides",
+          "why": "Shows which manual changes made the plan better and which made it worse."
+        }
+      ],
+      "discovery": [
+        "Compare last year's plan with real sales by item, and separate model error from manual changes",
+        "Mark the stock-outs, promotions and one-off orders hidden in your sales history",
+        "Follow one planning cycle and record who changes the number, when, and on what grounds"
+      ],
+      "faqs": [
+        {
+          "q": "How accurate will the forecast be?",
+          "a": "Nobody honest can tell you before seeing your history. The useful test is whether it beats what you do now and a simple repeat of last year, on months you hold back. If it does not beat them for some items, keep the simple method there."
+        },
+        {
+          "q": "We already have forecasting in our planning tool. Why add this?",
+          "a": "You may need only half of it. Many tools have a decent model and are fed poor history. The worker can clean the history, collect reasons for overrides and check them afterwards, while your tool goes on doing the statistics."
+        },
+        {
+          "q": "Is the AI making up the numbers?",
+          "a": "No. The baseline comes from ordinary statistical methods that can be run again with the same result. The language model reads emails, asks for reasons and writes explanations. Each forecast can be opened to see the history, the corrections and the overrides."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Sales Forecasting Agent",
+        "Auto-Replenishment Agent",
+        "MRP Agent"
+      ],
+      "seo": {
+        "title": "Demand Planning Agent: a forecast you can explain",
+        "description": "An AI worker that cleans sales history, builds a baseline per item, keeps manual changes separate and asks your planner to settle the gaps."
+      }
+    },
+    {
+      "name": "Supplier Collaboration Agent",
+      "headline": "Order dates confirmed line by line, without the chasing",
+      "sub": "It asks suppliers for confirmations, reads the replies however they are written, compares them with your order and brings the buyer the dates that hurt.",
+      "today": {
+        "title": "No news from a supplier gets read as good news.",
+        "body": "The order went out by email. An acknowledgement came back as a PDF with five lines confirmed and one quietly moved by three weeks. It was filed and never compared. Buyers chase the big orders and hope for the rest. The missed line shows up when production asks for castings, and the supplier answers, quite correctly, that they told you a month ago.",
+        "signs": [
+          "Open orders have delivery dates in the past",
+          "Changed dates sit in PDFs that nobody compared",
+          "Buyers keep a private list of suppliers to call",
+          "Production finds out about delays from the empty rack"
+        ]
+      },
+      "caseTitle": "Order 45-1187: five lines confirmed, 800 castings slip by three weeks",
+      "steps": [
+        {
+          "name": "Ask",
+          "body": "Sends each supplier its open lines at the interval you choose and asks for a date and quantity on every one.",
+          "log": "Order 45-1187, 6 lines, sent to Brandt. Reminder sent after 3 days."
+        },
+        {
+          "name": "Read",
+          "body": "Takes dates, quantities and prices out of the reply, whether it is a PDF, a table or two lines of text.",
+          "log": "5 lines as ordered. Line 4, 800 castings: 2 April in place of 12 March."
+        },
+        {
+          "name": "Weigh",
+          "body": "Checks what the change touches: stock, production orders, customer promises. Harmless shifts are not escalated.",
+          "log": "Stock runs out 14 March. 300 castings would cover work orders to 3 April."
+        },
+        {
+          "name": "Decide",
+          "body": "Asks the supplier what is possible, then gives the buyer the options with their effect on your schedule.",
+          "log": "Brandt offers 300 on 12 March and 500 on 2 April. Sent to the buyer."
+        },
+        {
+          "name": "Update",
+          "body": "Splits or moves the lines in the ERP, confirms in writing to the supplier and tells the planner who is affected.",
+          "log": "Line 4 split in two. Brandt confirmed. Production planner informed."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Accept 300 castings on 12 March and the other 500 on 2 April?",
+        "rejected": "Brandt is told the split is not accepted and asked for a recovery plan. The line stays marked at risk."
+      },
+      "motion": {
+        "act": "chase",
+        "cards": [
+          "Open lines",
+          "Reminder",
+          "New date"
+        ],
+        "result": "6 lines dated"
+      },
+      "exceptions": [
+        {
+          "when": "The supplier does not answer at all",
+          "then": "It follows your reminder steps, tries the second contact, then hands the buyer a call list ordered by what will run out first."
+        },
+        {
+          "when": "The confirmation shows a higher price",
+          "then": "It does not accept by silence. The line is held, the contract price is quoted, and the buyer decides before the ERP is touched."
+        },
+        {
+          "when": "The reply says only that goods will ship next week",
+          "then": "It asks which lines, how many, and whether next week means leaving the factory or arriving with you. Until then the date counts as unconfirmed."
+        }
+      ],
+      "keeps": [
+        "Accepting changed dates, splits and prices",
+        "Negotiating with suppliers and settling disputes",
+        "Deciding when to move volume to another source"
+      ],
+      "notFor": "If your main suppliers already confirm by EDI and your ERP flags the changes, the gap is small. It pays off with many mid-sized suppliers who answer by email, each in their own way.",
+      "systems": [
+        "ERP purchase orders",
+        "Shared purchasing inbox",
+        "Supplier portals",
+        "EDI order confirmations, where you have them"
+      ],
+      "calc": {
+        "unit": "order lines",
+        "volume": 1500,
+        "minutes": 5
+      },
+      "measures": [
+        {
+          "name": "Open lines with a confirmed date",
+          "why": "An unconfirmed line is a guess in your production plan, so this comes first."
+        },
+        {
+          "name": "Warning time on a slipped date",
+          "why": "The days between the news and the need decide whether you still have options."
+        },
+        {
+          "name": "Date changes by supplier",
+          "why": "Supplier reviews go better with a count of moved dates than with a feeling."
+        }
+      ],
+      "discovery": [
+        "Compare a sample of supplier confirmations with the dates that stand in your ERP",
+        "Sit with a buyer for a morning and log who gets chased, through which channel and why",
+        "Trace recent shortages back to the first message in which the supplier mentioned them"
+      ],
+      "faqs": [
+        {
+          "q": "Will suppliers know they are writing to an AI?",
+          "a": "That is your choice, and we suggest you tell them. The messages come from your purchasing address, contain only order facts and name the buyer to call. A supplier who wants a person gets one."
+        },
+        {
+          "q": "Could it agree to something that binds us?",
+          "a": "Not if you keep the rule that acceptance needs a buyer. It may ask, remind and collect options without approval. Any reply that accepts a date, quantity or price waits, and the wording is approved along with the decision."
+        },
+        {
+          "q": "Our suppliers write in several languages. Does it cope?",
+          "a": "Generally yes, for order dates and quantities in the common business languages. It keeps the original text next to its reading, so a buyer can check. Dates such as 03/04 are asked back, since they mean different days in different countries."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Vendor Scorecard Agent",
+        "MRP Agent",
+        "Purchase Requisition Agent"
+      ],
+      "seo": {
+        "title": "Supplier Collaboration Agent: confirmed dates on orders",
+        "description": "An AI worker that chases order confirmations, reads supplier replies, spots moved dates and brings the buyer options before a shortage."
+      }
+    },
+    {
+      "name": "Transportation Agent",
+      "headline": "Loads booked at the contract rate, or you hear why",
+      "sub": "It builds loads, tenders them to carriers in your order of preference, asks before paying over contract, and checks the freight bill against what was agreed.",
+      "today": {
+        "title": "The rate is in the contract. The load went to whoever answered.",
+        "body": "Your first carrier declined at four in the afternoon, so the dispatcher rang around and took the first yes. The price went on a sticky note. Six weeks later the invoice shows a fuel surcharge and two hours of waiting time, and nobody remembers if the truck really waited. It is under the limit, so it gets paid. There are forty like it this month.",
+        "signs": [
+          "Spot loads run on lanes where you have a contract",
+          "Freight bills are approved because they look about right",
+          "Two half-empty trucks go to the same town on the same day",
+          "Waiting time is billed and nobody has the gate times"
+        ]
+      },
+      "caseTitle": "14 pallets to Lyon for Friday, and the first carrier says no",
+      "steps": [
+        {
+          "name": "Plan",
+          "body": "Groups orders by destination, date, pallet count and vehicle needs, and looks for loads that can share a truck.",
+          "log": "14 pallets for Lyon, tail lift needed, delivery Friday 08:00 to 12:00."
+        },
+        {
+          "name": "Rate",
+          "body": "Looks up the contract rate for the lane, with surcharges, for each carrier allowed to run it.",
+          "log": "Morel 980.00, first choice. Vasseur 1,140.00, second choice."
+        },
+        {
+          "name": "Tender",
+          "body": "Offers the load in your order of preference, with a time limit, and moves on when a carrier declines.",
+          "log": "Morel declined at 10:42, no truck before Monday. Vasseur can load today."
+        },
+        {
+          "name": "Approve",
+          "body": "Books at the contract rate by itself if you allow it. Anything above goes to the transport manager with the reason.",
+          "log": "160.00 over the first-choice rate, 16.3%. Sent with Monday as the alternative."
+        },
+        {
+          "name": "Settle",
+          "body": "Compares the carrier's invoice with the booking, the gate times and the proof of delivery before it is paid.",
+          "log": "Vasseur booked; later invoice 1,215.00. 75.00 waiting time disputed (09:05-09:50)."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Morel has no truck. Book Vasseur for Lyon at 1,140.00, which is 160.00 more?",
+        "rejected": "Not booked. Morel is asked to hold Monday, and customer service gets a draft asking Lyon to accept that day."
+      },
+      "motion": {
+        "act": "route",
+        "cards": [
+          "Warehouse",
+          "Carrier",
+          "Lyon"
+        ],
+        "result": "Load booked"
+      },
+      "exceptions": [
+        {
+          "when": "No carrier on the lane accepts the load",
+          "then": "It stops tendering and gives the dispatcher what was offered, to whom and when. Going to the spot market needs a yes and a ceiling price."
+        },
+        {
+          "when": "The load includes dangerous goods",
+          "then": "It offers the load only to carriers you have approved for that class, checks that the papers are attached, and leaves release to your safety adviser."
+        },
+        {
+          "when": "The invoice arrives without a proof of delivery",
+          "then": "It asks the carrier for it and holds the bill. If the customer has already complained about the delivery, the two are linked."
+        }
+      ],
+      "keeps": [
+        "Negotiating rates and choosing carriers",
+        "Paying above contract to save a delivery date",
+        "Settling claims for damage and lost goods"
+      ],
+      "notFor": "If a forwarder runs all your freight for one monthly bill, or you ship parcels through a single carrier, there is little to tender. You may still want the invoice check, which is a much smaller job.",
+      "systems": [
+        "ERP sales orders and deliveries",
+        "Transport management system, if you have one",
+        "Carrier email and booking portals",
+        "Rate sheets and freight contracts",
+        "Gate log and proof of delivery files"
+      ],
+      "calc": {
+        "unit": "loads",
+        "volume": 400,
+        "minutes": 18
+      },
+      "measures": [
+        {
+          "name": "Loads moved at the contract rate",
+          "why": "Shows how much of the rate you negotiated survives a Friday afternoon."
+        },
+        {
+          "name": "First tender acceptance by carrier",
+          "why": "A cheap carrier who declines half your loads is no longer cheap."
+        },
+        {
+          "name": "Freight bills disputed and why",
+          "why": "Shows which surcharges come back again and again, ready for the next rate talk."
+        }
+      ],
+      "discovery": [
+        "Check a month of freight invoices against contracts, bookings and gate times",
+        "Watch how loads are built and tendered on a normal day and on a bad one",
+        "Write down the carrier preferences and customer delivery rules your dispatchers keep in their heads"
+      ],
+      "faqs": [
+        {
+          "q": "Is this a replacement for a TMS?",
+          "a": "No. With high volume and complex routing, a transport management system is the right tool, and this worker can operate around it. Without one, it can run tendering and invoice checks from your ERP, rate sheets and email."
+        },
+        {
+          "q": "Our carriers still work by phone. What then?",
+          "a": "The worker prepares the call and your dispatcher makes it. It lists who to ring, in which order and at what rate, and records the answer. If a carrier accepts email, it takes over that part."
+        },
+        {
+          "q": "Can it dispute a freight bill for us?",
+          "a": "Yes, up to the point you choose. It can draft the dispute with the contract line and the gate times attached. Many teams let a person send it, because the carrier relationship is worth more than one waiting charge."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "Carriers that charge detention fees are paid for less than half of those invoices, according to a 2024 study by the American Transportation Research Institute.",
+          "source": "Heavy Duty Trucking, reporting on ATRI research",
+          "url": "https://www.truckinginfo.com/news/truck-driver-detention-study-shows-some-improvement",
+          "year": 2024
+        }
+      ],
+      "related": [
+        "Warehouse Ops Agent",
+        "Shipment Tracking Agent",
+        "AP Automation Agent"
+      ],
+      "seo": {
+        "title": "Transportation Agent: tender loads and check freight bills",
+        "description": "An AI worker that builds loads, tenders them to your carriers, asks before paying over contract and checks each freight bill against the deal."
+      }
+    },
+    {
+      "name": "Distribution Planning Agent",
+      "headline": "When there is not enough for all, split it on purpose",
+      "sub": "It compares each warehouse's real need with what is available, applies your allocation rules, and shows you who goes short, by how much and until when.",
+      "today": {
+        "title": "The warehouse that shouts first gets the stock.",
+        "body": "Each region orders for itself and adds a little, since last time they were cut. Supply comes in short. Whoever placed the order first, or knows the planner best, gets the full amount, and another region pays penalties to a key account while the goods sit two hundred miles away. Then you pay for a truck to move them back.",
+        "signs": [
+          "Regions ask for more than they need because they expect cuts",
+          "Stock is moved sideways between DCs each month",
+          "One DC has weeks of cover while another is on backorder",
+          "Allocation is settled in a call nobody writes up"
+        ]
+      },
+      "caseTitle": "5,000 units available, three warehouses asking for 6,200",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Reads stock, open orders, forecast and goods on the way for each warehouse, along with supply due from plants.",
+          "log": "North asks 2,600, South 2,100, West 1,500. Together 6,200. Available 5,000."
+        },
+        {
+          "name": "Test",
+          "body": "Recalculates each request from orders and days of cover, so an inflated request does not win.",
+          "log": "South already has 19 days of cover. West has a contract order for 1,300."
+        },
+        {
+          "name": "Allocate",
+          "body": "Applies your rules in order: firm customer orders, contract penalties, then equal days of cover.",
+          "log": "Proposal: West 1,500, North 2,100, South 1,400. Total 5,000."
+        },
+        {
+          "name": "Approve",
+          "body": "Shows the supply planner who goes short, which orders are touched and when the next supply lands.",
+          "log": "North 500 short, South 700 short. Next supply on the 14th. No order at risk."
+        },
+        {
+          "name": "Deploy",
+          "body": "Creates the transfer orders in full pallets, passes the loads to transport and tells each site what to expect.",
+          "log": "Three transfers created. Each site got its quantity, reason and next date."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Ship West its full 1,500 and cut North by 500 and South by 700 until the 14th?",
+        "rejected": "Nothing ships. It prepares a pro-rata cut across all three (West drops to 1,210) and flags the 1,300 contract order at risk."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": [
+          "North 2,100",
+          "South 1,400",
+          "West 1,500"
+        ],
+        "result": "5,000 allocated"
+      },
+      "exceptions": [
+        {
+          "when": "A warehouse asks for far more than its orders support",
+          "then": "It plans on the calculated need and asks the site what it knows. A real new order raises the figure. A cushion does not."
+        },
+        {
+          "when": "Expected supply does not arrive on the day",
+          "then": "It holds back transfers that depended on it, recalculates with what is on hand and shows you which site is hit first."
+        },
+        {
+          "when": "Stock is close to its expiry date",
+          "then": "It sends the short-dated lots where they will sell in time, and checks each customer's minimum shelf life before it proposes them."
+        },
+        {
+          "when": "The quantity does not fill a truck",
+          "then": "It looks for other items due at the same site within days. If there are none, you see the cost of sending it now or waiting."
+        }
+      ],
+      "keeps": [
+        "Setting the order of priority between customers and regions",
+        "Approving who goes short",
+        "Deciding where to open, close or move stock locations"
+      ],
+      "notFor": "With a single warehouse, or two that never share an item, there is nothing to divide. And if regions will not accept a common rule, agree on the rule first. Software will not settle that argument.",
+      "systems": [
+        "ERP inventory and transfer orders",
+        "Forecast by location",
+        "Open sales orders and contract terms",
+        "Warehouse management systems"
+      ],
+      "calc": {
+        "unit": "allocation lines",
+        "volume": 1000,
+        "minutes": 4
+      },
+      "measures": [
+        {
+          "name": "Days of cover by site",
+          "why": "Nineteen days in one DC and three in the next means you have the stock, in the wrong building."
+        },
+        {
+          "name": "Sideways moves between warehouses",
+          "why": "Each one is an earlier allocation being corrected at your expense."
+        },
+        {
+          "name": "Requests against calculated need",
+          "why": "When the padding shrinks, the regions have begun to trust the rule."
+        }
+      ],
+      "discovery": [
+        "Replay a recent shortage and compare who got the stock with who needed it",
+        "Write down the allocation rules people say they use and test them on real orders",
+        "Cost the moves between warehouses in a normal quarter and find what triggered them"
+      ],
+      "faqs": [
+        {
+          "q": "Sales will want exceptions for key accounts. Can it handle that?",
+          "a": "Yes, as long as someone owns the exception. A sales lead can ask for more, the worker shows which site or customer pays for it, and the planner says yes or no. The name and the reason stay on the record."
+        },
+        {
+          "q": "Does it need a forecast for each warehouse?",
+          "a": "It works better with one. Without it, the worker can split a national forecast by recent shipments per site, which is fair for steady items and weak for seasonal ones. It marks where it had to do so."
+        },
+        {
+          "q": "How is this different from the Stock Transfer Agent?",
+          "a": "This one decides how much should go where, and the other makes sure it arrives. Distribution planning works days or weeks ahead across all sites. Stock transfer handles a single move from picking to receipt, including the carton that goes missing."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Stock Transfer Agent",
+        "Demand Planning Agent",
+        "Transportation Agent"
+      ],
+      "seo": {
+        "title": "Distribution Planning Agent: allocate short stock by rule",
+        "description": "An AI worker that tests what each warehouse really needs, splits short supply by your rules and shows who goes short before anything ships."
+      }
+    },
+    {
+      "name": "Customs Documentation Agent",
+      "headline": "Fix mismatched customs papers before your broker has to ask",
+      "sub": "It compares invoice, packing list and transport document line by line, asks the supplier to fix what does not match, and leaves codes and origin to the person responsible.",
+      "today": {
+        "title": "Two digits swapped, and the container waits.",
+        "body": "The supplier sends the invoice on Monday, the packing list on Wednesday and a corrected invoice after the vessel has sailed. Someone checks the totals by eye and forwards it all to the broker. The description says metal parts, the weight is wrong on one page, and the broker's question arrives on a Friday. Free time at the terminal runs out while three companies look for the right version.",
+        "signs": [
+          "The broker keeps asking the same questions",
+          "Tariff codes live in a spreadsheet owned by one person",
+          "Invoice descriptions would fit half your catalogue",
+          "You learn about a missing certificate when the goods are at the port"
+        ]
+      },
+      "caseTitle": "420 cartons of brass fittings, two weights and one new part",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Builds one file per shipment and asks the supplier for what is missing before the goods leave.",
+          "log": "Invoice, packing list and draft bill of lading received. 420 cartons on each."
+        },
+        {
+          "name": "Compare",
+          "body": "Checks parties, quantities, weights, values, origin and delivery terms across the documents and the order.",
+          "log": "Net weight 3,180 kg on the invoice, 3,810 kg on the packing list."
+        },
+        {
+          "name": "Correct",
+          "body": "Writes to the supplier with the exact line that is wrong, and swaps in the corrected version when it comes.",
+          "log": "Supplier confirms 3,810 kg. Corrected invoice received, old one marked void."
+        },
+        {
+          "name": "Classify",
+          "body": "Uses the codes you have already approved. New or changed parts go to your customs lead with a suggestion.",
+          "log": "Part 88-410 is new. Similar brass fittings use 7412.20. Sent to customs lead."
+        },
+        {
+          "name": "Hand over",
+          "body": "Sends the broker one complete set, and files each version with the question, the answer and who decided.",
+          "log": "Set sent to the broker with the approved code. File stored under the shipment."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Part 88-410 is new. Classify under HS 7412.20, as for your other brass pipe fittings?",
+        "rejected": "The code stays blank. The broker gets the drawing and material data and is asked to classify the part."
+      },
+      "motion": {
+        "act": "read",
+        "cards": [
+          "Invoice",
+          "Packing list",
+          "Draft B/L"
+        ],
+        "result": "Ready to file"
+      },
+      "exceptions": [
+        {
+          "when": "The origin on the invoice differs from the carton marking",
+          "then": "It stops the set. Origin affects duty and what may be imported, so your customs lead gets both documents and the supplier is asked for proof."
+        },
+        {
+          "when": "The supplier sent samples or tooling at no charge",
+          "then": "It flags lines with a zero value or tools you paid for separately. How they are valued for customs is for your lead or broker to decide."
+        },
+        {
+          "when": "A party name resembles one on a restricted list",
+          "then": "It does nothing further with the shipment. The match goes to your compliance contact, and only that person can clear it."
+        },
+        {
+          "when": "A licence or certificate is about to expire",
+          "then": "It compares the expiry with the expected arrival, not with today, and warns you while the supplier can still send a new one."
+        }
+      ],
+      "keeps": [
+        "Approving tariff codes, origin and customs value",
+        "Appointing the broker and signing the authority",
+        "Answering customs if they ask or inspect"
+      ],
+      "notFor": "If you import the same few parts from one supplier each month, your broker has this in hand. It is meant for many suppliers, many parts and papers that change until the vessel leaves.",
+      "systems": [
+        "ERP purchase orders and item master",
+        "Email from suppliers and forwarders",
+        "Customs broker portal",
+        "Tariff code and origin records",
+        "Document archive"
+      ],
+      "calc": {
+        "unit": "shipment files",
+        "volume": 140,
+        "minutes": 45
+      },
+      "measures": [
+        {
+          "name": "Broker questions per shipment",
+          "why": "Each question is something that could have been settled before the goods sailed."
+        },
+        {
+          "name": "Files complete before departure",
+          "why": "A supplier corrects a mistake faster while the container is still in the yard."
+        },
+        {
+          "name": "Mismatches by supplier and field",
+          "why": "Shows who needs a better invoice template, and which field to fix in it."
+        }
+      ],
+      "discovery": [
+        "Go through a sample of past shipment files and mark each mismatch the broker had to raise",
+        "Check how tariff codes and origin are decided today, who approves them and what is on file",
+        "Draw the path of the papers from supplier to broker, with the days lost at each handover"
+      ],
+      "faqs": [
+        {
+          "q": "Does it replace our customs broker?",
+          "a": "No. The broker files, and advises you on classification and duty. This worker makes sure that what reaches the broker is complete and consistent. That should mean fewer questions, though the responsibility for a correct declaration does not move to a machine."
+        },
+        {
+          "q": "Can it choose tariff codes on its own?",
+          "a": "It can suggest, and we would not let it decide. For parts you have approved before, it applies the stored code. For anything new it shows similar parts and the reason, and your customs lead or broker makes the call."
+        },
+        {
+          "q": "Tariffs change constantly. Will it keep up?",
+          "a": "Do not rely on it as your source for duty rates. Those should come from the official tariff or your broker. The worker can list the parts and open shipments that a change touches as soon as you or the broker tell it about one."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Inventory Valuation Agent",
+        "OCR / IDP Agent",
+        "Compliance Monitoring Agent"
+      ],
+      "seo": {
+        "title": "Customs Documentation Agent: papers that match",
+        "description": "An AI worker that compares invoice, packing list and bill of lading, gets errors fixed before sailing and leaves tariff codes to your expert."
+      }
+    },
+    {
+      "name": "Shipment Tracking Agent",
+      "headline": "A changed ETA reaches the orders it affects",
+      "sub": "It follows each shipment across carriers and forwarders, turns a new arrival date into a list of customer orders in trouble, and drafts what to tell them.",
+      "today": {
+        "title": "Track and trace means eleven browser tabs.",
+        "body": "Each forwarder has a portal, and each portal has its own idea of what departed means. A coordinator copies dates into a spreadsheet each morning. When a container is rolled at the transshipment port, the vessel still looks on time, because the ship did sail, only without your box. The customer calls on the due date. That is how sales finds out.",
+        "signs": [
+          "Customers ask where the order is before you know it is late",
+          "The ERP still shows the arrival date from the booking",
+          "Terminal storage charges come as a surprise",
+          "One coordinator's spreadsheet is the only full picture"
+        ]
+      },
+      "caseTitle": "A container rolled in Tangier, 2,400 units promised for the 14th",
+      "steps": [
+        {
+          "name": "Follow",
+          "body": "Collects milestones from carrier messages, portals and emails, tracking each container individually.",
+          "log": "Container not loaded in Tangier. Vessel sailed without it. Next one in 7 days."
+        },
+        {
+          "name": "Recalculate",
+          "body": "Works out a delivery date from the new arrival, with your usual days for port, customs and trucking.",
+          "log": "Port arrival moves from 9 to 16 May. At your warehouse on the 18th."
+        },
+        {
+          "name": "Connect",
+          "body": "Finds the customer orders and production jobs waiting for the goods, and checks what stock can cover.",
+          "log": "Order for 2,400 units due on the 14th. 1,500 are in stock, 900 are not."
+        },
+        {
+          "name": "Approve",
+          "body": "Drafts the message to the customer and gives the account owner the choices, before a promise is changed.",
+          "log": "Draft sent to the account manager: split delivery on the 14th and the 18th."
+        },
+        {
+          "name": "Update",
+          "body": "Writes the new date to the ERP, sends the approved message, and moves the truck and customs booking.",
+          "log": "Split approved; customer told 9 days ahead. Truck moved to 18 May; LFD 20 May."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Tell the customer that 1,500 units arrive on the 14th and 900 on the 18th?",
+        "rejected": "The message is not sent. The forwarder is asked for an air quote on the 900, and the order stays marked at risk."
+      },
+      "motion": {
+        "act": "watch",
+        "cards": [
+          "Vessel ETA",
+          "Order risk",
+          "Free days"
+        ],
+        "result": "Customer warned"
+      },
+      "exceptions": [
+        {
+          "when": "The carrier and the forwarder give different dates",
+          "then": "It shows both with their time and source, plans on the later one and asks the forwarder. It does not average them."
+        },
+        {
+          "when": "A shipment has been silent for days",
+          "then": "Silence counts as a warning. It compares the gap with what is normal on that lane and asks the forwarder for a position with proof."
+        },
+        {
+          "when": "The container is discharged but cannot be collected",
+          "then": "It finds the reason, such as a customs hold or unpaid charges, starts counting down the free days and tells whoever can clear it."
+        }
+      ],
+      "keeps": [
+        "Changing a delivery promise to a customer",
+        "Paying for air freight or a faster route",
+        "Handling the call when a key account is upset"
+      ],
+      "notFor": "If you send parcels, the carrier's own tracking emails do the job. And if you already pay for a visibility platform, ask why your team still copies dates by hand. The answer may be a setting.",
+      "systems": [
+        "Carrier and forwarder portals",
+        "Forwarder emails and EDI status messages",
+        "ERP purchase and sales orders",
+        "Customer service inbox or CRM"
+      ],
+      "calc": {
+        "unit": "shipments",
+        "volume": 300,
+        "minutes": 20
+      },
+      "measures": [
+        {
+          "name": "Delays you reported first",
+          "why": "Counts how often the customer heard it from you before having to ask."
+        },
+        {
+          "name": "Arrival date error by forwarder",
+          "why": "Tells you whose dates can be promised to a customer and whose need a margin."
+        },
+        {
+          "name": "Storage and detention charges",
+          "why": "Many of them begin with a message about free time that nobody read."
+        }
+      ],
+      "discovery": [
+        "Follow a set of recent late shipments and find when the delay was first visible, and to whom",
+        "List each portal, email and file your coordinators check, and how often they do it",
+        "Compare the ERP dates of open shipments with what carriers and forwarders say today"
+      ],
+      "faqs": [
+        {
+          "q": "Where does the tracking data come from?",
+          "a": "From the carriers and forwarders you already use, through their messages, portals or a data feed if you have one. It has no source of its own. If a forwarder gives poor updates, it can chase them and show you how poor they are."
+        },
+        {
+          "q": "Will it message our customers directly?",
+          "a": "Only if you want it to. A sensible start is that it drafts and the account owner sends. You could then let it send routine updates, such as a confirmed arrival, and keep any broken promise for a person."
+        },
+        {
+          "q": "We ship by sea, road and air. Is it one worker for all?",
+          "a": "Yes, though each one is set up with its own milestones and normal times. A quiet day at sea means nothing, while a quiet day on a domestic truck means a phone call. We would begin with the mode that causes you the most trouble."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "Under US ocean shipping rules, a billing party other than an NVOCC must issue a demurrage or detention invoice within 30 calendar days of when the charge was last incurred, or the billed party is not required to pay it.",
+          "source": "46 CFR 541.7, Cornell Legal Information Institute",
+          "url": "https://www.law.cornell.edu/cfr/text/46/541.7",
+          "year": 2024
+        }
+      ],
+      "related": [
+        "Customs Documentation Agent",
+        "Supplier Collaboration Agent",
+        "Ticket Triage Agent"
+      ],
+      "seo": {
+        "title": "Shipment Tracking Agent: late news while you can still act",
+        "description": "An AI worker that follows each container and truck, links a new ETA to the customer orders it hits and drafts the message for your approval."
+      }
+    }
+  ]
+}

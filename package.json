@@ -31,6 +31,7 @@
     "node-html-markdown": "^2.0.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "three": "^0.188.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
@@ -40,6 +41,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.188.0",
     "babel-plugin-react-compiler": "1.0.0",
     "drizzle-kit": "^0.31.0",
     "eslint": "^9",

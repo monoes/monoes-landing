@@ -1,0 +1,998 @@
+{
+  "department": "Manufacturing / Production",
+  "headline": "What the ERP planned, checked against what the floor ran",
+  "sub": "AI workers for BOM changes, work orders, MRP messages, downtime codes, schedules, subcontractor stock and yield. They use the ERP and MES you have, and your planners and supervisors keep the decisions.",
+  "heard": [
+    "Who built rev C when the ECO cut over to rev D on Monday?",
+    "MRP threw 400 reschedule messages overnight and nobody trusts them.",
+    "The press stopped four times and night shift logged all four as Other.",
+    "Finance says the plater holds 1,400 castings; the plater says 900."
+  ],
+  "today": {
+    "title": "Your ERP plans yesterday's shop while supervisors patch today's.",
+    "body": "Planners start the morning by exporting MRP exceptions to Excel, because the lead times in the ERP stopped being true years ago. Engineering emails a redline, and the kits on the floor still carry the old revision. Supervisors spend the first hour of the shift asking about missing downtime codes, unbooked scrap and orders that finished two days ago. Outside the plant, castings sit at a heat treater whose count never agrees with yours. The ERP is there and it works. What holds it together is clipboards, email and two planners who know the real rules."
+  },
+  "start": {
+    "worker": "Work Order Agent",
+    "why": "Work orders are where planning, the warehouse and costing meet, so a short kit or an unbooked scrap part shows up in all three. The worker needs only ERP data, no machine connection. If your floor already runs to plan and MRP noise is what eats the morning, start with the MRP Agent."
+  },
+  "relay": [
+    {
+      "from": "BOM Management Agent",
+      "to": "MRP Agent",
+      "what": "Changed mBOMs and their effectivity dates, before the nightly run"
+    },
+    {
+      "from": "MRP Agent",
+      "to": "Work Order Agent",
+      "what": "Firmed planned orders, with any component that is still short"
+    },
+    {
+      "from": "Shop Floor Monitoring Agent",
+      "to": "Yield Tracking Agent",
+      "what": "Counts, stops and rejects per shift, with the lot that was running"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do we have to replace our ERP or buy a new MES?",
+      "a": "No. The workers run on your own servers or cloud and use the ERP, MES and email you have. Documents, memory and the audit trail stay there. Only model calls leave, to a provider you choose, or none with a local model. If you have no MES, some of this work can start from ERP data alone."
+    },
+    {
+      "q": "Can a worker release a job or change a live BOM on its own?",
+      "a": "Only inside limits you write down. You might let it close orders with no variance, and have a named person approve anything that touches an active revision, the frozen schedule or scrap above your limit. Every action is logged with the rule behind it."
+    },
+    {
+      "q": "Half our floor data is on paper. Should we wait?",
+      "a": "It depends on the process. BOM changes, MRP messages and subcontractor stock live mostly in the ERP and in email, so paper is no obstacle there. Downtime and yield need a signal or a count from the floor. Discovery tells you which case you are in."
+    },
+    {
+      "q": "What does the first step cost?",
+      "a": "A 1-Day Discovery is $3,000, paid after delivery, and the 5-Day version is $12,000. You receive process documentation, an org chart and ranked bottlenecks, each with a suggested solution and an automation. Implementation is quoted afterwards."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "70% of manufacturers still collect data manually, according to a survey reported in August 2024 by the Manufacturing Leadership Council, the digital transformation arm of the National Association of Manufacturers.",
+      "source": "NAM Newsroom, Manufacturing Leadership Council",
+      "url": "https://manufacturingleadershipcouncil.com/seventy-percent-of-manufacturers-still-enter-data-manually-2/",
+      "year": 2024
+    },
+    {
+      "claim": "In a 2024 survey of 600 executives from large manufacturers with headquarters or operations in the United States, 46% reported moderate to significant challenges in filling planning and scheduling roles.",
+      "source": "Deloitte, 2025 Smart Manufacturing and Operations Survey",
+      "url": "https://www.deloitte.com/us/en/insights/industry/manufacturing-industrial-products/2025-smart-manufacturing-survey.html",
+      "year": 2025
+    }
+  ],
+  "seo": {
+    "title": "AI workers for manufacturing and production | Monoes",
+    "description": "Seven AI workers for BOMs, work orders, MRP, downtime codes, capacity, subcontracting and yield. They run on your ERP, with your approval limits."
+  },
+  "workers": [
+    {
+      "name": "BOM Management Agent",
+      "headline": "Released ECOs checked against every open order and kit.",
+      "sub": "When engineering releases a change, it finds each mBOM, purchase order and kitted job that still uses the old part, and gives the manufacturing engineer a cut-over proposal.",
+      "today": {
+        "title": "The drawing changed on Tuesday and the floor built the old one.",
+        "body": "Design structures the assembly by function. Your ERP needs phantoms, packaging, glue quantities and the station where each part is used. So when an ECO arrives by email, a manufacturing engineer compares two spreadsheets, asks purchasing what is on order and picks a cut-over date. If one sub-assembly is missed, the line builds it with the retired bracket and somebody finds out at final test.",
+        "signs": [
+          "Purchasing still orders a component weeks after the ECO retired it",
+          "Travelers on the floor show an old revision",
+          "Solder paste, labels and glue are missing from the ERP BOM",
+          "One engineer knows how design part numbers map to ERP items"
+        ]
+      },
+      "caseTitle": "ECO-418 replaces a brass fitting on three pumps, and two kits are already picked",
+      "steps": [
+        {
+          "name": "Detect",
+          "body": "Watches PLM for released changes and opens a case for each one.",
+          "log": "ECO-418 released: fitting 4410-B (brass) becomes 4410-S (stainless) from Monday."
+        },
+        {
+          "name": "Explode",
+          "body": "Runs where-used in the ERP and checks that the new part has an item record, a unit and an approved vendor.",
+          "log": "4410-B found in 3 pump mBOMs. 4410-S has an item record and an approved vendor."
+        },
+        {
+          "name": "Impact",
+          "body": "Lists stock, purchase orders and released jobs that still carry the old part.",
+          "log": "WO-8841 and WO-8844 are kitted with 180 brass fittings. The ECO allows use-up on both."
+        },
+        {
+          "name": "Approve",
+          "body": "Puts the options in front of the manufacturing engineer with quantities and the wording of the ECO.",
+          "log": "Use-up proposal for both orders sent to the manufacturing engineer."
+        },
+        {
+          "name": "Publish",
+          "body": "Changes the mBOM, sets the effectivity date and tells planning and purchasing.",
+          "log": "3 mBOMs changed from Monday. Use-up noted on both orders. Buyer told to stop 4410-B."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Two kitted orders hold 180 brass fittings. Use them up on these jobs before the change applies?",
+        "rejected": "Both kits go back to be re-picked with 4410-S. Production control is told that the jobs will wait."
+      },
+      "motion": {
+        "act": "match",
+        "cards": [
+          "eBOM",
+          "mBOM",
+          "Open orders"
+        ],
+        "result": "BOMs agree"
+      },
+      "exceptions": [
+        {
+          "when": "The new part has no item record in the ERP",
+          "then": "The mBOM stays as it is. It drafts the item request with drawing, unit and proposed vendor, and sends it to whoever creates items."
+        },
+        {
+          "when": "Design counts in meters and the ERP counts in pieces",
+          "then": "It holds that line and asks manufacturing engineering for the conversion and the scrap allowance. A wrong unit here multiplies through every order."
+        },
+        {
+          "when": "The change touches a safety-critical or serialized assembly",
+          "then": "No date-based cut-over is proposed. Quality and engineering choose the first serial number and both sign."
+        }
+      ],
+      "keeps": [
+        "Approving the design change itself",
+        "Choosing between scrap, rework and use-up",
+        "Signing deviations with customers or authorities"
+      ],
+      "notFor": "If you make twenty stable products and change them twice a year, updating the ERP by hand takes less time than describing your rules to a worker.",
+      "systems": [
+        "PLM or PDM, such as Windchill, Teamcenter or Arena",
+        "ERP bills of material and item master",
+        "Open work orders and purchase orders",
+        "ECO email or ticket queue"
+      ],
+      "calc": {
+        "unit": "ECOs",
+        "volume": 35,
+        "minutes": 45
+      },
+      "measures": [
+        {
+          "name": "Days from ECO release to mBOM change",
+          "why": "During these days purchasing and MRP work with the old part."
+        },
+        {
+          "name": "Jobs built to a retired revision",
+          "why": "The failure this process exists to prevent, so count each one."
+        },
+        {
+          "name": "Old-part stock left after cut-over",
+          "why": "Shows whether use-up decisions were made with the right quantities."
+        }
+      ],
+      "discovery": [
+        "Trace three recent ECOs from release in PLM to the first job built with the new part",
+        "Write down how your engineers handle phantoms, consumables and use-up dates",
+        "Find the step where design, purchasing and the floor start to disagree"
+      ],
+      "faqs": [
+        {
+          "q": "Our mBOM looks nothing like the eBOM. Can it cope?",
+          "a": "That is normal, and the worker should not try to make them equal. It carries over what changed and leaves your phantoms, packaging and stations alone. The mapping between the two has to be written down first, and that takes your engineer."
+        },
+        {
+          "q": "Two of our plants use different alternates for one part. What happens?",
+          "a": "Each plant is treated as its own case, with its own approved vendors, stock and cut-over date. The engineer sees both proposals together."
+        },
+        {
+          "q": "Is this a replacement for PLM?",
+          "a": "No. PLM stays the record of the design and the ERP the record of what you build. The worker carries released changes from one to the other. If you have no PLM, a controlled ECO form can be the starting point."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Engineering Change Agent",
+        "MRP Agent",
+        "Cost Accounting Agent"
+      ],
+      "seo": {
+        "title": "BOM Management Agent: from released ECO to correct mBOM",
+        "description": "An AI worker that checks each engineering change against mBOMs, kits and open orders in your ERP and proposes a cut-over for approval."
+      }
+    },
+    {
+      "name": "Work Order Agent",
+      "headline": "Release with a full kit, close with the variance explained.",
+      "sub": "It checks parts, tooling and revision before a job is released, follows the confirmations, and compares what the BOM says was used with what is missing from the bin.",
+      "today": {
+        "title": "Jobs start short of parts and stay open after they finish.",
+        "body": "Planners release orders to hit the start date, with two components still unbooked on the receiving dock. Operators borrow parts from the next kit, skip a scan and throw torn seals away without a scrap entry. The order finishes, backflushing drives a few bins below zero, and the job stays open until cost accounting asks about it at month end.",
+        "signs": [
+          "Released jobs stop halfway because one kitted part was short",
+          "Bins show negative stock on Monday morning",
+          "Finished orders are still open in the ERP at period close",
+          "Substitute parts are written on the traveler and never reach the ERP"
+        ]
+      },
+      "caseTitle": "WO-7319, 250 hydraulic manifolds, and 14 O-rings nobody booked",
+      "steps": [
+        {
+          "name": "Gate",
+          "body": "Checks allocation, BOM revision, routing and tooling before a planned order is released.",
+          "log": "WO-7319 released. All 19 BOM lines allocated, revision C, tooling available."
+        },
+        {
+          "name": "Stage",
+          "body": "Creates the pick list and confirms that controlled parts were issued to this order.",
+          "log": "Kit complete in lane K-12. O-rings are backflushed from line-side bin B-04."
+        },
+        {
+          "name": "Track",
+          "body": "Reads confirmations, labor bookings and scrap entries as the job moves through its operations.",
+          "log": "Operations 10 to 40 confirmed. 250 good units, no scrap entered."
+        },
+        {
+          "name": "Reconcile",
+          "body": "Compares backflushed quantities and booked hours with the bin count and the standard.",
+          "log": "250 O-rings backflushed, but the count of B-04 is 14 short. That is 5.6% over the BOM."
+        },
+        {
+          "name": "Close",
+          "body": "Posts the approved adjustment, closes the order and sends the variances to costing.",
+          "log": "14 O-rings booked to scrap code S-09. WO-7319 closed and variance sent to costing."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Bin B-04 is 14 O-rings short after WO-7319. Book them as assembly scrap and close the order?",
+        "rejected": "WO-7319 stays open. The warehouse is asked to recount B-04 and the line supervisor is told."
+      },
+      "motion": {
+        "act": "build",
+        "cards": [
+          "Kit",
+          "Tooling",
+          "Traveler"
+        ],
+        "result": "Order closed"
+      },
+      "exceptions": [
+        {
+          "when": "A component is short on the day of release",
+          "then": "The order stays planned. It shows the open purchase order and the first date the kit would be complete, and a planner can still release it short with a reason."
+        },
+        {
+          "when": "An operator used a different part during the run",
+          "then": "It checks whether the part is an approved alternate and asks the supervisor for the lot and quantity, so the order is not backflushed with the wrong item."
+        },
+        {
+          "when": "Part of the lot ships and the rest needs rework",
+          "then": "It proposes a rework order linked to the original, with quantities and serial numbers divided. The original stays open until both parts are settled."
+        }
+      ],
+      "keeps": [
+        "Releasing a job short for an urgent customer",
+        "Finding out why a line keeps using more than the standard",
+        "Approving stock write-offs and recounts"
+      ],
+      "notFor": "If you run one continuous line with no separate orders or kits, there is little here to release or close. Look at Yield Tracking first.",
+      "systems": [
+        "ERP production orders, such as SAP, Epicor or Infor",
+        "MES or barcode terminals on the floor",
+        "Warehouse picking and staging",
+        "Cost accounting variance report"
+      ],
+      "calc": {
+        "unit": "work orders",
+        "volume": 450,
+        "minutes": 14
+      },
+      "measures": [
+        {
+          "name": "Orders released with a full kit",
+          "why": "A job that starts complete does not have to be chased later."
+        },
+        {
+          "name": "Days from last scan to order close",
+          "why": "Old open orders are what costing cleans up at month end."
+        },
+        {
+          "name": "Usage over standard by component",
+          "why": "The same few parts tend to lead this list, and they are worth a visit to the line."
+        }
+      ],
+      "discovery": [
+        "Go through ten closed and ten overdue orders and find where the kit, the scans or the backflush went wrong",
+        "Agree which parts should be issued one by one and which are safe to backflush",
+        "Write down when an order may be released short, and by whom"
+      ],
+      "faqs": [
+        {
+          "q": "A key customer is screaming. Can we still start without all the parts?",
+          "a": "Yes. A planner or production manager you have named can release the order short. The reason is recorded, and the missing part stays on the list until it arrives."
+        },
+        {
+          "q": "We use paper travelers. Does that rule this out?",
+          "a": "No. The release check and the comparison at close work from ERP data. What is written on the traveler stays invisible until somebody enters it, so agree on who does that at the end of the shift."
+        },
+        {
+          "q": "Does it change our standard costs?",
+          "a": "No. It reads the BOM and routing standards to find variances. If a standard looks wrong, it tells costing, and they decide."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "MRP Agent",
+        "Warehouse Ops Agent",
+        "Cost Accounting Agent"
+      ],
+      "seo": {
+        "title": "Work Order Agent: full-kit release and clean order close",
+        "description": "An AI worker that checks parts and tooling before release, follows confirmations and explains usage variances before an order is closed."
+      }
+    },
+    {
+      "name": "MRP Agent",
+      "headline": "The MRP list, sorted before the planner sits down.",
+      "sub": "It goes through the exception messages from the nightly run, sets aside those within your tolerance or already on the dock, and traces the rest to the customer order at risk.",
+      "today": {
+        "title": "MRP cries wolf every morning, so planners use Excel.",
+        "body": "Sales moves one delivery by two days, and overnight the ERP suggests hundreds of reschedules and cancellations. Many are shifts of a day or two that nobody would act on. Others come from a vendor lead time that was last updated years ago, or from parts that are on the dock and not yet received. Planners copy the list to a spreadsheet, miss the one real shortage and pay for air freight on Friday.",
+        "signs": [
+          "Planners have stopped reading the exception list",
+          "A part is urgent on Monday and pushed out on Tuesday",
+          "Buyers chase parts that are waiting in receiving inspection",
+          "You pay for express freight while raw material stock goes up"
+        ]
+      },
+      "caseTitle": "384 messages after one delivery moves forward, and one real shortage among them",
+      "steps": [
+        {
+          "name": "Ingest",
+          "body": "Reads the exception list, open purchase orders and receipts after the nightly run.",
+          "log": "384 messages. Delivery 902 was moved forward by 5 days."
+        },
+        {
+          "name": "Filter",
+          "body": "Sets aside date changes within your tolerance and parts that have arrived but are not booked.",
+          "log": "292 are within the 3-day tolerance. 64 are covered by parts on the dock. 28 left."
+        },
+        {
+          "name": "Peg",
+          "body": "Follows each remaining message up through the BOM to the customer order behind it.",
+          "log": "All 28 trace to 40 cast housings on PO-5512, due 10 days too late for delivery 902."
+        },
+        {
+          "name": "Decide",
+          "body": "Shows the planner the shortage, what it delays and what each way out costs.",
+          "log": "PO-5512, the air freight quote and the effect on WO-6108 sent to the planner."
+        },
+        {
+          "name": "Act",
+          "body": "Sends the approved request to the buyer and records why each message was closed.",
+          "log": "Buyer asked to fly 40 housings. WO-6108 keeps its date. 384 messages closed with reasons."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "40 housings on PO-5512 come 10 days late for delivery 902. Pay for air freight on those 40?",
+        "rejected": "PO-5512 stays on the ship. WO-6108 is replanned to the new date and customer service is told."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": [
+          "Expedite",
+          "Push out",
+          "No action"
+        ],
+        "result": "Messages sorted"
+      },
+      "exceptions": [
+        {
+          "when": "A lead time in the ERP does not match recent deliveries",
+          "then": "It shows the last six receipts next to the planned lead time and suggests a new value to the buyer. Until somebody changes it, the part is marked as unreliable."
+        },
+        {
+          "when": "A message asks for a change inside the frozen period",
+          "then": "The firm order stays where it is. The master scheduler sees which orders would move and decides."
+        },
+        {
+          "when": "The minimum order quantity is far more than you need",
+          "then": "It shows how many months of stock the order would leave you with. Purchasing accepts it, negotiates or covers the need from safety stock."
+        }
+      ],
+      "keeps": [
+        "Paying for express freight or moving a customer date",
+        "Setting safety stock, lot sizes and the frozen period",
+        "Changing vendors and lead times in the master data"
+      ],
+      "notFor": "If you build to order from a short list of standard materials with flat BOMs, reorder points in your ERP are simpler and good enough.",
+      "systems": [
+        "ERP planning run and exception list",
+        "Open purchase orders and shipping notices",
+        "Receiving and inspection queue",
+        "Master production schedule"
+      ],
+      "calc": {
+        "unit": "MRP messages",
+        "volume": 1800,
+        "minutes": 3
+      },
+      "measures": [
+        {
+          "name": "Messages per planner per day",
+          "why": "What is left after sorting should be short enough to read."
+        },
+        {
+          "name": "Shortages found while a normal order still helps",
+          "why": "Found later, the only options are freight and apologies."
+        },
+        {
+          "name": "Express freight by cause",
+          "why": "Separates late suppliers from late changes on your own side."
+        }
+      ],
+      "discovery": [
+        "Take one week of exception messages and mark which ones a planner acted on",
+        "Compare planned and actual lead times on the twenty parts that cause most trouble",
+        "Agree on the tolerance, the frozen period and who decides inside it"
+      ],
+      "faqs": [
+        {
+          "q": "Does it recalculate requirements itself?",
+          "a": "No. Your ERP still does the netting and the BOM explosion. The worker reads the messages that come out, looks at receipts and open orders, and prepares what a planner would do next."
+        },
+        {
+          "q": "Will it email our suppliers?",
+          "a": "Not by default. It prepares the request and the buyer sends it. If you are comfortable with it, you can set a rule for small push-outs with suppliers you name."
+        },
+        {
+          "q": "Our lead times are wrong. Will the advice be wrong as well?",
+          "a": "Some of it, yes, because MRP itself starts from those numbers. That is why it compares them with real receipts and lists the worst ones. Correcting twenty lead times may help you more than anything else on this page."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Demand Planning Agent",
+        "Purchase Requisition Agent",
+        "Work Order Agent"
+      ],
+      "seo": {
+        "title": "MRP Agent: exception messages sorted for your planners",
+        "description": "An AI worker that sorts nightly MRP messages, traces shortages to the customer order at risk and prepares the action for a planner to approve."
+      }
+    },
+    {
+      "name": "Shop Floor Monitoring Agent",
+      "headline": "Downtime reasons collected while the shift still remembers.",
+      "sub": "It reads stops from your machines or MES, compares them with fault codes and asks the operator about the unclear ones. The shift lead gets a log to check before handover.",
+      "today": {
+        "title": "Half the downtime is booked as Other, and the shifts blame each other.",
+        "body": "At 05:50 the operators fill in tally sheets from memory. Four feeder jams become one line that says Other. Nobody wrote down whether the press waited for a die setter or for coil. In the morning meeting day shift blames night shift, maintenance hears about a failing sensor two days late, and the OEE chart on the wall does not say what to repair.",
+        "signs": [
+          "Other is the largest bar in your downtime chart",
+          "The morning meeting starts with twenty minutes of guessing",
+          "Jams under five minutes are never written down",
+          "Supervisors type paper tallies into Excel at the start of the shift"
+        ]
+      },
+      "caseTitle": "Four stops on Press 4 in one night, all booked as Other",
+      "steps": [
+        {
+          "name": "Watch",
+          "body": "Reads machine states and fault signals during the shift and records each stop with its length.",
+          "log": "Press 4 stopped 4 times between 01:10 and 03:40. 68 minutes in total."
+        },
+        {
+          "name": "Match",
+          "body": "Puts each stop next to the fault code, the running order and any planned changeover.",
+          "log": "Fault F-214 (feeder sensor) before all 4 stops. Operator booked them as Other."
+        },
+        {
+          "name": "Prompt",
+          "body": "Asks the operator a short question on the terminal while the stop is recent.",
+          "log": "Operator confirms the sensor on 3 stops. No answer on the fourth."
+        },
+        {
+          "name": "Verify",
+          "body": "Gives the shift lead the proposed reasons and a draft ticket for faults that repeat.",
+          "log": "Proposal to recode all 4 stops and a draft maintenance ticket sent to the shift lead."
+        },
+        {
+          "name": "Handover",
+          "body": "Prepares the summary of output, stops and open points for the next crew.",
+          "log": "4 stops recoded to feeder sensor. Ticket opened. Shift summary ready at 05:45."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Fault F-214 came before all 4 stops. Recode them from Other to feeder sensor and open a ticket?",
+        "rejected": "The entries stay as Other with the fault code in a note. The lead will look at the feeder first."
+      },
+      "motion": {
+        "act": "watch",
+        "cards": [
+          "Downtime",
+          "Cycle time",
+          "Output"
+        ],
+        "result": "Shift log ready"
+      },
+      "exceptions": [
+        {
+          "when": "The signal from a machine disappears in the middle of a shift",
+          "then": "It records a lost signal, which is different from a stopped machine. Controls gets a message and the operator count fills the gap."
+        },
+        {
+          "when": "A die change takes much longer than planned",
+          "then": "The planned part is booked as setup and the rest as a stop. The lead is asked what they waited for: tooling, the die setter or material."
+        },
+        {
+          "when": "The bottleneck machine is down longer than your limit",
+          "then": "The shift lead and maintenance get one message with the fault, the running order and how much work is buffered behind it."
+        }
+      ],
+      "keeps": [
+        "Stopping and restarting machines, and lockout",
+        "Talking to the crew about how the shift went",
+        "Deciding what maintenance repairs first"
+      ],
+      "notFor": "If your lines have no machine signals, no terminals and no tablets, there is nothing to read yet. Start with the Work Order Agent, or with one sensor on the machine that limits you.",
+      "systems": [
+        "MES, such as Opcenter, Plex or Tulip",
+        "Machine data through a historian or OPC UA",
+        "Operator terminals or tablets",
+        "Maintenance ticketing (CMMS)"
+      ],
+      "calc": {
+        "unit": "shift logs",
+        "volume": 180,
+        "minutes": 25
+      },
+      "measures": [
+        {
+          "name": "Share of downtime booked as Other",
+          "why": "While this is large, the rest of the chart cannot be trusted."
+        },
+        {
+          "name": "Shifts between a repeat fault and its ticket",
+          "why": "Maintenance cannot plan for a fault nobody reported."
+        },
+        {
+          "name": "Minutes supervisors spend writing the shift log",
+          "why": "Time they could spend on the floor."
+        }
+      ],
+      "discovery": [
+        "Sit in on a shift handover and compare what is said with what was recorded",
+        "Check which signals and scans already exist on the machine that limits output",
+        "Go through the reason codes with a shift lead and cross out those nobody uses"
+      ],
+      "faqs": [
+        {
+          "q": "Will it send commands to our machines?",
+          "a": "No. It needs read access only, and we recommend connecting it that way, through a historian or gateway. Controls, interlocks and lockout stay outside its reach."
+        },
+        {
+          "q": "We bought an OEE dashboard and downtime did not move. Will this?",
+          "a": "Not by itself. It improves the record of why machines stopped, and it gets repeat faults to maintenance. Downtime falls when somebody repairs the feeder."
+        },
+        {
+          "q": "Will operators feel watched?",
+          "a": "They might, so talk to them before the first shift. The questions are about the machine, there are few of them, and the stop time is already filled in. Agree in the open that the log is not used to rate people."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Repair Dispatch Agent",
+        "Yield Tracking Agent",
+        "Capacity Planning Agent"
+      ],
+      "seo": {
+        "title": "Shop Floor Monitoring Agent: downtime reasons per shift",
+        "description": "An AI worker that reads machine stops, compares them with fault codes, asks operators about unclear ones and prepares the shift handover log."
+      }
+    },
+    {
+      "name": "Capacity Planning Agent",
+      "headline": "A weekly schedule your bottleneck has the hours to run.",
+      "sub": "It loads the orders against real hours, setup sequence and the operators who are certified, then brings the production manager the overload and the ways to resolve it.",
+      "today": {
+        "title": "The ERP puts 14 hours into an 8-hour shift and calls it a plan.",
+        "body": "MRP assumes that every machine and person is free. Tuesday looks fine on the screen until the powder-coat line has to go from dark to light four times, and the only night operator certified on the CNC cell is on leave. Your scheduler spends Thursday afternoon moving bars in an Excel chart to fit in a rush order. On Friday the crew hears about Saturday.",
+        "signs": [
+          "Sales promises dates before anyone looks at the bottleneck",
+          "Color or die changes eat half a shift because jobs run in the wrong order",
+          "The real schedule is an Excel file on one person's laptop",
+          "Weekend overtime is announced on Friday"
+        ]
+      },
+      "caseTitle": "Week 42 needs 99 hours on a cell that has 80",
+      "steps": [
+        {
+          "name": "Load",
+          "body": "Adds up setup and run times for released and planned orders, and compares them with staffed hours.",
+          "log": "CNC Cell 2 needs 99 hours in week 42 and has 80. That is 124%."
+        },
+        {
+          "name": "Sequence",
+          "body": "Groups jobs by die, material or color to avoid setups you do not need.",
+          "log": "Black frames grouped on Friday saves 2 paint washouts. Cell 2 is still 19 hours over."
+        },
+        {
+          "name": "Simulate",
+          "body": "Tries moves you allow: another machine, extra hours or a later date for stock orders.",
+          "log": "Stock order WO-7410 takes 13 hours and can wait a week. 6 hours remain."
+        },
+        {
+          "name": "Balance",
+          "body": "Brings the production manager a proposal with the hours, the people and the orders affected.",
+          "log": "Proposal sent: WO-7410 to week 43 and a 6-hour Saturday shift on Cell 2."
+        },
+        {
+          "name": "Publish",
+          "body": "Writes the approved dates to the ERP or the schedule board, with a list of what moved.",
+          "log": "Week 42 published: 86 hours of work, 86 hours staffed. WO-7410 moved to week 43."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Cell 2 is 19 hours over. Move stock order WO-7410 (13 h) and run 6 hours on Saturday?",
+        "rejected": "No Saturday shift. WO-7410 still moves, and sales is asked which order can give up the last 6 hours."
+      },
+      "motion": {
+        "act": "schedule",
+        "cards": [
+          "Black frames",
+          "WO-7410",
+          "Rush order"
+        ],
+        "result": "Week 42 set"
+      },
+      "exceptions": [
+        {
+          "when": "The only certified operator calls in sick",
+          "then": "It lists the jobs that need that certificate and who else holds it. If nobody does, it proposes work to run in their place and the supervisor decides."
+        },
+        {
+          "when": "Routing times are far from what the floor achieves",
+          "then": "It shows the standard next to the last ten runs. You choose which one to plan with, and engineering gets the routing to correct."
+        },
+        {
+          "when": "Sales wants a rush order inside the frozen week",
+          "then": "The week stays as published until someone decides. Production and sales see which customer order would have to make room."
+        }
+      ],
+      "keeps": [
+        "Approving overtime, weekend shifts and temporary staff",
+        "Agreeing on a later date with a customer",
+        "Buying a machine or sending work outside for good"
+      ],
+      "notFor": "If the plant runs well below capacity with short setups and a steady mix, the rough-cut report in your ERP tells you enough.",
+      "systems": [
+        "ERP routings, work centers and orders",
+        "Schedule board, Excel plan or APS tool",
+        "Maintenance calendar",
+        "Shift roster and skills matrix"
+      ],
+      "calc": {
+        "unit": "schedule runs",
+        "volume": 22,
+        "minutes": 90
+      },
+      "measures": [
+        {
+          "name": "Jobs run in the week they were planned",
+          "why": "The plainest test of whether the schedule was possible."
+        },
+        {
+          "name": "Setup hours on the bottleneck",
+          "why": "Each hour saved here is an hour of output."
+        },
+        {
+          "name": "Overtime agreed before Wednesday",
+          "why": "Shows whether an overload is seen while people can still plan their weekend."
+        }
+      ],
+      "discovery": [
+        "Find the work center that limits your output, and ask three people to confirm it",
+        "Compare routing times with two weeks of real completions on that work center",
+        "Write down the setup rules and certificates your scheduler keeps in mind"
+      ],
+      "faqs": [
+        {
+          "q": "Do we need an APS system for this?",
+          "a": "Not to begin with. It can read routings, open orders and shift calendars from the ERP. If you already own an APS tool, let that do the calculation and use the worker to keep its input current."
+        },
+        {
+          "q": "A machine breaks down on Wednesday. What happens to the plan?",
+          "a": "It loads the rest of the week again with the repair time maintenance gives it, and shows which customer orders are at risk. The scheduler picks the way out."
+        },
+        {
+          "q": "Can sales ask it for a delivery date?",
+          "a": "It can work out a date from the current load. Planning or customer service checks and confirms it before the customer hears anything."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "35% of executives from large manufacturers named advanced production scheduling as a first or second investment priority among systems for the next two years, in a 2024 survey of 600.",
+          "source": "Deloitte, 2025 Smart Manufacturing and Operations Survey",
+          "url": "https://www.deloitte.com/us/en/insights/industry/manufacturing-industrial-products/2025-smart-manufacturing-survey.html",
+          "year": 2025
+        }
+      ],
+      "related": [
+        "MRP Agent",
+        "Work Order Agent",
+        "Preventive Maintenance Agent"
+      ],
+      "seo": {
+        "title": "Capacity Planning Agent: schedules that fit real hours",
+        "description": "An AI worker that loads orders against staffed hours, setups and certified operators, and brings overloads to the production manager to decide."
+      }
+    },
+    {
+      "name": "Subcontracting Agent",
+      "headline": "Know what every plater and heat treater holds of yours.",
+      "sub": "It keeps a balance of the material you send out, follows up on return dates and certificates, and compares the invoice with the parts that came back good.",
+      "today": {
+        "title": "Once the castings leave for plating, the count is a guess.",
+        "body": "The warehouse ships a few hundred machined blanks to a processor, and the ERP stops being useful. Two weeks later most of them return, without the heat-lot certificate, and the invoice is for the full quantity. Purchasing believes the vendor still has the rest. Finance writes off the difference at quarter end, because nobody compared the return with the scrap allowance in the contract.",
+        "signs": [
+          "Your stock at vendors never agrees with what they say they hold",
+          "Returned lots wait in receiving for a certificate",
+          "Invoices are paid on the quantity sent, whatever came back",
+          "Someone phones the same three processors every Monday"
+        ]
+      },
+      "caseTitle": "500 shafts go to Apex Heat Treat and 482 come back",
+      "steps": [
+        {
+          "name": "Dispatch",
+          "body": "Links the subcontract order, the transfer and the heat number, and books the stock to the vendor.",
+          "log": "PO-3391: 500 shafts, heat H-904, sent to Apex and booked as stock at vendor."
+        },
+        {
+          "name": "Chase",
+          "body": "Writes to the processor before the due date and asks for the packing slip and certificate.",
+          "log": "Apex replied on day 9. Certificate and packing slip received for 482 shafts."
+        },
+        {
+          "name": "Verify",
+          "body": "Compares the count, heat number and inspection result with what was sent.",
+          "log": "482 accepted. 18 missing, and the 2% scrap allowance covers 10. That is 8 too many."
+        },
+        {
+          "name": "Reconcile",
+          "body": "Holds the invoice against accepted parts and prepares the claim for material above the allowance.",
+          "log": "Apex billed 500 pieces. Invoice on hold, debit note for 8 shafts drafted for the buyer."
+        },
+        {
+          "name": "Settle",
+          "body": "Books the consumption and the agreed claim, and brings the vendor balance to zero.",
+          "log": "Corrected invoice for 482 passed to AP. 10 shafts scrapped, 8 debited. Balance zero."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Apex billed 500, returned 482 and lost 8 more than allowed. Hold the invoice and claim the 8?",
+        "rejected": "No claim is sent. AP pays for 482, and the 18 shafts stay open at Apex until the buyer has called them."
+      },
+      "motion": {
+        "act": "chase",
+        "cards": [
+          "Plater",
+          "Heat treater",
+          "Machinist"
+        ],
+        "result": "Balance zero"
+      },
+      "exceptions": [
+        {
+          "when": "Parts arrive without a certificate, or with a different heat number",
+          "then": "The lot goes to blocked stock and the vendor is asked for the document, with the order and specification quoted. Quality decides when it can be used."
+        },
+        {
+          "when": "Your material has been at a vendor longer than your limit",
+          "then": "Purchasing gets the lot, the dispatch note and the date. Some countries attach tax rules to material sent out for processing, so finance can be copied in."
+        },
+        {
+          "when": "A vendor returns one order in five deliveries",
+          "then": "Each delivery reduces the open balance for its heat number. The order closes when all pieces are accounted for as good, scrapped or returned unprocessed."
+        }
+      ],
+      "keeps": [
+        "Negotiating prices and the scrap allowance",
+        "Approving a claim or a write-off",
+        "Approving or dropping a processor"
+      ],
+      "notFor": "If you send out a handful of orders a quarter, a shared spreadsheet and a careful count at receiving are enough.",
+      "systems": [
+        "ERP subcontracting and stock at vendor",
+        "Receiving and inspection records",
+        "Email with processors",
+        "Accounts payable"
+      ],
+      "calc": {
+        "unit": "subcontract POs",
+        "volume": 120,
+        "minutes": 30
+      },
+      "measures": [
+        {
+          "name": "Value of vendor stock nobody can confirm",
+          "why": "This is what gets written off at year end."
+        },
+        {
+          "name": "Lots waiting for a certificate",
+          "why": "Parts you own, need and cannot use."
+        },
+        {
+          "name": "Loss above the allowance, by vendor",
+          "why": "Brings facts to the next price discussion."
+        }
+      ],
+      "discovery": [
+        "Ask two processors for a stock statement and compare it with your ERP",
+        "Trace five outside operations from dispatch to paid invoice",
+        "Collect the scrap allowances from your contracts, or find out that there are none"
+      ],
+      "faqs": [
+        {
+          "q": "Our platers are small shops with email and nothing else. Is that enough?",
+          "a": "Yes. It reads the packing slips, certificates and invoices they already send as PDFs. They do not need a portal or a new login, and they can keep writing to the person they know."
+        },
+        {
+          "q": "Can it follow heat numbers over several deliveries?",
+          "a": "Yes, if the heat number is recorded when the parts leave. If a vendor mixes two heats in one crate without saying so, no system will separate them afterwards."
+        },
+        {
+          "q": "Would it start a dispute with a vendor on its own?",
+          "a": "No. It asks for documents and dates by itself if you allow that. A claim, a debit note or a refused invoice goes to the buyer first, who knows the relationship."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "3-Way Match Agent",
+        "Incoming QC Agent",
+        "Lot Traceability Agent"
+      ],
+      "seo": {
+        "title": "Subcontracting Agent: stock at vendors, checked and closed",
+        "description": "An AI worker that tracks material at outside processors, follows up on certificates and compares each invoice with the parts accepted."
+      }
+    },
+    {
+      "name": "Yield Tracking Agent",
+      "headline": "First-pass yield and rework, counted apart for every batch.",
+      "sub": "It compares what went into a batch with good parts, rework and scrap, and shows engineering which lot, tool or shift the change came from.",
+      "today": {
+        "title": "The board is green because two people rework parts off the books.",
+        "body": "Output hits the target, so nobody asks. Behind the line, short-shot housings go into the regrind bin without being weighed, and quality sorts a whole pallet by hand with no order to book it on. When a resin lot runs badly, the plant spends two shifts correcting it, and finance sees a material variance three weeks later with no explanation attached.",
+        "signs": [
+          "Final yield looks flat while the rework bench works overtime",
+          "Material issued never equals good parts plus weighed scrap",
+          "Bad supplier lots are discovered at month end",
+          "Half the scrap is booked under one general code"
+        ]
+      },
+      "caseTitle": "Batch B-2214 meets its target and hides a bad resin lot",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Takes counts, rework tickets, scrap and material lots from the MES, the scales and the ERP.",
+          "log": "B-2214: 10,000 housings moulded. 8,850 good first time, 790 reworked, 360 scrapped."
+        },
+        {
+          "name": "Separate",
+          "body": "Calculates first-pass yield apart from the final figure, and compares both with recent batches.",
+          "log": "Final yield 96.4%, as usual. First-pass yield 88.5%, where 97% is normal."
+        },
+        {
+          "name": "Trace",
+          "body": "Sets the rejects against material lots, tools, cavities, machine settings and shifts.",
+          "log": "Rejects begin when resin lot R-88A was loaded. Same tool, same settings."
+        },
+        {
+          "name": "Escalate",
+          "body": "Brings the finding to the process engineer with the stock that is still affected.",
+          "log": "Finding sent to the process engineer. 3 unopened totes of R-88A are in the warehouse."
+        },
+        {
+          "name": "Post",
+          "body": "Books yield and scrap, and places the hold or opens the nonconformance once approved.",
+          "log": "3 totes on hold for inspection. NCR-449 opened. Yield and scrap posted for B-2214."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "First-pass yield fell to 88.5% on resin lot R-88A. Put the 3 unopened totes on hold?",
+        "rejected": "The totes stay available. The reason is noted, and the next batch from R-88A is checked at each hour."
+      },
+      "motion": {
+        "act": "post",
+        "cards": [
+          "Good parts",
+          "Rework",
+          "Scrap"
+        ],
+        "result": "Yield posted"
+      },
+      "exceptions": [
+        {
+          "when": "Material loses moisture or stays behind in the vessel",
+          "then": "It applies the allowance from your recipe before calling anything a loss. When the difference repeats in one direction, it suggests checking the scale."
+        },
+        {
+          "when": "Rejects are booked without a reason or under a general code",
+          "then": "The batch stays open until the supervisor adds one. Stations where this happens every week are listed, since their code list may be the problem."
+        },
+        {
+          "when": "Trim or regrind goes back into the process",
+          "then": "It is counted as recovered material and kept out of scrap, so the same kilo is not used twice in the yield."
+        }
+      ],
+      "keeps": [
+        "Changing recipes, temperatures and tolerances",
+        "Deciding whether parts are reworked, downgraded or scrapped",
+        "Raising a complaint with the resin supplier"
+      ],
+      "notFor": "If you assemble with little scrap and keep no lot or batch records, the variance report in your ERP will tell you as much.",
+      "systems": [
+        "MES or batch records",
+        "ERP stock and lot history",
+        "Scales and lab results",
+        "Quality and nonconformance log"
+      ],
+      "calc": {
+        "unit": "batches",
+        "volume": 240,
+        "minutes": 20
+      },
+      "measures": [
+        {
+          "name": "Gap between first-pass and final yield",
+          "why": "This is the rework your output figure does not show."
+        },
+        {
+          "name": "Material that is not explained by parts or scrap",
+          "why": "Points to a scale, a recipe or a bin nobody weighs."
+        },
+        {
+          "name": "Batches run between a drop and a decision",
+          "why": "Shows how much more material went through while people looked for the cause."
+        }
+      ],
+      "discovery": [
+        "Reconcile five recent batches from material issued to parts packed",
+        "Walk the line and find where parts are sorted or repaired without a record",
+        "Agree with engineering how far first-pass yield may fall before somebody is called"
+      ],
+      "faqs": [
+        {
+          "q": "We assemble units and do not run batches. Is this for us?",
+          "a": "It can be. Per unit, it follows how many pass each station at the first attempt and how many come back. The weight comparison is only useful where you mix, mould or extrude."
+        },
+        {
+          "q": "Can it block stock without asking?",
+          "a": "A fixed rule can cover the clear cases, such as a failed lab value. When the evidence is a pattern, as in the example above, a process engineer should make the call."
+        },
+        {
+          "q": "How do you count a part that was repaired and then passed?",
+          "a": "As a first-pass failure and a good final part. Both figures are kept, with the hours spent in between, so repair stays visible."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Non-conformance Agent",
+        "Lot Traceability Agent",
+        "Work Order Agent"
+      ],
+      "seo": {
+        "title": "Yield Tracking Agent: first-pass yield, rework and scrap",
+        "description": "An AI worker that separates first-pass yield from rework, traces a drop to the material lot or tool and asks engineering before stock is held."
+      }
+    }
+  ]
+}

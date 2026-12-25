@@ -1,0 +1,684 @@
+{
+  "department": "Customer Service & Helpdesk",
+  "headline": "Your agents open the queue and the sorting is already done.",
+  "sub": "Five AI workers that read and route tickets, watch the SLA clocks, keep the help articles current, answer routine chats and explain the scores. Refunds, exceptions and upset customers stay with your team.",
+  "heard": [
+    "That one was sitting in the wrong queue since Thursday",
+    "We have three macros for this and two of them are out of date",
+    "It was on Pending, so nobody saw it was about to breach",
+    "The survey says they hate us, but it was the courier"
+  ],
+  "today": {
+    "title": "Monday starts with 140 tickets and no idea which one matters.",
+    "body": "A team lead spends the first hour reading subject lines, fixing categories customers picked at random and handing work out by who looks free. Agents take the easy tickets first because the count is on the wall. The hard one gets a private note, a Pending status and another day. Meanwhile the customer has written twice more from a different address, so now there are three tickets and three people answering. Everyone knows which help articles are wrong. Nobody has an afternoon to fix them."
+  },
+  "start": {
+    "worker": "Ticket Triage Agent",
+    "why": "It touches each ticket but sends nothing to a customer, so mistakes are cheap and easy to spot. After a few weeks of corrected tags you also have something most helpdesks lack: categories you can trust. The SLA, knowledge and survey workers all depend on them."
+  },
+  "relay": [
+    {
+      "from": "Ticket Triage Agent",
+      "to": "SLA Monitoring Agent",
+      "what": "The confirmed priority and contract, so the right clock starts at the right minute"
+    },
+    {
+      "from": "AI Live Chat Agent",
+      "to": "Knowledge Base Agent",
+      "what": "Questions it could not answer from an approved article, with the chat attached"
+    },
+    {
+      "from": "Knowledge Base Agent",
+      "to": "AI Live Chat Agent",
+      "what": "The newly approved article, and the old one it must stop quoting"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Will our customers get stuck talking to a bot?",
+      "a": "Not if you set it up the way we suggest. Four of the five workers never speak to a customer. The chat worker says it is an AI, and the first request for a person goes to a person, with the transcript, so nobody has to explain it all again."
+    },
+    {
+      "q": "Do we have to move to a new helpdesk?",
+      "a": "No. The workers work on the helpdesk you already run: its tickets, macros, views and SLA policies. Discovery checks what your version and plan allow an account to read and change."
+    },
+    {
+      "q": "Can we cut the support team if we buy this?",
+      "a": "We would not plan on it. These workers take sorting, chasing and repeat answers. What is left is harder on average, and it needs people who know the product. Wait for your own numbers before you decide anything about headcount."
+    },
+    {
+      "q": "Tickets are full of personal data. Where does it go?",
+      "a": "Tickets, memory and the audit trail stay in your environment. Only the model call leaves, to a provider you pick, or none if you run a local model. You can set rules for which queues or ticket types the worker stays out of."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Only 14% of customer service and support issues are fully resolved in self-service, according to a Gartner survey of more than 5,700 customers.",
+      "source": "CX Dive, reporting a Gartner survey",
+      "url": "https://www.customerexperiencedive.com/news/self-service-fails-cx-leaders-chatbots-agents-knowledge-management/724861/",
+      "year": 2024
+    },
+    {
+      "claim": "In a Gartner survey of 275 service and support leaders, 7% said their organizations have rehired human workers after earlier reductions, and another 11% plan to rehire within 18 months.",
+      "source": "CMSWire, reporting a Gartner survey",
+      "url": "https://www.cmswire.com/customer-experience/just-4-of-customer-service-leaders-hit-their-expected-automation-returns/",
+      "year": 2026
+    }
+  ],
+  "seo": {
+    "title": "AI workers for customer service and helpdesk teams",
+    "description": "Five AI workers for ticket triage, SLA clocks, help articles, live chat and CSAT, on the helpdesk you already run. Refunds and exceptions wait for a person."
+  },
+  "workers": [
+    {
+      "name": "Ticket Triage Agent",
+      "headline": "The outage titled \"Quick question\" gets seen first.",
+      "sub": "It reads the whole message, not the subject line, then sets category, priority and owner in your helpdesk. When urgency and contract disagree, it asks your duty lead.",
+      "today": {
+        "title": "Priority is whatever the customer clicked on the form.",
+        "body": "Half of them choose Urgent. The one with a real outage chooses Low, because he is polite. So a lead reads the queue by eye, retags, merges the duplicate that came in from a second address, and assigns. When the lead is in a meeting the queue sorts itself: agents pick what they like, and tickets bounce between tier 1 and tier 2 with a note saying \"not ours\".",
+        "signs": [
+          "\"Other\" is one of your three biggest categories",
+          "The same ticket has been reassigned three times before anyone replies",
+          "One message holds a billing question and a fault, and only one gets answered",
+          "Routing falls apart the week your team lead is away"
+        ]
+      },
+      "caseTitle": "\"Quick question\", marked Low, from a clinic that cannot print labels",
+      "steps": [
+        {
+          "name": "Gather",
+          "body": "Opens each new ticket, finds the customer and contract, and merges repeats sent from other addresses.",
+          "log": "06:40. Norvik Dental, Standard plan. 2 emails and 1 web form merged into 48190."
+        },
+        {
+          "name": "Read",
+          "body": "Reads the full text, attachments and earlier tickets, and notes what is broken, since when and for how many people.",
+          "log": "Label printing down at both clinics since overnight update; one email asks for a credit note."
+        },
+        {
+          "name": "Split",
+          "body": "Separates unrelated requests into linked tickets, so each has one owner and one clock.",
+          "log": "Credit note moved to linked ticket 48191, Billing queue. Printing outage stays on 48190."
+        },
+        {
+          "name": "Prioritise",
+          "body": "Applies your impact and urgency rules. When the facts and the contract point different ways, the duty lead decides.",
+          "log": "Impact meets P1, but Standard has no after-hours P1 cover. Sent to duty lead Marta."
+        },
+        {
+          "name": "Hand over",
+          "body": "Assigns by skill and shift, and leaves a short brief so the agent does not have to reread the thread.",
+          "log": "Marta approved a one-off P1. Paged on-call engineer with version, error log and clinics."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Norvik Dental cannot print labels at either clinic, but Standard has no P1 cover. Page on-call anyway?",
+        "rejected": "Set to P2, first in the 08:00 queue. Drafted a reply to Norvik with their Standard plan response hours."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": ["Billing", "Technical", "On-call"],
+        "result": "Right queue"
+      },
+      "exceptions": [
+        {
+          "when": "Eleven customers report the same fault within an hour",
+          "then": "It links them to one parent ticket, tells the duty lead a wider incident is likely and keeps adding new reports. Declaring the incident is the lead's call."
+        },
+        {
+          "when": "The message mentions a lawyer, an injury or a data leak",
+          "then": "It does not classify it like a normal ticket. It goes straight to the person you named for that subject, and no template reply is sent."
+        },
+        {
+          "when": "The text is two words and a screenshot",
+          "then": "It reads the screenshot and looks at the customer's recent tickets. If that is not enough, it drafts one specific question for the agent to send and leaves the category open."
+        }
+      ],
+      "keeps": [
+        "Defining what counts as P1 and who may be paged",
+        "Giving a customer more than their contract says",
+        "Declaring a major incident"
+      ],
+      "notFor": "If one shared inbox and two people cover your support, they already know what is urgent. If most tickets come through a form with reliable fields, your helpdesk's own routing rules will do.",
+      "systems": [
+        "Helpdesk, such as Zendesk, Freshdesk or Jira",
+        "Support inbox and web forms",
+        "CRM, for contract and plan",
+        "On-call schedule",
+        "Status page or monitoring alerts"
+      ],
+      "calc": { "unit": "tickets", "volume": 3000, "minutes": 3 },
+      "measures": [
+        {
+          "name": "Reassignments per ticket",
+          "why": "Each bounce is a customer waiting while two teams agree whose job it is."
+        },
+        {
+          "name": "Tags corrected by agents",
+          "why": "The honest accuracy figure. It also shows which of your categories overlap."
+        },
+        {
+          "name": "Time until the right person has it",
+          "why": "First reply time can be met with a template. This one cannot."
+        }
+      ],
+      "discovery": [
+        "Read a week of tickets with your lead and compare the first category with where each one ended up",
+        "Write down the priority rules in your lead's head, including the customers who are always treated differently",
+        "List the categories nobody uses and the two everybody confuses"
+      ],
+      "faqs": [
+        {
+          "q": "Our helpdesk already has routing rules and AI tags. Why add this?",
+          "a": "Try those first if you have not. Keyword rules work when customers write what they mean. This worker is for the rest: mixed requests, long threads, contract checks in the CRM and rules that depend on several facts at once."
+        },
+        {
+          "q": "What if it buries something urgent?",
+          "a": "It can misjudge, so set the rules to fail upwards. When it is unsure, the ticket goes to the duty lead and not to the bottom of the queue. You can also run it in suggest-only mode and compare its tags with your lead's before it assigns anything."
+        },
+        {
+          "q": "Does it cope with tickets in several languages?",
+          "a": "Yes, for the languages your chosen model reads well. It keeps the original text, adds a short summary in your team's language and routes by language skill if you do that. We would test your real tickets, including the badly spelled ones."
+        }
+      ],
+      "evidence": [],
+      "related": ["SLA Monitoring Agent", "Repair Dispatch Agent", "System Health Agent"],
+      "seo": {
+        "title": "Ticket Triage Agent: read, prioritised and routed",
+        "description": "An AI worker that reads the full ticket, merges duplicates, checks the contract and routes it in your helpdesk. Unclear priorities go to your duty lead."
+      }
+    },
+    {
+      "name": "SLA Monitoring Agent",
+      "headline": "Hear about the breach while there is still time to stop it.",
+      "sub": "It works out each ticket's deadline from the customer's contract, questions a paused clock that should be running, and gets someone on it before time runs out.",
+      "today": {
+        "title": "You find out you missed the SLA in the monthly report.",
+        "body": "The helpdesk turns a timer red, on a view nobody has open. Some tickets look safe only because they sit on Pending with no question to the customer, just an internal \"checking with dev\". Your key account has its own hours and its own holidays, kept in a contract PDF. On the last day of the month someone exports it all to a spreadsheet and argues about which breaches count.",
+        "signs": [
+          "Tickets go to Pending when nobody is waiting for the customer",
+          "Friday afternoon tickets breach on Monday before anyone has logged in",
+          "The key account's SLA differs from what is set up in the helpdesk",
+          "You learn about service credits from the customer"
+        ]
+      },
+      "caseTitle": "Friday, 15:20: a parked P2 with 55 minutes left and its owner off sick",
+      "steps": [
+        {
+          "name": "Clock",
+          "body": "Calculates each deadline from the contract: hours of cover, holidays, priority and which update is due next.",
+          "log": "Ticket 48213, P2. Last customer update 12:15. Contract calls for 4-hour updates: due 16:15."
+        },
+        {
+          "name": "Check",
+          "body": "Compares the status with what was really said, so a clock paused for the wrong reason comes to light.",
+          "log": "Put on Pending at 12:20 with an internal note only; nothing asked of the customer. Clock runs."
+        },
+        {
+          "name": "Warn",
+          "body": "Nudges the owner first, with the time left and the last message. No answer moves it up a level.",
+          "log": "15:20: nudged Dana, who logged off sick at 13:30. No reply; escalated to duty manager."
+        },
+        {
+          "name": "Reassign",
+          "body": "Proposes someone with the skill and the room to take it. Moving work between people is the duty manager's decision.",
+          "log": "Proposed Luis (same product, 2 open P2s, both due Monday) with a summary to duty manager."
+        },
+        {
+          "name": "Record",
+          "body": "Notes what happened and why, so the monthly SLA report explains itself.",
+          "log": "Manager approved. Luis updated the customer at 15:58, 17 minutes spare. Bad pause logged."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Reassign ticket 48213 from Dana to Luis before 16:15? His two other P2s are not due until Monday.",
+        "rejected": "Kept in Dana's queue and flagged for you to cover. Holding update drafted for you to send before 16:15."
+      },
+      "motion": {
+        "act": "watch",
+        "cards": ["First reply", "Next update", "Resolution"],
+        "result": "Owner on it"
+      },
+      "exceptions": [
+        {
+          "when": "The customer replies \"thanks\" and the clock starts again",
+          "then": "It sees that nothing is being asked and proposes closing the ticket again. If there is any question in the message, even a small one, the clock stays on."
+        },
+        {
+          "when": "The contract and the helpdesk settings disagree",
+          "then": "It watches the stricter of the two, shows you both clauses and asks the account owner which one applies. It does not change the SLA policy."
+        },
+        {
+          "when": "Forty tickets are about to breach at once",
+          "then": "It stops sending single alerts and gives the duty manager one list, ordered by contract penalty, customer and time left."
+        }
+      ],
+      "keeps": [
+        "Pulling an agent off one customer for another",
+        "Agreeing a new deadline or a service credit with the customer",
+        "Changing SLA targets, hours of cover or what counts as a pause"
+      ],
+      "notFor": "If you promise every customer the same response time and nobody pays for a breach, your helpdesk's timers and one well-placed alert are enough. This is for mixed contracts and shared queues.",
+      "systems": [
+        "Helpdesk or ITSM tool with its SLA policies",
+        "Customer contracts and service schedules",
+        "Shift and leave calendar",
+        "Chat, such as Teams or Slack, for alerts",
+        "CRM"
+      ],
+      "calc": { "unit": "tickets checked", "volume": 1200, "minutes": 2 },
+      "measures": [
+        {
+          "name": "Warnings acted on in time",
+          "why": "An alert that nobody follows is noise. This shows whether yours reach the right person."
+        },
+        {
+          "name": "Clocks paused without a reason",
+          "why": "Shows how much of your current SLA score comes from the Pending status."
+        },
+        {
+          "name": "Breaches by cause",
+          "why": "Waiting for engineering, no cover and wrong queue each need a different fix."
+        }
+      ],
+      "discovery": [
+        "Compare the SLA terms in your five largest contracts with what is set up in the helpdesk",
+        "Take last month's breaches and trace the hour in which each one was really lost",
+        "Check a sample of paused tickets for what they were waiting on"
+      ],
+      "faqs": [
+        {
+          "q": "Will our SLA score get worse when paused clocks are challenged?",
+          "a": "It may at first. If tickets were parked to protect the score, the true figure comes out. Most managers would rather see it in their own report than hear it from the customer. You decide whether the worker only flags a wrong pause or also reopens the clock."
+        },
+        {
+          "q": "Is this a tool for watching my agents?",
+          "a": "It watches tickets, and you decide what is reported about people. We suggest causes at team level and warnings sent to the owner first. In some countries a works council has a say in this, so raise it early."
+        },
+        {
+          "q": "Our contracts have odd clauses. Can it follow them?",
+          "a": "Yes, if a person can write the rule down. Local holidays, 4-hour updates for P2, a clock that starts on the phone call: each becomes a fixed rule you approve. A clause that can be read two ways goes to the account owner first."
+        }
+      ],
+      "evidence": [],
+      "related": ["Ticket Triage Agent", "Contract Lifecycle Agent", "Technician Scheduling Agent"],
+      "seo": {
+        "title": "SLA Monitoring Agent: warned before the breach",
+        "description": "An AI worker that calculates SLA deadlines from each contract, spots clocks paused for the wrong reason and warns the owner while there is time to act."
+      }
+    },
+    {
+      "name": "Knowledge Base Agent",
+      "headline": "Solved tickets turn into articles people can find.",
+      "sub": "It notices when agents keep answering the same thing, compares their answers with what is published, and drafts the fix for your product expert to approve.",
+      "today": {
+        "title": "The real knowledge base is a pinned message and two senior agents.",
+        "body": "The help centre was tidy at launch. Then the menu moved in version 5.2 and forty screenshots went wrong. Agents stopped linking to articles and started pasting from their own notes, and each of them has a slightly different fix. New starters ask Priya. Search logs show customers typing \"wifi light orange\" while the article is called \"Device connectivity states\".",
+        "signs": [
+          "Agents answer from a private document because the article is wrong",
+          "Two macros give different steps for the same fault",
+          "Nobody can say when an article was last checked, or by whom",
+          "Customers write in with the article link and say it did not work"
+        ]
+      },
+      "caseTitle": "A reset article that was right until version 5.2",
+      "steps": [
+        {
+          "name": "Spot",
+          "body": "Groups solved tickets by the problem behind them and picks out the ones that keep coming back.",
+          "log": "23 solved tickets in 9 days: barcode scanner fails to pair after firmware 5.2."
+        },
+        {
+          "name": "Compare",
+          "body": "Puts the replies that worked next to the published article and the release notes.",
+          "log": "Article 118 shows the 5.1 menu. Priya's reply keeps stored scans; Tom's macro wipes them."
+        },
+        {
+          "name": "Draft",
+          "body": "Writes the article in your template, with the words customers use as title and search terms.",
+          "log": "Drafted update to article 118 using Priya's 6 steps; flagged Tom's macro for retirement."
+        },
+        {
+          "name": "Verify",
+          "body": "Sends the draft to the product expert with the tickets behind it. Nothing is published on the worker's word.",
+          "log": "Sent draft and both agent fixes to product support to confirm Priya's steps are safe."
+        },
+        {
+          "name": "Publish",
+          "body": "Releases the approved version, retires the old one, updates the macro and sets a date for the next check.",
+          "log": "Product support approved Priya's steps. Article 118 updated, Tom's macro retired."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Priya's steps keep stored scans while Tom's erase them. Approve Priya's fix and retire Tom's macro?",
+        "rejected": "Draft held as private. Agents see a warning banner on article 118 until product support tests both fixes."
+      },
+      "motion": {
+        "act": "build",
+        "cards": ["Ticket fixes", "Old article", "Expert check"],
+        "result": "Current article"
+      },
+      "exceptions": [
+        {
+          "when": "The fix that works is one customers should not try",
+          "then": "It writes an internal article for agents only and gives the public one a safe first check plus a way to contact you. Opening a housing or editing a registry stays internal."
+        },
+        {
+          "when": "The product expert never answers",
+          "then": "It reminds them, then goes to the owner you named. The draft stays a draft. An old article with a known error gets an agent-only warning in the meantime."
+        },
+        {
+          "when": "The solved ticket includes customer details or screenshots",
+          "then": "You can set a rule that customer attachments are never copied into a draft, and flag any ticket-based draft so the reviewer checks it for names, addresses or serial numbers before publication."
+        }
+      ],
+      "keeps": [
+        "Approving each article before customers see it",
+        "Deciding which workarounds you are willing to put in public",
+        "Choosing what to retire when two articles overlap"
+      ],
+      "notFor": "If your product hardly changes and you have fifty good articles, a yearly review by one careful person is cheaper. It also cannot help while agents close tickets with \"fixed\" and no word on how.",
+      "systems": [
+        "Help centre, such as Zendesk Guide or Confluence",
+        "Helpdesk tickets and macros",
+        "Site search logs",
+        "Release notes or change log",
+        "Internal wiki"
+      ],
+      "calc": { "unit": "articles checked", "volume": 60, "minutes": 45 },
+      "measures": [
+        {
+          "name": "Searches that find nothing",
+          "why": "A list of what customers want to know, in their own words."
+        },
+        {
+          "name": "Tickets that arrive despite an article",
+          "why": "Tells you the article is wrong, hidden or written for engineers."
+        },
+        {
+          "name": "Articles past their check date",
+          "why": "The early sign that agents are about to stop trusting the help centre."
+        }
+      ],
+      "discovery": [
+        "Match your twenty most common tickets to the articles that should have answered them",
+        "Sit with two agents and see which private notes and macros they really use",
+        "Agree who may approve an article for each product, and what happens when they are busy"
+      ],
+      "faqs": [
+        {
+          "q": "Will it publish made-up instructions?",
+          "a": "It cannot publish anything by itself. Each draft lists the tickets and release notes it was built from, and a step without a source is marked as such. Your expert approves it, or sends it back."
+        },
+        {
+          "q": "Our agents write poor ticket notes. Is there enough to work with?",
+          "a": "Often there is, because the reply to the customer holds the steps even when the internal note says \"done\". Where the fix happened by phone there is nothing to read. Discovery samples your tickets and tells you which case you are in."
+        },
+        {
+          "q": "Can it clean up the 600 old articles we already have?",
+          "a": "It can sort them: used, unused, duplicated, or contradicted by recent tickets. It proposes what to merge or retire. Deciding is still work for someone who knows the product, so start with the articles that get the most visits."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "In a Gartner survey of more than 5,700 customers, the inability to find content relevant to an issue was the most common failure in self-service, appearing in more than 43% of self-service cases.",
+          "source": "CX Dive, reporting a Gartner survey",
+          "url": "https://www.customerexperiencedive.com/news/self-service-fails-cx-leaders-chatbots-agents-knowledge-management/724861/",
+          "year": 2024
+        }
+      ],
+      "related": ["AI Live Chat Agent", "Ticket Triage Agent", "Engineering Change Agent"],
+      "seo": {
+        "title": "Knowledge Base Agent: help articles kept current",
+        "description": "An AI worker that finds repeat questions in solved tickets, drafts or corrects the help article and waits for your product expert before it is published."
+      }
+    },
+    {
+      "name": "AI Live Chat Agent",
+      "headline": "A chat that can open the order, and knows when to fetch a person.",
+      "sub": "It checks who it is talking to, looks up the order and answers from articles you approved. Money above your limit, and anyone who asks for a human, goes to your team.",
+      "today": {
+        "title": "Your agents run four chats at once, and two are \"where is my order\".",
+        "body": "The shift starts with a queue of eight. An agent copies an order number out of one window, the tracking code out of another, and pastes \"let me check that for you\" to win a minute. The bot you tried before offered three buttons, none of them right, and customers learned to type \"agent\" until it gave up. After six o'clock the chat becomes a contact form that somebody reads the next day.",
+        "signs": [
+          "Customers leave the chat before anyone says hello",
+          "The answer is in your order system, and only staff can see it",
+          "People retype everything when the bot passes them to an agent",
+          "Two agents have offered different refunds for the same problem"
+        ]
+      },
+      "caseTitle": "\"It says delivered. It is not here.\" A missing parcel worth 186.40",
+      "steps": [
+        {
+          "name": "Identify",
+          "body": "Says it is an AI, asks what is wrong and confirms the person before showing any order details.",
+          "log": "Order 30774. Email and postcode match. Customer told she is chatting with an AI."
+        },
+        {
+          "name": "Look up",
+          "body": "Reads the order, the carrier's tracking and your policy while the customer waits.",
+          "log": "Carrier scan: delivered yesterday 14:12, \"left in porch\". No photo on file."
+        },
+        {
+          "name": "Answer",
+          "body": "Explains what it found in plain words and offers only what your policy allows.",
+          "log": "Customer checked porch and neighbours: nothing there. Replacement exceeds 75.00 chat cap."
+        },
+        {
+          "name": "Approve",
+          "body": "Anything over your limit goes to an agent on shift, with the chat and the facts. The customer is told a person is deciding.",
+          "log": "Order value 186.40 sent to Ines on returns desk with tracking and chat transcript."
+        },
+        {
+          "name": "Close",
+          "body": "Carries out the decision, confirms it in writing and tags the ticket with the real cause.",
+          "log": "Ines approved resend. Replacement order 30912 created, carrier claim opened, email sent."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Carrier says delivered, the customer says no parcel. Resend goods worth 186.40 before the claim is settled?",
+        "rejected": "No resend. Opened the carrier claim, gave the customer the reply date and passed the chat to Ines."
+      },
+      "motion": {
+        "act": "converse",
+        "cards": ["Where is it?", "Left at 14:12", "Not received"],
+        "result": "Clear answer"
+      },
+      "exceptions": [
+        {
+          "when": "The customer asks for a person",
+          "then": "It hands over at the first request, with the transcript and what it has checked. When nobody is on shift it says so, opens a ticket and states your published support hours."
+        },
+        {
+          "when": "Someone tries to talk it into a discount or a promise",
+          "then": "The limit is a fixed rule outside the conversation, so clever wording does not move it. It repeats what the policy allows and offers a person."
+        },
+        {
+          "when": "No approved article covers the question",
+          "then": "It says it does not know and passes the chat on. The question goes to the knowledge base list, so the gap gets closed."
+        },
+        {
+          "when": "The person cannot prove the account is theirs",
+          "then": "It gives general help only. No address, order or payment detail is shown, and account changes wait for your normal identity check."
+        }
+      ],
+      "keeps": [
+        "Refunds, resends and credits above the limit you set",
+        "Complaints, vulnerable customers and anyone who is upset",
+        "Setting the policy it quotes and the promises it may make"
+      ],
+      "notFor": "If you get ten chats a day, or most of them are long technical diagnoses, let people answer. And if your returns policy depends on who is on shift, settle the policy first. The chat would only spread the confusion faster.",
+      "systems": [
+        "Website chat, such as Intercom or Zendesk Messaging",
+        "Order system, shop or ERP",
+        "Carrier tracking",
+        "Help centre",
+        "Helpdesk, for handover"
+      ],
+      "calc": { "unit": "chats", "volume": 1500, "minutes": 8 },
+      "measures": [
+        {
+          "name": "Chats solved with no second contact",
+          "why": "A closed chat proves little. A customer who does not come back within the week does."
+        },
+        {
+          "name": "Time from asking to reaching a person",
+          "why": "The figure your customers will judge you on. Keep it next to any deflection rate."
+        },
+        {
+          "name": "Answers corrected by an agent",
+          "why": "Shows which article or policy line is letting the chat down."
+        }
+      ],
+      "discovery": [
+        "Read a few hundred real chats and sort them into look-ups, policy questions and work for a person",
+        "Collect the refund and goodwill rules your agents apply, including the unwritten ones",
+        "Check which order and tracking data can be read safely, and how a customer proves who they are"
+      ],
+      "faqs": [
+        {
+          "q": "What if it promises something we do not offer?",
+          "a": "Assume you would have to honour it. That is why it answers from articles you approved and why amounts are capped by a fixed rule. You keep the transcript of each chat, so a wrong answer can be traced to its source and corrected."
+        },
+        {
+          "q": "Should we tell customers it is an AI?",
+          "a": "Yes. It says so in the first message. In some places the law asks for it, so have your lawyer check the wording. Customers also mind a machine much less than finding out later that it was one."
+        },
+        {
+          "q": "Can it stay on when the office is closed?",
+          "a": "Yes, within the same limits. Look-ups and policy questions get an answer at night. Anything that needs approval becomes a ticket for the morning, and the customer is told that plainly."
+        }
+      ],
+      "evidence": [],
+      "related": ["Knowledge Base Agent", "Order Fulfillment Agent", "Shipment Tracking Agent"],
+      "seo": {
+        "title": "AI Live Chat Agent: real answers, quick handover",
+        "description": "An AI chat worker that looks up orders, answers from approved articles and passes refunds above your limit, or any request for a human, to your team."
+      }
+    },
+    {
+      "name": "CSAT Analysis Agent",
+      "headline": "Low survey scores sorted by what actually went wrong.",
+      "sub": "It reads each low score together with the comment and the ticket behind it, sorts them by real cause, and prepares the callbacks and the case for whoever has to fix it.",
+      "today": {
+        "title": "The score dropped 0.4 points and the meeting blames support.",
+        "body": "One in ten customers answers the survey, mostly the delighted and the furious. The score lands on the agent who closed the ticket, even when the complaint is about a returns fee. A lead reads comments on a Friday when there is time, tags some of them, and builds a slide with a word cloud. Somebody then asks why customers are unhappy with \"delivery\", and nobody can name twenty tickets to prove it.",
+        "signs": [
+          "Agents dispute their scores, and they are often right",
+          "Low scores with no comment are never looked at",
+          "The slide shows the number but never the reason",
+          "An unhappy customer hears nothing after filling in your survey"
+        ]
+      },
+      "caseTitle": "58 low scores in one month, and 31 of them about a returns fee",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Brings score, comment, ticket history and customer together, and notes how few people answered.",
+          "log": "1,930 surveys sent, 212 answered (11%). 58 scored 1 or 2."
+        },
+        {
+          "name": "Read",
+          "body": "Reads the whole ticket behind a low score, because the comment often says only \"terrible\".",
+          "log": "19 of 58 left no comment. Cause taken from the ticket for 11 of those."
+        },
+        {
+          "name": "Sort",
+          "body": "Separates how the agent did from what the company did, using causes you defined.",
+          "log": "31 returns fee, 9 agent handling, 10 other causes, 8 unclear."
+        },
+        {
+          "name": "Confirm",
+          "body": "Shows the support lead the split with the tickets behind it before anyone outside the team sees a conclusion.",
+          "log": "Fee began on the 1st. 31 tickets attached. Waiting for the lead's review."
+        },
+        {
+          "name": "Follow up",
+          "body": "Sends the finding to the team that can fix it, lists callbacks for people to make and counts the cause again next month.",
+          "log": "Lead approved. Split sent to Operations; 9 agent-handling cases queued for callback."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "31 of 58 low scores trace to the new returns fee, 9 to agent handling. Send this split to Operations?",
+        "rejected": "Nothing sent. The 31 tickets went to you for a second read, and your changes became the new tagging rule."
+      },
+      "motion": {
+        "act": "read",
+        "cards": ["Score", "Comment", "Ticket"],
+        "result": "Real cause"
+      },
+      "exceptions": [
+        {
+          "when": "The comment says \"great, thanks a lot\" next to a score of 1",
+          "then": "It checks the ticket for sarcasm or a misread scale, marks the answer as doubtful and leaves the score as given. Scores are never edited."
+        },
+        {
+          "when": "There are only six answers for an agent this month",
+          "then": "It shows the count, declines to rank the agent and says there is too little to go on. It offers the tickets for a coaching talk instead."
+        },
+        {
+          "when": "One customer gives five low scores in a week on the same open issue",
+          "then": "It links the replies to the single incident so the monthly cause count does not show five separate failures, while keeping every raw score untouched in the record."
+        }
+      ],
+      "keeps": [
+        "Coaching, praising or judging an agent",
+        "Calling an unhappy customer and what is offered to them",
+        "Changing the policy the customers complain about"
+      ],
+      "notFor": "If you get thirty survey answers a month, read them yourself over coffee. You will learn more. This is for teams with more comments than anyone has time to read, or scores that people argue about.",
+      "systems": [
+        "Survey tool or helpdesk satisfaction ratings",
+        "Helpdesk tickets and chat transcripts",
+        "CRM, for customer value and history",
+        "Reporting tool, such as Power BI"
+      ],
+      "calc": { "unit": "survey answers", "volume": 250, "minutes": 6 },
+      "measures": [
+        {
+          "name": "Low scores with a known cause",
+          "why": "Until most have one, any discussion of the average is guesswork."
+        },
+        {
+          "name": "Low scores followed by a callback",
+          "why": "Customers who complain and hear nothing learn not to bother."
+        },
+        {
+          "name": "Causes that return after a fix",
+          "why": "Tells you whether Operations solved it or only said so."
+        }
+      ],
+      "discovery": [
+        "Read fifty low scores with your lead and agree what each one was really about",
+        "Look at who gets the survey, when, and which customers never receive one",
+        "Find out what happened to the last three complaints that support raised with other teams"
+      ],
+      "faqs": [
+        {
+          "q": "Can we use it to rate our agents?",
+          "a": "We advise against it. Few customers answer, and many low scores are about price or policy. Use it to find tickets worth talking about, and let a lead who knows the agent do the judging."
+        },
+        {
+          "q": "How do we know it sorts the comments correctly?",
+          "a": "Check it against yourself. Two of your people tag the same hundred answers, then compare with the worker. Where your own two disagree, the category needs a better definition. Each tag links to the ticket, so anyone can look it up."
+        },
+        {
+          "q": "Can it judge the customers who never answer?",
+          "a": "Only with care. It can point out silent tickets that look like the unhappy ones: many replies, reopened twice, moved between teams. It reports those as a separate list and never mixes a guess into your CSAT score."
+        }
+      ],
+      "evidence": [],
+      "related": ["Churn Prevention Agent", "Knowledge Base Agent", "KPI Monitoring Agent"],
+      "seo": {
+        "title": "CSAT Analysis Agent: the reason behind the score",
+        "description": "An AI worker that reads each low score with its ticket, separates agent handling from policy and product causes, and shows your lead the proof."
+      }
+    }
+  ]
+}

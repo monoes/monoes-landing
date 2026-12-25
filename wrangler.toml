@@ -25,6 +25,7 @@ run_worker_first = [
   "/*",
   "!/_next/static/*",
   "!/images/*",
+  "!/models/*",
   "!/fonts/*",
   "!/*.ico",
   "!/*.png",

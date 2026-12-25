@@ -1,0 +1,639 @@
+{
+  "department": "Treasury & Cash Management",
+  "headline": "See the cash position early enough to do something about it",
+  "sub": "Five workers that gather balances, exposures, terms, fees and maturities, then put a recommendation in front of your treasurer. They prepare. Your people deal, sign and release the money.",
+  "heard": [
+    "Sales says the customer will pay Friday, and so did last week's forecast",
+    "I logged into six bank portals before my first coffee",
+    "Who is still a signatory on the Polish account",
+    "We hedged the exposure, so why is there an FX loss"
+  ],
+  "today": {
+    "title": "Many banks, one workbook nobody else can fix",
+    "body": "The morning starts with bank portals and security tokens. Balances go into a workbook one person built and nobody else wants to touch. Subsidiaries send forecasts late and rounded to the nearest hundred thousand. Then a bank asks for refreshed KYC documents while a forward approaches maturity, and the board wants to know why cash is below plan. Explaining the gap gets whatever is left of Friday afternoon."
+  },
+  "start": {
+    "worker": "Cash Flow Forecasting Agent",
+    "why": "FX hedging and surplus cash placement both depend on knowing what cash is coming in and going out. It is also a low-risk place to start: a forecast moves no money, and next week's bank statements test whether the numbers held up."
+  },
+  "relay": [
+    {
+      "from": "Cash Flow Forecasting Agent",
+      "to": "Investment Allocation Agent",
+      "what": "Cash above the operating buffer, with the dates when tax, payroll and debt payments need it back"
+    },
+    {
+      "from": "Cash Flow Forecasting Agent",
+      "to": "FX Risk Agent",
+      "what": "Expected receipts and payments by currency and entity, with the dates they should land"
+    },
+    {
+      "from": "Working Capital Agent",
+      "to": "Cash Flow Forecasting Agent",
+      "what": "Corrected payment terms and the week in which the change will reach the bank account"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can any of these workers move money?",
+      "a": "No, not in the setup we recommend. We recommend giving them read-only access to balances and statements so they prepare proposals, tickets and letters. Dealing, signing and payment release stay with your people, in your bank portals, under your existing dual approval."
+    },
+    {
+      "q": "We have a treasury management system. What would this add?",
+      "a": "Keep the TMS as the record of deals, balances and accounts. The workers do the gathering and checking around it, such as asking a subsidiary about a missing number or reading a bank's fee statement. If your TMS already covers a task and people use it, skip that worker."
+    },
+    {
+      "q": "We are a treasury team of two. Is this too much?",
+      "a": "A two-person team loses half its capacity whenever someone takes leave. Starting with one worker, usually the cash forecast, keeps the scope small. If you run one entity in one currency with one bank, a well-kept spreadsheet is enough and Discovery will say so."
+    },
+    {
+      "q": "Do our balances and bank data leave the company?",
+      "a": "The documents, the memory and the audit trail stay in your own environment. Only calls to the AI model go out, to a provider you choose. If your policy does not allow even that for bank data, a local model keeps those calls inside too."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Cash and liquidity forecasting was the most challenging treasury activity (49%) and top priority (63%) among 425 treasury practitioners in the 2026 AFP Treasury Benchmarking Survey, sponsored by PNC Bank, which sells treasury management.",
+      "source": "Association for Financial Professionals, 2026 Treasury Benchmarking Survey",
+      "url": "https://www.financialprofessionals.org/about/learn-more/press-releases/Details/afp-survey-ai-priorities-rise-across-treasury-teams-while-ai-related-challenges-grow",
+      "year": 2026
+    },
+    {
+      "claim": "74% of surveyed U.S. organizations were affected by business email compromise in 2025, in the 2026 AFP Payments Fraud and Control Survey of 465 treasury practitioners, underwritten by Truist, which sells commercial banking and payments.",
+      "source": "Association for Financial Professionals, 2026 Payments Fraud and Control Survey",
+      "url": "https://www.financialprofessionals.org/about/learn-more/press-releases/Details/over-75-percent-of-us-firms-experienced-payments-fraud-in-2025-while-ai-adoption-for-fraud-mitigation-lags",
+      "year": 2026
+    }
+  ],
+  "seo": {
+    "title": "AI workers for treasury and cash management teams",
+    "description": "Five AI workers for cash forecasting, FX exposure, working capital, bank administration and surplus cash. They recommend, and your people move the money."
+  },
+  "workers": [
+    {
+      "name": "Cash Flow Forecasting Agent",
+      "headline": "Your 13-week forecast, with each miss explained",
+      "sub": "It builds the direct forecast from bank balances, receivables, payables and payroll, times receipts by how customers really pay, and tells you why last week was wrong.",
+      "today": {
+        "title": "The forecast is finished on Wednesday. It describes Monday.",
+        "body": "You collect balances from each bank, the aging from AR, the payment run from AP and a number from every subsidiary. Two are late and one sends last month's file again. Collections go in at due date because there is no time to look up who pays late. When the actuals differ, the gap is called timing and rolled into next week, where it turns into next week's gap.",
+        "signs": [
+          "Variances are labeled timing and never closed",
+          "A subsidiary's forecast has not changed in three weeks",
+          "Only one person can add a row without breaking the file",
+          "The credit line gets drawn at short notice, for safety"
+        ]
+      },
+      "caseTitle": "Week 6 looks fine until one customer's habits are counted",
+      "steps": [
+        {
+          "name": "Gather",
+          "body": "Collects balances, open receivables, payables, payroll and debt dates, and chases the entities that have not sent theirs.",
+          "log": "Bank balances and 12 entity files loaded. Opening cash 2.45m; week 6 is 1.72m on due dates."
+        },
+        {
+          "name": "Compare",
+          "body": "Sets last week's actuals against the prior forecast so missed items and timing rollovers enter week 1 cleanly.",
+          "log": "Prior week tied to bank actuals. All variances closed; baseline rolls into week 1 cleanly."
+        },
+        {
+          "name": "Time",
+          "body": "Places each open receipt in the week the customer is likely to pay, based on their payment record.",
+          "log": "Alder's 620,000.00 is due Thu week 5, but Alder averaged 11 days late over 8 invoices."
+        },
+        {
+          "name": "Question",
+          "body": "Asks the treasurer about any timing shift that moves the lowest week below your minimum.",
+          "log": "Moving Alder to week 7 drops week 6 from 1.72m to 1.10m, 400,000.00 under the 1.50m floor."
+        },
+        {
+          "name": "Publish",
+          "body": "Issues the forecast with its assumptions and open actions, and stores the snapshot for next week's comparison.",
+          "log": "Approved and published. Week 6 shows a 400,000.00 gap; collections asked to call Alder."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Move Alder's 620,000.00 to week 7 and publish week 6 at 400,000.00 below your minimum?",
+        "rejected": "The receipt stays in week 5, marked as your override. Next week's comparison will show who was closer."
+      },
+      "motion": {
+        "act": "forecast",
+        "cards": ["Collections", "Payables", "Payroll"],
+        "result": "13-week view"
+      },
+      "exceptions": [
+        {
+          "when": "A subsidiary does not send its numbers in time",
+          "then": "It uses that entity's last forecast, rolls it forward from the bank balance and marks the figures as stale so the group total shows which entity is outdated."
+        },
+        {
+          "when": "A large one-off is coming, such as a tax bill or an acquisition payment",
+          "then": "It cannot know what nobody has recorded. It asks the owners you name for one-offs each week and shows the answers as separate lines."
+        },
+        {
+          "when": "Cash moves between two of your own accounts",
+          "then": "It pairs both sides and removes them from the group view. If only one side has arrived, the item is shown as in transit."
+        },
+        {
+          "when": "A new customer has no payment history",
+          "then": "It uses the contract terms, says that it did, and switches to the customer's own pattern once a few payments have come in."
+        }
+      ],
+      "keeps": [
+        "Setting the minimum cash level and the buffer",
+        "Overriding an assumption when you know something the data does not",
+        "Drawing on the credit line, delaying a payment or calling the bank"
+      ],
+      "notFor": "With one bank account, steady receipts and plenty of cash, a monthly sheet will serve you well. It also cannot rescue a forecast built on receivables that are weeks behind in posting. Get cash application current first.",
+      "systems": [
+        "Bank statements, by file or portal export",
+        "ERP receivables and payables",
+        "Payroll calendar",
+        "TMS or the existing forecast workbook",
+        "Debt and tax schedules"
+      ],
+      "calc": { "unit": "entity forecasts", "volume": 48, "minutes": 60 },
+      "measures": [
+        { "name": "Forecast error at weeks 1, 4 and 13", "why": "One overall figure flatters the forecast. You need to know how far ahead it can be trusted for a decision." },
+        { "name": "Variance by cause", "why": "Late receipts, wrong amounts and forgotten items have different owners and different remedies." },
+        { "name": "Entities submitting on time", "why": "Shows whether the group number is current or partly assembled from last week." }
+      ],
+      "discovery": [
+        "Compare your last eight forecasts with the bank and sort the misses by cause",
+        "List each input, who sends it, when it arrives and how often it is late",
+        "Write down the adjustments your analyst makes by hand and the reason for each"
+      ],
+      "faqs": [
+        {
+          "q": "Will it be more accurate than our analyst?",
+          "a": "We cannot know until it has run beside your analyst for some weeks, and you should insist on that comparison. It has the patience to look up the habits of all customers and explain all gaps. Your analyst knows which customer is about to dispute an invoice."
+        },
+        {
+          "q": "Can I see how a number was made?",
+          "a": "Yes. Open any week and you see the invoices, payment runs and assumptions behind it. If a receipt was moved from its due date, the entry shows the payment history that moved it. Overrides carry the name of the person who made them."
+        },
+        {
+          "q": "Does it need live connections to all our banks?",
+          "a": "No. Statement files or exports are enough for a daily or weekly forecast. Live balances are useful for same-day positioning, which is another task. Discovery shows which banks already deliver a file you can use."
+        }
+      ],
+      "evidence": [],
+      "related": ["Working Capital Agent", "Investment Allocation Agent", "Sales Forecasting Agent"],
+      "seo": {
+        "title": "Cash Flow Forecasting Agent: a 13-week view you can check",
+        "description": "An AI worker that builds the 13-week cash forecast from your banks and ERP, times receipts by payment history and explains each variance."
+      }
+    },
+    {
+      "name": "FX Risk Agent",
+      "headline": "Clean the exposure ledger before anyone books a hedge",
+      "sub": "It pulls foreign currency balances and forecasts from each entity, nets them, sets them against your open forwards and proposes what your policy calls for. The treasurer deals.",
+      "today": {
+        "title": "The hedge was right for the exposure in the spreadsheet.",
+        "body": "Month end shows an FX loss on a position you thought was covered. An intercompany loan was booked in the wrong currency, or a subsidiary left out payables it assumed you could see. Exposures come in by email on day three, by which time the balances have changed. The forwards are in one file, the confirmations in a mailbox, and the policy band is a sentence in a PDF from years ago.",
+        "signs": [
+          "FX gains and losses need a week of digging to explain",
+          "Subsidiaries report exposure in different formats and on different days",
+          "Intercompany balances do not agree in both entities' books",
+          "Hedge decisions rest on last month's balance sheet"
+        ]
+      },
+      "caseTitle": "A euro company that looks long 2.2m US dollars",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Pulls monetary balances in foreign currency from each ledger, plus open orders if your policy covers them.",
+          "log": "USD receivables 3.1m, payables 0.9m. Net long 2.2m across 4 entities."
+        },
+        {
+          "name": "Test",
+          "body": "Compares intercompany balances on both sides and looks for items booked in the wrong currency.",
+          "log": "Intercompany check: 0.6m USD loan from US sub was booked in EUR. Net USD long is 1.6m."
+        },
+        {
+          "name": "Cover",
+          "body": "Lists open forwards by maturity and works out the hedge ratio for each currency.",
+          "log": "Forwards sell 0.9m USD. Cover is 56%. Policy band is 70 to 90%."
+        },
+        {
+          "name": "Propose",
+          "body": "Prepares the trade that brings cover back inside the band, with the figures and the maturity.",
+          "log": "Propose selling 0.38m USD forward for 80% cover. Before the loan fix it was 0.86m."
+        },
+        {
+          "name": "Confirm",
+          "body": "After your dealer trades, checks the bank confirmation against the ticket and records the deal.",
+          "log": "Treasurer dealt USD 380,000. Amount, rate and value date match the bank confirmation."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Approve the USD 380,000 forward proposal for dealing, bringing cover to 80% of the 1.6m exposure?",
+        "rejected": "Proposal closed without dealing. The 56% cover stays logged as a policy exception with your note."
+      },
+      "motion": {
+        "act": "watch",
+        "cards": ["Net exposure", "Hedge ratio", "Policy band"],
+        "result": "Hedge proposal"
+      },
+      "exceptions": [
+        {
+          "when": "The two sides of an intercompany balance disagree",
+          "then": "It shows both entries and asks the entity controllers to settle it. The exposure is given as a range until then, so nobody hedges the wrong half."
+        },
+        {
+          "when": "A hedged sale is delayed or cancelled",
+          "then": "It flags the forward that no longer has an exposure behind it and tells treasury and accounting. Whether to roll, close or keep it is for people to decide."
+        },
+        {
+          "when": "The bank confirmation differs from the ticket",
+          "then": "It leaves the deal marked unconfirmed and routes both documents side by side to the dealer and back office as soon as the confirmation arrives."
+        }
+      ],
+      "keeps": [
+        "Setting the hedging policy, the bands and the permitted instruments",
+        "Choosing the moment, the bank and the rate, and dealing",
+        "Hedge accounting judgments, agreed with your auditor"
+      ],
+      "notFor": "If you have one foreign currency and a natural offset, a monthly check is enough. It is also the wrong tool for anyone who wants a view on where the dollar is going. It measures exposure and does not predict rates.",
+      "systems": [
+        "ERP ledgers and intercompany accounts",
+        "TMS or deal register",
+        "Dealing platform confirmations",
+        "FX policy document",
+        "Rate feed you already use"
+      ],
+      "calc": { "unit": "currency positions checked", "volume": 40, "minutes": 45 },
+      "measures": [
+        { "name": "Cover against the policy band", "why": "The first question an auditor or a board member asks, by currency and by date." },
+        { "name": "Exposure found late", "why": "Balances that surfaced after the hedge was placed are what produce the surprise in the P&L." },
+        { "name": "FX result explained", "why": "Splits the gain or loss into unhedged exposure, timing and booking errors." }
+      ],
+      "discovery": [
+        "Take last quarter's FX result and trace the largest item to its cause",
+        "Compare the intercompany balances of two entities in both sets of books",
+        "Turn the policy document into rules: currencies, bands, tenors and limits per dealer"
+      ],
+      "faqs": [
+        {
+          "q": "Does it trade?",
+          "a": "No. It prepares the ticket and checks the confirmation afterwards. The deal is made by an authorized person on your platform or by phone with your bank. The person who deals and the person who confirms stay separate, as your controls require."
+        },
+        {
+          "q": "Can it do hedge accounting documentation?",
+          "a": "It can prepare the draft and collect the support, such as the exposure, the hedge and the date of designation. Your accountants decide on designation and test effectiveness with the auditor. Do not treat its draft as an accounting opinion."
+        },
+        {
+          "q": "Our subsidiaries send poor data. Will this work?",
+          "a": "It will show you how poor, which is useful in itself. Where it can read the ledger directly, it does not need a form from the subsidiary. Where it cannot, it chases, compares with last month and marks what it does not believe."
+        }
+      ],
+      "evidence": [],
+      "related": ["Cash Flow Forecasting Agent", "Bank Relationship Agent", "Risk Scoring Agent"],
+      "seo": {
+        "title": "FX Risk Agent: net currency exposure against your policy",
+        "description": "An AI worker that nets currency exposure across entities, finds booking errors, compares cover with your policy and drafts the hedge for approval."
+      }
+    },
+    {
+      "name": "Working Capital Agent",
+      "headline": "See which vendor terms and billing gaps are holding cash",
+      "sub": "It takes DSO, DPO and inventory days apart until a movement has a name: the customer, the vendor record or the item behind it, with the cash value and who can act.",
+      "today": {
+        "title": "DPO dropped five days and the meeting has five theories.",
+        "body": "The ratio comes out once a month, for the whole company. Treasury blames purchasing, purchasing blames AP, and AP says it paid what the system told it to pay. The terms you negotiated were never typed into the vendor record. Billing sends invoices six days after shipment, and nobody counts that because DSO starts at the invoice date. At quarter end everyone pushes, the number improves, and in week one it slides back.",
+        "signs": [
+          "Payment terms in the ERP differ from the signed contract",
+          "Quarter-end figures look better than any normal week",
+          "Goods ship days before the invoice goes out",
+          "Working capital has a target and no owner"
+        ]
+      },
+      "caseTitle": "DPO fell five days, and 14 vendor records explain four",
+      "steps": [
+        {
+          "name": "Measure",
+          "body": "Calculates the days from invoice-level data and splits the change by customer, supplier, item and entity.",
+          "log": "DPO 41, was 46. One day of purchases is 60,000.00, so 5 days is 300,000.00."
+        },
+        {
+          "name": "Trace",
+          "body": "Follows the largest movements down to the invoices, terms and payment dates that caused them.",
+          "log": "14 vendors are now paid at 30 days. All 14 were moved in the March vendor migration."
+        },
+        {
+          "name": "Verify",
+          "body": "Compares the terms in the system with the signed agreement before calling anything an error.",
+          "log": "Contracts for all 14 say net 60. Migration loaded the default, net 30."
+        },
+        {
+          "name": "Recommend",
+          "body": "Sorts the findings by cash value and sends each one to the person who can change it.",
+          "log": "These 14 vendors total 8,000.00 a day: 30 days lost equals 240,000.00, or 4 DPO days."
+        },
+        {
+          "name": "Follow up",
+          "body": "Checks that the change was made and that the days moved in the next payment runs.",
+          "log": "14 records corrected by master data. Later invoices now fall due at 60 days."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Ask master data to restore the signed net 60 on these 14 vendors, for new invoices only?",
+        "rejected": "Records stay as they are. The 14 vendors are listed as a decision with your reason and the cash value."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": ["Receivables", "Stock", "Payables"],
+        "result": "Cash to act on"
+      },
+      "exceptions": [
+        {
+          "when": "Extending terms would cross a statutory payment cap or a small-supplier rule",
+          "then": "You can load statutory caps and small-supplier rules by country. The worker checks proposed due dates against those rules, leaves flagged vendors out of the extension list and shows them separately."
+        },
+        {
+          "when": "An early payment discount is worth more than holding the cash",
+          "then": "It compares the discount with your cost of funds and recommends paying early when that wins, even though DPO gets worse."
+        },
+        {
+          "when": "A large customer always pays late but always pays",
+          "then": "It shows the cost of the delay and the contract terms, and leaves the approach to sales and credit. No reminder goes to the customer from this worker."
+        }
+      ],
+      "keeps": [
+        "Deciding how hard to press a customer or a supplier",
+        "Negotiating payment terms",
+        "Setting targets, and naming the person who answers for each"
+      ],
+      "notFor": "If cash is ample and nobody will act on the findings, you will get a tidy list and no change. It also makes little sense for a business paid in advance with no stock. Someone senior has to want the cash.",
+      "systems": [
+        "ERP receivables, payables and inventory",
+        "Vendor and customer master data",
+        "Contract folder",
+        "Reporting tool or Excel"
+      ],
+      "calc": { "unit": "accounts reviewed", "volume": 120, "minutes": 25 },
+      "measures": [
+        { "name": "Cash value of open findings", "why": "Ratios start debates. An amount with an owner next to it gets an answer." },
+        { "name": "Days from shipment to invoice", "why": "This delay is entirely yours to fix, and DSO does not show it." },
+        { "name": "Mid-month against month-end balances", "why": "Reveals whether the improvement is real or a push in the last week." }
+      ],
+      "discovery": [
+        "Compare payment terms in the ERP with a sample of signed supplier contracts",
+        "Measure the days between shipment and invoice for one product line",
+        "Agree who can act on each lever: credit, billing, purchasing, planning"
+      ],
+      "faqs": [
+        {
+          "q": "How much cash will it release?",
+          "a": "Nobody honest can tell you before looking at your data. Discovery can show the size of a few gaps, such as terms that differ from the contract. Turning a gap into cash depends on people changing terms, billing habits and stock levels."
+        },
+        {
+          "q": "Is this simply a way to pay suppliers later?",
+          "a": "No. It looks for payments that differ from what was agreed, in both directions, so it also lists suppliers you pay late. Billing delay and slow stock are often easier to correct, and they cost no goodwill."
+        },
+        {
+          "q": "Our BI dashboard already shows DSO and DPO. Why this?",
+          "a": "The dashboard tells you that the number moved. This worker opens the invoices, reads the contract and names the cause and the person who can act on it. If your analysts already do that each month, you do not need it."
+        }
+      ],
+      "evidence": [],
+      "related": ["Cash Flow Forecasting Agent", "Supplier Contract Agent", "Inventory Valuation Agent"],
+      "seo": {
+        "title": "Working Capital Agent: what moved your DSO and DPO",
+        "description": "An AI worker that traces DSO, DPO and inventory days to the customer, vendor record or item behind the change, with the cash value and an owner."
+      }
+    },
+    {
+      "name": "Bank Relationship Agent",
+      "headline": "Know who can sign at every bank and what each account costs",
+      "sub": "It keeps the account list, mandates and KYC documents up to date, checks bank charges against your fee schedule and drafts the letters for an authorized signatory.",
+      "today": {
+        "title": "The bank wants the KYC file again, and it wants it by Friday.",
+        "body": "The same organization chart, the same passports, a slightly different form. Meanwhile a former finance director is still on a mandate in another country, because HR told IT and nobody told treasury. The monthly analysis statement runs to pages of service codes, so it gets paid without being read. Two accounts opened for an old project still cost a fee, and closing them takes a signature from someone who has left.",
+        "signs": [
+          "People who left the company can still sign at a bank",
+          "Bank fees are debited and never checked against the agreement",
+          "Nobody can list all open accounts without asking around",
+          "KYC requests turn into a scramble because documents have expired"
+        ]
+      },
+      "caseTitle": "A finance director leaves, still able to sign at two banks",
+      "steps": [
+        {
+          "name": "Pull",
+          "body": "Collects bank account registers, fee statements, portal user lists and the latest HR leaver feed.",
+          "log": "HR leaver feed checked against 23 accounts across 5 banks. One mismatch found."
+        },
+        {
+          "name": "Check",
+          "body": "Compares active signatories, KYC records and billed fees against your master register and agreements.",
+          "log": "Former director left 14 Feb, still listed as Group A signer on 3 accounts at 2 banks."
+        },
+        {
+          "name": "Draft",
+          "body": "Prepares each bank's mandate form, checks minimum signer counts and attaches your standing authority resolution.",
+          "log": "Removal leaves Polish account with 1 signer; policy needs 2. Drafted add-signer form too."
+        },
+        {
+          "name": "Approve",
+          "body": "Waits for the treasurer to approve the pack and route each form to authorized signatories.",
+          "log": "2 removal forms and 1 replacement mandate queued for treasurer and company secretary."
+        },
+        {
+          "name": "Track",
+          "body": "Follows each submission until the bank confirms the change in writing, then updates the account register.",
+          "log": "Signed forms sent. Both banks confirmed the mandate updates in writing; register updated."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Revoke the former director at both banks and add the EU controller to keep dual signers in Poland?",
+        "rejected": "Nothing is sent to either bank. The draft forms stay open while you name another replacement signer."
+      },
+      "motion": {
+        "act": "post",
+        "cards": ["Bank fees", "Mandate", "KYC file"],
+        "result": "Current file"
+      },
+      "exceptions": [
+        {
+          "when": "An email claims to be from your bank and asks for documents",
+          "then": "It does not reply. It compares the sender with the contacts you hold and asks a person to call the bank on the known number before any document leaves."
+        },
+        {
+          "when": "A bank requires wet-ink signatures or an updated board resolution",
+          "then": "It flags the local requirement from the bank's checklist, pulls the last resolution on file for corporate legal to update, and tracks the couriered pack until the bank confirms receipt."
+        },
+        {
+          "when": "The bank uses service names that are not in your schedule",
+          "then": "It suggests the likely match and lists the charge as unverified. The question goes to the relationship manager and no claim is made on a guess."
+        }
+      ],
+      "keeps": [
+        "Choosing banks and deciding how the business is shared among them",
+        "Signing mandates, resolutions and account forms",
+        "Talking to the relationship manager about credit, pricing and service"
+      ],
+      "notFor": "If you have two or three accounts at one bank, a page in a folder is enough. It becomes worthwhile with several banks, entities and countries, where mandates and KYC renewals keep coming round.",
+      "systems": [
+        "Bank fee statements, paper or electronic",
+        "TMS or bank account register",
+        "HR leaver and role change list",
+        "Document store for KYC files",
+        "Treasury inbox"
+      ],
+      "calc": { "unit": "accounts reviewed", "volume": 45, "minutes": 40 },
+      "measures": [
+        { "name": "Leavers still on a mandate", "why": "The right number is zero, and an auditor can ask for it at any time." },
+        { "name": "Days to complete a KYC request", "why": "A slow answer can hold up a new account or a payment you need to make." },
+        { "name": "Fees that differ from the schedule", "why": "Each one is small. Left alone, the same line repeats on every statement." }
+      ],
+      "discovery": [
+        "Build the list of accounts, signatories and portal users for one bank and compare it with HR",
+        "Check one month of charges against the agreed price list, line by line",
+        "Gather the documents your banks asked for in the last year and note which have expired"
+      ],
+      "faqs": [
+        {
+          "q": "Does it need access to our bank portals?",
+          "a": "Read access or downloaded statements will do. It does not need payment rights and should not be given any. Ask your bank for a user profile that can view and download only, and have audit look at it before the worker starts."
+        },
+        {
+          "q": "KYC files contain passports. Where are they stored?",
+          "a": "They stay in the document store you use now, inside your environment. You can set a rule that keeps passport files out of the workflow altogether, so the worker reads only your register of document types, holders and expiry dates."
+        },
+        {
+          "q": "Are the bank fees worth checking?",
+          "a": "Sometimes they are not, and a one-off check will tell you. If a sample of statements agrees with your price list, use the worker for mandates and KYC and look at fees once a year. We would sooner say that than sell you a monthly check."
+        }
+      ],
+      "evidence": [],
+      "related": ["Compliance Monitoring Agent", "e-Signature Agent", "Employee Records Agent"],
+      "seo": {
+        "title": "Bank Relationship Agent: mandates, KYC and bank fees",
+        "description": "An AI worker that keeps bank accounts, signatories and KYC files current, checks charges against your price list and drafts letters for signature."
+      }
+    },
+    {
+      "name": "Investment Allocation Agent",
+      "headline": "A maturity ladder built around your bank limits and tax dates",
+      "sub": "It works out how much cash is truly spare and for how long, checks bank and instrument limits, and proposes a maturity ladder. Your treasurer places every deposit.",
+      "today": {
+        "title": "Four million sits in the current account because nobody is sure.",
+        "body": "You know there is spare cash. You are less sure how much of it is needed before the tax payment, so it stays where it is. Checking the policy means opening a PDF for the counterparty limits and a spreadsheet for what is already placed. Three banks quote by email and the rates are good until noon. When a deposit matures on a busy day, it rolls over at whatever the bank offers.",
+        "signs": [
+          "Balances stay idle because the forecast is not trusted",
+          "Maturing deposits roll over automatically before anyone checks the rate",
+          "Counterparty limits are checked after the deal, if at all",
+          "A deposit was broken early because a payment had been forgotten"
+        ]
+      },
+      "caseTitle": "4.0m to place, with a 1.2m tax payment in 47 days",
+      "steps": [
+        {
+          "name": "Size",
+          "body": "Takes the balance and the forecast, holds back your operating buffer and finds what is spare, and until when.",
+          "log": "Balance 6.5m, buffer 2.5m. Spare 4.0m, of which 1.2m is needed for tax in 47 days."
+        },
+        {
+          "name": "Screen",
+          "body": "Applies your policy: permitted instruments, ratings, longest term and the limit for each bank.",
+          "log": "Limit is 1.5m per bank. Bank A already holds 0.4m, so there is room for 1.1m."
+        },
+        {
+          "name": "Compare",
+          "body": "Puts the quotes you received on one basis, with day count, notice terms and the cost of breaking early.",
+          "log": "Bank A quotes highest for 90 days; Bank B is 15 bps lower. Both quotes expire at noon."
+        },
+        {
+          "name": "Propose",
+          "body": "Lays out amounts, maturities and the limits after each placement, and waits for the treasurer.",
+          "log": "1.0m money fund, 1.2m T-bill due day 42, 1.1m Bank A, 0.7m Bank B at 90 days."
+        },
+        {
+          "name": "Record",
+          "body": "Once your team has placed the money, checks confirmations and puts maturities into the cash forecast.",
+          "log": "Placed by the treasurer. 4 confirmations matched; day-42 maturity logged in cash forecast."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Use this ladder, with 0.7m at Bank B's lower rate to keep Bank A within its 1.5m limit?",
+        "rejected": "Nothing is placed and the cash stays where it is. The ladder is redrawn with the change you ask for."
+      },
+      "motion": {
+        "act": "schedule",
+        "cards": ["Overnight", "Tax date", "90 days"],
+        "result": "Maturity ladder"
+      },
+      "exceptions": [
+        {
+          "when": "A bank's rating is cut while you hold a deposit there",
+          "then": "It alerts the treasurer with the amount, the maturity and the cost of breaking the deposit. New proposals leave that bank out until you decide."
+        },
+        {
+          "when": "The best rate comes from an instrument your policy does not name",
+          "then": "It leaves it out of the ladder and mentions it in a separate note. A change of policy goes to whoever approves the policy, before any money does."
+        },
+        {
+          "when": "The forecast changes after the money has been placed",
+          "then": "It compares the new low point with the maturities. If a gap opens it lists the choices, such as breaking a deposit or drawing the line, with the cost of each."
+        }
+      ],
+      "keeps": [
+        "Writing the investment policy and approving exceptions to it",
+        "Choosing the placement and giving the instruction to the bank or fund",
+        "Judging whether a counterparty is still safe, whatever its rating says"
+      ],
+      "notFor": "If your spare cash is modest, or a sweep into a money market fund already handles it, leave that in place. If you are a net borrower, paying down the credit line is likely the better use, and no ladder is needed.",
+      "systems": [
+        "Cash forecast or TMS",
+        "Bank and fund statements",
+        "Investment policy document",
+        "Quotes by email or dealing portal",
+        "Rating source you subscribe to"
+      ],
+      "calc": { "unit": "placements and rollovers", "volume": 20, "minutes": 50 },
+      "measures": [
+        { "name": "Cash above the buffer left idle", "why": "Shows what caution costs. Sometimes that is acceptable, but it should be a choice." },
+        { "name": "Placements inside policy limits", "why": "Checked before the deal, with the limit and the amount already held on record." },
+        { "name": "Deposits broken early", "why": "Each one means the forecast or the ladder was wrong, and tells you which to correct." }
+      ],
+      "discovery": [
+        "Look back over six months of balances and mark what was spare and for how long",
+        "Turn the investment policy into limits per bank, instrument and term that can be checked",
+        "Follow one maturing deposit from the bank's notice to the rollover decision"
+      ],
+      "faqs": [
+        {
+          "q": "Does it give investment advice?",
+          "a": "No. It applies the policy your board approved to the cash you have and the quotes you collected. It does not predict rates or recommend products outside that policy. The treasurer makes each placement and is answerable for it."
+        },
+        {
+          "q": "What if we have no written investment policy?",
+          "a": "Then that comes first. The worker needs permitted instruments, limits per bank and a longest term, and it will not make them up. Discovery can note the rules you follow in practice, as a starting draft for your board to amend and approve."
+        },
+        {
+          "q": "Can it roll deposits over when we are busy?",
+          "a": "It can warn you ahead of the maturity and have the proposal ready. We advise against letting it instruct the bank. If you miss the decision, your standing instruction with the bank applies, just as it does today."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "Three in four organizations maintain a written investment policy, according to the 2026 AFP Liquidity Survey of more than 300 treasury professionals, underwritten by Invesco, which sells investment management.",
+          "source": "Association for Financial Professionals, 2026 AFP Liquidity Survey",
+          "url": "https://www.financialprofessionals.org/training-resources/resources/survey-research-economic-data/Details/liquidity-survey",
+          "year": 2026
+        }
+      ],
+      "related": ["Cash Flow Forecasting Agent", "Bank Relationship Agent", "Risk Scoring Agent"],
+      "seo": {
+        "title": "Investment Allocation Agent: a ladder for surplus cash",
+        "description": "An AI worker that calculates spare cash, checks counterparty limits and drafts a maturity ladder around your cash dates for the treasurer to place."
+      }
+    }
+  ]
+}

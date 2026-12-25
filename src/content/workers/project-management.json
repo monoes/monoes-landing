@@ -1,0 +1,869 @@
+{
+  "department": "Project Management",
+  "headline": "Schedules, hours and budgets that agree before the steering call.",
+  "sub": "AI workers that run inside your environment on your PSA, ERP and scheduling tools. They chase missing hours, recheck the critical path and show cost overruns to the person who owns them.",
+  "heard": [
+    "Why was Atlas green last week and twelve days late today?",
+    "Half the consultants still have not logged Friday hours and billing closes at four",
+    "Sales sold the refinery upgrade before anyone checked if Novak was free",
+    "We found a forty-thousand-dollar cabling PO two weeks after month end"
+  ],
+  "today": {
+    "title": "Delivery teams run the work in four tools and reconcile it in Excel.",
+    "body": "Schedules sit in Primavera P6 or MS Project, tasks move in Jira, hours land in a PSA tool and supplier POs live in the ERP. By Friday afternoon no two of them agree. Project managers chase missing timesheets, copy dates into PowerPoint and guess how much of the contingency the subcontractors have already used. A budget overrun or a double-booked senior engineer then surfaces in the monthly review, when most of the choices are gone."
+  },
+  "start": {
+    "worker": "Timesheet Agent",
+    "why": "Late and miscoded hours distort billing, WIP and labor cost on every project at once, and the rules for a good timesheet are easy to write down. If your hours are already in order and handover dates are what keep moving, start with scheduling."
+  },
+  "relay": [
+    {
+      "from": "Timesheet Agent",
+      "to": "Project Budget Agent",
+      "what": "Approved billable and internal hours update live labor burn and Estimate at Completion."
+    },
+    {
+      "from": "Project Scheduling Agent",
+      "to": "Resource Allocation Agent",
+      "what": "Baseline shifts and new critical-path tasks update weekly skill demand across active projects."
+    },
+    {
+      "from": "Project Budget Agent",
+      "to": "Milestone Reporting Agent",
+      "what": "Open commitments and pending change orders set the cost rating in the monthly steering pack."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Will project managers lose control of their schedules and client updates?",
+      "a": "They keep both. You decide which fields a worker may update and which wait for the project manager. Baseline changes, scope trades, client emails and budget moves are the usual ones to hold back, and the log shows who approved each."
+    },
+    {
+      "q": "Our schedules, tasks and costs live in different tools. Do we need to migrate to one PPM suite?",
+      "a": "No. The workers use the PSA, ERP, task board, scheduling tool and email you have today. How each one can be read or written depends on your versions and licenses, so Discovery checks that before we quote any implementation."
+    },
+    {
+      "q": "Where do project budgets, rate cards and client contracts go?",
+      "a": "They stay on your own servers or cloud, together with the workers' memory and the audit trail. Only model calls leave, to a provider you choose, or none if you run a local model. Your IT team sets what each worker's account can see."
+    },
+    {
+      "q": "Can we start with one broken process instead of the whole PMO?",
+      "a": "Yes. A 1-Day Discovery costs $3,000, paid after delivery, and covers a single process such as weekly timesheet compliance or monthly steering-pack collation. You get process documentation, an org chart, ranked bottlenecks, a suggested solution and an automation for each. Implementation is quoted afterwards."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Only 36% of organisations always or mostly complete projects on time, and 44% are somewhat or very dissatisfied with their level of project management maturity, in a survey by Wellingtone, which sells PMO consultancy and training.",
+      "source": "Wellingtone, The State of Project Management Report 2026",
+      "url": "https://wellingtone.co.uk/publications/state-of-project-management-research/",
+      "year": 2026
+    },
+    {
+      "claim": "Over 50% of businesses surveyed in a 2024 study by PwC Research, commissioned by the Association for Project Management, anticipated an increase in project activity and budgets over the next three years.",
+      "source": "Association for Project Management, The Golden Thread",
+      "url": "https://www.apm.org.uk/resources/research/the-golden-thread/",
+      "year": 2024
+    }
+  ],
+  "seo": {
+    "title": "Project Management AI Workers: schedules, hours and budgets",
+    "description": "AI workers for project scheduling, task assignment, timesheets, resource allocation, budgets and milestone reporting inside your own ERP and PSA."
+  },
+  "workers": [
+    {
+      "name": "Project Scheduling Agent",
+      "headline": "See which late delivery moves your handover date.",
+      "sub": "It reads progress updates and supplier ETAs, recalculates float against the approved baseline, and tells the project manager which slips reach a milestone and which ones the schedule can absorb.",
+      "today": {
+        "title": "The schedule is updated on Monday and wrong by Friday.",
+        "body": "A site lead starts drywall before the electrical rough-in is finished, and the finish-to-start link no longer means anything. A mandatory finish date somewhere in the network hides the negative float until the contract milestone is close. When dates slip, someone saves over the baseline, so three months later nobody can say whether the two weeks came from a vendor or from us.",
+        "signs": [
+          "Tasks sit in the schedule with no successor linked to handover",
+          "The baseline was replaced and there is no signed change request behind it",
+          "Supplier ETA emails wait in an inbox while the Gantt chart shows last month's date",
+          "Negative float first appears the week before client commissioning"
+        ]
+      },
+      "caseTitle": "Warehouse fit-out, 140 activities, switchgear lead time slips 11 days",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Reads progress logs, supplier ETA emails and site completion notes, and ties each one to a schedule activity.",
+          "log": "Switchgear supplier moved delivery from 14 Oct to 25 Oct. Logged against activity EL-42."
+        },
+        {
+          "name": "Audit",
+          "body": "Checks the network for open ends, mandatory dates, long lags and work reported out of sequence.",
+          "log": "Logic is sound. EL-42 drives commissioning milestone MS-09, with 6 days of float."
+        },
+        {
+          "name": "Calculate",
+          "body": "Reschedules the working copy and measures each milestone against the approved baseline.",
+          "log": "The 11-day slip uses all 6 days of float. MS-09 lands 5 days past baseline."
+        },
+        {
+          "name": "Decide",
+          "body": "Puts the late milestone in front of the project manager, with the recovery options and what each one moves.",
+          "log": "Asked the PM to approve weekend shifts for the test crew, which would win back the 5 days."
+        },
+        {
+          "name": "Publish",
+          "body": "Updates the working forecast, leaves the approved baseline alone and records what caused the change.",
+          "log": "PM approved the shifts. MS-09 back on its baseline date. Cause logged: switchgear PO-8841."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Commissioning lands 5 days past baseline. Approve weekend shifts for the test crew to win the days back?",
+        "rejected": "The forecast stays 5 days late against the baseline, and it drafts a delay notice for the PM to review."
+      },
+      "motion": {
+        "act": "schedule",
+        "cards": [
+          "Site progress",
+          "Supplier ETA",
+          "Handover"
+        ],
+        "result": "Forecast updated"
+      },
+      "exceptions": [
+        {
+          "when": "A field crew starts work before its predecessor is finished",
+          "then": "It shows the broken link and the finish date under both retained logic and progress override, then asks the scheduler which one applies here."
+        },
+        {
+          "when": "Someone has changed the contract baseline since the last run",
+          "then": "It compares the baseline with its saved copy, lists every date that moved and asks the PM for the change order behind it. Reporting stays on the last approved baseline meanwhile."
+        },
+        {
+          "when": "A supplier writes late October and gives no delivery day",
+          "then": "It leaves the critical path where it is, marks the activity as unconfirmed and drafts a question for the buyer to send."
+        }
+      ],
+      "keeps": [
+        "Approving any change to a contract baseline or handover date",
+        "Paying overtime to crash a critical activity",
+        "Negotiating extension-of-time claims with clients or subcontractors"
+      ],
+      "notFor": "Five small internal projects on a Kanban board, with no hard dependencies and no contract milestones, do not need this. It suits multi-stage schedules where one late delivery can move a handover.",
+      "systems": [
+        "Oracle Primavera P6",
+        "Microsoft Project",
+        "Smartsheet",
+        "ERP purchasing and delivery dates",
+        "Shared project inbox"
+      ],
+      "calc": {
+        "unit": "schedule updates",
+        "volume": 80,
+        "minutes": 35
+      },
+      "measures": [
+        {
+          "name": "Logic health defects per update",
+          "why": "Counts open ends, mandatory dates and broken links found before the schedule goes to leadership."
+        },
+        {
+          "name": "Days between vendor slip and schedule update",
+          "why": "A supplier delay that sits in an inbox for a week is a week of recovery options lost."
+        },
+        {
+          "name": "Baseline changes without a change order",
+          "why": "Each one makes it harder to show later who caused a delay."
+        }
+      ],
+      "discovery": [
+        "Check two live schedules for open ends, mandatory dates and unexplained baseline changes",
+        "Trace how site progress and supplier ETAs currently get from email into the Gantt chart",
+        "Define the float thresholds and baseline rules that require PM sign-off"
+      ],
+      "faqs": [
+        {
+          "q": "Can it rewrite our contract baseline without asking?",
+          "a": "Do not give it that right. The usual setup is an account that can edit the working schedule and only read the baseline. A revised baseline is then saved by your scheduler, once the change order is signed."
+        },
+        {
+          "q": "Engineering uses Primavera P6 and client rollouts use MS Project. Does that matter?",
+          "a": "It matters for how files are read and how calendars convert, since the two tools handle lags and working time differently. Discovery looks at your versions and exports. We would keep each schedule in its own tool and compare them at the milestones."
+        },
+        {
+          "q": "What if site notes are messy or incomplete?",
+          "a": "A note that says nearly done is not a percentage. The worker logs the gap, asks the site lead for remaining duration and leaves the activity at its last confirmed status until someone answers."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Resource Allocation Agent",
+        "Milestone Reporting Agent",
+        "Capacity Planning Agent"
+      ],
+      "seo": {
+        "title": "Project Scheduling Agent: critical path and baseline control",
+        "description": "An AI worker that audits schedule logic, tracks float as supplier dates change and shows your PM which slips reach a contract milestone."
+      }
+    },
+    {
+      "name": "Task Assignment Agent",
+      "headline": "One qualified owner for each task, and nothing starts half ready.",
+      "sub": "It turns approved work packages into tasks, checks that the inputs exist, and proposes one named owner who has the skill and still has room under their WIP limit.",
+      "today": {
+        "title": "Tickets sit in triage until someone notices they are late.",
+        "body": "The work package looks tidy in the plan and falls apart in Jira or Asana. Half the tickets arrive without acceptance criteria or upstream sign-off, so they bounce between QA and engineering. Urgent items all go to the same two senior people, because everyone knows they will get done. The rest of the team waits for work while reviews pile up behind those two.",
+        "signs": [
+          "Tasks are assigned to a group alias and nobody picks them up",
+          "Tickets spend more days in review than in active work",
+          "Two senior specialists carry double the WIP of everyone else",
+          "Work comes back because a spec or file was missing at handoff"
+        ]
+      },
+      "caseTitle": "ERP cutover, 18 new tasks, and a Basis lead already over his limit",
+      "steps": [
+        {
+          "name": "Break down",
+          "body": "Reads the approved work package and drafts tasks with acceptance criteria and linked files.",
+          "log": "18 tasks drafted for WBS 4.2 Cutover, each with acceptance criteria."
+        },
+        {
+          "name": "Check ready",
+          "body": "Tests each task against your Definition of Ready and confirms that its predecessors are closed.",
+          "log": "All 18 pass. Specs linked, predecessors closed."
+        },
+        {
+          "name": "Match load",
+          "body": "Compares required skills, open work and leave dates before it proposes an owner.",
+          "log": "17 tasks have an owner with room. Cutover-14 needs Basis; the lead has 6 open, limit 4."
+        },
+        {
+          "name": "Confirm",
+          "body": "Sends cap overrides, reassignments and cross-team handoffs to the delivery lead for a decision.",
+          "log": "Proposed the second certified Basis engineer, who has 2 open, to the delivery lead."
+        },
+        {
+          "name": "Dispatch",
+          "body": "Assigns the cleared tasks in your tracker with their files, then watches for ones that stop moving.",
+          "log": "Delivery lead agreed. 18 tasks assigned. Reviews older than 48 hours will be flagged."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "The Basis lead has 6 tasks open against a limit of 4. Give Cutover-14 to the second certified engineer?",
+        "rejected": "Cutover-14 stays in Ready with no owner, and the PM is told that Basis capacity is holding it."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": [
+          "Ready",
+          "Blocked",
+          "Needs owner"
+        ],
+        "result": "Assigned"
+      },
+      "exceptions": [
+        {
+          "when": "A ticket enters the sprint with no acceptance criteria or linked spec",
+          "then": "It moves the ticket to Blocked, lists the missing fields and asks the requester to fill them in. Nobody is assigned until that is done."
+        },
+        {
+          "when": "Everyone qualified for a specialized task is at their WIP limit",
+          "then": "It lists the lowest-priority work those people have open and asks the delivery lead which item should pause."
+        },
+        {
+          "when": "The same ticket has bounced from QA to engineering twice",
+          "then": "It stops reassigning it, puts both sets of failure notes side by side and passes them to the tech lead to find the cause."
+        }
+      ],
+      "keeps": [
+        "Setting WIP limits and Definition of Ready rules per team",
+        "Deciding which active task pauses when urgent work jumps the queue",
+        "Reviewing performance when work repeatedly fails QA"
+      ],
+      "notFor": "A five-person team that picks its own tasks at a ten-minute stand-up does not need this. It fits several teams handing work to each other, where nobody sees the whole queue.",
+      "systems": [
+        "Jira or Azure DevOps",
+        "Asana or Monday.com",
+        "Smartsheet or WBS templates",
+        "Slack or Microsoft Teams",
+        "HR leave calendar"
+      ],
+      "calc": {
+        "unit": "task handoffs",
+        "volume": 450,
+        "minutes": 7
+      },
+      "measures": [
+        {
+          "name": "Reopened handoffs",
+          "why": "Counts tasks that came back because something was missing when they were assigned."
+        },
+        {
+          "name": "Time waiting in triage or review",
+          "why": "Separates the days a task waited for someone from the days someone worked on it."
+        },
+        {
+          "name": "WIP cap breaches",
+          "why": "Repeated breaches in one role usually mean a hiring or training gap."
+        }
+      ],
+      "discovery": [
+        "Go through two recent sprints for bounced tickets and missing prerequisites",
+        "Ask team leads how they really decide who gets the specialized work",
+        "Draft a Definition of Ready and a WIP limit for each role"
+      ],
+      "faqs": [
+        {
+          "q": "Will senior engineers feel micromanaged?",
+          "a": "They may, if you use it to watch people. Set it up to look at tasks: is this ready, and does the owner have room? For seniors the visible change should be fewer half-specified tickets arriving on their desk."
+        },
+        {
+          "q": "What if two tasks look alike but need different knowledge?",
+          "a": "It checks your skills matrix and who worked on that module before. If those disagree or say nothing, the task goes to the team lead unassigned. The lead's choice is logged, which also shows you where the skills matrix is out of date."
+        },
+        {
+          "q": "Can we keep Jira or Asana as our main board?",
+          "a": "Yes, the board stays where your team works and there is no extra app to open. Discovery looks at your workflow states and required fields, because heavily customized boards take more setup."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Project Scheduling Agent",
+        "Resource Allocation Agent",
+        "Ticket Triage Agent"
+      ],
+      "seo": {
+        "title": "Task Assignment Agent: ready tasks, named owners, WIP limits",
+        "description": "An AI worker that checks whether tasks are ready, respects WIP limits and proposes a named owner for each one in the tracker you already use."
+      }
+    },
+    {
+      "name": "Timesheet Agent",
+      "headline": "Friday's hours in, coded and checked against the client PO.",
+      "sub": "It reminds the people whose hours are missing, checks codes, rates and notes against each client's rules, and brings project managers only the lines that break one.",
+      "today": {
+        "title": "Monday morning goes to chasing Friday's hours.",
+        "body": "Consultants log their time on Monday afternoon and type project work in the notes, which the client's AP team rejects three weeks later. Project managers have approvals waiting while they do billable work themselves, so finance cannot invoice. And a capped PO can run out without anyone noticing, until twenty hours have been worked that nobody will pay for.",
+        "signs": [
+          "Finance cannot bill on Monday because a third of timesheets are still open",
+          "Clients dispute invoices over vague descriptions or wrong task codes",
+          "Hours are written off at month end because a PO ran out weeks earlier",
+          "Approved time is exported to CSV and typed into the ERP again"
+        ]
+      },
+      "caseTitle": "Weekly billing run, 42 consultants, one project 14 hours over its PO",
+      "steps": [
+        {
+          "name": "Chase",
+          "body": "Compares submissions with schedules and leave, and writes only to the people with missing hours.",
+          "log": "35 of 42 timesheets in by Friday 16:00. Reminders sent to the other 7."
+        },
+        {
+          "name": "Validate",
+          "body": "Checks task codes, rates, descriptions and leave clashes on every entry.",
+          "log": "All 42 in by Monday 09:00. 1,626 hours, codes and rates agree."
+        },
+        {
+          "name": "Cap check",
+          "body": "Adds the week to the hours already billed and compares the total with each client PO.",
+          "log": "Meridian passes its $48,000 PO this week. 14 hours are over."
+        },
+        {
+          "name": "Route",
+          "body": "Clears entries that match the plan and sends the rest to the project manager with the PO history.",
+          "log": "Sent the 14 Meridian hours to the PM with the PO balance and last week's burn."
+        },
+        {
+          "name": "Post",
+          "body": "Sends all worked hours to payroll, and only the approved billable ones to WIP and billing.",
+          "log": "1,626 hours to payroll, 1,612 to billable WIP. 14 wait for a PO increase."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Meridian is 14 hours over its $48,000 PO. Hold them from billing and ask the client for an increase?",
+        "rejected": "The 14 hours are booked as non-billable overrun, with the PM's name and reason beside them."
+      },
+      "motion": {
+        "act": "chase",
+        "cards": [
+          "Missing logs",
+          "Rate check",
+          "PM sign-off"
+        ],
+        "result": "Ready to bill"
+      },
+      "exceptions": [
+        {
+          "when": "Billable hours appear on a day of approved leave or a public holiday",
+          "then": "It holds the entry and asks the employee whether the leave moved or the date is wrong. The answer goes to HR as well if leave has to be corrected."
+        },
+        {
+          "when": "A one-word description goes to a client that wants itemized notes",
+          "then": "It returns that line before the PM sees it and quotes the client's rule, while the consultant still remembers the day."
+        },
+        {
+          "when": "A timesheet arrives after the payroll or billing cutoff",
+          "then": "The closed period stays closed. It drafts an adjustment for the next one and tells payroll if the late hours affect someone's pay."
+        }
+      ],
+      "keeps": [
+        "Writing off hours over the cap, or asking the client to pay for them",
+        "Approving rate exceptions and unusual overtime billing",
+        "Setting the cutoff dates for payroll and month-end WIP"
+      ],
+      "notFor": "If your people are salaried, work on internal projects and nobody bills or costs by project code, an ordinary HR attendance record is enough.",
+      "systems": [
+        "Deltek, Kantata, Harvest or NetSuite OpenAir",
+        "ERP general ledger and WIP module",
+        "HR leave and payroll system",
+        "Slack, Teams or email"
+      ],
+      "calc": {
+        "unit": "timesheets",
+        "volume": 320,
+        "minutes": 10
+      },
+      "measures": [
+        {
+          "name": "Timesheets in at cutoff",
+          "why": "Tells finance on Friday evening whether Monday's billing run can go ahead."
+        },
+        {
+          "name": "Invoice lines rejected by clients",
+          "why": "Vague notes and wrong PO codes show up here first."
+        },
+        {
+          "name": "Days from period end to WIP posting",
+          "why": "Until hours are in WIP they cannot be billed, and the project cost is understated."
+        }
+      ],
+      "discovery": [
+        "Review four weeks of late timesheets, client invoice rejections and PO write-offs",
+        "Write down the billing rules and rate cards that project managers check from memory",
+        "Follow approved hours from your PSA tool into ERP WIP and payroll"
+      ],
+      "faqs": [
+        {
+          "q": "Will it send the whole company Friday reminders?",
+          "a": "No. It looks at who is on leave and who has already submitted, then writes to the people with hours missing. You choose the channel and how many reminders someone gets before their manager is copied."
+        },
+        {
+          "q": "Can it approve hours without a project manager?",
+          "a": "If you allow it. A common first rule clears hours that match the planned allocation and fit the budget. Overtime, unplanned work and anything past a PO cap go to the PM."
+        },
+        {
+          "q": "Do unbillable hours still get paid?",
+          "a": "Yes, and the two should never be mixed. Payroll receives the hours people worked. Billing receives the hours the client agreed to pay for. The worker sends them down separate paths, so a PO dispute does not hold up anyone's pay."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Project Budget Agent",
+        "Payroll Agent",
+        "Attendance-Payroll Reconciliation Agent"
+      ],
+      "seo": {
+        "title": "Timesheet Agent: hours chased, checked and ready to bill",
+        "description": "An AI worker that chases missing timesheets, checks rates, notes and PO caps, and prepares approved hours for payroll, WIP and billing in your ERP."
+      }
+    },
+    {
+      "name": "Resource Allocation Agent",
+      "headline": "Find the double-booked engineer weeks before kickoff.",
+      "sub": "It compares project schedules, likely deals and leave calendars with your skills matrix, and shows the practice lead who is booked twice and who is about to come free.",
+      "today": {
+        "title": "Staffing lives in a color-coded spreadsheet that one person understands.",
+        "body": "Two project managers book the same architect for Week 31. Sales closes a fast-track job that delivery has not heard about. In another region a cross-trained engineer has no work, because nobody added her new certification to the sheet. On Monday the practice lead spends the staffing meeting settling who gets whom.",
+        "signs": [
+          "The staffing sheet breaks when someone inserts a row",
+          "Two PMs find out on kickoff day that they counted on the same person",
+          "You pay contractors for a skill that someone on the bench has",
+          "Deals close with no staffing plan because soft bookings were out of date"
+        ]
+      },
+      "caseTitle": "Q3 staffing plan, and one controls engineer booked on two projects",
+      "steps": [
+        {
+          "name": "Gather",
+          "body": "Pulls project demand, likely deals by role, leave dates and the current skills matrix.",
+          "log": "14 active projects, 5 likely deals and the Q3 leave calendar loaded."
+        },
+        {
+          "name": "Detect",
+          "body": "Flags anyone booked past your utilization ceiling, and lists the people about to roll off.",
+          "log": "M. Novak is booked at 145% in Week 31. The refinery deal closed early."
+        },
+        {
+          "name": "Match",
+          "body": "Looks for a substitute by skill level, certification, clearance, location and free dates.",
+          "log": "L. Brooks has the same controls certification and is free from Week 31."
+        },
+        {
+          "name": "Escalate",
+          "body": "Shows the clash to the practice lead with each option and what it costs either project.",
+          "log": "Asked: Brooks takes Project B's commissioning review, or Project B starts 5 days later."
+        },
+        {
+          "name": "Book",
+          "body": "Enters the approved allocation in your PSA and tells both project managers.",
+          "log": "Practice lead chose Brooks. Novak back to 100% in Week 31, both PMs told."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "M. Novak is booked at 145% in Week 31. Give Project B's commissioning review to L. Brooks?",
+        "rejected": "Both bookings stay marked as a conflict, and the clash goes on Tuesday's staffing agenda with both PMs."
+      },
+      "motion": {
+        "act": "match",
+        "cards": [
+          "Open role",
+          "Skills",
+          "Free weeks"
+        ],
+        "result": "Booking proposed"
+      },
+      "exceptions": [
+        {
+          "when": "The client contract names a key person who needs written consent to be swapped",
+          "then": "It treats that booking as fixed and looks at moving the other project's dates or handing over the parts of the job that name nobody."
+        },
+        {
+          "when": "A likely deal slips by a month in the CRM",
+          "then": "It moves the soft bookings with it, shows which weeks came free and tells the practice lead before a contractor is signed for them."
+        },
+        {
+          "when": "A site certification or clearance runs out before the project ends",
+          "then": "It leaves the booking soft, shows the expiry beside the end date and asks HR whether a renewal is under way."
+        }
+      ],
+      "keeps": [
+        "Choosing between two important clients who want the same person",
+        "Approving contractor spend or a new hire",
+        "Giving someone a stretch assignment"
+      ],
+      "notFor": "If people stay on one team all year and nobody is shared between projects, a holiday calendar is plenty.",
+      "systems": [
+        "PSA resource planner (Kantata, Deltek, Runn or Float)",
+        "CRM opportunity pipeline",
+        "HRIS leave and certification records",
+        "Project schedules (MS Project or Primavera)"
+      ],
+      "calc": {
+        "unit": "staffing changes",
+        "volume": 120,
+        "minutes": 25
+      },
+      "measures": [
+        {
+          "name": "Clashes found before kickoff",
+          "why": "Compare the date a clash was found with the date it would have hurt."
+        },
+        {
+          "name": "Unplanned bench days",
+          "why": "Counts days without work for people whose roll-off date was known in advance."
+        },
+        {
+          "name": "Short-notice contractor bookings",
+          "why": "A rise here often means that sales and delivery are looking at different pipelines."
+        }
+      ],
+      "discovery": [
+        "Go through last month's staffing clashes and contractor requests with delivery leads",
+        "Check how CRM pipeline stages and HR leave records currently feed the resource sheet",
+        "Agree the utilization ceilings, soft-booking rules and approval owners by practice"
+      ],
+      "faqs": [
+        {
+          "q": "Our skills matrix is half maintained. Can this still work?",
+          "a": "Partly, and it will show you the gaps early. Discovery looks at which skills and certifications you have on record. For the ones that are missing, team leads confirm the match by hand until the data is filled in."
+        },
+        {
+          "q": "Will it book people to full capacity every week?",
+          "a": "Only if you set the ceiling there. Many firms use a lower one for senior leads, for example four billable days a week, because they also review work and help with presales. Anything above your ceiling is shown as a clash."
+        },
+        {
+          "q": "Does it see HR files or performance reviews?",
+          "a": "It needs availability, leave dates and agreed skill tags. Leave reasons, pay and performance notes should stay outside its account, and your IT team can set the permissions that way."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Project Scheduling Agent",
+        "Task Assignment Agent",
+        "Leave Approval Agent"
+      ],
+      "seo": {
+        "title": "Resource Allocation Agent: skills, bookings and bench time",
+        "description": "An AI worker that compares project schedules, likely deals and leave with your skills matrix, and shows double-bookings and free weeks early."
+      }
+    },
+    {
+      "name": "Project Budget Agent",
+      "headline": "See what is already committed, before the invoices arrive.",
+      "sub": "It adds approved hours, ERP actuals and open subcontractor POs into one cost view per project, recalculates the Estimate at Completion and stops on spend that has no change order.",
+      "today": {
+        "title": "Month-end actuals show a budget that broke three weeks ago.",
+        "body": "Finance reports what was invoiced last month. The exposure is elsewhere: in open purchase orders, in subcontractor time nobody has billed yet, and in small client requests that were never written up as changes. Project managers keep the forecast hopeful until the last quarter. Then one large cost jump reaches the CFO, too late to re-scope or recover it.",
+        "signs": [
+          "Open POs and subcontracts are missing from the weekly cost view",
+          "A project looks under budget until two late vendor invoices arrive",
+          "Teams do extra work for the client with no change order",
+          "Controllers spend days tying PSA labor to ERP job-cost codes"
+        ]
+      },
+      "caseTitle": "Plant automation, $620,000 budget, and a $41,500 PO nobody planned",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Pulls actuals, open purchase orders, subcontracts and approved hours by cost code.",
+          "log": "Job PA-204: budget $620,000, actuals $342,000, committed POs $148,500."
+        },
+        {
+          "name": "Forecast",
+          "body": "Recalculates the estimate to complete and the Estimate at Completion from the work that remains.",
+          "log": "New cabling PO-7721, $41,500, has no change order. EAC moves to $661,500, 6.7% over."
+        },
+        {
+          "name": "Hold",
+          "body": "Stops a commitment that takes the forecast past your tolerance and sends the figures to the sponsor.",
+          "log": "Past the 5% limit. PO-7721 waits for the sponsor, with the cost breakdown attached."
+        },
+        {
+          "name": "Resolve",
+          "body": "Records the decision, and ties the spend to a client change order or to contingency.",
+          "log": "Sponsor agreed to hold. Change order CO-04 drafted for the client at $41,500."
+        },
+        {
+          "name": "Report",
+          "body": "Updates the cost ledger, the WIP balance and the over- or under-billing position for finance.",
+          "log": "PA-204 shown $41,500 over in the WIP pack, pending CO-04. PO-7721 still on hold."
+        }
+      ],
+      "gate": {
+        "step": 2,
+        "ask": "Cabling PO-7721, $41,500, takes PA-204 6.7% over budget with no change order. Hold it until CO-04 is signed?",
+        "rejected": "PO-7721 is released against contingency. The ledger shows the $41,500 draw and the sponsor who approved it."
+      },
+      "motion": {
+        "act": "watch",
+        "cards": [
+          "Actuals",
+          "Committed",
+          "EAC"
+        ],
+        "result": "Cost alert"
+      },
+      "exceptions": [
+        {
+          "when": "A vendor invoice lands on a closed phase or the wrong job code",
+          "then": "It compares the PO description with the open phases, suggests the likely code and asks the project controller to confirm the reclass."
+        },
+        {
+          "when": "Hours climb while percent complete hardly moves",
+          "then": "It shows the falling CPI and asks the PM for a fresh estimate of the hours left. The old estimate to complete stays marked as doubtful until then."
+        },
+        {
+          "when": "A subcontractor bills more than the PO amount",
+          "then": "It holds the excess, attaches the subcontract's schedule of values and sends the difference to the commercial manager."
+        }
+      ],
+      "keeps": [
+        "Drawing on contingency and moving budget between phases",
+        "Pricing and negotiating client change orders",
+        "Signing off percentage-of-completion revenue at close"
+      ],
+      "notFor": "Small fixed-price jobs with no subcontractors, no POs and no WIP carried over month end are covered by the job report in your accounting software.",
+      "systems": [
+        "ERP job costing (SAP, NetSuite, Dynamics 365 or Viewpoint)",
+        "Procurement and PO register",
+        "PSA time and expense module",
+        "Change-order log"
+      ],
+      "calc": {
+        "unit": "project cost reviews",
+        "volume": 60,
+        "minutes": 45
+      },
+      "measures": [
+        {
+          "name": "Days from PO to forecast",
+          "why": "The time between raising a PO and seeing it in the project's Estimate at Completion."
+        },
+        {
+          "name": "Extra scope found before invoicing",
+          "why": "Work the client asked for that was caught in time to write a change order."
+        },
+        {
+          "name": "Late forecast jumps",
+          "why": "Counts large EAC changes in the last quarter of a project, when little can be done about them."
+        }
+      ],
+      "discovery": [
+        "Reconcile two live projects across ERP actuals, open POs and PSA hours",
+        "Find where client requests turn into cost without a change order",
+        "List the tolerances and approval limits for PMs, sponsors and controllers, written or not"
+      ],
+      "faqs": [
+        {
+          "q": "Can it post to our general ledger or recognize revenue?",
+          "a": "Keep it out of revenue recognition. It prepares the cost and percent-complete figures, and your controller makes the entry. If you later want it to draft journals, they can be parked for review like any other manual entry."
+        },
+        {
+          "q": "Our PMs and finance calculate EAC differently. Which one does it use?",
+          "a": "The one you agree on for each contract type. A CPI-based forecast may suit a fixed-price build, while hours remaining suits time and materials. Discovery writes down both current formulas and shows where they give different answers for the same project."
+        },
+        {
+          "q": "How does it treat subcontract retention?",
+          "a": "As cost you have committed and not yet paid. It should stay in the forecast until it is released, even though it is missing from the invoices. Tell us how your ERP books it, because some job-cost reports leave it out."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Timesheet Agent",
+        "Budget Variance Agent",
+        "Purchase Requisition Agent"
+      ],
+      "seo": {
+        "title": "Project Budget Agent: committed costs and live EAC tracking",
+        "description": "An AI worker that adds actuals, open POs and approved hours per project, recalculates the EAC and stops on spend that has no change order."
+      }
+    },
+    {
+      "name": "Milestone Reporting Agent",
+      "headline": "A steering pack that says Red when the dates say Red.",
+      "sub": "It pulls milestone dates, cost figures and RAID items for every active project, rates each one by your own thresholds and shows the PMO lead where a PM's status disagrees.",
+      "today": {
+        "title": "Green on the slide, red in the plan.",
+        "body": "Two days before the monthly steering committee, the PMO is chasing twenty project managers for slides. Half arrive late, and the numbers do not match finance. A few PMs keep a troubled milestone Green because they expect to recover next week. Leadership sits through an hour of good news and hears about the missed launch a month later.",
+        "signs": [
+          "PMO analysts copy dates and budget figures into slides by hand",
+          "Projects stay Green for three months and turn Red in the week of go-live",
+          "The deck, the live plan and the cost report show three different dates",
+          "The same RAID items appear in last month's pack, word for word"
+        ]
+      },
+      "caseTitle": "Monthly pack, 11 projects, and one Green status hiding a 12-day slip",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Pulls milestone dates, baseline variances, forecasts and open RAID items for each project.",
+          "log": "11 projects loaded for the May pack, all with status text from their PMs."
+        },
+        {
+          "name": "Score",
+          "body": "Rates schedule, cost and scope by your thresholds, and takes the worst of the three as the overall status.",
+          "log": "10 ratings agree with the PM. Atlas UAT is 12 days late, and over 10 days is Red."
+        },
+        {
+          "name": "Compare",
+          "body": "Sets the rating beside the status the PM reported and marks every difference.",
+          "log": "Atlas was reported Green. The plan shows no approved change to the UAT date."
+        },
+        {
+          "name": "Approve",
+          "body": "Sends mismatches and the draft summary to the PMO lead before anything goes out.",
+          "log": "Sent Atlas to the PMO lead with both dates and the PM's comment."
+        },
+        {
+          "name": "Publish",
+          "body": "Builds the agreed pack, keeps a copy of the period's data and records each override.",
+          "log": "May pack published with Atlas Red and a recovery note. Data snapshot saved."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Atlas UAT is 12 days late and the PM reported Green. Publish it as Red with a recovery note?",
+        "rejected": "Atlas goes back to the PM with both dates attached, and the pack waits until the status is agreed."
+      },
+      "motion": {
+        "act": "post",
+        "cards": [
+          "Milestones",
+          "RAID log",
+          "Cost forecast"
+        ],
+        "result": "Steering pack"
+      },
+      "exceptions": [
+        {
+          "when": "A PM changes a Red or Amber rating back to Green",
+          "then": "It prints both: the rating from the rule, and the PM's status with the written reason. The PMO lead decides which one leads the page."
+        },
+        {
+          "when": "One project's costs are not posted by the reporting cutoff",
+          "then": "It labels that cost block as last period, with the date of the data, so nobody compares it with this month's figures by mistake."
+        },
+        {
+          "when": "A critical RAID item has been open for two cycles with no new date",
+          "then": "It moves the item from the appendix to the decisions page and names the owner who has to answer."
+        }
+      ],
+      "keeps": [
+        "Setting the Amber and Red thresholds for schedule, cost and scope",
+        "Deciding which projects get more money, less scope or a pause",
+        "Telling a sponsor or a client board that a date is lost"
+      ],
+      "notFor": "With two or three projects and a short weekly call, everyone already knows the status. A reporting worker would only add setup and upkeep.",
+      "systems": [
+        "Primavera P6, MS Project or Smartsheet",
+        "ERP project cost ledger",
+        "Jira or RAID register",
+        "PowerPoint, PDF or SharePoint executive folder"
+      ],
+      "calc": {
+        "unit": "status reports",
+        "volume": 45,
+        "minutes": 50
+      },
+      "measures": [
+        {
+          "name": "Hours spent building the pack",
+          "why": "Count the PMs' time too. It is usually larger than the PMO's and nobody records it."
+        },
+        {
+          "name": "Ratings changed by hand",
+          "why": "Many overrides from one team mean the thresholds are wrong or the reporting is."
+        },
+        {
+          "name": "Days the pack arrives before the meeting",
+          "why": "A pack sent the night before is read aloud in the room instead of discussed."
+        }
+      ],
+      "discovery": [
+        "Compare last month's pack with the live schedules and ERP costs, line by line",
+        "Write down when a project counts as Amber or Red, and test it on last quarter",
+        "Trace each copy-and-paste step in the reporting cycle, and who does it"
+      ],
+      "faqs": [
+        {
+          "q": "Could a Red rating reach the board before the PMO has seen it?",
+          "a": "Only if you choose to skip the review. In the setup described here the PMO lead sees every rating, mismatch and summary first, and the pack is not sent until that person approves it."
+        },
+        {
+          "q": "Our executives insist on the current PowerPoint layout. Can we keep it?",
+          "a": "Usually. Bring the template to Discovery. Slides with fixed tables and text boxes are simple to fill from source data. Hand-drawn timelines and linked Excel objects take more work, and some are better replaced."
+        },
+        {
+          "q": "What if the project really is recovering?",
+          "a": "Then the PM should say how, in writing, with a date. The PMO lead can approve the override, and the pack shows the rating from the rule next to the reason for changing it."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "72% spend half a day or more collating project reports every month, in a survey by Wellingtone, which sells PMO consultancy and training.",
+          "source": "Wellingtone, The State of Project Management Report 2026",
+          "url": "https://wellingtone.co.uk/publications/state-of-project-management-research/",
+          "year": 2026
+        }
+      ],
+      "related": [
+        "Project Scheduling Agent",
+        "Project Budget Agent",
+        "Executive Dashboard Agent"
+      ],
+      "seo": {
+        "title": "Milestone Reporting Agent: steering packs with honest status",
+        "description": "An AI worker that builds the steering pack from live dates, costs and RAID items, and shows where a reported status disagrees with your rules."
+      }
+    }
+  ]
+}

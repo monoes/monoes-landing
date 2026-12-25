@@ -1,6 +1,9 @@
 "use client";
 import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
+import { DEPARTMENT_SLUGS } from "@/lib/department-slugs";
 import {
   capabilityCatalog,
   discoveryContactEmail,
@@ -24,7 +27,9 @@ function shortlistHref(shortlist: string[]) {
 export function CapabilityCatalogBrowser() {
   const reduce = useReducedMotion();
   const [query, setQuery] = useState("");
-  const [shortlist, setShortlist] = useState<string[]>([]);
+  // a worker page links here with its worker already chosen
+  const asked = useSearchParams().getAll("worker");
+  const [shortlist, setShortlist] = useState<string[]>(() => asked.filter((a) => capabilityCatalog.some((d) => d.agents.includes(a))));
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -93,7 +98,7 @@ export function CapabilityCatalogBrowser() {
         {filtered.length === 0 ? (
           <p className="text-sm text-espresso/50 py-12 text-center">
             No match for &quot;{query}&quot;. Try a broader term, or{" "}
-            <a href="#discovery" className="text-gold-dark underline underline-offset-2">
+            <a href="#book-a-call" className="text-gold-dark underline underline-offset-2">
               ask us directly
             </a>
             .
@@ -109,7 +114,9 @@ export function CapabilityCatalogBrowser() {
                 className="rounded-2xl border border-espresso/10 bg-white p-6 shadow-soft"
               >
                 <h3 className="text-sm font-semibold text-espresso mb-4 leading-snug">
-                  {dept.department}
+                  <Link href={`/workforce/capabilities/${DEPARTMENT_SLUGS[dept.department]}`} className="hover:text-gold-dark">
+                    {dept.department}
+                  </Link>
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
                   {dept.agents.map((agent) => {
@@ -151,12 +158,20 @@ export function CapabilityCatalogBrowser() {
                 clear
               </button>
             </div>
-            <a
-              href={shortlistHref(shortlist)}
-              className="rounded-full bg-gold-dark px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-espresso"
-            >
-              Book a Discovery with these →
-            </a>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#book-a-call"
+                className="rounded-full border border-espresso/30 px-6 py-2.5 text-sm font-semibold text-espresso transition-colors hover:border-espresso"
+              >
+                Book a free call
+              </a>
+              <a
+                href={shortlistHref(shortlist)}
+                className="rounded-full bg-gold-dark px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-espresso"
+              >
+                Email us this list →
+              </a>
+            </div>
           </div>
         </div>
       )}

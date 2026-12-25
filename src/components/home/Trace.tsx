@@ -3,99 +3,203 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { trace } from "@/content/home";
+import { trace, type TraceCase } from "@/content/home";
+import { draftingHand } from "@/lib/fonts";
+import type { PlanScene } from "./plan/PlanScene";
+import { RISE_END, STEPS_END, stepAnchor, timelineAt } from "./plan/timeline";
+import { hasWebGL2 } from "./plan/webgl";
+
+const sheetCopy = (c: TraceCase) => ({ label: c.label, steps: c.steps, gateNote: trace.gateNote });
 
 export function Trace() {
   const root = useRef<HTMLElement>(null);
-  const apply = useRef<(p: number) => void>(() => {});
-  const last = useRef(0);
+  const scene = useRef<PlanScene | null>(null);
   const [activeId, setActiveId] = useState(trace.defaultId);
   const active = trace.cases.find((c) => c.id === activeId) ?? trace.cases[0];
+  const activeRef = useRef(active);
+  const scrollTrigger = useRef<ScrollTrigger | null>(null);
+
+  useEffect(() => {
+    activeRef.current = active;
+    scene.current?.setCopy(sheetCopy(active));
+  }, [active]);
 
   useEffect(() => {
     const el = root.current;
     if (!el) return;
     gsap.registerPlugin(ScrollTrigger);
-    const track = el.querySelector<HTMLElement>(".trace-track")!;
-    const steps = Array.from(track.querySelectorAll<HTMLElement>(".step"));
-    const lastIndex = steps.length - 1;
-    const setProgress = (p: number) => {
-      last.current = p;
-      track.style.setProperty("--p", String(p));
-      steps.forEach((s, i) => s.classList.toggle("active", p >= i / lastIndex - 0.001));
+    const steps = Array.from(el.querySelectorAll<HTMLElement>(".step"));
+    const rail = Array.from(el.querySelectorAll<HTMLElement>(".trace-rail button"));
+
+    const show = (p: number) => {
+      const s = timelineAt(p);
+      el.dataset.phase = s.phase;
+      steps.forEach((li, i) => {
+        li.classList.toggle("active", i <= s.step);
+        li.classList.toggle("current", i === s.step);
+      });
+      const run = ((p - RISE_END) / (STEPS_END - RISE_END)) * rail.length;
+      rail.forEach((b, i) => {
+        b.style.setProperty("--fill", String(Math.min(1, Math.max(0, run - i))));
+        if (i === s.step && s.phase === "steps") b.setAttribute("aria-current", "step");
+        else b.removeAttribute("aria-current");
+      });
     };
-    apply.current = setProgress;
+
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      setProgress(0);
+      if (!hasWebGL2()) {
+        el.dataset.static = "";
+        steps.forEach((li) => li.classList.add("active"));
+        ScrollTrigger.refresh();
+        return () => delete el.dataset.static;
+      }
+      let gone = false;
+      let onScreen = false;
+      show(0);
+
       const st = ScrollTrigger.create({
         trigger: el,
         start: "top top",
         end: "bottom bottom",
-        scrub: 0.5,
-        onUpdate: (self) => setProgress(self.progress),
+        onUpdate: (self) => {
+          show(self.progress);
+          scene.current?.setProgress(self.progress);
+        },
       });
-      return () => st.kill();
+      scrollTrigger.current = st;
+
+      const sync = () => scene.current?.setRunning(onScreen && !document.hidden);
+      const visible = new IntersectionObserver((entries) => {
+        onScreen = entries[entries.length - 1].isIntersecting;
+        sync();
+      });
+      visible.observe(el);
+
+      // the scene is built a few seconds in, or as soon as the section gets close
+      let loading = false;
+      const load = async () => {
+        if (loading || gone) return;
+        loading = true;
+        near.disconnect();
+        const canvas = document.createElement("canvas");
+        canvas.className = "trace-canvas";
+        canvas.setAttribute("aria-hidden", "true");
+        try {
+          const font = draftingHand.style.fontFamily;
+          const [{ PlanScene }] = await Promise.all([import("./plan/PlanScene"), document.fonts.load(`40px ${font}`)]);
+          if (gone) return;
+          el.querySelector(".trace-stick")!.prepend(canvas);
+          const plan = new PlanScene({
+            canvas,
+            font,
+            copy: sheetCopy(activeRef.current),
+            lite: matchMedia("(pointer: coarse), (max-width: 900px)").matches,
+            onReady: () => (el.dataset.ready = ""),
+          });
+          scene.current = plan;
+          plan.setProgress(st.progress);
+          sync();
+        } catch (error) {
+          console.error("paper plan scene unavailable", error);
+          canvas.remove();
+          el.dataset.static = "";
+          ScrollTrigger.refresh();
+        }
+      };
+      const near = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && load(), { rootMargin: "60% 0px" });
+      near.observe(el);
+      // usually already set up by then: the hero's entrance is over, and nobody is mid-scroll to feel the work
+      const early = window.setTimeout(load, 3500);
+
+      const onMove = (e: PointerEvent) => {
+        if (e.pointerType === "mouse") scene.current?.setPointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
+      };
+      const onResize = () => scene.current?.resize();
+      el.addEventListener("pointermove", onMove);
+      window.addEventListener("resize", onResize);
+      document.addEventListener("visibilitychange", sync);
+
+      return () => {
+        gone = true;
+        window.clearTimeout(early);
+        near.disconnect();
+        visible.disconnect();
+        el.removeEventListener("pointermove", onMove);
+        window.removeEventListener("resize", onResize);
+        document.removeEventListener("visibilitychange", sync);
+        st.kill();
+        scrollTrigger.current = null;
+        scene.current?.dispose();
+        scene.current = null;
+        el.querySelector(".trace-canvas")?.remove();
+        delete el.dataset.ready;
+        delete el.dataset.static;
+      };
     });
 
-    mm.add("(prefers-reduced-motion: reduce)", () => setProgress(1));
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      steps.forEach((li) => li.classList.add("active"));
+    });
 
     return () => mm.revert();
   }, []);
 
-  useEffect(() => {
-    apply.current(last.current);
-  }, [activeId]);
+  const jump = (i: number) => {
+    const st = scrollTrigger.current;
+    if (st) window.scrollTo({ top: st.start + (st.end - st.start) * stepAnchor(i), behavior: "smooth" });
+  };
 
   return (
-    <section ref={root} className="trace" aria-labelledby="trace-title">
+    <section ref={root} className="trace" data-phase="plan" aria-labelledby="trace-title">
       <div className="trace-stick">
+        <div className="trace-scrim" aria-hidden="true" />
         <div className="trace-inner wrap">
-          <header className="trace-head">
-            <p className="kicker">{trace.kicker}</p>
-            <div className="trace-tabs" role="tablist" aria-label="Example processes">
-              {trace.cases.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  role="tab"
-                  id={`trace-tab-${c.id}`}
-                  aria-selected={c.id === activeId}
-                  aria-controls="trace-panel"
-                  onClick={() => setActiveId(c.id)}
-                >
-                  {c.label}
-                </button>
-              ))}
-            </div>
-            <div id="trace-panel" role="tabpanel" aria-labelledby={`trace-tab-${activeId}`}>
-              <h2 id="trace-title" key={activeId} className="trace-swap">
-                <span>{active.title[0]}</span> <b>{active.title[1]}</b>
-              </h2>
-              <p className="trace-note">{active.note}</p>
-            </div>
-          </header>
-          <div className="trace-frame">
-            <span className="trace-frame-label">{trace.boundary}</span>
-            <ol className="trace-track">
-              <li className="trace-rail" aria-hidden="true">
-                <i className="trace-fill" />
-                <b className="trace-chip">{active.chip}</b>
+          <p className="kicker">{trace.kicker}</p>
+          <div className="trace-tabs" role="tablist" aria-label="Example processes">
+            {trace.cases.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                role="tab"
+                id={`trace-tab-${c.id}`}
+                aria-selected={c.id === activeId}
+                aria-controls="trace-panel"
+                onClick={(e) => {
+                  setActiveId(c.id);
+                  e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+                }}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+          <div id="trace-panel" role="tabpanel" aria-labelledby={`trace-tab-${activeId}`}>
+            <h2 id="trace-title" key={activeId} className="trace-swap">
+              <span>{active.title[0]}</span> <b>{active.title[1]}</b>
+            </h2>
+            <p className="trace-note">{active.note}</p>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- images are unoptimized here; only the static layout shows this */}
+          <img className="trace-poster" src="/images/paper-plan.jpg" alt={trace.posterAlt} width={1600} height={900} loading="lazy" />
+          <ol className="trace-track">
+            {active.steps.map((s, i) => (
+              <li key={i} className="step">
+                <div key={activeId} className="trace-swap">
+                  <h3>{s.name}</h3>
+                  <p>{s.body}</p>
+                  {s.gate && <span className="gate-tag">{trace.gateNote}</span>}
+                </div>
               </li>
-              {active.steps.map((s, i) => (
-                <li key={i} className={`step${s.gate ? " gate" : ""}`}>
-                  <span className="node" aria-hidden="true">
-                    {s.gate ? "✋" : i + 1}
-                  </span>
-                  <div key={`${activeId}-${i}`} className="step-text trace-swap">
-                    <h3>{s.name}</h3>
-                    <p>{s.body}</p>
-                    {s.gate && <span className="gate-tag">A person decides</span>}
-                  </div>
-                </li>
-              ))}
-            </ol>
+            ))}
+          </ol>
+          <div className="trace-rail" role="group" aria-label="Jump to a step">
+            {active.steps.map((s, i) => (
+              <button key={i} type="button" onClick={() => jump(i)}>
+                {s.name}
+              </button>
+            ))}
           </div>
         </div>
       </div>

@@ -1,0 +1,348 @@
+{
+  "department": "Fleet Management",
+  "headline": "Defects, fuel fills and shop bills checked against the truck itself.",
+  "sub": "AI workers that reconcile telematics, fuel cards, DVIRs and shop estimates inside your own systems, and ask a person before money or a truck moves.",
+  "heard": [
+    "Why are we still paying a repair shop we never issued a PO to",
+    "Who was driving Unit 214 at 2 a.m. when that unassigned trip logged",
+    "We got put out of service for an air leak the driver wrote up Tuesday",
+    "I have three portals open and I still do not know our cost per mile"
+  ],
+  "today": {
+    "title": "Your telematics, fuel cards and shop bills never agree.",
+    "body": "Most fleets already pay for GPS, ELD logs, fuel cards and maintenance software. Someone still spends hours retyping odometer readings, chasing drivers over unassigned drive time and arguing with outside shops over labor hours after the truck has left the bay. Paperwork trails behind the iron. By the time a missed PM or a padded invoice shows up at month end, the tractor has been put out of service at a weigh station and the bill is paid."
+  },
+  "start": {
+    "worker": "Fleet Maintenance Agent",
+    "why": "Maintenance is where a small miss turns into a truck stopped at the roadside. DVIR defects, PM intervals and outside shop quotes already leave a paper trail, so the worker's checks are easy to compare with what your shop lead would have done."
+  },
+  "relay": [
+    {
+      "from": "Vehicle Tracking Agent",
+      "to": "Fleet Maintenance Agent",
+      "what": "Checked odometer readings, engine hours and active fault codes that trigger PMs and repair orders"
+    },
+    {
+      "from": "Fleet Maintenance Agent",
+      "to": "Vehicle Tracking Agent",
+      "what": "Shop holds and release dates, so a truck that moves while it should be in a bay stands out"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "We already use Samsara or Geotab and a maintenance portal. Why add another tool?",
+      "a": "You keep them. The workers do the cross-checking between your telematics feed, fuel cards, maintenance software and ERP that your team does by hand today. How each one is connected depends on your version and contract, and Discovery settles that."
+    },
+    {
+      "q": "Can a worker put a truck out of service or approve a shop repair on its own?",
+      "a": "Only within fixed rules you write. A repair above your dollar limit, a disputed warranty claim or a card suspension waits for a named manager, and every check is logged on your side."
+    },
+    {
+      "q": "Our drivers will not adopt another phone app. Does this change what they use?",
+      "a": "No. Drivers keep the ELD, inspection app and fuel card they use today. The workers read the records those systems already produce and deal with the back-office handoffs."
+    },
+    {
+      "q": "We run thirty trucks with one maintenance coordinator. Are we too small for this?",
+      "a": "Possibly, if shop bills and fuel checks take a few hours a week. A 1-Day Discovery on one process costs $3,000, paid after delivery, and gives you ranked bottlenecks with a suggested solution and automation for each, so you can judge before implementation is quoted. The 5-Day Discovery is $12,000."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ATRI puts the average cost of operating a truck in the U.S. trucking industry at $2.336 per mile in 2025, 3.4% more than the year before. Excluding fuel, costs rose 4.2% to $1.854 per mile.",
+      "source": "American Transportation Research Institute (ATRI), 2026 Update",
+      "url": "https://truckingresearch.org/about-atri/atri-research/operational-costs-of-trucking/",
+      "year": 2026
+    },
+    {
+      "claim": "In a survey of more than 600 fleet leaders by Fleetio, which sells fleet maintenance software, 80% said they enter fleet data into their telematics and maintenance systems by hand.",
+      "source": "FleetOwner, on a Fleetio survey",
+      "url": "https://www.fleetowner.com/operations/article/55359355/the-state-of-fleet-management-directly-from-the-fleets",
+      "year": 2026
+    }
+  ],
+  "seo": {
+    "title": "Fleet Management AI Workers: tracking and maintenance",
+    "description": "AI workers for commercial fleets that reconcile telematics, fuel cards, DVIRs and shop estimates inside your own systems with human approval rules."
+  },
+  "workers": [
+    {
+      "name": "Vehicle Tracking Agent",
+      "headline": "Fuel fills and unassigned miles checked against where the truck was.",
+      "sub": "It compares GPS trails with fuel card, toll and ELD records inside your environment, clears the trips that agree and brings your supervisor the ones that do not.",
+      "today": {
+        "title": "Your telematics inbox is full of alerts nobody reads anymore.",
+        "body": "Default GPS rules fire on every rolling stop and five-minute idle, so dispatch mutes the feed. Meanwhile a yard jockey moves a tractor without logging into the ELD, and the unassigned miles come back as a question in an audit three months later. Fuel card statements land in accounting with wrong odometer entries, and nobody notices a dead telematics box until a customer calls about a late load.",
+        "signs": [
+          "Unassigned ELD drive time piles up until the week before a DOT audit",
+          "Fuel card bills get paid without checking if the truck was at the station",
+          "Quarterly IFTA state miles do not match odometer totals on the trucks",
+          "Dispatchers mute telematics alerts because ninety pings a day are noise"
+        ]
+      },
+      "caseTitle": "Unit 412, a $318 diesel fill in Joliet with the truck parked 14 miles away",
+      "steps": [
+        {
+          "name": "Pull",
+          "body": "Brings GPS pings, ELD duty status, fuel card transactions and toll records into one daily timeline per unit.",
+          "log": "Unit 412: card 4819 bought 89 gal of diesel in Joliet at 06:42, $318.40."
+        },
+        {
+          "name": "Reconcile",
+          "body": "Checks fuel purchases, toll crossings and yard exits against truck location, tank size and planned route.",
+          "log": "At 06:42 GPS has Unit 412 parked in the Oak Forest yard, 14 miles from the pump."
+        },
+        {
+          "name": "Verify",
+          "body": "Looks at logins, yard moves and the health of the GPS box to rule out an innocent explanation.",
+          "log": "GPS box reporting normally. No ELD login since 22:15. Fill used the spare PIN."
+        },
+        {
+          "name": "Escalate",
+          "body": "Puts the mismatch in front of a named supervisor with the map trail, the receipt and the PIN history.",
+          "log": "Map trail, receipt and PIN history sent to fleet operations manager. Card still active."
+        },
+        {
+          "name": "File",
+          "body": "Carries out the decision, files the evidence and corrects the fuel records used for the IFTA return.",
+          "log": "Manager approved. Card 4819 suspended, dispute opened, 89 gal left out of Unit 412's IFTA fuel."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Unit 412 was parked 14 miles from this $318.40 fill. Suspend card 4819 and open a dispute?",
+        "rejected": "Card 4819 stays active. Manager will ask who holds the spare PIN; the fill stays marked unexplained."
+      },
+      "motion": {
+        "act": "route",
+        "cards": [
+          "Yard",
+          "Fuel stop",
+          "Customer"
+        ],
+        "result": "Trail checked"
+      },
+      "exceptions": [
+        {
+          "when": "A truck logs unassigned driving miles inside or outside a geofenced yard",
+          "then": "It checks dispatch schedules, gate logs and mechanic shifts and suggests the likely driver or a yard-move note. A supervisor sends the request, and the driver accepts or rejects it in the ELD."
+        },
+        {
+          "when": "A telematics box stops reporting for more than your set threshold",
+          "then": "It checks the last ignition-off position against open shop tickets and fuel purchases. A truck that still buys fuel without sending pings goes to dispatch with a request to inspect the box."
+        },
+        {
+          "when": "A driver logs personal conveyance miles across state lines",
+          "then": "It flags the trip for your hours-of-service reviewer and keeps the miles in the IFTA distance total, since personal conveyance changes duty status and does not remove the miles."
+        },
+        {
+          "when": "A fuel card purchase exceeds the vehicle's rated tank capacity by more than 10%",
+          "then": "It checks whether the unit was pulling a reefer trailer with its own tank. With no reefer linked, it marks the purchase for the supervisor to look at."
+        }
+      ],
+      "keeps": [
+        "Suspending a driver's fuel card or initiating disciplinary action",
+        "Approving ELD edit requests and signing the quarterly IFTA return",
+        "Setting geofence boundaries, idle thresholds and off-hours use rules"
+      ],
+      "notFor": "Fewer than fifteen local vehicles that fuel at one depot and stay in one state can live with the exception report in the telematics portal. The work starts when fuel cards, ELD logs and multi-stop routes disagree.",
+      "systems": [
+        "Telematics and ELD, such as Samsara, Geotab or Motive",
+        "Fuel card feeds, such as WEX or Comdata",
+        "Toll transponder portals, such as PrePass or Bestpass",
+        "TMS or dispatch schedule",
+        "ERP or accounting ledger"
+      ],
+      "calc": {
+        "unit": "trip and fuel alerts",
+        "volume": 300,
+        "minutes": 10
+      },
+      "measures": [
+        {
+          "name": "Unassigned ELD miles cleared weekly",
+          "why": "Shows whether the backlog is dealt with as it appears or saved for the week before an audit."
+        },
+        {
+          "name": "Fuel transactions matched to GPS",
+          "why": "Separates spend that agrees with the truck's location from misused cards and mistyped odometers."
+        },
+        {
+          "name": "Days a telematics box stays silent",
+          "why": "A long gap means missing miles that someone has to rebuild for the IFTA return."
+        }
+      ],
+      "discovery": [
+        "Trace one week of GPS logs, fuel card statements and unassigned ELD trips with your fleet coordinator",
+        "Document your exact rules for personal conveyance, yard moves, reefer fills and fuel tolerances",
+        "Rank the alerts and log errors that eat your coordinator's week, and suggest what to do about each"
+      ],
+      "faqs": [
+        {
+          "q": "Will it edit our drivers' ELD logs on its own?",
+          "a": "No. Under the U.S. ELD rules a carrier can request an edit, and the driver has to confirm or reject it and recertify the log. The worker prepares the request with the dispatch and gate records behind it; your supervisor decides whether to send it."
+        },
+        {
+          "q": "What if GPS drifts in an urban area or an underground garage?",
+          "a": "You set a tolerance for places like that. When accuracy drops or a truck enters a known dead zone, the worker looks at the pings on either side, ignition events and receipts before it calls anything a mismatch, and says so when the location is uncertain."
+        },
+        {
+          "q": "Where do our vehicle locations and driver records live?",
+          "a": "In your own servers or cloud, together with the worker's memory and audit trail. If you use an outside model, the text of a case goes to the provider you picked. Run a local model and driver records stay in-house entirely."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Fleet Maintenance Agent",
+        "Route Optimization Agent",
+        "Transportation Agent"
+      ],
+      "seo": {
+        "title": "Vehicle Tracking Agent: GPS, fuel card and ELD checks",
+        "description": "An AI worker that reconciles telematics, fuel cards, toll logs and unassigned ELD miles inside your environment and flags real exceptions."
+      }
+    },
+    {
+      "name": "Fleet Maintenance Agent",
+      "headline": "Driver write-ups become work orders, and shop quotes get a second look.",
+      "sub": "It turns inspection reports, meter readings and fault codes into work orders, compares outside shop quotes with standard repair times and keeps track of part warranties.",
+      "today": {
+        "title": "Maintenance runs on phone calls, sticky notes and surprise repair bills.",
+        "body": "A driver marks a weeping wheel seal on a post-trip DVIR at 6 p.m., and nobody in the shop sees it until dispatch has sent the tractor back out at dawn. Outside vendors email PDF estimates with padded labor hours and full price on parts still under warranty. Because the truck is on a lift and a load is waiting, the fleet manager approves the bill over the phone and the old part is scrapped before anyone claims it.",
+        "signs": [
+          "The same brake or emissions repair gets billed twice within ninety days",
+          "PM services slip past mileage intervals because dispatch will not release the truck",
+          "Outside shop invoices arrive higher than the verbal quote nobody wrote down",
+          "DOT annual inspection stickers expire while a unit sits at a remote yard"
+        ]
+      },
+      "caseTitle": "Tractor 108, post-trip air leak DVIR and a $2,640 outside shop estimate",
+      "steps": [
+        {
+          "name": "Triage",
+          "body": "Reads each DVIR defect, fault code and meter reading, and sorts them by the safety rules and PM intervals you set.",
+          "log": "Tractor 108 post-trip DVIR: air leak, rear tandem. Dispatch asked to hold the unit."
+        },
+        {
+          "name": "Scope",
+          "body": "Checks repair history, open recalls, part warranties and upcoming PMs before the unit goes to a shop.",
+          "log": "Rear brake chamber fitted 7 months ago, 12-month warranty. No recall, no PM due."
+        },
+        {
+          "name": "Audit",
+          "body": "Compares the shop's estimate line by line with standard repair times, agreed labor rates and past orders.",
+          "log": "Quote $2,640 charges $420 for the chamber and 3.5 hours over standard, $490 at $140."
+        },
+        {
+          "name": "Approve",
+          "body": "Holds estimates over your limit or off your agreed rates, and shows the shop lead the marked-up comparison.",
+          "log": "PO held. Marked-up quote and warranty receipt sent to shop lead; corrected total $1,730."
+        },
+        {
+          "name": "Close",
+          "body": "Checks the final invoice against the PO, adds the VMRS code and files the signed repair certification with the DVIR.",
+          "log": "Shop accepted. Invoice $1,730 matches PO, coded VMRS 013 brakes, signed DVIR on file."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Quote bills $420 for a chamber under warranty and 3.5 extra hours. Counter at $1,730 before issuing the PO?",
+        "rejected": "PO issued at $2,640 to make the morning load. The $910 difference is noted against the shop."
+      },
+      "motion": {
+        "act": "schedule",
+        "cards": [
+          "DVIR defect",
+          "B-service",
+          "DOT annual"
+        ],
+        "result": "Bay booked"
+      },
+      "exceptions": [
+        {
+          "when": "A driver marks a safety-critical DVIR defect on a truck already assigned a morning load",
+          "then": "It opens an urgent work order, tells the shop foreman and dispatch that the unit is on hold, and keeps it off the available list until the repair certification is signed."
+        },
+        {
+          "when": "A vendor submits a final invoice more than 5% above the approved repair estimate",
+          "then": "It keeps the invoice out of AP, marks the added labor or shop-supply lines and asks the vendor who authorized them or for a corrected bill."
+        },
+        {
+          "when": "The same VMRS component fails on the same unit twice within six months",
+          "then": "It marks the new order as a repeat repair, pulls the earlier invoice and part record, and asks the maintenance manager whether to claim on workmanship or on the part."
+        },
+        {
+          "when": "An outside shop sends a handwritten invoice with no VMRS codes",
+          "then": "It reads the job description, proposes system and component codes and leaves the lines it is unsure of for the shop clerk to confirm before the repair order closes."
+        }
+      ],
+      "keeps": [
+        "Deciding when to defer a non-safety defect versus pull a truck off a route",
+        "Approving major component overhauls, out-of-policy estimates and scrap-vs-repair calls",
+        "Signing the repair certification on a DVIR defect"
+      ],
+      "notFor": "Under a full-service lease, the lessor already handles PMs, tires and breakdowns for a fixed monthly rate. There is little shop paperwork left for this worker to do.",
+      "systems": [
+        "Fleet CMMS, such as Fleetio, RTA, TMT or AssetWorks",
+        "Telematics and eDVIR feed",
+        "Vendor maintenance portals and shared shop inbox",
+        "Parts inventory and purchasing system",
+        "ERP accounts payable"
+      ],
+      "calc": {
+        "unit": "work orders",
+        "volume": 220,
+        "minutes": 18
+      },
+      "measures": [
+        {
+          "name": "PM services completed on interval",
+          "why": "Tracks whether trucks reach the bay on their mileage or whenever dispatch can spare them."
+        },
+        {
+          "name": "Difference between quote and paid bill",
+          "why": "Shows which shops add hours or parts after the estimate was agreed."
+        },
+        {
+          "name": "Hours from DVIR defect to signed repair",
+          "why": "Shows how long a written-up truck waits, and whether the wait is parts, bay space or paperwork."
+        }
+      ],
+      "discovery": [
+        "Walk through recent DVIR write-ups, open work orders and outside shop invoices with your maintenance lead",
+        "Write down your PM intervals, shop PO approval limits and warranty recovery rules",
+        "Rank where trucks lose bay time and where repair spend escapes notice, with a fix for each"
+      ],
+      "faqs": [
+        {
+          "q": "We use both an in-house shop and local roadside vendors. Can it handle both?",
+          "a": "Yes. Internal jobs go to your bays with parts checked and any PM that is nearly due added to the visit. For outside shops the work is reading estimates and PDF invoices against your agreed labor rates and PO limits."
+        },
+        {
+          "q": "Will a truck sit stuck in a shop waiting on the worker to approve a repair?",
+          "a": "It can wait on a person, as it does now. Routine work inside your dollar limit goes ahead under your rule. Anything above it reaches the named manager with the history and the marked-up quote attached, so the decision can be made from one message. You also name a backup for nights."
+        },
+        {
+          "q": "What if our historical maintenance records are messy and lack VMRS codes?",
+          "a": "You can start without clean history. The worker proposes VMRS codes for new orders as they arrive and looks for repeat failures in plain-text repair lines. Discovery shows how much of the old record is usable."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "In a survey of more than 600 fleet leaders by Fleetio, which sells fleet maintenance software, 9.7% said they are great at performing maintenance on time and 48.9% use both in-house and third-party shops.",
+          "source": "FleetOwner, on a Fleetio survey",
+          "url": "https://www.fleetowner.com/operations/article/55359355/the-state-of-fleet-management-directly-from-the-fleets",
+          "year": 2026
+        }
+      ],
+      "related": [
+        "Vehicle Tracking Agent",
+        "Preventive Maintenance Agent",
+        "Spare Parts Agent"
+      ],
+      "seo": {
+        "title": "Fleet Maintenance Agent: DVIR, PM and shop bill audits",
+        "description": "An AI worker that turns DVIRs into work orders, schedules PM intervals and audits outside shop estimates against warranties and VMRS norms."
+      }
+    }
+  ]
+}

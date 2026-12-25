@@ -1,0 +1,1152 @@
+{
+  "department": "Marketing",
+  "headline": "Check the campaign before it goes out and the spend after",
+  "sub": "AI workers for launch checks, nurture lists, event leads, social approvals and ROI reporting, on the marketing tools and CRM you already run. Your team keeps the message, the budget and the final yes.",
+  "heard": [
+    "Finance has a different pipeline number than HubSpot and we present to the board at two",
+    "Sales just forwarded a trade show follow-up that opened with Hi comma",
+    "Nobody knows which spreadsheet holds the approved UTM names anymore",
+    "That account logged a P1 support ticket at nine and still got our upsell email at noon"
+  ],
+  "today": {
+    "title": "Half the week goes to campaign plumbing, and mistakes still ship.",
+    "body": "A mid-sized marketing team works across a marketing automation platform, a CRM, three ad accounts, an event tool, a social scheduler and a folder of UTM sheets. Each tool does its own job, and people carry the data between them. Badge scans wait in a CSV because the one person who can import them is busy with a launch. The agency names a campaign its own way, so Friday's report needs repairs before anyone can read it. When finance asks why the spend figure is different, the answer is in somebody's private workbook."
+  },
+  "start": {
+    "worker": "Campaign ROI Agent",
+    "why": "It only reads your ad platforms, CRM and accounting system, and the one thing it writes is the report. No email goes out and no budget moves, so you can compare its work with a report you already build by hand. If bad launches hurt you more than bad reporting, start with the Campaign Automation Agent."
+  },
+  "relay": [
+    {
+      "from": "Event Management Agent",
+      "to": "Drip Sequence Agent",
+      "what": "Cleaned event contacts with their permission status and booth notes"
+    },
+    {
+      "from": "Campaign Automation Agent",
+      "to": "Campaign ROI Agent",
+      "what": "Campaign IDs, UTM names and launch dates, recorded before the first ad spend"
+    },
+    {
+      "from": "Content Generation Agent",
+      "to": "Social Media Agent",
+      "what": "Edited copy, with a list of the claims and customer names that appear in it"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Will a worker email our list, change ad spend or post publicly without sign-off?",
+      "a": "Only if you write a rule that allows it. Most teams begin with every send, post and spend change waiting for a named person, then let routine cases through one type at a time. Each action is logged with the rule or the person that allowed it."
+    },
+    {
+      "q": "Our CRM fields and UTM history are a mess. Do we have to clean up first?",
+      "a": "No, but be realistic: spend that was never tagged cannot be traced back with certainty. The usual route is to apply the naming rules to new campaigns, mark the old gaps as unknown in reports, and clean only the lists you still send to."
+    },
+    {
+      "q": "Where do our contact lists and campaign data live?",
+      "a": "In your own servers or cloud, next to the CRM and email you already run. Documents, memory and the audit trail stay there. Model calls go to a provider you pick, and they carry the text being worked on. With a local model, those calls stay inside too."
+    },
+    {
+      "q": "How do we start, and what does it cost?",
+      "a": "With a 1-Day Discovery for $3,000, paid after delivery. You get process documentation, an org chart and ranked bottlenecks, with a suggested solution and an automation for each. The 5-Day version is $12,000. Implementation is quoted afterwards."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "In a 2025 survey of 1,015 B2B marketers, sponsored by Storyblok, which sells a content management system, 39% put resource constraints and 33% put measuring content effectiveness among their top three content marketing challenges.",
+      "source": "Content Marketing Institute and MarketingProfs, B2B Trends: Insights for 2026",
+      "url": "https://contentmarketinginstitute.com/b2b-research/b2b-content-marketing-trends-research-2026",
+      "year": 2025
+    },
+    {
+      "claim": "In a survey of 435 marketers by Supermetrics, which sells marketing data software, 73% aren't satisfied with how often they receive data support and 50% wait 1-3 business days to get basic questions answered.",
+      "source": "Supermetrics, 2026 Marketing Data Report",
+      "url": "https://supermetrics.com/blog/marketing-data-report-2026",
+      "year": 2026
+    }
+  ],
+  "seo": {
+    "title": "AI workers for marketing teams and campaign ops | Monoes",
+    "description": "Eight AI workers for launch checks, nurtures, event leads, social approvals, content drafts, A/B tests and campaign ROI. They run in your own environment."
+  },
+  "workers": [
+    {
+      "name": "Campaign Automation Agent",
+      "headline": "Every link, token and list tested before the send button.",
+      "sub": "It builds the tracking links, tests each redirect and form, and compares the audience with your suppression lists. The campaign owner gets one page of results and decides.",
+      "today": {
+        "title": "Thursday's clone ships last quarter's mistake.",
+        "body": "Someone clones an old Marketo program an hour before the deadline, swaps the copy and forgets the suppression list. The agency tags its links LinkedIn with capitals, while your reports expect lowercase. A redirect on the regional site drops the campaign tag before the form loads. You hear about the broken merge field when a prospect forwards an email that starts with Hi {{first_name}}.",
+        "signs": [
+          "You have emailed unsubscribed contacts after attaching an old list",
+          "The agency invents a new UTM spelling every month",
+          "One operations person clicks every test link by hand before a launch",
+          "A website update quietly removed the hidden tracking fields from a form"
+        ]
+      },
+      "caseTitle": "One webinar launch in three countries, and a redirect that drops the tracking",
+      "steps": [
+        {
+          "name": "Intake",
+          "body": "Reads the brief, target segments, ad links and launch date from your project tracker.",
+          "log": "Brief Q3-EMEA-09 received for UK, FR and DE. 3 pages, 6 ads, 3 emails."
+        },
+        {
+          "name": "Build",
+          "body": "Creates the UTM links from your naming table and takes out contacts on your current suppression lists.",
+          "log": "9 links tagged. 412 contacts in open deals taken out of the audience."
+        },
+        {
+          "name": "Check",
+          "body": "Follows each link through its redirects, submits a test form and previews emails for contacts with empty fields.",
+          "log": "6 of 9 links pass. All 3 DE links lose utm_campaign at a redirect."
+        },
+        {
+          "name": "Approve",
+          "body": "Sends the campaign owner the results with screenshots, and leaves everything in draft until they answer.",
+          "log": "Results sent to the campaign owner. Redirect fix requested from the web team."
+        },
+        {
+          "name": "Launch",
+          "body": "Schedules what was approved and records the campaign IDs for reporting.",
+          "log": "UK and FR scheduled for Thursday 09:00. DE stays in draft until the redirect is fixed."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "The German redirect still drops the tracking. Launch UK and France on Thursday and hold Germany?",
+        "rejected": "All three countries stay in draft. The check runs again when the web team reports the fix."
+      },
+      "motion": {
+        "act": "build",
+        "cards": [
+          "Audience",
+          "Links",
+          "Email"
+        ],
+        "result": "Ready to launch"
+      },
+      "exceptions": [
+        {
+          "when": "The suppression list is older than the limit you set",
+          "then": "The launch waits for a new export from the CRM. Contacts who unsubscribed since the last export are taken out before the audience is used."
+        },
+        {
+          "when": "The agency delivers links with its own UTM names",
+          "then": "It lists each link next to the spelling in your naming table and asks the agency to confirm the corrected version. Ads with unknown names stay paused."
+        },
+        {
+          "when": "A merge field is empty for part of the audience",
+          "then": "It counts the contacts affected, shows how the email would look to them and asks the author for a fallback text."
+        }
+      ],
+      "keeps": [
+        "Choosing the audience, the offer and the launch date",
+        "Approving creative, copy and budget caps",
+        "Allowing an exception to the UTM or suppression rules"
+      ],
+      "notFor": "If you send two newsletters a month from one tool, with no paid media or regional pages, a five-minute checklist does the job. This is for teams that launch across several channels most weeks.",
+      "systems": [
+        "Marketing automation, such as HubSpot or Marketo",
+        "CRM, such as Salesforce",
+        "Ad accounts, such as Google Ads or LinkedIn",
+        "Website CMS and forms",
+        "Project tracker"
+      ],
+      "calc": {
+        "unit": "campaign launches",
+        "volume": 18,
+        "minutes": 90
+      },
+      "measures": [
+        {
+          "name": "Defects found before launch",
+          "why": "Counts the broken redirects, empty merge fields and missing suppressions that never reached a buyer."
+        },
+        {
+          "name": "Live links that follow your naming table",
+          "why": "Shows how much of your reporting needs no repair afterwards."
+        },
+        {
+          "name": "Hours a finished brief waits for QA",
+          "why": "Tells you whether checking is what delays your launches."
+        }
+      ],
+      "discovery": [
+        "Walk three recent launches from brief to send with the person who checked them",
+        "Write down the UTM names, suppression lists and hidden form fields as they are used now",
+        "Rank the defects that delayed a launch or needed a correction email"
+      ],
+      "faqs": [
+        {
+          "q": "Can it launch without our marketing ops lead?",
+          "a": "Not unless you allow it. You can set a rule that lets an approved template go out once all checks pass, and keep the final release with a person for everything else."
+        },
+        {
+          "q": "Our agency builds the ads in its own account. Does that still work?",
+          "a": "It can check any ad it is allowed to see, so the agency has to give read access or send the final links. Without either, it can only test the landing pages."
+        },
+        {
+          "q": "Does this replace our marketing automation platform?",
+          "a": "No. HubSpot, Marketo or whatever you use still sends the email and holds the templates. The worker does the checking around it that a person does by hand today."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Drip Sequence Agent",
+        "Campaign ROI Agent",
+        "Customer Segmentation Agent"
+      ],
+      "seo": {
+        "title": "Campaign Automation Agent: launch checks for marketing",
+        "description": "An AI worker that tests UTM links, redirects, merge fields and suppression lists before a campaign goes live, and asks the owner to release it."
+      }
+    },
+    {
+      "name": "Drip Sequence Agent",
+      "headline": "Nurture emails that stop when a deal opens or a list goes bad.",
+      "sub": "It checks each new contact against your CRM and opt-outs, lets lists in at a steady pace and holds a group when bounces or complaints pass the limit you set.",
+      "today": {
+        "title": "Two drips hit the same buyer, and sales gets the reply.",
+        "body": "A prospect downloads a guide on Monday, books a call on Tuesday and has an open opportunity by Wednesday. On Thursday, email 3 of the nurture asks whether they have heard of you. Meanwhile someone adds an event list from two years ago, bounces climb and even your order confirmations start landing in spam. The person who asked to be taken off wrote a reply that nobody has read.",
+        "signs": [
+          "Account executives ask you to stop emailing prospects who are negotiating",
+          "One contact sits in two programs and hears from both on the same day",
+          "Replies asking to opt out sit unread in a shared inbox",
+          "Click reports are full of security scanners"
+        ]
+      },
+      "caseTitle": "1,840 contacts enter a nurture, and one of the lists is stale",
+      "steps": [
+        {
+          "name": "Screen",
+          "body": "Compares new contacts with opt-outs, open deals, role addresses and existing customers.",
+          "log": "1,840 contacts in. 64 in open deals, 29 opt-outs and 18 role addresses removed."
+        },
+        {
+          "name": "Pace",
+          "body": "Splits the rest into daily groups so a new list never doubles your normal sending volume.",
+          "log": "1,729 contacts split over 7 days, at most 250 a day."
+        },
+        {
+          "name": "Monitor",
+          "body": "Watches bounces, unsubscribes, replies and deal stages after each group receives its email.",
+          "log": "Day 4: 19 of the 240 contacts from the 2024 event list hard bounced (7.9%)."
+        },
+        {
+          "name": "Pause",
+          "body": "Holds a group that passes your bounce or complaint limit and asks the list owner what to do.",
+          "log": "Event list held at the 2% bounce limit. Bounce report sent to the email lead."
+        },
+        {
+          "name": "Sync",
+          "body": "Carries out the decision in the email tool and the CRM, and writes the reason on each contact.",
+          "log": "221 contacts removed, 19 bounces suppressed. The other 1,489 continue."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "19 of 240 contacts from the 2024 event list bounced. Drop the other 221 and keep the rest running?",
+        "rejected": "The event list stays on hold until the addresses are verified. The other groups carry on."
+      },
+      "motion": {
+        "act": "chase",
+        "cards": [
+          "New trials",
+          "Guide readers",
+          "Event list"
+        ],
+        "result": "List kept clean"
+      },
+      "exceptions": [
+        {
+          "when": "Someone replies 'take me off' and never clicks unsubscribe",
+          "then": "It finds the contact behind the address, sets the opt-out in the CRM and stops their running sequences. If the address matches nobody, a person gets the reply."
+        },
+        {
+          "when": "A rep opens an opportunity in the middle of the sequence",
+          "then": "The contact leaves the nurture before the next email is due, and the rep sees which emails this buyer has already received."
+        },
+        {
+          "when": "Every link in an email is clicked within a second",
+          "then": "That is almost always a security scanner. The clicks are marked as such and do not move the contact to another branch or alert sales."
+        },
+        {
+          "when": "Your domain's spam rate in Postmaster Tools passes 0.1%",
+          "then": "Google advises staying below that and never reaching 0.3%. The tool reports per domain, so it holds new groups and lists what was sent on the days the rate rose."
+        }
+      ],
+      "keeps": [
+        "Writing the emails and choosing the waiting time between them",
+        "Setting the bounce and complaint limits, and the deal stages that stop a nurture",
+        "Approving any send to a cold or bought list"
+      ],
+      "notFor": "If you have one short welcome series and a few hundred sign-ups a month, the enrollment rules in your email tool are enough. Come back when several programs compete for the same contacts.",
+      "systems": [
+        "Email or marketing automation tool",
+        "CRM, for deal stages and opt-outs",
+        "Shared inbox that receives the replies",
+        "Google Postmaster Tools"
+      ],
+      "calc": {
+        "unit": "nurture batches",
+        "volume": 40,
+        "minutes": 35
+      },
+      "measures": [
+        {
+          "name": "Nurture emails sent into open deals",
+          "why": "The number your sales team will ask about first."
+        },
+        {
+          "name": "Hard bounces by lead source",
+          "why": "Shows which source sends you addresses that no longer exist."
+        },
+        {
+          "name": "Time from opt-out reply to suppression",
+          "why": "Counts the hours in which a person who said no can still be emailed."
+        }
+      ],
+      "discovery": [
+        "List every live sequence with its entry rule, exit rule and owner",
+        "Read a month of replies to your nurture emails and count the opt-outs nobody processed",
+        "Find where a contact can sit in two sequences, and suggest which one should win"
+      ],
+      "faqs": [
+        {
+          "q": "Will it write or change our emails?",
+          "a": "No. It sends the templates your team approved. If a sequence performs badly it can show you where people leave, and what to write instead is up to you."
+        },
+        {
+          "q": "Our CRM sync runs hours behind. Will it catch a deal opened this morning?",
+          "a": "It can look the contact up in the CRM just before each send, so it does not depend on the sync. A deal the rep has not entered yet stays invisible to everybody."
+        },
+        {
+          "q": "Can it get us out of the spam folder?",
+          "a": "It cannot promise that, since mailbox providers decide. It can hold stale lists, apply opt-outs and check that SPF, DKIM and DMARC are in place, which are the parts you control."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "Since February 1, 2024, those sending more than 5,000 messages per day to Gmail accounts must set up SPF, DKIM and DMARC, support one-click unsubscribe in marketing messages, and keep the spam rate in Postmaster Tools below 0.3%.",
+          "source": "Google, Email sender guidelines (Gmail Help)",
+          "url": "https://support.google.com/mail/answer/81126?hl=en",
+          "year": 2024
+        }
+      ],
+      "related": [
+        "Campaign Automation Agent",
+        "Lead Scoring Agent",
+        "Customer Journey Agent"
+      ],
+      "seo": {
+        "title": "Drip Sequence Agent: nurture lists, opt-outs and pacing",
+        "description": "An AI worker that screens contacts before they enter a nurture, stops emails when a deal opens and holds a list when bounces pass your limit."
+      }
+    },
+    {
+      "name": "Social Media Agent",
+      "headline": "Routine posts go out. Logos and claims wait for Legal.",
+      "sub": "It sorts the calendar by risk, sends each sensitive post to the right approver with the paperwork attached, and holds the queue when your incident channel reports an outage.",
+      "today": {
+        "title": "A hiring post waits ten days while a customer logo slips through.",
+        "body": "Copy moves between a Google Sheet, Figma comments and three Slack threads. Every draft lands in the same legal inbox, so an event reminder is approved after the event. A carousel with a customer's logo goes live, and nobody can find the written permission. Then the product goes down one morning and a cheerful scheduled post still fires at eleven.",
+        "signs": [
+          "Event and hiring posts sit in the same approval queue as pricing claims",
+          "A scheduled post has gone out during an outage",
+          "Links go out untagged, so social traffic shows up as Direct",
+          "Pricing questions in the comments wait until a rep happens to see them"
+        ]
+      },
+      "caseTitle": "A two-week release calendar of 14 posts, one of them with a borrowed logo",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Takes copy, images and dates from your content tracker and checks the format for each channel.",
+          "log": "14 drafts collected for Release 4.2. All files fit their channel."
+        },
+        {
+          "name": "Tag",
+          "body": "Adds the tracking links and gives each post a risk level from your list.",
+          "log": "11 routine posts, 2 with product claims, 1 with a customer logo."
+        },
+        {
+          "name": "Clear",
+          "body": "Sends product claims to Product and customer names to Legal, with the wording and the permission on file.",
+          "log": "Product cleared both claims. Post 6 shows the Kestrel Freight logo with no signed release."
+        },
+        {
+          "name": "Schedule",
+          "body": "Loads the cleared posts into your scheduler for the company page and the executive profiles.",
+          "log": "13 posts scheduled. Post 6 stays in draft; release requested from the account manager."
+        },
+        {
+          "name": "Guard",
+          "body": "Follows your status page while the queue runs, and passes comments that need an answer to the right team.",
+          "log": "All 13 posts published. 2 pricing comments passed to sales. Post 6 still waits."
+        }
+      ],
+      "gate": {
+        "step": 2,
+        "ask": "Post 6 shows a customer logo with no signed release. Hold it and schedule the other 13?",
+        "rejected": "The whole calendar stays in draft until post 6 has a release or a replacement."
+      },
+      "motion": {
+        "act": "schedule",
+        "cards": [
+          "Exec post",
+          "Product post",
+          "Event recap"
+        ],
+        "result": "Calendar set"
+      },
+      "exceptions": [
+        {
+          "when": "Your incident channel reports an outage",
+          "then": "Scheduled posts on the company and executive accounts are paused. Your comms lead gets the list and decides what resumes, and when."
+        },
+        {
+          "when": "Someone edits a post in the scheduler after it was cleared",
+          "then": "The clearance no longer counts. The post returns to draft and the approver sees both versions with the change marked."
+        },
+        {
+          "when": "A comment reports a bug or asks for a price",
+          "then": "It opens a ticket or a lead note with a link to the thread. The public answer is written by a person."
+        }
+      ],
+      "keeps": [
+        "Setting the voice, the topics and what executives say in their own name",
+        "Clearing customer references, product claims and crisis statements",
+        "Answering comments and direct messages"
+      ],
+      "notFor": "If one person posts three times a week straight into LinkedIn and nobody has to approve it, keep doing that. The approval routing is what this worker is for.",
+      "systems": [
+        "Social scheduler, such as Hootsuite or Buffer",
+        "Content tracker, such as Notion or Airtable",
+        "Folder with signed customer releases",
+        "Status page or incident channel",
+        "CRM and helpdesk, for comments"
+      ],
+      "calc": {
+        "unit": "social posts",
+        "volume": 65,
+        "minutes": 25
+      },
+      "measures": [
+        {
+          "name": "Approval time by risk level",
+          "why": "Shows whether routine posts have stopped waiting behind the sensitive ones."
+        },
+        {
+          "name": "Posts sent back by Legal, by reason",
+          "why": "Tells your writers which claims to leave out next time."
+        },
+        {
+          "name": "Hours before a buying question reaches sales",
+          "why": "Comments lose their value quickly, and this shows who was slow."
+        }
+      ],
+      "discovery": [
+        "Trace last month's calendar from first draft to live post and mark where each one waited",
+        "Agree with Legal and Product what counts as routine, and write it down",
+        "Check who can pause the queue today, on which accounts, and how they find out"
+      ],
+      "faqs": [
+        {
+          "q": "Will it argue with angry commenters?",
+          "a": "No. It has no reason to post in a comment thread. It tells Support or Comms that something needs an answer, with the link and the earlier messages."
+        },
+        {
+          "q": "Can it handle our executives' LinkedIn profiles too?",
+          "a": "Yes, if your scheduler is connected to them. The executive stays the last approver for their own profile, whatever risk level the post has."
+        },
+        {
+          "q": "How does Legal keep control if it no longer sees every post?",
+          "a": "Legal writes the list of things it wants to see: prices, customer names, benchmarks, comparisons. A post that contains one of them waits. Legal can also review a sample of the routine posts each month."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Content Generation Agent",
+        "Campaign ROI Agent",
+        "Compliance Monitoring Agent"
+      ],
+      "seo": {
+        "title": "Social Media Agent: approvals by risk, posts on schedule",
+        "description": "An AI worker that tags social posts, sends logos and claims to the right approver, schedules what is cleared and pauses the queue in an outage."
+      }
+    },
+    {
+      "name": "Event Management Agent",
+      "headline": "From a raw badge export to a list your reps can call.",
+      "sub": "It cleans the scans, looks each person up in your CRM and checks for marketing permission. Then the field marketer approves the import, and reps get the booth notes.",
+      "today": {
+        "title": "The stand is packed up and the leads are still in a CSV.",
+        "body": "The scanner app gives you a raw export with typos, private Gmail addresses and missing countries. Half the scans have no notes. Some belong to customers who only came to say hello, and others never ticked the permission box. By the time someone has cleaned it with VLOOKUPs and imported it, the buyer has forgotten which stand was yours.",
+        "signs": [
+          "Sales asks for the event list days after the show closed",
+          "Existing customers receive a 'nice to meet you' email",
+          "Reps skip the follow-up because the record has no notes",
+          "Nobody can say which European contacts agreed to be emailed"
+        ]
+      },
+      "caseTitle": "A three-day trade show, 640 badge scans and 34 missing permissions",
+      "steps": [
+        {
+          "name": "Ingest",
+          "body": "Takes the scans, booth notes and registrations from your event tool when the show closes.",
+          "log": "640 scans and 38 demo requests with notes exported."
+        },
+        {
+          "name": "Clean",
+          "body": "Merges repeat scans, corrects names and countries, and marks people with no recorded permission.",
+          "log": "26 repeat scans merged, 614 people left. 34 have no marketing permission on record."
+        },
+        {
+          "name": "Match",
+          "body": "Looks up each person and company in the CRM to find customers and open deals.",
+          "log": "Of 580 with permission: 38 demo requests, 18 customers, 6 in open deals, 518 new."
+        },
+        {
+          "name": "Confirm",
+          "body": "Shows the field marketer the planned import before anything is written to the CRM.",
+          "log": "Import summary sent to the field marketer with the 34 names listed apart."
+        },
+        {
+          "name": "Route",
+          "body": "Creates the campaign members, gives reps their tasks and passes the rest to nurture.",
+          "log": "38 demo tasks to reps, 24 notes to account owners, 518 to nurture. 34 held out."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "34 people have no recorded marketing permission. Import the other 580 and leave these out?",
+        "rejected": "Nothing is imported. The list goes back to the field marketer to check the permission forms."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": [
+          "Demo request",
+          "Nurture",
+          "Customer"
+        ],
+        "result": "List imported"
+      },
+      "exceptions": [
+        {
+          "when": "A visitor asked for a demo but has no marketing permission on record",
+          "then": "The request goes to the rep as a one-to-one follow-up, and the person stays out of the newsletter and nurture. Your privacy lead sets this rule for each country."
+        },
+        {
+          "when": "Someone was scanned with a private address and is already in the CRM",
+          "then": "It proposes a merge based on name and company and waits for a yes. Two people with the same name at one company happen more often than you think."
+        },
+        {
+          "when": "An important account was scanned with no notes",
+          "then": "It asks the rep who scanned the badge for two lines on what was said, while the show is still running if possible."
+        }
+      ],
+      "keeps": [
+        "Choosing the shows and talking to people on the stand",
+        "Setting the permission rules for each country with your privacy lead",
+        "Writing to the key accounts you met in person"
+      ],
+      "notFor": "If you go to one conference a year and come home with twenty business cards, type them in. This helps when shows, dinners and webinars follow each other all year.",
+      "systems": [
+        "Event tool, such as Cvent, Swoogo or Zoom Webinars",
+        "CRM with campaign members",
+        "Marketing automation, for the follow-up",
+        "Slack or Teams, to reach the booth staff"
+      ],
+      "calc": {
+        "unit": "event leads",
+        "volume": 500,
+        "minutes": 5
+      },
+      "measures": [
+        {
+          "name": "Hours from show close to CRM",
+          "why": "The conversation fades quickly, so this is the delay to shorten."
+        },
+        {
+          "name": "Scans that were already in your CRM",
+          "why": "Tells you how many contacts were new, which is what you paid the organizer for."
+        },
+        {
+          "name": "Hot leads that arrive with notes",
+          "why": "A rep calls the person whose problem is written down."
+        }
+      ],
+      "discovery": [
+        "Compare two recent event exports with what finally reached the CRM",
+        "Write down how your team decides that a scan is hot, warm or a customer",
+        "Look at how permission is captured on the scanner and where it gets lost"
+      ],
+      "faqs": [
+        {
+          "q": "Will it fill our CRM with duplicates?",
+          "a": "It checks email, name and company before creating a record, and unclear matches wait for a person. Some duplicates still get through when a visitor gives a new name and a private address."
+        },
+        {
+          "q": "Our booth staff never fill in notes. Can it fix that?",
+          "a": "It can remind them, but it cannot invent the conversation. Discovery looks at the scanner form too: when it asks for eight fields, people fill in none."
+        },
+        {
+          "q": "Do webinar lists work the same way?",
+          "a": "Mostly. There is no badge to misread, and you know how long somebody stayed. The CRM lookup and the permission check are the same."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Drip Sequence Agent",
+        "Lead Scoring Agent",
+        "Budget Variance Agent"
+      ],
+      "seo": {
+        "title": "Event Management Agent: badge scans into your CRM",
+        "description": "An AI worker that cleans event leads, finds customers and open deals, checks marketing permission and prepares the CRM import for approval."
+      }
+    },
+    {
+      "name": "Campaign ROI Agent",
+      "headline": "Ad spend tied to pipeline, and to the ledger.",
+      "sub": "It collects spend from each ad account, joins it to CRM opportunities by campaign and compares the total with what finance booked. Untagged spend is listed and assigned by a person.",
+      "today": {
+        "title": "Four dashboards, four ROI numbers and a long Monday.",
+        "body": "Google Ads, LinkedIn and Meta each count conversions in their own window, so together they claim more leads than your CRM holds. Analytics files paid visits under Direct when a form sits on another domain. Every Friday someone exports six CSVs into a workbook of lookups, and on Monday the revenue meeting argues about why the deck and the finance system are six thousand dollars apart.",
+        "signs": [
+          "Marketing, sales and finance bring different pipeline numbers to one meeting",
+          "The workbook breaks when a media buyer renames a campaign",
+          "Untagged agency spend stays under Unattributed until quarter end",
+          "Only one analyst can explain how the ROI figure was made"
+        ]
+      },
+      "caseTitle": "$84,000 of May spend across four channels, $4,600 of it with no campaign tag",
+      "steps": [
+        {
+          "name": "Pull",
+          "body": "Collects spend, clicks and opportunities from the ad accounts, analytics, CRM and ledger.",
+          "log": "$84,000 spend from 4 channels. 312 opportunities from the CRM. Ledger total agrees."
+        },
+        {
+          "name": "Normalize",
+          "body": "Brings currencies, dates and campaign names to one format, and leaves the source records as they are.",
+          "log": "48 campaigns mapped to the naming table. 3 LinkedIn ad sets have no tag."
+        },
+        {
+          "name": "Match",
+          "body": "Joins spend to opportunities with the attribution rule you agreed.",
+          "log": "$79,400 tied to campaigns. $4,600 from the 3 ad sets is left over (5.5%)."
+        },
+        {
+          "name": "Reconcile",
+          "body": "Proposes a home for each leftover amount and asks the person who owns the budget.",
+          "log": "Ad names point to EMEA demand gen. Proposal sent to the marketing ops lead."
+        },
+        {
+          "name": "Publish",
+          "body": "Locks the month and writes the table to your reporting tool, with the manual decisions listed.",
+          "log": "May locked. $4,600 assigned to EMEA by hand, with the name of the approver."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "$4,600 of LinkedIn spend has no tag, and the ad names say EMEA. Assign it to EMEA demand gen?",
+        "rejected": "The $4,600 is reported as unattributed, with the three ad sets named in a footnote."
+      },
+      "motion": {
+        "act": "match",
+        "cards": [
+          "Ad spend",
+          "Pipeline",
+          "Ledger"
+        ],
+        "result": "Month locked"
+      },
+      "exceptions": [
+        {
+          "when": "An ad platform refunds invalid clicks after the month is locked",
+          "then": "The refund appears as a dated adjustment in the current month. The locked month keeps the figure the board has seen."
+        },
+        {
+          "when": "Platform spend and the ledger differ by more than your tolerance",
+          "then": "It holds the report and lists the invoices, exchange rates and cut-off dates that make up the gap, so finance and marketing look at one list."
+        },
+        {
+          "when": "A won deal is reversed, or its primary campaign is changed later",
+          "then": "It shows the old and the new figure with the date and the CRM user who made the change."
+        }
+      ],
+      "keeps": [
+        "Choosing the attribution model everyone will be judged by",
+        "Moving budget between channels and regions",
+        "Deciding where untagged spend belongs"
+      ],
+      "notFor": "If you advertise in one channel and all leads arrive in one CRM view, the built-in reports will do. This is for teams that rebuild the same workbook every month.",
+      "systems": [
+        "Ad accounts, such as Google Ads, LinkedIn or Meta",
+        "Web analytics, such as GA4 or Matomo",
+        "CRM opportunities and campaign members",
+        "ERP or accounting ledger",
+        "BI tool or reporting workbook"
+      ],
+      "calc": {
+        "unit": "channel rollups",
+        "volume": 20,
+        "minutes": 60
+      },
+      "measures": [
+        {
+          "name": "Share of spend tied to a campaign",
+          "why": "The rest is money you cannot judge."
+        },
+        {
+          "name": "Gap between the marketing report and the ledger",
+          "why": "When it is small and explained, the meeting can talk about something else."
+        },
+        {
+          "name": "Working days from month end to locked report",
+          "why": "Budget decisions wait for this date."
+        }
+      ],
+      "discovery": [
+        "Rebuild last month's ROI report side by side with the analyst who makes it",
+        "Write down the attribution rule and the lookups that live in the workbook",
+        "List where the three spend totals part ways, largest amount first"
+      ],
+      "faqs": [
+        {
+          "q": "Will our CFO be able to follow the numbers?",
+          "a": "That is the reason to use fixed rules. The joins follow the attribution model you and finance agreed, and each figure keeps a list of the source rows behind it. The model does not decide which campaign gets the credit."
+        },
+        {
+          "q": "Our agency ignores our UTM names. What then?",
+          "a": "The spend still shows up, listed as untagged with a suggestion based on the ad name. You confirm or correct it, and you have a list to send to the agency."
+        },
+        {
+          "q": "Which spend figure does it use, the ad platform or the invoice?",
+          "a": "Both. Platforms show what was delivered and the ledger shows what was billed, and the two rarely fall in the same period. You choose which one the report leads with."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Campaign Automation Agent",
+        "Budget Variance Agent",
+        "Report Builder Agent"
+      ],
+      "seo": {
+        "title": "Campaign ROI Agent: ad spend matched to pipeline",
+        "description": "An AI worker that ties ad spend to CRM opportunities and the ledger each month, lists untagged amounts and asks a person where they belong."
+      }
+    },
+    {
+      "name": "Content Generation Agent",
+      "headline": "First drafts made from what your engineers actually said.",
+      "sub": "Give it a brief, a recorded walkthrough and the release notes. You get a draft in which each factual line points to its source, with the risky claims marked for the editor.",
+      "today": {
+        "title": "The experts will not write, and the AI draft takes longer to fix.",
+        "body": "The engineers know the answer, but a 1,500-word article from them takes six weeks and arrives as three bullets. So someone gives a chat tool a loose prompt, and it invents a feature and quotes a price from an old sales deck. The managing editor rewrites every paragraph, and Legal strikes out a security claim on the afternoon before launch.",
+        "signs": [
+          "The content calendar slips because an expert owes you a draft",
+          "Editors say they would rather start from an empty page",
+          "Live pages quote retired prices or old benchmarks",
+          "Regional teams rewrite the global version from scratch"
+        ]
+      },
+      "caseTitle": "A migration guide from an 18-minute walkthrough, with one number past its date",
+      "steps": [
+        {
+          "name": "Gather",
+          "body": "Reads the brief, the transcript, the release notes and your list of approved claims.",
+          "log": "Brief REL-42 loaded with an 18-minute transcript and 9 Jira tickets."
+        },
+        {
+          "name": "Draft",
+          "body": "Writes to the outline in the brief and links each factual statement to the line it came from.",
+          "log": "1,380 words drafted. 21 factual statements, each linked to its source."
+        },
+        {
+          "name": "Check",
+          "body": "Compares the draft with your glossary, your banned phrases and the approved claims.",
+          "log": "19 statements clear. A latency figure dates from 2023 and a SOC 2 line is not approved."
+        },
+        {
+          "name": "Verify",
+          "body": "Gives the managing editor the draft with sources alongside and the open claims on top.",
+          "log": "Draft sent to the managing editor with 2 open claims."
+        },
+        {
+          "name": "Hand off",
+          "body": "Collects the remaining sign-offs and places the text in your CMS as an unpublished draft.",
+          "log": "Latency figure cut. Legal and engineering signed off. REL-42 saved as a CMS draft."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Cut the 2023 latency figure, send the SOC 2 line to Legal and pass the rest to engineering for a fact check?",
+        "rejected": "The draft goes back to the outline with the editor's comments. Legal and engineering see nothing yet."
+      },
+      "motion": {
+        "act": "read",
+        "cards": [
+          "Transcript",
+          "Jira notes",
+          "Claims list"
+        ],
+        "result": "Draft ready"
+      },
+      "exceptions": [
+        {
+          "when": "The walkthrough contradicts your published documentation",
+          "then": "It places both statements next to each other with their dates and leaves the paragraph open until the editor knows which is right."
+        },
+        {
+          "when": "The draft needs a security, pricing or ROI claim that is not on the approved list",
+          "then": "The sentence stays in brackets with a note on who has to approve it. The article cannot go to the CMS while a bracket is open."
+        },
+        {
+          "when": "A cited benchmark is past its review date",
+          "then": "It leaves the number out of the draft and asks the owner of the source to confirm it or retire it."
+        }
+      ],
+      "keeps": [
+        "Deciding what is worth publishing and for whom",
+        "Confirming that the technical content is right",
+        "Pressing publish"
+      ],
+      "notFor": "If you publish one essay a month and the voice of its author is the point, write it yourself. This suits guides, release articles and product pages that have to be correct and keep coming.",
+      "systems": [
+        "Document store, such as Confluence or SharePoint",
+        "Call or walkthrough transcripts",
+        "Jira or your release notes",
+        "CMS, such as WordPress or Contentful",
+        "Style guide and approved claims"
+      ],
+      "calc": {
+        "unit": "content assets",
+        "volume": 25,
+        "minutes": 110
+      },
+      "measures": [
+        {
+          "name": "Editing rounds per piece",
+          "why": "If this does not fall, the drafts are not good enough and you should say so."
+        },
+        {
+          "name": "Minutes of expert time per article",
+          "why": "Checking a draft should cost an engineer far less than writing one."
+        },
+        {
+          "name": "Claims removed before Legal review",
+          "why": "Shows which outdated statements your sources still contain."
+        }
+      ],
+      "discovery": [
+        "Take five published pieces and compare the first draft with the final text",
+        "Collect the glossary, the banned phrases and the claims Legal always asks about",
+        "Time how long a piece waits for an expert, an editor and Legal"
+      ],
+      "faqs": [
+        {
+          "q": "Our buyers spot AI copy at once. Why would this read differently?",
+          "a": "It starts from your people explaining something, so the draft has their examples in it. It will still need an editor. If a recording contains nothing interesting, neither will the draft."
+        },
+        {
+          "q": "Are our roadmap and product specs sent anywhere?",
+          "a": "Transcripts and drafts are stored in your environment. The passages being worked on go to the model provider you chose. If the roadmap must not leave at all, use a local model for it."
+        },
+        {
+          "q": "Can it find old numbers on pages that are already live?",
+          "a": "Yes, once you have a list of approved claims with review dates. It compares your pages with that list and gives you the ones that quote something retired."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "Among B2B marketers using AI for content creation, 87% say productivity has improved and 39% say content performance has improved, in a 2025 survey sponsored by Storyblok, which sells a content management system.",
+          "source": "Content Marketing Institute and MarketingProfs, B2B Trends: Insights for 2026",
+          "url": "https://contentmarketinginstitute.com/b2b-research/b2b-content-marketing-trends-research-2026",
+          "year": 2025
+        }
+      ],
+      "related": [
+        "Social Media Agent",
+        "Document Approval Agent",
+        "Drip Sequence Agent"
+      ],
+      "seo": {
+        "title": "Content Generation Agent: drafts with a source per claim",
+        "description": "An AI worker that turns expert walkthroughs and release notes into drafts, links each statement to its source and marks claims for review."
+      }
+    },
+    {
+      "name": "A/B Testing Agent",
+      "headline": "Sample size agreed first, traffic split checked every day.",
+      "sub": "It works out how long a test has to run, watches for a lopsided split or a broken variant, and records each verdict. The test owner decides what ships.",
+      "today": {
+        "title": "A day-three fluke gets called a winner.",
+        "body": "A growth lead opens the dashboard on day three, sees a lift and wants to ship before Friday. Nobody notices that the variant fails to load on some phones, so the visitors who had trouble are missing from its numbers. It looks like a win until it is live for everyone. In the meantime another team started a second test on the same checkout page, and now neither result can be trusted.",
+        "signs": [
+          "Winners are declared before the planned sample is reached",
+          "A variant was broken for days before anyone looked",
+          "Changes that won their test did nothing for revenue",
+          "Two teams tested the same page in the same week"
+        ]
+      },
+      "caseTitle": "A pricing page test that should split 50/50, and does not",
+      "steps": [
+        {
+          "name": "Size",
+          "body": "Works out the sample from your conversion rate and the smallest effect worth having, and looks for other tests on the page.",
+          "log": "EXP-41 needs 14,000 sessions per arm, about 18 days. No other test on the page."
+        },
+        {
+          "name": "Launch",
+          "body": "Confirms in staging that both versions record the same events, and opens the log entry.",
+          "log": "EXP-41 live at 50/50. Goal and error events recorded in both versions."
+        },
+        {
+          "name": "Monitor",
+          "body": "Tests the traffic split every day with a chi-square check and compares error rates by browser.",
+          "log": "Day 4: 3,285 sessions on control, 2,937 on variant (p < 0.001). Safari is the gap."
+        },
+        {
+          "name": "Decide",
+          "body": "Marks the result as not usable when a check fails, and asks the test owner whether to stop.",
+          "log": "Split by browser and the Safari script error sent to the test owner."
+        },
+        {
+          "name": "Log",
+          "body": "Stores the outcome with its checks, so an invalid test is not quoted later as a win.",
+          "log": "EXP-41 stopped and marked invalid. All traffic on control. Bug ticket opened."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Variant B is losing Safari visitors, so the split is off. Stop EXP-41 and show control to everyone?",
+        "rejected": "The test keeps running so engineering can find the bug. It stays marked as invalid."
+      },
+      "motion": {
+        "act": "watch",
+        "cards": [
+          "Split ratio",
+          "Error rate",
+          "Load time"
+        ],
+        "result": "Verdict logged"
+      },
+      "exceptions": [
+        {
+          "when": "Someone wants to call the test before the planned sample is reached",
+          "then": "The log says how many sessions are missing. If the owner stops anyway, the result is stored as an early stop with their name and reason."
+        },
+        {
+          "when": "A second team books a test on the same page",
+          "then": "It shows both owners the overlap. They can run one after the other or divide the visitors between the two tests."
+        },
+        {
+          "when": "Clicks go up while checkout errors go up as well",
+          "then": "It reports the two together and asks whether to roll back, because the clicks alone would look like a success."
+        }
+      ],
+      "keeps": [
+        "Choosing what to test and which metric counts",
+        "Shipping, repeating or dropping the variant",
+        "Stopping a test early for a commercial reason"
+      ],
+      "notFor": "If your site has a few thousand visitors a month, most tests would need the better part of a year. Talk to customers instead. This is for teams with enough traffic to run tests all the time.",
+      "systems": [
+        "Testing tool, such as Optimizely, VWO or GrowthBook",
+        "Web analytics",
+        "Error or performance monitoring",
+        "Issue tracker"
+      ],
+      "calc": {
+        "unit": "experiments",
+        "volume": 10,
+        "minutes": 90
+      },
+      "measures": [
+        {
+          "name": "Tests that end with a usable result",
+          "why": "The others cost traffic and taught you nothing."
+        },
+        {
+          "name": "Hours a broken variant stays live",
+          "why": "Shows whether faults are found by a check or by a customer."
+        },
+        {
+          "name": "Early stops per quarter",
+          "why": "Makes a habit visible that otherwise only shows up in revenue."
+        }
+      ],
+      "discovery": [
+        "Go through your last ten tests and check the sample size, the split and the stopping date",
+        "Agree on the smallest effect that would make you change the page",
+        "List who can start a test today and how two teams would notice an overlap"
+      ],
+      "faqs": [
+        {
+          "q": "Can it roll out the winner by itself?",
+          "a": "You can set a rule for small copy changes. For anything that touches price, checkout or layout, let it prepare the result and have the test owner release it."
+        },
+        {
+          "q": "Optimizely already runs our tests. What is left to do?",
+          "a": "The part around the tool: working out the sample, noticing that two tests overlap, reading the error log next to the results and keeping an honest archive. If your team already does this well, you do not need it."
+        },
+        {
+          "q": "We have to stop a test early for a seasonal launch. Is that a problem?",
+          "a": "No, it is a business decision. The log records that the test ended early and who decided, so nobody quotes it next year as proven."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "Ignoring a sample ratio mismatch without knowing its root cause may result in a bad product modification appearing to be good and getting shipped to users, or vice versa, according to a paper based on experiments in four software companies.",
+          "source": "Fabijan et al., Diagnosing Sample Ratio Mismatch, KDD 2019",
+          "url": "https://www.kdd.org/kdd2019/accepted-papers/view/diagnosing-sample-ratio-mismatch-in-online-controlled-experiments-a-taxonom",
+          "year": 2019
+        }
+      ],
+      "related": [
+        "Campaign Automation Agent",
+        "Campaign ROI Agent",
+        "KPI Monitoring Agent"
+      ],
+      "seo": {
+        "title": "A/B Testing Agent: sample size, split checks, clear logs",
+        "description": "An AI worker that sizes experiments, checks the traffic split daily, flags broken variants and logs each verdict for the test owner to decide."
+      }
+    },
+    {
+      "name": "Customer Journey Agent",
+      "headline": "One contact limit for every team that writes to a buyer.",
+      "sub": "It looks across your email tool, CRM, helpdesk and ad audiences before a message goes out, and holds promotions for accounts with an open ticket or a billing dispute.",
+      "today": {
+        "title": "Four tools fire at once while a customer waits on support.",
+        "body": "Lifecycle sends an onboarding tip at nine, demand gen a webinar invite at eleven and product marketing an add-on offer at two. On the same day the customer's billing lead opened an invoice dispute. Each tool kept to its own limit, and none of them could see the ticket. Your account executive finds out when the champion forwards all three emails.",
+        "signs": [
+          "Customers with an urgent open ticket still get upsell emails or NPS surveys",
+          "Each channel has its own frequency cap and nobody adds them up",
+          "A subsidiary that cancelled still receives renewal offers",
+          "Retargeting ads follow accounts that signed last month"
+        ]
+      },
+      "caseTitle": "An expansion offer for Alder Packaging, on the week its UK site is in dispute",
+      "steps": [
+        {
+          "name": "Listen",
+          "body": "Follows stage changes, tickets, disputes and opt-outs in the systems you connect.",
+          "log": "Alder Packaging qualifies for the Q4 expansion offer. 6 contacts at 2 sites."
+        },
+        {
+          "name": "Check",
+          "body": "Counts recent messages per contact and looks for open tickets anywhere in the account.",
+          "log": "2 contacts are at the weekly limit. The UK site has an open billing ticket, #4812."
+        },
+        {
+          "name": "Hold",
+          "body": "Applies your priority rules. When a hold would cover a whole account, the owner decides.",
+          "log": "Hold for the whole account proposed to the lifecycle lead, with ticket #4812 attached."
+        },
+        {
+          "name": "Dispatch",
+          "body": "Sends what is allowed, moves what can wait and updates the ad exclusions.",
+          "log": "Offer held for all 6 contacts. Account added to the retargeting exclusion list."
+        },
+        {
+          "name": "Log",
+          "body": "Writes sent and held messages on the account in your CRM, where the rep will see them.",
+          "log": "Hold noted on the account. Offer comes up for review when #4812 closes."
+        }
+      ],
+      "gate": {
+        "step": 2,
+        "ask": "The UK site has an open billing ticket. Hold the expansion offer for all 6 contacts until it closes?",
+        "rejected": "The offer goes to the 4 contacts under the weekly limit. The decision is noted on the account."
+      },
+      "motion": {
+        "act": "route",
+        "cards": [
+          "Onboarding",
+          "Support hold",
+          "Expansion"
+        ],
+        "result": "Offer on hold"
+      },
+      "exceptions": [
+        {
+          "when": "One contact qualifies for three campaigns in the same week",
+          "then": "Your priority list picks the one to send. The others move to a later week or drop out, and the reason is noted for the campaign owner."
+        },
+        {
+          "when": "The CRM says customer and the email tool still says lead",
+          "then": "Acquisition emails to that contact stop, and marketing ops gets both records to correct."
+        },
+        {
+          "when": "Someone asks for their personal data to be erased",
+          "then": "That is more than an opt-out. It stops marketing to the person and passes the request to your privacy lead, who handles the erasure."
+        }
+      ],
+      "keeps": [
+        "Designing the lifecycle stages and the order of priority",
+        "Deciding which tickets and disputes pause marketing",
+        "Making an exception for a strategic account"
+      ],
+      "notFor": "If all customer email leaves from one tool and has one owner, use the frequency cap in that tool. The trouble this worker deals with starts when a third team begins sending.",
+      "systems": [
+        "CRM, with parent and child accounts",
+        "Email or messaging tool, such as Braze or HubSpot",
+        "Helpdesk, such as Zendesk or Intercom",
+        "Ad audiences and exclusion lists",
+        "Billing status from your ERP"
+      ],
+      "calc": {
+        "unit": "journey cohorts",
+        "volume": 30,
+        "minutes": 45
+      },
+      "measures": [
+        {
+          "name": "Promotions held during open tickets",
+          "why": "Each one is an email a frustrated customer did not get."
+        },
+        {
+          "name": "Contacts over the weekly limit",
+          "why": "Shows which teams compete for the same people."
+        },
+        {
+          "name": "Unsubscribes by number of messages received",
+          "why": "Tells you whether the limit you chose is the right one."
+        }
+      ],
+      "discovery": [
+        "List every system and team that can send your customers a message",
+        "Take ten accounts with a recent escalation and collect everything they received that week",
+        "Agree on a first weekly limit and on the tickets that pause promotions"
+      ],
+      "faqs": [
+        {
+          "q": "Do we need a customer data platform first?",
+          "a": "No. It needs a way to recognize the same customer in your CRM, helpdesk and email tool, and an email address or account number is often enough. Where IDs do not line up, Discovery shows you how large the gap is."
+        },
+        {
+          "q": "Could a hold stop an invoice or a security notice?",
+          "a": "It should never see them. Transactional, security and billing messages are left out of the rules, and only promotions, surveys and expansion emails can be held."
+        },
+        {
+          "q": "How does the account executive know that something was held?",
+          "a": "There is a note on the account in the CRM with the message, the reason and the ticket. If the rep disagrees, the lifecycle lead can release it."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Drip Sequence Agent",
+        "Ticket Triage Agent",
+        "Churn Prevention Agent"
+      ],
+      "seo": {
+        "title": "Customer Journey Agent: contact limits across channels",
+        "description": "An AI worker that counts messages across email, ads and CRM, holds promotions during open tickets and notes the reason on the account."
+      }
+    }
+  ]
+}
