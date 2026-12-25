@@ -27,7 +27,7 @@ export default function WorkforceHowItWorksPage() {
       >
         <div className="wk-ctas">
           <Link className="btn btn-primary" href="/workforce#discovery" data-cta="how-discovery">
-            See Discovery prices <span aria-hidden="true">→</span>
+            See what you receive <span aria-hidden="true">→</span>
           </Link>
           <a className="btn btn-line" href="#human-in-the-loop">
             Who decides what

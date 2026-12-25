@@ -22,7 +22,7 @@ export function WorkforceHero() {
           See how it works
         </Link>
       </div>
-      <p className="wk-fine">From $3,000. You pay after we deliver.</p>
+      <p className="wk-fine">Starts with one day. You pay after we deliver.</p>
     </PageHero>
   );
 }

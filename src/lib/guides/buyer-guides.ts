@@ -36,9 +36,9 @@ export const buyerGuides: Guide[] = [
         ],
       },
       {
-        heading: "What it costs to start",
+        heading: "How you start",
         paragraphs: [
-          "Engagements begin with a Discovery audit: $3,000 for one process in one day, or $12,000 for a five-day multi-department audit. You pay after delivery, not before, and each audit delivers process documentation, org charts, the bottlenecks, a suggested solution for each and an automation for each. Small and mid-sized businesses can choose SME Discovery instead: process discovery and charting only, from $15,000 depending on the number of processes, agreed before work starts and also paid after delivery. Implementation is scoped and quoted after the research.",
+          "Engagements begin with a Discovery audit: one process in one day, or five days across departments. The price is agreed before work starts. You pay after delivery, not before, and each audit delivers process documentation, org charts, the bottlenecks, a suggested solution for each and an automation for each. Small and mid-sized businesses can choose SME Discovery instead: process discovery and charting only, also paid after delivery. Implementation is scoped and quoted after the research.",
         ],
       },
     ],

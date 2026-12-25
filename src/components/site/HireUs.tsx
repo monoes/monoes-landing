@@ -15,7 +15,7 @@ export function HireUs({ title, body, cta }: { title: React.ReactNode; body: str
             <div key={pkg.id}>
               <dt>
                 {pkg.name}
-                <small>{pkg.price}, paid after delivery</small>
+                <small>{pkg.id === "sme" ? `${pkg.duration}, paid` : "Paid"} after delivery</small>
               </dt>
               <dd>{pkg.description}</dd>
             </div>

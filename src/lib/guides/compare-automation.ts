@@ -187,7 +187,7 @@ export const automationComparisons: Guide[] = [
       rows: [
         ["Approach", "AI agents inside deterministic workflows with policy rules", "RPA robots replaying UI steps, plus AI add-ons"],
         ["Delivery", "Managed service (Workforce) or self-hosted tools (Mono Agent, free; Monomind, open source)", "Licensed platform, usually with an implementation partner"],
-        ["Entry cost", "Discovery audit from $3,000, paid after delivery; SME Discovery from $15,000", "Enterprise licensing (contact sales)"],
+        ["How you start", "Discovery audit at a fixed price agreed up front, paid after delivery", "Enterprise licensing (contact sales)"],
         ["Desktop / Citrix apps", "Not supported", "Core strength"],
         ["Human oversight", "Five autonomy levels, approval policies, audit trail per action", "Attended robots, Action Center"],
         ["Best fit", "SMB and mid-market back-office teams", "Large enterprises with RPA centers of excellence"],

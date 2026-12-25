@@ -89,9 +89,8 @@
 /* Prices */
 .st-prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px clamp(28px, 4vw, 60px); }
 .st-prices > article { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding-top: 24px; border-top: 2px solid var(--gold); }
-.st .st-prices h3 { font-size: 1.3em; }
-.st-prices > article > p:first-of-type { font: 700 clamp(2.2rem, 3.6vw, 3.3rem)/1 var(--font-display); letter-spacing: -0.04em; color: #ff9a5c; }
-.st-prices p span { display: block; margin-top: 10px; font: 500 16px/1.4 var(--font-text); letter-spacing: 0; color: #d9c8a8; }
+.st .st-prices h3 { font-size: clamp(1.6rem, 2.2vw, 2rem); letter-spacing: -0.02em; color: #ff9a5c; }
+.st-prices h3 span { display: block; margin-top: 10px; font: 500 16px/1.4 var(--font-text); letter-spacing: 0; color: #d9c8a8; }
 .st-prices .btn { margin-top: auto; }
 
 .st-demo-grid { display: grid; grid-template-columns: 1fr minmax(0, 1.75fr); gap: clamp(28px, 5vw, 72px); align-items: center; }

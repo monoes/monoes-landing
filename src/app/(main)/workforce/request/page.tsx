@@ -10,7 +10,7 @@ const totalAgents = capabilityCatalog.reduce((sum, d) => sum + d.agents.length, 
 
 export const metadata: Metadata = {
   title: "Request a worker: Monoes Workforce",
-  description: "Pick the AI workers you are interested in, then book a 30-minute call or send us the list. Discovery starts at $3,000 and is paid after delivery.",
+  description: "Pick the AI workers you are interested in, then book a 30-minute call or send us the list. Discovery is paid after delivery.",
   alternates: { canonical: "/workforce/request" },
 };
 

@@ -34,7 +34,7 @@ export default function WorkforcePage() {
     url: "https://monoes.me/workforce",
     offers: {
       "@type": "Offer",
-      description: "Discovery audit from $3,000, invoiced after delivery: process documentation, org charts, bottlenecks, suggested solutions and an automation for each",
+      description: "Discovery audit, invoiced after delivery: process documentation, org charts, bottlenecks, suggested solutions and an automation for each",
     },
   };
 

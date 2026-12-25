@@ -15,11 +15,10 @@ export function DiscoveryPackages() {
         <div className="st-prices">
           {discoveryPackages.map((pkg) => (
             <article key={pkg.id}>
-              <h3>{pkg.name}</h3>
-              <p>
-                {pkg.price}
-                <span>{pkg.duration}, due after delivery</span>
-              </p>
+              <h3>
+                {pkg.name}
+                <span>{pkg.id === "sme" ? `${pkg.duration}, paid` : "Paid"} after delivery</span>
+              </h3>
               <p>{pkg.description}</p>
               <ul className="st-ticks">
                 {pkg.deliverables.map((item) => (

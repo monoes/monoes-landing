@@ -67,8 +67,8 @@ export default function LegalPage() {
           </p>
           <ul className="space-y-3 list-disc pl-5">
             <li>
-              <strong className="text-espresso">Discovery audits</strong> are fixed-price ($3,000
-              for 1-Day, $12,000 for 5-Day; SME Discovery starts at $15,000) with defined deliverables. Payment is due after delivery of the research and automations, not on booking.
+              <strong className="text-espresso">Discovery audits</strong> have defined deliverables and a fixed
+              price, agreed in writing before work starts. Payment is due after delivery of the research and automations, not on booking.
             </li>
             <li>
               <strong className="text-espresso">Rollout pricing</strong> is quoted as a
@@ -90,9 +90,13 @@ export default function LegalPage() {
         <section>
           <h2 className="text-2xl font-semibold text-espresso mb-4">Privacy &amp; community terms</h2>
           <p>
-            The open-source tools are self-hosted and phone nothing home — your usage data stays on your
-            machine. The monoes.me community platform (accounts, posts, org uploads) does collect account and
-            content data — see the{" "}
+            Monomind and Mono Agent run on your own machine and have no usage analytics. They do use the
+            network for some things. Monomind checks for updates, downloads components such as its search
+            model, and sends a crash report only if you agree; its offline mode turns its own requests off.
+            Mono Agent contacts monoes.me to sign you in, keep that sign-in fresh and check for updates. The
+            AI tools and services you connect receive what you send them, under their own terms. The
+            monoes.me community platform (accounts, posts, org uploads) collects account and content data.
+            See the{" "}
             <Link href="/privacy" className="text-gold-dark underline underline-offset-2 hover:text-espresso">
               Privacy Policy
             </Link>{" "}

@@ -230,7 +230,7 @@ export default async function WorkerPage(props: Props) {
           serviceType: d.department,
           url: `https://monoes.me${w.href}`,
           provider: { "@type": "Organization", name: "Monoes", url: "https://monoes.me" },
-          offers: { "@type": "Offer", price: "3000", priceCurrency: "USD", description: "1-Day Discovery, invoiced after delivery" },
+          offers: { "@type": "Offer", description: "1-Day Discovery, invoiced after delivery" },
         }}
       />
     </>

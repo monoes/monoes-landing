@@ -19,7 +19,7 @@ export function StickyAsk({ name, href }: { name: string; href: string }) {
   return (
     <div className="wk-sticky" data-show={show || undefined} inert={!show}>
       <p>
-        <b>{name}</b> <span>starts with one day, $3,000, paid after delivery</span>
+        <b>{name}</b> <span>starts with one day, paid after delivery</span>
       </p>
       <Link className="btn btn-primary" href={href} data-cta="sticky-request">
         Request
