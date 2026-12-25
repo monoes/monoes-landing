@@ -1,0 +1,552 @@
+{
+  "department": "Document Management",
+  "headline": "The signed, current version ready when someone asks.",
+  "sub": "Four AI workers that read incoming paper, steer approvals, chase signatures and file by your retention schedule. Release, signing authority and destruction stay with named people.",
+  "heard": [
+    "Is this final, or final_v3 with the comments in",
+    "It is on the shared drive somewhere, ask Karin",
+    "We cannot delete anything, Legal might need it",
+    "They signed page 12 and sent back only page 12"
+  ],
+  "today": {
+    "title": "Everything is saved, and you still cannot find it.",
+    "body": "There is a document system, and there is where the documents are: mailboxes, desktops, a drive called \"New Structure 2022\" and a cabinet nobody has opened since the move. The system asks for eleven metadata fields, so people pick \"General\" and carry on. The retention schedule was approved years ago and has never deleted a file. Scans arrive with names like SCAN_0412. When an auditor wants one signed copy, it takes a morning, and then it turns out there are two of them and they differ."
+  },
+  "start": {
+    "worker": "OCR / IDP Agent",
+    "why": "Filing, approval and retention all depend on knowing what a document is, and this is where that gets settled. Pick one document type that arrives often and gets retyped, such as delivery papers. Errors show up quickly, because the figures can be checked against your ERP."
+  },
+  "relay": [
+    {
+      "from": "OCR / IDP Agent",
+      "to": "Document Archiving Agent",
+      "what": "Document type, date and reference number, so the file gets the right retention class"
+    },
+    {
+      "from": "Document Approval Agent",
+      "to": "e-Signature Agent",
+      "what": "The exact version that was approved, locked, with its annexes"
+    },
+    {
+      "from": "e-Signature Agent",
+      "to": "Document Archiving Agent",
+      "what": "The signed PDF together with its completion certificate"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do we have to move our files into a new system first?",
+      "a": "No. The workers use the libraries, drives and mailboxes you have. Moving a mess gives you the same mess in a new place. It is usually better to classify where the files are now and decide afterwards what is worth moving."
+    },
+    {
+      "q": "Can a worker delete our records?",
+      "a": "Only from a list that a named person has approved, and never anything under legal hold. It proposes, with the retention rule beside each group of files. You can also leave deletion switched off and use the worker for filing alone."
+    },
+    {
+      "q": "Do our documents end up at an AI provider?",
+      "a": "The documents, the index and the log stay in your environment. To read a page, its content goes to the model you choose. If some files may not leave at all, use a local model for those, or keep the worker out of those folders."
+    },
+    {
+      "q": "Our metadata is a disaster. Is it too late?",
+      "a": "No, and it is the usual starting point. The worker reads the document itself, so it does not depend on what somebody typed in 2017. What it does need is a short list of document types that your departments agree on."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "In a 2025 survey of 600 enterprises in the US, Germany, Austria and Switzerland, underwritten by document-software vendors SER Group, DocuWare, infocap.ai and Pyramid Solutions, 61% of IDP processes still include paper documents.",
+      "source": "AIIM and Deep Analysis, Market Momentum Index: IDP Survey 2025",
+      "url": "https://info.aiim.org/aiim-study-reveals-ai-driven-transformation-in-document-processing",
+      "year": 2025
+    }
+  ],
+  "seo": {
+    "title": "AI workers for document and records management",
+    "description": "Four AI workers for scanning, approvals, e-signatures and archiving, on the document system you have. Release and destruction wait for a named person."
+  },
+  "workers": [
+    {
+      "name": "Document Archiving Agent",
+      "headline": "A retention schedule that is applied, file by file.",
+      "sub": "It works out what each file is, gives it a class and a retention date, and keeps held records locked. Disposal lists go to your records manager before anything is deleted.",
+      "today": {
+        "title": "The policy says seven years. The drive says forever.",
+        "body": "Someone leaves and their folder is copied to \"Archive_old\". Inside are signed contracts, holiday photos and nine copies of one price list. The schedule says seven years after the contract ends, but the drive knows only the date the file was last saved, so nobody can work out when that is. Deleting feels dangerous, so nothing is deleted. Then a request for one person's data arrives, and all of it has to be searched.",
+        "signs": [
+          "Folders are named after people who left years ago",
+          "Nobody has signed a disposal list in living memory",
+          "Legal announces a hold by email and hopes everyone reads it",
+          "Storage grows each year and nobody can say what is in it"
+        ]
+      },
+      "caseTitle": "A departed buyer's folder: 4,312 files, 37 of them under legal hold",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Lists the files in the drives, mailboxes and libraries you name. Originals stay where they are for now.",
+          "log": "Folder of M. Lindt, Purchasing. 4,312 files, 2009 to last month. Nothing moved."
+        },
+        {
+          "name": "Classify",
+          "body": "Reads each file, assigns a class from your schedule and separates records from copies and drafts.",
+          "log": "3,108 records in 6 classes. 1,204 are exact copies or superseded drafts."
+        },
+        {
+          "name": "Date",
+          "body": "Finds the event that starts the clock, such as contract end, and checks each file against active legal holds.",
+          "log": "212 contracts dated from ERP. 37 files match Harlow hold (23 records, 14 drafts): locked."
+        },
+        {
+          "name": "Dispose",
+          "body": "Presents what may go, grouped by class and rule. The records manager approves, trims or refuses the list.",
+          "log": "1,190 non-held copies and drafts proposed for disposal; 37 held excluded. Sent to manager."
+        },
+        {
+          "name": "File",
+          "body": "Moves records to their place with class, date and owner, and keeps proof of what was destroyed and on whose word.",
+          "log": "Manager approved. 3,085 records filed, 37 held, 1,190 deleted. Disposal certificate kept."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Delete 1,190 duplicates and drafts from Lindt's folder? All 37 Harlow-hold files (including 14 drafts) are excluded.",
+        "rejected": "Nothing deleted. The 1,190-file list returned split by class so you can strike out anything that stays."
+      },
+      "motion": {
+        "act": "post",
+        "cards": ["File class", "Retention", "Legal hold"],
+        "result": "Filed record"
+      },
+      "exceptions": [
+        {
+          "when": "A new legal hold arrives after a disposal list was approved",
+          "then": "It checks holds again right before deletion, pulls out what matches and tells the approver and Legal. If the hold is worded too loosely to match, the whole run waits."
+        },
+        {
+          "when": "Two copies look the same but one has handwritten notes",
+          "then": "It treats them as two documents. Only exact copies count as duplicates, and a signed or annotated page is never put on a duplicate list."
+        },
+        {
+          "when": "The class has no start event, because nobody knows when the contract ended",
+          "then": "It searches the ERP and later letters for an end date. If there is none, it asks the owner and keeps the file. It does not use the date the file was saved."
+        }
+      ],
+      "keeps": [
+        "Setting retention periods, with advice from counsel",
+        "Approving each disposal list",
+        "Placing and lifting legal holds"
+      ],
+      "notFor": "If you have no approved retention schedule, start there. Without one the worker can only sort. If all your records already sit in one system with working retention labels, you do not need this.",
+      "systems": [
+        "SharePoint, file shares or a document system",
+        "Mailboxes you choose to include",
+        "ERP and HR system, for the dates that start the clock",
+        "Legal hold list",
+        "Scanned paper archive"
+      ],
+      "calc": { "unit": "documents filed", "volume": 4000, "minutes": 2 },
+      "measures": [
+        {
+          "name": "Files with a class and a date",
+          "why": "Until a file has both, your retention schedule does not apply to it in practice."
+        },
+        {
+          "name": "Time to find a named record",
+          "why": "The test your auditor runs. Try it with ten documents before and after."
+        },
+        {
+          "name": "Classes corrected by a person",
+          "why": "Shows which parts of your schedule are worded so that two people file differently."
+        }
+      ],
+      "discovery": [
+        "Take one real folder and classify a sample with the people who use it",
+        "Check which retention rules can be applied and which lack a start date anyone records",
+        "Trace how a legal hold travels from counsel to the person who could delete the file"
+      ],
+      "faqs": [
+        {
+          "q": "What if it deletes something we needed?",
+          "a": "It deletes only what is on a list you approved. Most teams begin with exact duplicates and keep a waiting period in which files can be restored. Contracts, personnel files and anything on hold can be left out for good."
+        },
+        {
+          "q": "Is keeping everything not the safer choice?",
+          "a": "Rarely. What you keep has to be searched, protected and, in a dispute, possibly handed over. Privacy law may also limit how long personal data stays. How long is right for you is a decision for your counsel, and the worker applies it."
+        },
+        {
+          "q": "Can we shred the paper once it is scanned?",
+          "a": "Sometimes, and your lawyer should say when. It depends on the country, the type of record and the quality of the scan. The worker can mark which originals must stay, but it does not decide that a scan replaces the paper."
+        }
+      ],
+      "evidence": [],
+      "related": ["OCR / IDP Agent", "Compliance Monitoring Agent", "Employee Records Agent"],
+      "seo": {
+        "title": "Document Archiving Agent: retention that is applied",
+        "description": "An AI worker that classifies files, sets retention dates from your schedule and respects legal holds. A records manager approves what gets deleted."
+      }
+    },
+    {
+      "name": "e-Signature Agent",
+      "headline": "Stop asking who still has to sign.",
+      "sub": "It checks that the document is the approved one, sends it to signers in the right order, reminds them politely, and questions a signature from someone you did not expect.",
+      "today": {
+        "title": "Sent for signature on the 3rd. It is now the 19th.",
+        "body": "The envelope went out with last week's draft, so it had to be voided. The second time, annex B was missing. Their director forwarded the link to an assistant, who signed in her own name. Your side had countersigned first, so you are now bound to something the other party has not properly signed. The signed PDF sits in the account of the person who sent it, and he is on holiday.",
+        "signs": [
+          "Someone keeps a list of open envelopes in Excel",
+          "Signed copies live in personal accounts",
+          "Contracts start before both signatures are there",
+          "Nobody checks whether the signer was allowed to sign"
+        ]
+      },
+      "caseTitle": "A supply agreement signed by the wrong Calder employee",
+      "steps": [
+        {
+          "name": "Check",
+          "body": "Compares the file with the approved version, counts annexes and looks for blank fields and leftover comments.",
+          "log": "Main text matches approved v6, but Annex B was missing. Attached Annex B from file 2291."
+        },
+        {
+          "name": "Send",
+          "body": "Sets up signers and order from your signing rules. The other party signs first, your countersignature comes last.",
+          "log": "Sent to Paul Meyer, Calder Foods. Then our COO, as the value is over 50,000."
+        },
+        {
+          "name": "Remind",
+          "body": "Sees who opened it and who did not, reminds at sensible intervals and passes questions to the contract owner.",
+          "log": "Opened on day 2, unsigned on day 5. Reminder sent. Signed on day 6."
+        },
+        {
+          "name": "Verify",
+          "body": "Compares the name and email of the signer with the person expected. A mismatch waits for the contract owner or counsel.",
+          "log": "Signed by Dana Roth, not Paul Meyer. Link was forwarded. Countersigning paused."
+        },
+        {
+          "name": "File",
+          "body": "Stores the signed PDF with its completion certificate, updates the contract record and tells those who were waiting.",
+          "log": "Owner approved; Calder confirmed Roth's authority in writing. COO signed. Filed under 2291."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Dana Roth signed in place of Paul Meyer. Accept her once Calder confirms her authority in writing?",
+        "rejected": "Envelope voided and the reason sent to both sides. A fresh one is ready for Paul Meyer alone."
+      },
+      "motion": {
+        "act": "chase",
+        "cards": ["Their signer", "Your signer", "Annexes"],
+        "result": "Signed and filed"
+      },
+      "exceptions": [
+        {
+          "when": "The signer prints it, changes a line by hand and sends back a scan",
+          "then": "It compares the scan with the approved text, marks the changed line and treats the document as a new offer for your lawyer to read. It is not filed as signed."
+        },
+        {
+          "when": "The document may need ink, a witness or a notary",
+          "then": "It does not send it. Deeds, some securities and some employment papers follow local rules, so it asks counsel which form is needed and prepares that route."
+        },
+        {
+          "when": "Your own signatory is away and the deadline is tomorrow",
+          "then": "It looks up the deputy in your signing rules and asks that person. If no deputy is listed, it tells the contract owner. It never signs for anyone."
+        }
+      ],
+      "keeps": [
+        "Signing. The worker never applies a signature",
+        "Deciding whether a person had authority to sign",
+        "Choosing which documents may be signed electronically at all"
+      ],
+      "notFor": "If you send ten envelopes a month with one signer each, the reminders in your signing tool are enough. This is for many signers, several entities or signing limits that depend on value.",
+      "systems": [
+        "Signing tool, such as DocuSign or Adobe Acrobat Sign",
+        "Contract repository",
+        "Signing authority list",
+        "CRM or ERP, for the contract record",
+        "Email"
+      ],
+      "calc": { "unit": "envelopes", "volume": 150, "minutes": 20 },
+      "measures": [
+        {
+          "name": "Days from approved to fully signed",
+          "why": "Split it by your side and theirs. The delay is often at home."
+        },
+        {
+          "name": "Envelopes voided and sent again",
+          "why": "Counts wrong versions, missing annexes and wrong signers, all of which can be caught beforehand."
+        },
+        {
+          "name": "Work started before signature",
+          "why": "Shows how often you deliver or pay without a contract behind it."
+        }
+      ],
+      "discovery": [
+        "Follow recent envelopes from approval to filing and note where each one waited",
+        "Compare who signed with who was allowed to sign under your own rules",
+        "Find out where the signed copies are today and who can open them"
+      ],
+      "faqs": [
+        {
+          "q": "Our e-signature tool already sends reminders. What does this add?",
+          "a": "It covers what happens before and after the envelope. It checks the version and annexes, picks signers from your authority list, notices when an unexpected person signs, and files the result against the contract. The signing itself stays in your tool."
+        },
+        {
+          "q": "Are electronic signatures valid for our documents?",
+          "a": "For many business contracts yes, but it depends on the country and the type of document, so ask your counsel. The worker follows the list they approve: which types may go electronically, at what signature level, and which need ink."
+        },
+        {
+          "q": "Will it annoy our customers with reminders?",
+          "a": "You set the rhythm and the wording. It writes under your contract owner's name only if you allow it, stops when someone replies, and hands over any question about the content. For key accounts you can have it remind your own salesperson instead."
+        }
+      ],
+      "evidence": [],
+      "related": ["Contract Lifecycle Agent", "Document Approval Agent", "Sales Contract Agent"],
+      "seo": {
+        "title": "e-Signature Agent: right version, right signer, filed",
+        "description": "An AI worker that checks the version, sends envelopes in the right order, reminds signers and pauses when an unexpected person signs. It never signs."
+      }
+    },
+    {
+      "name": "Document Approval Agent",
+      "headline": "Nobody approves a text that changed after they read it.",
+      "sub": "It sends procedures, policies and drawings to the right approvers, shows each one what changed, and asks again when a later edit touches what they already signed off.",
+      "today": {
+        "title": "Four approvals, three versions, one PDF on the wall.",
+        "body": "The author emails SOP-114 to four people. Two reply to all with comments, one edits the attachment, one is on leave. Quality changes a temperature after Engineering has said yes, and nobody goes back to Engineering. The new revision is released on a Thursday. The old one is still taped to the machine in hall 2, and the night shift works to that.",
+        "signs": [
+          "Approvals are replies that say \"ok for me\"",
+          "Approvers open 40 pages and ask what is new",
+          "Reviews due this year are waiting for someone who left",
+          "Printed copies are older than the released revision"
+        ]
+      },
+      "caseTitle": "SOP-114 revision 7, and a temperature changed after sign-off",
+      "steps": [
+        {
+          "name": "Check in",
+          "body": "Checks the draft for number, revision, owner, template and references before it costs an approver any time.",
+          "log": "SOP-114 rev 7 from J. Brandt. Change reason missing. Asked for it, received."
+        },
+        {
+          "name": "Route",
+          "body": "Picks approvers from your approval matrix, uses the listed deputy for absences, and sends a summary of changes.",
+          "log": "Engineering, Quality, Site manager. Quality lead on leave, deputy asked."
+        },
+        {
+          "name": "Compare",
+          "body": "Checks each new edit against approvals already given, and goes back to those whose section was touched.",
+          "log": "Quality changed step 9 from 65 to 60°C after Engineering signed off. Re-routed to Engineering."
+        },
+        {
+          "name": "Release",
+          "body": "Confirms that all approvals cover the same text. The document owner releases it and sets the effective date.",
+          "log": "Engineering re-approved the 60°C text; all 3 match. Sent to document owner for release."
+        },
+        {
+          "name": "Withdraw",
+          "body": "Publishes the new revision, archives the old one and chases the holders of printed copies until each confirms.",
+          "log": "Owner released rev 7 for Monday; 14 operators trained. Rev 6 archived; 3 wall copies swapped."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "All three approvals now cover the 60°C text. Release SOP-114 rev 7 and schedule operator training?",
+        "rejected": "Revision 6 stays in force. Your notes went back to J. Brandt, and revision 7 opens a new review round."
+      },
+      "motion": {
+        "act": "route",
+        "cards": ["Engineering", "Quality", "Site manager"],
+        "result": "Released version"
+      },
+      "exceptions": [
+        {
+          "when": "Two approvers ask for opposite changes",
+          "then": "It puts both comments next to the paragraph and calls on the document owner to settle it. It does not merge them into a compromise that neither one asked for."
+        },
+        {
+          "when": "A typo is corrected after the last approval",
+          "then": "It shows the exact change and asks the owner whether your rules treat it as minor. If your procedure has no rule for minor edits, the approvers are asked again."
+        },
+        {
+          "when": "An urgent change cannot wait for the full round",
+          "then": "It follows your emergency route if you have one: named approver, short validity, full review afterwards. It keeps the expiry date in view. With no such route, it stops and says so."
+        }
+      ],
+      "keeps": [
+        "Approving the content, and carrying responsibility for it",
+        "Releasing a revision and setting its effective date",
+        "Deciding who belongs in the approval matrix"
+      ],
+      "notFor": "If a document has one approver and changes once a year, email is fine. In a regulated plant with a validated document system, keep approvals and signatures there and use this only for preparation and chasing.",
+      "systems": [
+        "Document control or QMS software",
+        "SharePoint or Confluence",
+        "Approval matrix and absence calendar",
+        "Training records",
+        "Email and Teams"
+      ],
+      "calc": { "unit": "documents in approval", "volume": 90, "minutes": 40 },
+      "measures": [
+        {
+          "name": "Days waiting per approver",
+          "why": "Separates the time spent reading from the time spent unopened."
+        },
+        {
+          "name": "Approvals repeated after an edit",
+          "why": "Many repeats mean drafts go out too early, before the author has asked around."
+        },
+        {
+          "name": "Documents past their review date",
+          "why": "An auditor will ask for this list. It is better to have read it first."
+        }
+      ],
+      "discovery": [
+        "Rebuild the real path of three recent documents, with every version and reply",
+        "Compare your approval matrix with the people who approve in practice",
+        "Walk the floor and check a few printed copies against the current revision"
+      ],
+      "faqs": [
+        {
+          "q": "Our system has approval workflows. Why do people still use email?",
+          "a": "Usually because the workflow cannot say what changed, or handle someone being away. The worker keeps your system as the place of record and does the work around it: summaries of changes, deputies, reminders and going back when text moves."
+        },
+        {
+          "q": "Can the worker approve simple documents by itself?",
+          "a": "We advise against it for anything people work from. It can reject an incomplete draft and prepare the rest. If you want certain types, such as a changed phone list, to pass on a fixed rule, that is your choice, and the log will name the rule."
+        },
+        {
+          "q": "Will approvers just click yes faster?",
+          "a": "That can happen with any tool. Showing the changed passage, and not all 40 pages, gives them a fair chance to read it. The log shows what was put in front of each approver, and you can require a comment on critical sections."
+        }
+      ],
+      "evidence": [],
+      "related": ["e-Signature Agent", "Engineering Change Agent", "Quality Audit Agent"],
+      "seo": {
+        "title": "Document Approval Agent: one text, all approvals",
+        "description": "An AI worker that routes documents, shows approvers what changed and asks again after late edits. The document owner releases, and old copies are pulled."
+      }
+    },
+    {
+      "name": "OCR / IDP Agent",
+      "headline": "From a stack of scans to checked fields in your system.",
+      "sub": "It splits a scan into its documents, reads print and handwriting, and tests the figures against each other. A field it cannot confirm goes to a person with the image beside it.",
+      "today": {
+        "title": "One PDF, 14 pages, four documents, all to be typed in.",
+        "body": "The driver's papers come off the scanner as one file, page 6 upside down. Someone finds where the packing list ends and the CMR begins, then types weights and numbers into the ERP. The old OCR tool works from templates, so it fails whenever a supplier moves a logo. Worse, it is wrong without saying so: a 1 becomes a 7, the record looks fine, and customs finds it first.",
+        "signs": [
+          "You keep a separate template for each sender's layout",
+          "People retype what the software was bought to read",
+          "Nobody trusts the confidence score, so every page gets checked",
+          "Errors are found by a customer or a customs officer"
+        ]
+      },
+      "caseTitle": "A 14-page delivery scan with one weight nobody can read",
+      "steps": [
+        {
+          "name": "Split",
+          "body": "Turns pages the right way up, drops blanks and finds where one document ends and the next begins.",
+          "log": "14 pages: invoice 3, packing list 6, CMR 2, certificate of origin 2, blank 1."
+        },
+        {
+          "name": "Read",
+          "body": "Lifts the fields you need from print, tables, stamps and handwriting, and keeps the spot on the page for each.",
+          "log": "38 fields read. Table runs over 5 pages, 64 lines. Gross weight is handwritten."
+        },
+        {
+          "name": "Test",
+          "body": "Checks sums, dates, formats and master data, and compares the documents with each other.",
+          "log": "CMR weight reads 1,840 or 7,840 kg. Packing list lines add up to 1,840 kg."
+        },
+        {
+          "name": "Confirm",
+          "body": "Shows a person only the fields that failed a test or are hard to read, each with its image and the reason.",
+          "log": "37 of 38 fields passed. Weight sent to Jonas in Receiving with both documents."
+        },
+        {
+          "name": "Deliver",
+          "body": "Writes the fields to your system, files each document under its own name and links it to the order.",
+          "log": "Jonas confirmed 1,840 kg. Receipt draft created for order 45118; 4 split files linked."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "The CMR weight could be 1,840 or 7,840 kg. The packing list adds up to 1,840. Use 1,840?",
+        "rejected": "Weight left empty and the receipt held. Drafted a request to the carrier for a clear copy."
+      },
+      "motion": {
+        "act": "read",
+        "cards": ["Page image", "Fields", "Cross-checks"],
+        "result": "Checked record"
+      },
+      "exceptions": [
+        {
+          "when": "A document type arrives that it has never seen",
+          "then": "It says so, files it as unknown and shows you what it can make out. You name the type and the fields once. It does not squeeze the page into the nearest known type."
+        },
+        {
+          "when": "The figure is easy to read and still wrong",
+          "then": "Clear print is no proof. If the total does not match the lines, or the weight is ten times the usual, the field goes to a person even though the reading itself is certain."
+        },
+        {
+          "when": "The photo is blurred, cut off or has a thumb over it",
+          "then": "It names the missing part and asks the sender for a new photo while the paper is still at hand. It never fills in the hidden digits."
+        },
+        {
+          "when": "A document contains unexpected instructions aimed at the reader",
+          "then": "Routing and posting are governed by fixed rules outside the model, so text on the page cannot change where the data goes. Suspicious pages are held for a person to inspect."
+        }
+      ],
+      "keeps": [
+        "Confirming fields that failed a check",
+        "Deciding which fields may post without anyone looking",
+        "Correcting the source, when the sender's paper is wrong"
+      ],
+      "notFor": "If the sender can give you EDI, XML or a CSV file, ask for that and skip reading altogether. If you have one form with one fixed layout, a simple template tool costs less and works well.",
+      "systems": [
+        "Scanners and shared scan folders",
+        "Mailboxes that receive attachments",
+        "ERP or warehouse system",
+        "Document system, such as SharePoint or DocuWare",
+        "Master data, for checking"
+      ],
+      "calc": { "unit": "documents", "volume": 2500, "minutes": 5 },
+      "measures": [
+        {
+          "name": "Wrong fields that passed every check",
+          "why": "The number that matters most. Find it by having a person check a random sample each week."
+        },
+        {
+          "name": "Fields sent to a person",
+          "why": "If nearly all are sent, you have gained nothing. If none are, look at the sample again."
+        },
+        {
+          "name": "Corrections by sender",
+          "why": "A few senders cause most of the trouble. Often one phone call fixes it."
+        }
+      ],
+      "discovery": [
+        "Collect a real mix of your documents, bad scans included, and read them by hand as the answer key",
+        "List the fields that are used afterwards. It is usually fewer than are typed today",
+        "Find the cross-checks your data allows, such as totals, order numbers and known weights"
+      ],
+      "faqs": [
+        {
+          "q": "How accurate is it?",
+          "a": "We will not give a figure before seeing your documents. A clean printed form and a wet delivery note are different jobs. In Discovery we look at your own mix and at which errors would hurt, because one wrong weight can matter more than ten wrong street names."
+        },
+        {
+          "q": "We tried OCR and checked every page anyway. What is different?",
+          "a": "The checking is aimed. Fields are tested against totals, orders and the other papers in the stack, and people see the ones that fail. You should still sample the ones that pass. If the sample is bad, tighten the rules before you raise the volume."
+        },
+        {
+          "q": "Can it read handwriting and other languages?",
+          "a": "Often, but not always. Block letters and numbers on a form go fairly well, a doctor's note may not. The worker leaves unclear words marked as unclear. We would test your real pages with the model you plan to use before you rely on it."
+        }
+      ],
+      "evidence": [],
+      "related": ["AP Automation Agent", "Customs Documentation Agent", "Document Archiving Agent"],
+      "seo": {
+        "title": "OCR / IDP Agent: scans read, tested and filed",
+        "description": "An AI worker that splits scans, reads print and handwriting, tests the figures against each other and shows a person only the fields in doubt."
+      }
+    }
+  ]
+}

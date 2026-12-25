@@ -1,0 +1,474 @@
+{
+  "department": "Field Service Management",
+  "headline": "The right tech, with the right part, before the van leaves.",
+  "sub": "AI workers that run inside your environment on your FSM, ERP and telematics tools. They check certifications, truck stock and arrival windows before your dispatchers commit a visit.",
+  "heard": [
+    "We rolled a van twice because nobody checked if the board was on the truck",
+    "The closest tech arrived in twenty minutes and could not touch the chiller",
+    "One valve job ran two hours over and wrecked the whole north route",
+    "Half our warranty returns are still rolling around the back of three vans"
+  ],
+  "today": {
+    "title": "Dispatch boards look calm until the first emergency call hits at nine.",
+    "body": "Dispatchers juggle SLA clocks, OEM certifications, site inductions and van stock across screens that do not talk to each other. To beat a response clock they send the closest technician, then pay for a second visit when the part or the site pass is missing. One long repair or a priority breakdown, and the rest of the day is rebuilt by phone and group chat. The failed parts that could have earned a warranty credit ride around behind the seats."
+  },
+  "start": {
+    "worker": "Technician Scheduling Agent",
+    "why": "A bad dispatch costs you twice, once in driving and again in the repeat visit. Scheduling is where skills, site access and stock can be checked together, in the FSM tool your dispatchers already have open. If your van counts are badly wrong, fix parts first, because every assignment depends on them."
+  },
+  "relay": [
+    {
+      "from": "Spare Parts Agent",
+      "to": "Technician Scheduling Agent",
+      "what": "Verified van stock and depot holds show which technicians can finish a call on the first visit."
+    },
+    {
+      "from": "Technician Scheduling Agent",
+      "to": "Route Optimization Agent",
+      "what": "Assigned work orders, SLA windows and emergency callouts trigger live route sequencing across territories."
+    },
+    {
+      "from": "Route Optimization Agent",
+      "to": "Spare Parts Agent",
+      "what": "Jobs moved to another van during the day change which parts it needs tonight."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "My technicians will not use another mobile app. Does this add one?",
+      "a": "No. The workers sit behind the FSM, ERP, telematics and messaging tools you have. Technicians keep logging jobs and parts where they do now. We also want to talk to a few of them during Discovery, since they know why the van counts are wrong."
+    },
+    {
+      "q": "Can a worker move an emergency call or bump a VIP customer without asking dispatch?",
+      "a": "Only where you have written a rule that allows it. Taking a tech off a contracted visit, authorizing overtime or changing a customer's window would normally go to a named dispatcher, with the options laid out."
+    },
+    {
+      "q": "Where do customer site records, asset histories and GPS logs live?",
+      "a": "On your own servers or cloud, with the workers' memory and logs. Only model calls leave, to a provider you select, or none if you run a local model. Location history is personal data in many places, so agree with HR and legal how long you keep it."
+    },
+    {
+      "q": "What does it cost to check whether our dispatch and truck-stock data are clean enough?",
+      "a": "A 1-Day Discovery on one process is $3,000, paid after delivery. Five days across dispatch, routing and parts is $12,000. You get process documentation, an org chart, ranked bottlenecks, and a suggested solution and automation for each. Implementation is quoted afterwards."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Mobile workers say 18% of their working hours, about seven a week, go to inefficient or low-value tasks, in a survey of 350 mobile workers by Salesforce, which sells field service software.",
+      "source": "Salesforce, Mobile Worker Research",
+      "url": "https://www.salesforce.com/blog/mobile-worker-research/",
+      "year": 2025
+    },
+    {
+      "claim": "The benchmark first-time fix rate was 77%, and failed visits were 25% of total service cost at the median, in data from 161 service organizations analyzed by Aquant, which sells AI for service teams.",
+      "source": "Aquant, 2026 Field Service KPI Benchmark Report",
+      "url": "https://www.aquant.ai/resources/post/aquants-2026-field-service-benchmark-companies-can-unlock-up-to-26-in-service-cost-savings-by-scaling-knowledge-across-the-workforce",
+      "year": 2026
+    }
+  ],
+  "seo": {
+    "title": "Field Service AI Workers: dispatch, routing and truck stock",
+    "description": "AI workers for technician scheduling, route optimization and spare parts control running inside your existing FSM and ERP systems."
+  },
+  "workers": [
+    {
+      "name": "Technician Scheduling Agent",
+      "headline": "Send someone who is allowed on site and has the part.",
+      "sub": "It reads the ticket, the asset history, each technician's certifications and what is on their van, then proposes an assignment. Distance counts, after the checks that decide whether the job can be done.",
+      "today": {
+        "title": "Proximity wins the dispatch board and loses the first-time fix.",
+        "body": "A P1 call drops on the board. The dispatcher sees who is twelve minutes away and sends them, because the response clock is running. Half an hour later the tech calls from the gate: his hospital induction ran out last Tuesday, and the transducer is on another van across town. You pay for two visits, miss the resolution time and move two routine customers to tomorrow.",
+        "signs": [
+          "Techs arrive on site and turn around because a certification or site pass expired",
+          "Dispatchers call three vans to ask who carries a part before assigning a P1 job",
+          "One emergency callout breaks three promises made to afternoon customers",
+          "First-time fix rate drops whenever a senior dispatcher is off shift"
+        ]
+      },
+      "caseTitle": "P1 hospital chiller fault, 4-hour SLA, and the nearest tech cannot go in",
+      "steps": [
+        {
+          "name": "Triage",
+          "body": "Reads the fault code, the asset serial, the contract tier and the site's access rules from the ticket.",
+          "log": "WO-4918: chiller fault at Northgate Hospital. 4-hour SLA, site induction required."
+        },
+        {
+          "name": "Filter",
+          "body": "Rules out technicians without the OEM certification, safety ticket, site pass or likely part.",
+          "log": "Nearest tech, 12 min away, ruled out: induction expired, no transducer on Van 2."
+        },
+        {
+          "name": "Rank",
+          "body": "Orders the rest by time to site, SLA margin and what each choice does to other visits.",
+          "log": "Best match is R. Patel: 26 min away, certified, part on Van 7, booked on routine PM-112."
+        },
+        {
+          "name": "Approve",
+          "body": "Asks the dispatcher before it moves an appointment, calls overtime or accepts an SLA risk.",
+          "log": "Asked the dispatch lead to release Patel and move PM-112 to 08:30 tomorrow."
+        },
+        {
+          "name": "Dispatch",
+          "body": "Assigns the work order in your FSM, reserves the part and drafts the notices.",
+          "log": "Approved. WO-4918 to Patel, transducer reserved on Van 7, PM-112 rebooked."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Take R. Patel off routine PM-112 for the hospital call, and move PM-112 to 08:30 tomorrow?",
+        "rejected": "PM-112 stays put. It proposes overtime for D. Cole, the next certified tech, and shows the time left on the SLA."
+      },
+      "motion": {
+        "act": "schedule",
+        "cards": [
+          "P1 callout",
+          "Routine PM",
+          "Tech shift"
+        ],
+        "result": "Dispatched"
+      },
+      "exceptions": [
+        {
+          "when": "No certified technician has the likely part on the van",
+          "then": "It checks the depot and nearby vans for a handover on the way, and asks dispatch whether to send the tech now to diagnose or wait for the part."
+        },
+        {
+          "when": "A license or OEM authorization runs out within your warning period",
+          "then": "It keeps booking jobs up to the expiry date, blocks later ones and tells the operations lead which visits depend on the renewal."
+        },
+        {
+          "when": "Two P1 calls hit the same zone within the hour",
+          "then": "It shows both contracts, the penalty in each and how fast one tech could clear either. The service manager picks which customer waits."
+        }
+      ],
+      "keeps": [
+        "Choosing which customer is moved when emergencies collide",
+        "Approving overtime, subcontractors and out-of-hours callouts",
+        "Agreeing an SLA extension with a client"
+      ],
+      "notFor": "With five vans, residential calls, similar skills and no contract SLAs, the calendar view in your FSM tool will do.",
+      "systems": [
+        "FSM platform (ServiceTitan, Dynamics 365, Salesforce or IFS)",
+        "ERP van inventory and asset register",
+        "HR certification and site-pass tracker",
+        "Customer ticketing and SLA contract table"
+      ],
+      "calc": {
+        "unit": "work orders",
+        "volume": 900,
+        "minutes": 8
+      },
+      "measures": [
+        {
+          "name": "First-time fix rate by cause",
+          "why": "Wrong skill and missing part are scheduling failures. A surprise in the plant room is not."
+        },
+        {
+          "name": "SLA breaches on P1 and P2 calls",
+          "why": "Count response and resolution separately, since a fast arrival can hide a slow repair."
+        },
+        {
+          "name": "Visits turned away at the gate",
+          "why": "Each one was an expired pass or credential that somebody had on file."
+        }
+      ],
+      "discovery": [
+        "Go through 30 recent repeat visits and sort them by wrong skill, expired pass or missing part",
+        "Map the unwritten rules your senior dispatchers use when a P1 call breaks the board",
+        "Check whether certification dates and van stock live in systems dispatch can trust"
+      ],
+      "faqs": [
+        {
+          "q": "Will it send an uncertified technician to stop the response clock?",
+          "a": "Certifications and site passes are set up as filters, so someone without them is not on the list to choose from. If nobody qualified is free, dispatch hears about it straight away, with the time left and the nearest alternatives."
+        },
+        {
+          "q": "Our dispatchers know things about sites that are not in the FSM. What happens to that?",
+          "a": "We ask for it. Discovery sits with your dispatchers and writes down the two-person lifts, the client who wants the same tech and the yard with no parking. What can be a rule becomes one, and the rest stays with them."
+        },
+        {
+          "q": "Does this replace our FSM software?",
+          "a": "No. The FSM stays the system of record and the place dispatchers work. The worker reads from it and writes approved assignments back, as far as your version allows. Discovery checks that."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "Nearly 90% of technicians deal with mishandled appointments and almost half say poor scheduling keeps them constantly rushed, in a survey of 350 mobile workers by Salesforce, which sells field service software.",
+          "source": "Salesforce, Mobile Worker Research",
+          "url": "https://www.salesforce.com/blog/mobile-worker-research/",
+          "year": 2025
+        }
+      ],
+      "related": [
+        "Route Optimization Agent",
+        "Spare Parts Agent",
+        "Repair Dispatch Agent"
+      ],
+      "seo": {
+        "title": "Technician Scheduling Agent: skills, site access and parts",
+        "description": "An AI worker that checks certifications, site access, SLA time and van stock, then proposes which technician your dispatcher should send."
+      }
+    },
+    {
+      "name": "Route Optimization Agent",
+      "headline": "Rebuild the afternoon when the second job runs long.",
+      "sub": "It orders each van's stops around arrival windows, traffic and depot pickups. When a repair overruns, it looks across the territory line for someone who can take the stop at risk.",
+      "today": {
+        "title": "Morning routes look neat until Stop 2 stretches by ninety minutes.",
+        "body": "Dispatch plans the morning run once, then spends the afternoon on the phone. Two vans pass each other on the same road because they belong to different territories. The neighboring tech finished early three miles away, and nobody noticed. One seized valve takes twice as long as planned, and every customer after it calls the desk before the desk has called them.",
+        "signs": [
+          "Technicians from neighboring zones drive past each other all day",
+          "One long job wipes out every afternoon window on that van",
+          "Customers ask where the tech is before dispatch knows there is a delay",
+          "Parts pickups and evening depot drops add miles nobody planned"
+        ]
+      },
+      "caseTitle": "North territory, 7 vans, and a 90-minute valve swap that takes three hours",
+      "steps": [
+        {
+          "name": "Sequence",
+          "body": "Builds the morning order from promised windows, depot pickups, job lengths and drive times.",
+          "log": "34 stops planned across 7 vans. All windows covered."
+        },
+        {
+          "name": "Watch",
+          "body": "Follows check-ins, traffic and job progress against each promised window.",
+          "log": "Van 4 is 90 minutes over at Stop 2. Stop 4, due 13:00 to 15:00, is at risk."
+        },
+        {
+          "name": "Re-route",
+          "body": "Looks for the smallest swap that respects skills, parts on board and the end of the shift.",
+          "log": "Van 6 is free at 13:15, 4 miles from Stop 4, with the certification and the part."
+        },
+        {
+          "name": "Confirm",
+          "body": "Asks dispatch before it moves a stop to another technician or changes a customer's ETA.",
+          "log": "Proposed Van 6 for Stop 4, arriving 13:30. Van 4 keeps Stop 3."
+        },
+        {
+          "name": "Update",
+          "body": "Writes the new order to your FSM and sends the ETA messages that dispatch approved.",
+          "log": "Approved. Stop 4 moved to Van 6 and the customer told 13:30. Van 4 goes on to Stop 3."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Van 4 will miss the 13:00 to 15:00 window at Stop 4. Move it to Van 6 and tell the customer 13:30?",
+        "rejected": "Stop 4 stays with Van 4. It drafts a delay message with the new arrival time for dispatch to call through."
+      },
+      "motion": {
+        "act": "route",
+        "cards": [
+          "Depot",
+          "P1 callout",
+          "PM visit"
+        ],
+        "result": "Route updated"
+      },
+      "exceptions": [
+        {
+          "when": "The swap would push the other technician into overtime",
+          "then": "It shows the extra labor cost next to the penalty for missing the window and leaves the choice to the dispatch manager."
+        },
+        {
+          "when": "A technician is in a basement plant room and the GPS position is old",
+          "then": "It goes by the last check-in and the expected job length, and waits out a grace period you set before it calls the job late."
+        },
+        {
+          "when": "The customer asked for a named technician, or a key-holder is waiting",
+          "then": "That stop does not move. It shifts the jobs around it, and tells dispatch if there is no way to make the time."
+        }
+      ],
+      "keeps": [
+        "Approving swaps that lead to overtime",
+        "Putting off a preventive visit until tomorrow",
+        "Calling a key account when their window will slip"
+      ],
+      "notFor": "If technicians spend the whole day at one site, there is no route to improve. This fits vans with several stops a day and customers who were promised a time.",
+      "systems": [
+        "FSM dispatch and mobile app",
+        "Fleet GPS and telematics (Samsara, Geotab or Verizon)",
+        "Live traffic and mapping service",
+        "Customer SMS or email notifications"
+      ],
+      "calc": {
+        "unit": "daily van routes",
+        "volume": 350,
+        "minutes": 18
+      },
+      "measures": [
+        {
+          "name": "Drive minutes per completed job",
+          "why": "Falls when territories share work. Compare similar weeks, because weather and season move it too."
+        },
+        {
+          "name": "Arrivals inside the promised window",
+          "why": "Count the first window you promised the customer, before anyone changed it."
+        },
+        {
+          "name": "Spread of work between territories",
+          "why": "Shows whether one zone is always full while its neighbor finishes at three."
+        }
+      ],
+      "discovery": [
+        "Plot two weeks of GPS tracks against the planned stop order to find crossed routes",
+        "Trace what happens today when a morning job runs ninety minutes past estimate",
+        "Collect your overtime limits, territory rules and what customers are told about delays"
+      ],
+      "faqs": [
+        {
+          "q": "Will it reshuffle stops while someone is driving to them?",
+          "a": "You can set a freeze, for example that the stop a technician is already heading for never changes. Other moves wait for dispatch, so the tech hears about one new plan and not five."
+        },
+        {
+          "q": "Does it check that the other van can do the job?",
+          "a": "It compares skills, site access and the recorded van stock before it proposes a handover. If your stock records are unreliable, add a rule that the receiving tech confirms the part first."
+        },
+        {
+          "q": "Can it work with our GPS trackers?",
+          "a": "In most cases, if the tracking service lets you export positions or read them through an API. Discovery checks how often yours updates. A position every ten minutes is fine for planning and too coarse for a live ETA."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Technician Scheduling Agent",
+        "Spare Parts Agent",
+        "Vehicle Tracking Agent"
+      ],
+      "seo": {
+        "title": "Route Optimization Agent: arrival windows and mid-day swaps",
+        "description": "An AI worker that orders field service stops around arrival windows and traffic, and proposes a swap to dispatch when a job runs long."
+      }
+    },
+    {
+      "name": "Spare Parts Agent",
+      "headline": "Know which van has the board before tomorrow's first call.",
+      "sub": "It compares tomorrow's work orders with what each van carries, proposes a handover or a depot pick for the gaps, and follows failed parts until the warranty claim is in.",
+      "today": {
+        "title": "Much of your stock is in vans, and nobody can see it.",
+        "body": "A technician fits a control board in the rain and means to log it back at the yard. The ERP still says Van 3 carries two. Someone else keeps a hard-to-get valve under the bench seat so he is never caught short, and the warehouse reorders one. Failed compressors ride along until the manufacturer's return window has closed, and you pay for a part that was under warranty.",
+        "signs": [
+          "The system count and the truck shelf rarely agree",
+          "Techs ask the group chat who has a spare board nearby",
+          "Fitted parts never reach the invoice because nobody logged them",
+          "Failed warranty parts miss the return date and are written off"
+        ]
+      },
+      "caseTitle": "Boiler call at 08:30, and the control board is on the wrong van",
+      "steps": [
+        {
+          "name": "Forecast",
+          "body": "Compares tomorrow's work orders with asset parts lists, past failures and van stock.",
+          "log": "24 jobs checked. Van 3 has no HB-410 board for the 08:30 boiler call."
+        },
+        {
+          "name": "Locate",
+          "body": "Searches nearby vans, depot bins and open purchase orders for the part.",
+          "log": "HB-410 found on Van 5, 4 miles away and not reserved. Also at the depot, $42 by courier."
+        },
+        {
+          "name": "Approve",
+          "body": "Sends transfers, courier fees and urgent buys to the parts coordinator with the cost of each.",
+          "log": "Proposed a 07:30 handover from Van 5 to the parts coordinator."
+        },
+        {
+          "name": "Transfer",
+          "body": "Books the move in the ERP, so that both vans' counts are right before the job starts.",
+          "log": "Approved. HB-410 moved from Van 5 to Van 3, and a new one is on tonight's pick for Van 5."
+        },
+        {
+          "name": "Return",
+          "body": "Matches the fitted part to the invoice and opens the warranty return for the failed one.",
+          "log": "HB-410 fitted and billed. The failed board is tagged for return, due within 30 days."
+        }
+      ],
+      "gate": {
+        "step": 2,
+        "ask": "Van 3 needs an HB-410 board for 08:30. Take the one on Van 5 at a 07:30 handover?",
+        "rejected": "Van 5 keeps its board. It prepares the $42 depot courier for approval and warns dispatch that 08:30 is at risk."
+      },
+      "motion": {
+        "act": "stock",
+        "cards": [
+          "Control board",
+          "Depot pick",
+          "Failed part"
+        ],
+        "result": "Van 3 ready"
+      },
+      "exceptions": [
+        {
+          "when": "The job notes mention a replaced part and none is billed",
+          "then": "It asks the technician for the part and serial number before the work order is invoiced. Van stock is not changed until someone answers."
+        },
+        {
+          "when": "The same expensive part keeps going missing from one van",
+          "then": "It pauses restocking of that item, lists every count and issue since the last audit and asks the parts manager for a check of the truck."
+        },
+        {
+          "when": "An obsolete part is not on any van or in the depot",
+          "then": "It tells dispatch before the visit is confirmed, lists the substitutes the manufacturer has approved and drafts a request for purchasing."
+        }
+      ],
+      "keeps": [
+        "Setting the stock level for each type of van",
+        "Approving rush freight or a buy from a new supplier",
+        "Counting the vans and writing off what is missing"
+      ],
+      "notFor": "If your vans carry cheap consumables and no serialized parts or warranty returns, reorder points at the depot are enough.",
+      "systems": [
+        "ERP inventory and warehouse module",
+        "FSM work orders and mobile parts log",
+        "Manufacturer warranty and RMA portals",
+        "Purchasing and courier dispatch"
+      ],
+      "calc": {
+        "unit": "parts requests",
+        "volume": 500,
+        "minutes": 12
+      },
+      "measures": [
+        {
+          "name": "Return visits for a missing part",
+          "why": "The most direct test of whether the evening check works."
+        },
+        {
+          "name": "Warranty returns sent in time",
+          "why": "Compare it with the failed parts removed, or you will not see the ones nobody claimed."
+        },
+        {
+          "name": "Fitted parts missing from invoices",
+          "why": "Found by reading job notes against the parts billed on the same work order."
+        }
+      ],
+      "discovery": [
+        "Count three vans by hand and compare the result with the ERP",
+        "Trace last quarter's missed RMA deadlines and missing-part return visits",
+        "Write down stock levels, transfer limits and courier approvals as they work today"
+      ],
+      "faqs": [
+        {
+          "q": "Our van counts are already wrong. Is that a problem?",
+          "a": "It is the first problem to deal with. Start with a physical count of each van, or the worker will plan from fiction. After that it compares job notes with logged parts and asks about differences while the technician still remembers the job."
+        },
+        {
+          "q": "Can it order from suppliers on its own?",
+          "a": "We would not start there. Let it draft depot picks, transfers and purchase requests, with purchasing approving anything that leaves the company. You can later allow small repeat orders from agreed suppliers, up to a limit you set."
+        },
+        {
+          "q": "Do technicians get more paperwork for warranty returns?",
+          "a": "They still have to record the serial number and bring the old part back. The worker can prepare the return form from the work order and remind them which parts on the van are close to the deadline."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Technician Scheduling Agent",
+        "Auto-Replenishment Agent",
+        "Stock Transfer Agent"
+      ],
+      "seo": {
+        "title": "Spare Parts Agent: van stock, transfers and warranty returns",
+        "description": "An AI worker that checks van stock against tomorrow's jobs, proposes transfers and depot picks, and follows failed parts to the warranty claim."
+      }
+    }
+  ]
+}

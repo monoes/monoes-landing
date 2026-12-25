@@ -1,0 +1,573 @@
+{
+  "department": "IT & Systems Integration",
+  "headline": "Fewer surprises on Monday, and a record of who approved what.",
+  "sub": "Four workers for accounts, interfaces, backups and alerts. They do the checking your team never gets to, and they ask before touching anything in production.",
+  "heard": [
+    "He left in June and his account logged in last week",
+    "The interface is green, but the orders are not in the ERP",
+    "The backups run, we just have not tried a restore lately",
+    "There were three hundred alerts overnight and one of them mattered"
+  ],
+  "today": {
+    "title": "Your small team is the glue between forty systems.",
+    "body": "HR mentions the new starter on Friday afternoon. The webshop connector has been retrying the same order since Wednesday. The backup report shows green ticks with two warnings nobody has opened, and a certificate runs out on Sunday because the reminder goes to a colleague who left. None of it is hard. It is constant, and it lands on the two people who also have the ERP upgrade to finish. When the auditor asks who approved a finance role in March, someone searches old tickets for an afternoon."
+  },
+  "start": {
+    "worker": "System Health Agent",
+    "why": "It can begin with read-only rights, so it is the easiest one to get through your own security review. It also shows which servers, jobs and interfaces cause most of the noise, which tells you what deserves attention next. If an audit finding on user access is open, start with the Access Provisioning Agent."
+  },
+  "relay": [
+    {
+      "from": "System Health Agent",
+      "to": "Integration Agent",
+      "what": "A queue that has stopped draining, with the time it stalled and what changed on the server"
+    },
+    {
+      "from": "System Health Agent",
+      "to": "Backup Agent",
+      "what": "A database server that was rebuilt or moved and may have dropped out of the backup plan"
+    },
+    {
+      "from": "Access Provisioning Agent",
+      "to": "Integration Agent",
+      "what": "A leaver's account that an interface still uses to sign in, before it is disabled"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why would I give an AI admin rights?",
+      "a": "You should not, and it does not need them. Your team decides which account each worker uses and what that account can reach. Begin with read-only. Where it may act, fixed rules list the allowed actions, and everything else waits for a named person."
+    },
+    {
+      "q": "Can someone trick it with a cleverly worded ticket?",
+      "a": "People will try, so the text of a ticket never decides what is allowed. The rules sit outside the AI. A message claiming that the CEO approved something is still only a request, and approval has to come from the named approver through the agreed route."
+    },
+    {
+      "q": "Where does it run, and what leaves our network?",
+      "a": "It runs on your servers or in your cloud account, and documents, memory and logs stay there. Only model calls go out, to the provider you pick. With a local model nothing goes out for that either. Passwords and keys should never be part of a model call."
+    },
+    {
+      "q": "We have scripts and a ticketing tool. Is this just another layer?",
+      "a": "Keep the scripts that work. They suit steps that are the same each time. The worker reads the odd request, collects evidence from several systems and decides which script applies, within your rules. If a script covers the whole job, you do not need a worker for it."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Nearly 40% of organizations suffered a major outage caused by human error over the past three years; 85% of those incidents stem from staff failing to follow procedures or from flaws in the procedures themselves.",
+      "source": "Uptime Institute, Annual Outage Analysis 2025",
+      "url": "https://uptimeinstitute.com/about-ui/press-releases/uptime-announces-annual-outage-analysis-report-2025",
+      "year": 2025
+    },
+    {
+      "claim": "Compromised credentials were an initial access vector in 22% of the 9,891 non-error, non-misuse breaches with a known initial vector in Verizon's 2025 Data Breach Investigations Report.",
+      "source": "Verizon, 2025 DBIR research on credential stuffing",
+      "url": "https://www.verizon.com/business/resources/articles/credential-stuffing-attacks-2025-dbir-research/",
+      "year": 2025
+    }
+  ],
+  "seo": {
+    "title": "AI workers for IT operations and systems integration",
+    "description": "Four AI workers for user access, interfaces, backups and system alerts. They run in your environment, follow fixed rules and ask before touching production."
+  },
+  "workers": [
+    {
+      "name": "Access Provisioning Agent",
+      "headline": "When someone changes jobs, the old rights go too.",
+      "sub": "It handles joiners, movers and leavers from the HR record: grants the role, removes what no longer fits, spots conflicting rights and keeps proof for the auditor.",
+      "today": {
+        "title": "New starters shout. Old permissions keep quiet.",
+        "body": "A joiner without a login calls you within the hour. A person who moved from accounts payable to purchasing never calls to say they can still post invoices. So rights pile up. The request says same access as Maria, and Maria has been here eleven years. Leavers are disabled in the directory while their login to the freight portal, which was never behind single sign-on, lives on.",
+        "signs": [
+          "Access is copied from a colleague because no role list exists",
+          "HR tells IT about leavers after the last day",
+          "Managers approve the whole access review in one click",
+          "Contractors have accounts with no end date"
+        ]
+      },
+      "caseTitle": "An accounts payable clerk moves to purchasing on the 1st",
+      "steps": [
+        {
+          "name": "Pick up",
+          "body": "Reads joiner, mover and leaver changes from the HR record and checks who the manager is and when it takes effect.",
+          "log": "HR change: Dana R., AP clerk to buyer, effective 1 November."
+        },
+        {
+          "name": "Compare",
+          "body": "Lists the rights the person has in each system and sets them beside what the new role should have.",
+          "log": "9 rights fit the new role. 4 to add. 6 left over from accounts payable."
+        },
+        {
+          "name": "Check",
+          "body": "Tests the combined rights against your segregation of duties rules before anything is granted.",
+          "log": "Conflict: create purchase orders and post supplier invoices, on the same user."
+        },
+        {
+          "name": "Approve",
+          "body": "Standard role changes follow your rules. Conflicts and privileged rights go to the owner of the application.",
+          "log": "Manager wants invoice posting kept two weeks for handover. Sent to finance owner."
+        },
+        {
+          "name": "Apply",
+          "body": "Makes the changes, reads them back from each system and files the approval, or opens a ticket where it has no access.",
+          "log": "4 added, 5 removed. Invoice posting ends 14 November. Read back and filed."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Let Dana create orders and post invoices until 14 November, with both logged for review?",
+        "rejected": "Invoice posting is removed on 1 November. Dana gets read access to AP for the handover."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": ["Grant", "Remove", "Ask owner"],
+        "result": "Access in line"
+      },
+      "exceptions": [
+        {
+          "when": "A leaver's account is used by a scheduled job or an interface",
+          "then": "It blocks interactive sign-in where your rules allow, lists what depends on the account and asks the system owner to move it. It does not break the payroll export to close a ticket."
+        },
+        {
+          "when": "The application has no connection to your directory",
+          "then": "It opens a ticket for the named administrator with the exact change, waits for proof and chases. The leaver stays open on the list until that system is confirmed."
+        },
+        {
+          "when": "The request says to copy another person's access",
+          "then": "It uses the role list as the base and shows what the colleague has beyond it. Each extra right needs its own reason and approval."
+        },
+        {
+          "when": "HR sends an unusually long list of leavers",
+          "then": "It stops at the limit you set and asks HR to confirm. A bad HR file should never be able to lock out a department."
+        }
+      ],
+      "keeps": [
+        "Defining roles and the combinations nobody may hold",
+        "Approving administrator rights and exceptions with an end date",
+        "Deciding when to cut access at once for a sensitive departure"
+      ],
+      "notFor": "If nearly all your applications sit behind one directory and roles are clean, use its built-in lifecycle rules. If nobody has agreed what each role should have, do that first. The worker can list what exists, but the decision is yours.",
+      "systems": [
+        "Directory, such as Entra ID, Active Directory or Okta",
+        "HR system of record",
+        "ERP roles and authorizations",
+        "Ticketing, such as ServiceNow or Jira",
+        "Portals and apps with their own logins"
+      ],
+      "calc": { "unit": "access changes", "volume": 120, "minutes": 25 },
+      "measures": [
+        {
+          "name": "Hours from last day to last account closed",
+          "why": "Measured on the slowest system, since the directory is rarely the one that gets forgotten."
+        },
+        {
+          "name": "Rights removed when people move",
+          "why": "If this stays near zero, access is only ever being added."
+        },
+        {
+          "name": "Exceptions past their end date",
+          "why": "Temporary access tends to become permanent. This shows which owner needs a call."
+        }
+      ],
+      "discovery": [
+        "Follow a recent joiner, mover and leaver through every system they touched",
+        "Compare active accounts with the current HR list, contractors and service accounts included",
+        "Write down who approves what today and where that approval is stored"
+      ],
+      "faqs": [
+        {
+          "q": "Does the worker itself become a privileged account?",
+          "a": "Only as far as you allow. It can start with no write access and prepare changes for an administrator to run. If you later let it act, keep it to standard roles and exclude admin groups, its own account and its own rules."
+        },
+        {
+          "q": "Will this satisfy our auditors?",
+          "a": "That is for your auditor to say, and we claim no certification. What you will have is a record per change: the HR event, the request, the rule applied, the approver, the time and the result read back from the system."
+        },
+        {
+          "q": "HR data is often late or wrong. What then?",
+          "a": "The worker cannot act on a departure nobody recorded. It can compare signals, such as an expired contract date or an account with no recent sign-in, and ask HR about them. Discovery usually has to look at the HR handoff as well."
+        }
+      ],
+      "evidence": [],
+      "related": ["Onboarding Agent", "Employee Records Agent", "Internal Audit Agent"],
+      "seo": {
+        "title": "Access Provisioning Agent: joiners, movers and leavers",
+        "description": "An AI worker that grants, changes and removes user access from HR events, checks for conflicting rights and keeps the approval trail your auditor asks for."
+      }
+    },
+    {
+      "name": "Integration Agent",
+      "headline": "Orders stop getting lost between two green lights.",
+      "sub": "It counts what one system sent against what the other posted, finds out why a message failed, and checks for duplicates before anything is sent again.",
+      "today": {
+        "title": "Missing orders hidden behind a green connector log",
+        "body": "Both ends look healthy and thirty orders are missing. Somebody opens the middleware log, copies an ID, searches the ERP, and finds a unit of measure that does not exist there. The master data gets fixed and everything is resent. One of those orders had already been created despite the error, so now the customer gets two. The mapping was written by a contractor and explained to nobody.",
+        "signs": [
+          "Customers or warehouse staff report failures before IT sees them",
+          "The error queue is emptied by resending everything",
+          "One colleague is the only person who understands the mappings",
+          "Failed messages from last quarter are still sitting there"
+        ]
+      },
+      "caseTitle": "38 web orders rejected by the ERP, and one that got in anyway",
+      "steps": [
+        {
+          "name": "Count",
+          "body": "Compares messages sent, received and posted for each interface, so a silent gap shows up as clearly as an error.",
+          "log": "Webshop sent 412 orders since midnight. ERP shows 375 posted."
+        },
+        {
+          "name": "Diagnose",
+          "body": "Reads the error, the payload and the master data behind it, and groups failures that share a cause.",
+          "log": "38 IDocs in status 51. Same cause: unit CTN missing on item 20-4471."
+        },
+        {
+          "name": "Look twice",
+          "body": "Searches the receiving system by external reference to see whether a failed message created a document regardless.",
+          "log": "1 of the 38 was already keyed manually as an ERP order in pieces. 37 left to resend."
+        },
+        {
+          "name": "Approve",
+          "body": "The master data fix and the resend go to the process owner as one proposal, with the exact list.",
+          "log": "Proposed CTN = 12 pieces from the item card. Sent to order management."
+        },
+        {
+          "name": "Resend",
+          "body": "Reprocesses only the approved messages, confirms the documents in the target system and closes the gap.",
+          "log": "37 orders posted. 412 sent, 412 in the ERP. Duplicate IDoc closed unsent."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Add unit CTN as 12 pieces to item 20-4471 and resend 37 orders?",
+        "rejected": "Nothing is resent. The 37 orders go to the order desk as a list, with their promised ship dates."
+      },
+      "motion": {
+        "act": "match",
+        "cards": ["Sent", "Received", "Posted"],
+        "result": "Counts agree"
+      },
+      "exceptions": [
+        {
+          "when": "The receiving system never confirmed, so nobody knows if it posted",
+          "then": "It treats the result as unknown and looks for the document by reference. If it cannot tell, it leaves the message alone and asks. A blind retry is how duplicates are made."
+        },
+        {
+          "when": "A partner changes a field or format without telling you",
+          "then": "It pauses the affected message type, shows an old and a new sample side by side and drafts the mapping change. Your integration owner tests and releases it."
+        },
+        {
+          "when": "Messages have to post in order",
+          "then": "It holds later messages for the same document until the first is settled. A change is never applied to an order that does not exist yet."
+        },
+        {
+          "when": "The backlog is large and the target system is just back up",
+          "then": "It releases messages in the batches you allow, urgent types first, and stops if errors rise. The ERP is not flooded during its first hour."
+        }
+      ],
+      "keeps": [
+        "Approving changes to mappings and master data",
+        "Deciding which system is the master for each field",
+        "Agreeing formats and cutover dates with partners"
+      ],
+      "notFor": "If you have two cloud applications and a standard connector that rarely fails, its own error mails are enough. This will not repair a badly designed interface either. If the same mapping breaks each week, rebuild it.",
+      "systems": [
+        "ERP interfaces, such as IDoc, API or file import",
+        "Middleware, such as Boomi, MuleSoft or SAP PI/PO",
+        "EDI provider and partner messages",
+        "Webshop, WMS, CRM and carrier systems",
+        "Message queues and SFTP folders"
+      ],
+      "calc": { "unit": "failed messages", "volume": 350, "minutes": 12 },
+      "measures": [
+        {
+          "name": "Gap between sent and posted",
+          "why": "The one figure that also catches messages which vanished without raising an error."
+        },
+        {
+          "name": "Duplicates created by a resend",
+          "why": "Should be zero. Each one costs more than the original failure."
+        },
+        {
+          "name": "Failures by root cause",
+          "why": "Shows whether you have an interface problem or a master data problem wearing its clothes."
+        }
+      ],
+      "discovery": [
+        "Draw your interfaces as they are: what flows, how often, who owns each end",
+        "Work through the current error queue with the person who normally clears it",
+        "Find where a missing message would go unnoticed today, and for how long"
+      ],
+      "faqs": [
+        {
+          "q": "Does it replace our middleware?",
+          "a": "No. Your middleware keeps moving the messages. The worker does what a support person does around it: counts both ends, reads the errors, checks master data, prepares the fix and confirms the document arrived."
+        },
+        {
+          "q": "Can it build a new interface for us?",
+          "a": "It can draft a field mapping, sample messages and test cases from the documentation on both sides. An engineer still reviews, tests and releases it. Expect the arguing over who owns the customer number to take longer than the draft."
+        },
+        {
+          "q": "Our ERP is old and has no API. Is that the end of it?",
+          "a": "Often not. Many older systems exchange files, database views or batch imports well enough to work with. Discovery checks your version and tells you plainly if a system cannot be connected in a safe way."
+        }
+      ],
+      "evidence": [],
+      "related": ["Order Fulfillment Agent", "Stock Sync Agent", "Data Warehouse Agent"],
+      "seo": {
+        "title": "Integration Agent: every message sent, posted and counted",
+        "description": "An AI worker that compares sent and posted messages, finds why interfaces fail, checks for duplicates and resends only what the process owner approves."
+      }
+    },
+    {
+      "name": "Backup Agent",
+      "headline": "Backups proven by a restore, on a date you can show.",
+      "sub": "It reads the backup reports properly, restores systems into an isolated area on a schedule, checks that the data opens and tells you where your recovery plan has holes.",
+      "today": {
+        "title": "A green backup report without a recent restore test",
+        "body": "The backup mail arrives at six and gets archived at seven. Completed with warnings has said the same thing since spring. The new database server was built by a project and never added to the plan. A restore was last tested when the old storage was replaced, on a file share, by someone who picked an easy one. Whether the ERP comes back inside four hours is a belief.",
+        "signs": [
+          "Nobody can name the date of the last full ERP restore test",
+          "Jobs finish with warnings that everyone has learned to ignore",
+          "The recovery times in the plan were never measured",
+          "Backup and production administrators share the same login"
+        ]
+      },
+      "caseTitle": "ERP database restore test, broken by a missing 13:40 log",
+      "steps": [
+        {
+          "name": "Read",
+          "body": "Goes through job reports, warnings and the server list, and finds systems that no backup job covers.",
+          "log": "46 of 46 servers covered. ERP job green. Full, differential and logs present."
+        },
+        {
+          "name": "Restore",
+          "body": "Rebuilds the chosen system in an isolated area, away from production, and times each stage.",
+          "log": "Full and differential restored in 1 h 52. Log replay stopped at 13:30."
+        },
+        {
+          "name": "Find cause",
+          "body": "Compares the backup sequence with server history to see what is missing and what it means for recovery.",
+          "log": "A manual log backup ran at 13:40 to local disk and was deleted. Chain broken."
+        },
+        {
+          "name": "Approve",
+          "body": "Any action on a production system waits for its owner, with the exposure and the load on the server stated.",
+          "log": "Nothing after 13:30 can be recovered. Differential proposed now, about 25 min of load."
+        },
+        {
+          "name": "Prove",
+          "body": "Repeats the test, checks row counts and an application login, and files the evidence with measured times.",
+          "log": "Full, new differential and logs restored to 15:15. Total 2 h 20. Target is 4 h."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Run a differential backup on the live ERP now, during working hours?",
+        "rejected": "It is queued for 19:00. The gap since 13:30 stays open on the risk list until it has run."
+      },
+      "motion": {
+        "act": "build",
+        "cards": ["Full", "Differential", "Logs"],
+        "result": "ERP restored"
+      },
+      "exceptions": [
+        {
+          "when": "The restore works and the application will not start",
+          "then": "It records the test as failed. It lists what was missing, often a license, key or linked server, and adds the item to the recovery runbook for the owner to confirm."
+        },
+        {
+          "when": "Backup size or change rate jumps overnight",
+          "then": "It alerts a person at once and changes nothing. A sudden jump can be a data migration or files being encrypted, so it asks the backup owner to keep older copies from expiring in the meantime."
+        },
+        {
+          "when": "Somebody asks it to delete old backups to free space",
+          "then": "It refuses. Deletion and retention changes sit outside its rights. It shows what uses the space and passes the request to the named owner."
+        }
+      ],
+      "keeps": [
+        "Setting how much data and time the business can afford to lose",
+        "Declaring a disaster and ordering a production restore",
+        "Holding the keys to the offline or immutable copy"
+      ],
+      "notFor": "If your backup product already runs verified restores of each critical system and someone reads the results, you have this covered. If you have no backup product or offline copy yet, buy those first. This does not replace them.",
+      "systems": [
+        "Backup software, such as Veeam or Commvault",
+        "SQL Server, Oracle or other database backups",
+        "VMware, Hyper-V or cloud snapshots",
+        "Asset list or CMDB",
+        "Ticketing and the recovery runbook"
+      ],
+      "calc": { "unit": "backup checks and tests", "volume": 180, "minutes": 10 },
+      "measures": [
+        {
+          "name": "Critical systems restored this quarter",
+          "why": "A list of names and dates. Anything missing from it is an assumption."
+        },
+        {
+          "name": "Measured recovery time against target",
+          "why": "Lets you correct the plan, or the promise you made to the business, before it matters."
+        },
+        {
+          "name": "Servers without a backup job",
+          "why": "Finds what projects built and forgot to hand over."
+        }
+      ],
+      "discovery": [
+        "Compare your server and application list with what the backup jobs cover",
+        "Read recent job warnings with your administrator and sort real gaps from noise",
+        "Pick one critical system and walk its restore on paper: people, keys, order and time"
+      ],
+      "faqs": [
+        {
+          "q": "Isn't it risky to let an AI near the backups?",
+          "a": "Yes, if it can delete or change them, so it should not have those rights. It needs to read reports and restore into an isolated area. Retention, deletion and the offline copy stay under separate accounts that the worker cannot use."
+        },
+        {
+          "q": "Our backup tool already verifies the files. Why test more?",
+          "a": "A readable file is only the first step. Tests also show that the log sequence is complete, the application starts, the license works on other hardware and the people know the order. Keep the built-in check and add this for the systems that matter."
+        },
+        {
+          "q": "Would it help during a ransomware attack?",
+          "a": "In a limited way. It can show which copies were last proven and what the runbook says comes next. People lead the response, and compromised systems may include the one it runs on, so keep an offline copy of the runbook and the test records."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advises organizations to maintain offline, encrypted backups of critical data and regularly test their availability and integrity in a disaster recovery scenario.",
+          "source": "CISA, #StopRansomware Guide",
+          "url": "https://www.cisa.gov/stopransomware/ransomware-guide",
+          "year": 2023
+        }
+      ],
+      "related": ["System Health Agent", "Compliance Monitoring Agent", "Internal Audit Agent"],
+      "seo": {
+        "title": "Backup Agent: restore tests you can show the auditor",
+        "description": "An AI worker that reads backup reports, restores systems in an isolated area, finds gaps in the chain and records how long recovery really takes."
+      }
+    },
+    {
+      "name": "System Health Agent",
+      "headline": "Sixty alerts at 6 a.m. become one ticket with a cause.",
+      "sub": "It watches servers, jobs, queues and certificates, groups alerts that belong together, looks up what changed and proposes the fix from your own runbook.",
+      "today": {
+        "title": "When every monitoring tool emails the on-call phone separately",
+        "body": "One full disk sets off the server, the service, the queue, the website check and the backup. Each tool sends its own mail. Whoever is on call scrolls through them on a phone, restarts something and goes back to bed. The disk fills again on Thursday. The runbook describes a server that was retired, and the certificate that expires on Sunday is in a spreadsheet.",
+        "signs": [
+          "Alerts are muted because they fire each night",
+          "The same service gets restarted weekly and no one asks why",
+          "Users call before the monitoring mail is read",
+          "Certificate dates live in one person's calendar"
+        ]
+      },
+      "caseTitle": "63 alerts before breakfast, and one full disk behind them",
+      "steps": [
+        {
+          "name": "Watch",
+          "body": "Collects alerts, job results and trends from the monitoring you have, and knows which are normal for the hour.",
+          "log": "63 alerts between 05:48 and 06:10, across 5 systems."
+        },
+        {
+          "name": "Group",
+          "body": "Uses the dependencies between systems to find the first fault and tie the rest to it.",
+          "log": "First fault: disk D: on the integration server, full at 05:48. The other 62 follow."
+        },
+        {
+          "name": "Diagnose",
+          "body": "Checks logs, growth and recent changes, and compares the pattern with earlier incidents.",
+          "log": "Trace logging left on after Friday's change. 42 GB of rotated trace files since."
+        },
+        {
+          "name": "Approve",
+          "body": "Routine steps you have cleared can run. Anything that interrupts users waits for the person on call.",
+          "log": "Asked on-call: trace off, move 42 GB to log share, restart service. 140 orders queued."
+        },
+        {
+          "name": "Record",
+          "body": "Confirms that the service recovered, writes up the incident and raises the lasting fix with its owner.",
+          "log": "Orders flowing at 06:31. Ticket holds cause, steps and a change-review follow-up."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Turn off trace logging, move 42 GB to the log share and restart the order interface?",
+        "rejected": "Service left as it is. The integration owner is called, with the diagnosis and the queue count."
+      },
+      "motion": {
+        "act": "watch",
+        "cards": ["Disk", "Queue", "Certificates"],
+        "result": "One clear ticket"
+      },
+      "exceptions": [
+        {
+          "when": "Alerts come in during a planned maintenance window",
+          "then": "It ties them to the change record and stays quiet for the systems named there. An alert from any other system still goes out, since maintenance is a good place for a real fault to hide."
+        },
+        {
+          "when": "A restart has fixed the same fault before",
+          "then": "It counts the repeats and stops offering a restart after the number you set. The case goes to the system owner as a problem to solve, with the history."
+        },
+        {
+          "when": "It looks like an attack and not a fault",
+          "then": "It touches nothing, preserves the logs it can reach and calls your security contact. Cleaning up or restarting could destroy evidence."
+        },
+        {
+          "when": "The monitoring itself goes silent",
+          "then": "It treats silence as an alert. A server that stops reporting is checked by a second route before anyone assumes it is healthy."
+        }
+      ],
+      "keeps": [
+        "Approving restarts, failovers and changes in production",
+        "Setting which systems justify waking someone",
+        "Fixing the underlying fault, and accepting the risk if you do not"
+      ],
+      "notFor": "If you run mostly cloud software and few servers, vendor status pages and simple uptime checks will do. If nothing is monitored yet, set that up first, because this worker reads signals and cannot invent them.",
+      "systems": [
+        "Monitoring, such as Zabbix, PRTG or Datadog",
+        "Windows and Linux event logs",
+        "Cloud monitoring in Azure or AWS",
+        "Ticketing and the change calendar",
+        "On-call tool, Teams or phone"
+      ],
+      "calc": { "unit": "alerts reviewed", "volume": 2400, "minutes": 2 },
+      "measures": [
+        {
+          "name": "Alerts per real incident",
+          "why": "Shows how much noise your team reads to find one thing worth doing."
+        },
+        {
+          "name": "Incidents found before a user called",
+          "why": "The plainest test of whether monitoring earns its keep."
+        },
+        {
+          "name": "Repeat incidents with the same cause",
+          "why": "Separates a team that fixes faults from one that restarts them."
+        }
+      ],
+      "discovery": [
+        "Take a real week of alerts and mark which ones led anybody to do something",
+        "Walk through recent outages: first signal, first action, actual cause",
+        "Check runbooks, certificate dates and on-call lists against what is really running"
+      ],
+      "faqs": [
+        {
+          "q": "What if the server it runs on goes down?",
+          "a": "Then it is down too, so it must never be your only alarm. Keep your basic monitoring and paging independent of it, and have that monitoring check the worker as well. Losing the worker should cost you the analysis and leave the alert in place."
+        },
+        {
+          "q": "Will it restart things in the middle of the day?",
+          "a": "Only if you wrote a rule that says so. You can start by allowing harmless steps, such as clearing a temp folder, and keeping restarts behind the person on call. The rule names the system, the action and the hours."
+        },
+        {
+          "q": "Our documentation is out of date. Does that sink it?",
+          "a": "No, but it slows the start. The worker compares runbooks with what it sees and lists where they disagree. Your engineers correct those points as real incidents come up, which beats a documentation project nobody finishes."
+        }
+      ],
+      "evidence": [],
+      "related": ["Integration Agent", "Backup Agent", "Ticket Triage Agent"],
+      "seo": {
+        "title": "System Health Agent: one ticket instead of sixty alerts",
+        "description": "An AI worker that groups alerts from your monitoring, finds the first fault, checks recent changes and asks the person on call before it acts."
+      }
+    }
+  ]
+}

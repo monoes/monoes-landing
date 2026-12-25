@@ -1,0 +1,609 @@
+{
+  "department": "Point of Sale / POS",
+  "headline": "Registers, price books and store stock checked every night.",
+  "sub": "AI workers that run inside your environment on the POS, ERP and payment files you already use. They reconcile Z-reports, explain cash differences, test promotions and watch store stock. Managers decide the exceptions.",
+  "heard": [
+    "Store 14 balanced on the Z-report, yet the card settlement is $400 light again",
+    "Who left last week's promo live on top of the loyalty coupon",
+    "Online sold our last two pairs while a customer was standing at Register 2",
+    "Nobody writes down petty cash until the deposit bag comes up short"
+  ],
+  "today": {
+    "title": "The stores close at ten and the checking starts at eight.",
+    "body": "Every store closes its registers at night. In the morning finance finds card batches that do not match, paid-out slips nobody keyed and stock counts below zero. Store managers scroll through receipt journals looking for post-voids. Merchandising sends out price files and hopes nothing stacks below cost. Online orders are canceled because the last pair was sold an hour before the sync. Each problem is small on the day it happens. By month end there are forty of them, and the people who could explain them have forgotten."
+  },
+  "start": {
+    "worker": "POS Sales Agent",
+    "why": "Every store produces a Z-report every night, so there is steady volume and a clear right answer. Finance feels the difference first, and nothing changes at the checkout. If your cash drawers are the real trouble, begin with shifts, since the daily close depends on them."
+  },
+  "relay": [
+    {
+      "from": "Cash Shift Agent",
+      "to": "POS Sales Agent",
+      "what": "Counted drawers, safe drops and approved paid-outs, ready for the store's daily close."
+    },
+    {
+      "from": "Promotion Engine Agent",
+      "to": "POS Sales Agent",
+      "what": "The list of live promotions, so a markdown on the Z-report can be traced to a campaign."
+    },
+    {
+      "from": "POS Sales Agent",
+      "to": "Real-time Stock Sync Agent",
+      "what": "Posted sales, voids and store returns, which explain why an on-hand count moved."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do we have to replace our POS terminals or ERP?",
+      "a": "No. The workers read the POS, payment, order and ERP data you have now, inside your own servers or cloud. What can be read depends on your versions and exports. Discovery checks that before anything is quoted."
+    },
+    {
+      "q": "Can a worker push a bad price or wrong journal entry live on its own?",
+      "a": "Only if you give it that right. Tolerances, margin floors and posting limits are fixed rules that you set, and the model cannot change them. Above the line, a named manager has to approve, and the log keeps who did."
+    },
+    {
+      "q": "How do you handle stores that run across time zones or close past midnight?",
+      "a": "Each store gets its own business-day cutoff. Card batches are matched by the time of the transaction, because the upload time can fall on the next date. What is still in transit sits in a clearing line until the settlement arrives."
+    },
+    {
+      "q": "What does it cost to find out where store operations lose time?",
+      "a": "A 1-Day Discovery on one process is $3,000, paid after delivery. A 5-Day Discovery across departments is $12,000. You get process documentation, an org chart, ranked bottlenecks, and a suggested solution and automation for each. Implementation is quoted afterwards."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Cash accounted for 14% of U.S. consumer payments by number in 2024, while credit and debit cards accounted for 35% and 30%.",
+      "source": "Federal Reserve Financial Services, 2025 Diary of Consumer Payment Choice",
+      "url": "https://www.frbservices.org/news/press-releases/051325-findings-from-2025-diary-of-consumer-payment-choice/",
+      "year": 2025
+    },
+    {
+      "claim": "Average shrink rose to 1.6% of sales in fiscal 2022, from 1.4% the year before, in a survey of 177 U.S. retail brands by the National Retail Federation, the industry's trade association. Internal and external theft made up 65% of it.",
+      "source": "National Retail Federation, 2023 National Retail Security Survey",
+      "url": "https://nrf.com/media-center/press-releases/shrink-accounted-over-112-billion-industry-losses-2022-according-nrf",
+      "year": 2023
+    }
+  ],
+  "seo": {
+    "title": "AI workers for point of sale and store operations | Monoes",
+    "description": "Four AI workers for daily sales reconciliation, cash shifts, promotion checks and store stock. They run on your POS and ERP, in your environment."
+  },
+  "workers": [
+    {
+      "name": "POS Sales Agent",
+      "headline": "Each store's Z-report tied to the money that arrived.",
+      "sub": "It collects the overnight Z-reports, compares every tender with card settlements, gift card logs and deposits, looks into the differences and drafts the daily sales journal for your ERP.",
+      "today": {
+        "title": "A balanced Z-report can still be wrong.",
+        "body": "The lane closes, the total looks fine, and then the settlement lands short. Someone keyed a cash sale as a card sale. A midnight cutoff split Tuesday across two files. Or an online order was refunded in cash at the counter and the ERP never heard about it. Finance spends the morning in receipt journals, while one unmapped tax code holds up a whole store.",
+        "signs": [
+          "Card clearing accounts carry old balances past month end",
+          "One wrong tax code rejects the entire store batch in the ERP",
+          "Store managers scroll through receipts to explain a run of post-voids",
+          "Refunds for web orders returned in store are missing from the ledger"
+        ]
+      },
+      "caseTitle": "Store 14, Tuesday close, $18,420.50, and $246.80 missing from cash",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Pulls the closed Z-report, the receipt journal and the card settlement file for each store.",
+          "log": "Store 14 Z-report in: 312 receipts, $18,420.50 gross, 4 tender types."
+        },
+        {
+          "name": "Reconcile",
+          "body": "Compares each tender total with card batches, gift card redemptions and the counted cash.",
+          "log": "Cards, gift cards and vouchers agree. Cash is $246.80 short."
+        },
+        {
+          "name": "Trace",
+          "body": "Looks for the difference in voids, no-sale opens, overrides and refunds for web orders.",
+          "log": "Web order W-8841 was refunded in cash, $246.80. It is in the order system, not in the POS."
+        },
+        {
+          "name": "Approve",
+          "body": "Sends a close above your variance limit to the named reviewer with the receipts attached.",
+          "log": "Sent to the retail controller with the refund record and a draft entry to return clearing."
+        },
+        {
+          "name": "Post",
+          "body": "Writes the sales, tax, tender and clearing lines to the ERP and keeps the evidence with the journal.",
+          "log": "Approved. Store 14 journal posted, with $246.80 in web return clearing."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Post Store 14 with the $246.80 cash refund for web order W-8841 booked to return clearing?",
+        "rejected": "The journal stays in draft. It asks the Store 14 manager for the signed refund slip before anything is posted."
+      },
+      "motion": {
+        "act": "post",
+        "cards": [
+          "Z-report",
+          "Card batch",
+          "Web refund"
+        ],
+        "result": "Sales posted"
+      },
+      "exceptions": [
+        {
+          "when": "A card batch closes after midnight and covers two business days",
+          "then": "It splits the batch by the time each card was authorized and carries the rest as card in transit. The line should clear with the next settlement, and it tells finance if it does not."
+        },
+        {
+          "when": "A store sends a tax or tender code that has no ledger account",
+          "then": "It keeps that store's journal in draft, marks the unmapped lines and asks finance for the account. The other stores go ahead."
+        },
+        {
+          "when": "Post-voids or price overrides run above the store's usual week",
+          "then": "It lists the receipts, times and cashier IDs for loss prevention. The list says what happened and draws no conclusion about anyone."
+        }
+      ],
+      "keeps": [
+        "Setting variance and void limits for each store",
+        "Investigating a cashier or a suspected fraud",
+        "Approving manual entries to clearing and suspense accounts"
+      ],
+      "notFor": "With one or two shops and a POS that already posts to your accounts and matches card batches, you have what you need. It starts to pay when many stores, tenders and web returns meet.",
+      "systems": [
+        "POS platform, such as Lightspeed, NCR or Shopify POS",
+        "Card settlement files from your processor",
+        "ERP general ledger, such as NetSuite, SAP or Dynamics 365",
+        "eCommerce and OMS return logs"
+      ],
+      "calc": {
+        "unit": "store Z-reports",
+        "volume": 450,
+        "minutes": 18
+      },
+      "measures": [
+        {
+          "name": "Stores posted by mid-morning",
+          "why": "Counts the closes that needed no spreadsheet and no phone call to the store."
+        },
+        {
+          "name": "Tender differences still open",
+          "why": "Money that has sat in card or return clearing for more than one business day."
+        },
+        {
+          "name": "Exceptions by store",
+          "why": "The same two stores are often behind most of them, and the cause is usually training or setup."
+        }
+      ],
+      "discovery": [
+        "Follow a week of Z-reports from three stores through settlement and into the ledger",
+        "Write down your cutoffs, clearing accounts and the manual journals used as workarounds",
+        "Time the tender and return differences, and rank them by finance hours"
+      ],
+      "faqs": [
+        {
+          "q": "What if a terminal was offline and its sales arrive two days late?",
+          "a": "The store's missing close is flagged on the first morning, so nobody mistakes a partial week for a full one. When the sales arrive they are matched to the day they were rung, and finance decides how to book them if that day is closed."
+        },
+        {
+          "q": "Will it change figures in our POS?",
+          "a": "It has no need to. Give it a read-only account there and let it draft entries in the ERP. If a sale was rung wrong, the correction is made in the store, under a person's own login."
+        },
+        {
+          "q": "Can finance approve every journal at first?",
+          "a": "Yes, and we suggest it. Keep every store in draft until the differences it finds match what your own people would have found. Then let stores within tolerance post, one group at a time."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Cash Shift Agent",
+        "Bank Reconciliation Agent",
+        "GL Posting Agent"
+      ],
+      "seo": {
+        "title": "POS Sales Agent: Z-reports tied to cards, cash and ERP",
+        "description": "An AI worker that compares each store's Z-report with card settlements, cash and web refunds, then drafts the daily sales journal for approval."
+      }
+    },
+    {
+      "name": "Cash Shift Agent",
+      "headline": "Find out why the drawer is short before the bag leaves.",
+      "sub": "It compares each cashier's blind count with the opening float, cash sales, safe drops and paid-out slips. The store manager gets the difference that is left once the paperwork is explained.",
+      "today": {
+        "title": "By Tuesday, a cash difference is a guessing game.",
+        "body": "If the POS shows the expected amount first, people count until they reach it. If counts are blind, handovers take longer, and a paid-out for the window cleaner that nobody keyed looks like missing money. On Sunday night the manager goes through drop envelopes and the safe log to work out why the bank bag is $60 below the week's cash sheets.",
+        "signs": [
+          "Two or three cashiers share a drawer with no count in between",
+          "Paid-out receipts are in the safe and not in the POS",
+          "Safe totals and courier deposit slips disagree at bank reconciliation",
+          "A manager watches CCTV to trace a $30 difference"
+        ]
+      },
+      "caseTitle": "Store 07 Register 3 evening close, $42.50 short on blind count",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Reads the blind count, the opening float, the drop envelopes and photos of paid-out slips.",
+          "log": "Register 3 count: $612.50 in the drawer, $300.00 of it float. 2 safe drops, $800.00."
+        },
+        {
+          "name": "Compare",
+          "body": "Works out the expected cash from sales, refunds and payouts, and sets it against the count.",
+          "log": "Expected drawer and drops $1,455.00, counted $1,412.50. Short $42.50."
+        },
+        {
+          "name": "Trace",
+          "body": "Looks for slips nobody keyed, and for an overage in a drawer next to it.",
+          "log": "Courier slip PO-118, $40.00, was paid from the drawer and not keyed. $2.50 unexplained."
+        },
+        {
+          "name": "Approve",
+          "body": "Sends unkeyed payouts and differences above tolerance to the store manager before the shift closes.",
+          "log": "Sent to the Store 07 manager with a photo of the courier slip."
+        },
+        {
+          "name": "Record",
+          "body": "Updates the safe ledger and the deposit list, and books what was over or short.",
+          "log": "Approved. $40.00 to store expense, $2.50 to cash over/short. Shift closed."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Book the $40.00 courier slip as a store expense and the last $2.50 to cash over/short?",
+        "rejected": "The shift stays open. It asks for a second count of Register 3 and both drop bags, with two people present."
+      },
+      "motion": {
+        "act": "match",
+        "cards": [
+          "Drawer count",
+          "Safe drops",
+          "Cash sales"
+        ],
+        "result": "Shift closed"
+      },
+      "exceptions": [
+        {
+          "when": "Register 2 is short $50.00 and Register 3 is over $50.00 on the same shift",
+          "then": "It links the two, since a change swap or a mislabeled drop is likely, and asks the supervisor to check the envelopes before either shift closes."
+        },
+        {
+          "when": "The bank's deposit confirmation does not match the sealed bag",
+          "then": "It finds the bag by seal number, lists the shifts inside it and prepares the query to the cash carrier for treasury to send."
+        },
+        {
+          "when": "One person passes your limit for repeated differences in a month",
+          "then": "It gives the manager the shifts, counts and overrides, in private. What happens next is a conversation, and the worker has no part in it."
+        },
+        {
+          "when": "A paid-out is above the store's petty cash limit",
+          "then": "It holds the shift and sends the receipt to the regional manager, because the store cannot approve its own overspend."
+        }
+      ],
+      "keeps": [
+        "Counting the cash and sealing the deposit bags",
+        "Setting tolerances and petty cash limits",
+        "Talking to staff about repeated shortages"
+      ],
+      "notFor": "Stores that take cards only, or a few notes a week, can use the drawer log in the POS. This is for shops, bars and convenience chains with several cash shifts and safe drops a day.",
+      "systems": [
+        "POS shift and cash drawer module",
+        "Smart safe or cash recycler export",
+        "Store expense / receipt capture inbox",
+        "ERP cash and over/short accounts"
+      ],
+      "calc": {
+        "unit": "cash shifts",
+        "volume": 900,
+        "minutes": 12
+      },
+      "measures": [
+        {
+          "name": "Shifts balanced within tolerance",
+          "why": "Counts the shifts a manager did not have to look at again."
+        },
+        {
+          "name": "Unexplained cash variance per store",
+          "why": "What is left after unkeyed slips and mislabeled envelopes have been explained."
+        },
+        {
+          "name": "Deposits that match the safe",
+          "why": "A bag that differs from the safe log is a different problem from a cashier's short drawer."
+        }
+      ],
+      "discovery": [
+        "Watch two shift handovers and one deposit count with the people who do them",
+        "Compare the written rules for floats, payouts and blind counts with what stores do",
+        "Sort a month of over/short entries by cause and size"
+      ],
+      "faqs": [
+        {
+          "q": "Do we need smart safes or bill counters?",
+          "a": "No. A blind count screen in the POS and a typed denomination count are enough to begin with. If some stores have smart safes, their export replaces the typed count there."
+        },
+        {
+          "q": "Can it tell theft from wrong change?",
+          "a": "No, and be wary of software that says it can. It takes out the paperwork errors, such as unkeyed slips and swapped bags, so that a manager looks at the shortages that remain."
+        },
+        {
+          "q": "Should cashiers see the expected total?",
+          "a": "We suggest not until they have entered their count. If your POS shows it earlier, change that setting first. Otherwise the counts will agree with the system, and comparing them tells you nothing."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "POS Sales Agent",
+        "Bank Reconciliation Agent",
+        "Expense Audit Agent"
+      ],
+      "seo": {
+        "title": "Cash Shift Agent: drawer counts, drops and deposits",
+        "description": "An AI worker that compares blind counts, safe drops and paid-out slips for each shift, and sends the store manager what is still unexplained."
+      }
+    },
+    {
+      "name": "Promotion Engine Agent",
+      "headline": "Test the weekend promo before a customer does.",
+      "sub": "It runs each new promotion against the live price book, loyalty offers and coupons, compares the result with your margin floor, and prepares price files and shelf-tag lists for the buyer to approve.",
+      "today": {
+        "title": "One old loyalty rule, and the weekend sale loses money.",
+        "body": "Merchandising builds a buy-one-get-one offer in a spreadsheet and emails it to retail IT on Thursday. Nobody notices the birthday coupon that still covers the same product family. By Saturday morning shoppers are using both, and some pairs sell below cost. Elsewhere the register charges full price under a sale tag, which is how a store fails a price inspection.",
+        "signs": [
+          "Cashiers override prices all weekend because the tag and the POS disagree",
+          "Expired prices stay in a regional price book after the ad has ended",
+          "Coupons apply on top of clearance markdowns",
+          "Someone tests mix-and-match baskets by scanning items at a spare till"
+        ]
+      },
+      "caseTitle": "Buy one, get one 50% off on 140 shoes, and a 20% loyalty coupon",
+      "steps": [
+        {
+          "name": "Read",
+          "body": "Takes the SKUs, dates and discount rules from the merchandising brief or the ERP.",
+          "log": "Promo PR-209 loaded: second pair 50% off, 140 SKUs, Friday to Sunday."
+        },
+        {
+          "name": "Simulate",
+          "body": "Prices test baskets with every active promotion, loyalty tier and coupon that could apply.",
+          "log": "6 active offers tested. Loyalty coupon LY-14, 20%, applies on top of PR-209."
+        },
+        {
+          "name": "Check",
+          "body": "Compares the net price of each SKU with its landed cost and the margin floor for the category.",
+          "log": "With both offers, 18 SKUs fall below the 22% floor. The lowest is at 16.4%."
+        },
+        {
+          "name": "Approve",
+          "body": "Holds the price file on a conflict or a margin breach and asks the buyer.",
+          "log": "Held the price file. Sent the 18 SKUs to the footwear buyer with both margins."
+        },
+        {
+          "name": "Publish",
+          "body": "Prepares the approved price file, the tag lists for each store and the end date.",
+          "log": "Buyer made PR-209 non-stackable. File sent to 24 stores, ending Sunday 23:59."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Block coupon LY-14 on Promo PR-209, so that all 140 SKUs stay above the 22% margin floor?",
+        "rejected": "The price file stays held. It moves the 18 low-margin SKUs to a separate draft for the buyer to reprice."
+      },
+      "motion": {
+        "act": "watch",
+        "cards": [
+          "Net margin",
+          "Stacked offers",
+          "Tag mismatch"
+        ],
+        "result": "Promo held"
+      },
+      "exceptions": [
+        {
+          "when": "A store has not confirmed the overnight price file before opening",
+          "then": "It alerts retail IT and the store manager, and lists the items whose new tags should wait until the registers have loaded the file."
+        },
+        {
+          "when": "A coupon touches alcohol, tobacco or another item with a legal minimum price",
+          "then": "It takes those items out of the batch and asks compliance. Rules differ by state and product, so the worker does not decide them."
+        },
+        {
+          "when": "Two regional offers cover the same UPC and end on different days",
+          "then": "It shows the days they overlap and asks merchandising which one wins. Left alone, the register would choose by its own settings."
+        }
+      ],
+      "keeps": [
+        "Choosing discount depth, timing and margin floors",
+        "Approving a loss leader",
+        "Walking the aisles to check the paper tags"
+      ],
+      "notFor": "Two storewide sales a year on a small catalog fit in your POS promotion screen. This is for weekly circulars, loyalty tiers and several price books.",
+      "systems": [
+        "POS price book and promotion engine",
+        "ERP item master and landed cost table",
+        "Electronic shelf labels (ESL) or tag print queue",
+        "Loyalty and coupon platform"
+      ],
+      "calc": {
+        "unit": "promo changes",
+        "volume": 120,
+        "minutes": 35
+      },
+      "measures": [
+        {
+          "name": "Conflicts found before launch",
+          "why": "Counts overlapping offers that would otherwise have been found at the register."
+        },
+        {
+          "name": "Stores with the right price file at opening",
+          "why": "One store that missed the download can produce a weekend of overrides."
+        },
+        {
+          "name": "Price overrides during a promotion",
+          "why": "Cashiers override when the tag and the scanner disagree, so this shows errors the tests missed."
+        }
+      ],
+      "discovery": [
+        "Go through last month's price files, stacking rules and register overrides",
+        "Write down margin floors, minimum advertised prices and who approves what",
+        "Time a promotion from the brief to the shelf tag, and mark where it waits"
+      ],
+      "faqs": [
+        {
+          "q": "Can we still run a loss leader?",
+          "a": "Yes. The worker flags it like any other SKU below the floor, and the buyer approves it with a reason. In the margin report you can then tell a planned doorbuster from an accident."
+        },
+        {
+          "q": "We have paper shelf tags. Does it help with those?",
+          "a": "It prints two lists for each store: tags to put up and tags to take down. Someone still has to walk the aisle, and the take-down list is the one stores tend to skip."
+        },
+        {
+          "q": "Will this get us through a price accuracy inspection?",
+          "a": "It cannot promise that, because inspectors scan what is on the shelf. It compares advertised prices with each store's price file and shows failed downloads, so you know where to send someone first."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "In West Virginia retail scanner inspections, inspectors randomly select up to 100 items from store shelves, and a store must score at least 98% to pass.",
+          "source": "West Virginia Division of Labor, Weights and Measures",
+          "url": "https://labor.wv.gov/weights-measures/weights-measures-commodities",
+          "year": 2026
+        }
+      ],
+      "related": [
+        "Dynamic Pricing Agent",
+        "Loyalty Rewards Agent",
+        "Catalog Sync Agent"
+      ],
+      "seo": {
+        "title": "Promotion Engine Agent: stacking and margin checks",
+        "description": "An AI worker that tests promotions against live offers, coupons and margin floors before the price file goes to stores, with your buyer approving."
+      }
+    },
+    {
+      "name": "Real-time Stock Sync Agent",
+      "headline": "Stop promising web customers a pair that just sold.",
+      "sub": "It follows store sales, returns and web pickup orders together, notices when a count cannot be right, and asks the store operations lead what to do before the customer hears anything.",
+      "today": {
+        "title": "The last unit is sold twice, once at the till and once online.",
+        "body": "Your POS lets stock go negative so the line keeps moving while a delivery sits unscanned in the backroom. The website asks for store stock every 15 minutes and promises two-hour pickup on a coat that left through Register 1 ten minutes ago. Someone searches the racks, cancels the order and moves on. The wrong count stays in the ERP until the next stocktake.",
+        "signs": [
+          "Staff cannot find a pickup order that the ERP says is in stock",
+          "Popular SKUs stay below zero for days and nobody counts them",
+          "Unscanned transfers make web availability wrong",
+          "Customers drive to the store for something sold an hour earlier"
+        ]
+      },
+      "caseTitle": "Store 11, winter boots in size 9, two on hand and three promised",
+      "steps": [
+        {
+          "name": "Watch",
+          "body": "Follows POS sales, store returns, receiving scans and web reservations for each store.",
+          "log": "Boot WB-09: 2 on hand. One pair sold at the till, then web order B-4410 took 2."
+        },
+        {
+          "name": "Check",
+          "body": "Looks for an unscanned delivery, a transfer on its way or a recent failed pick that explains the gap.",
+          "log": "No delivery or transfer open for Store 11. It is one pair short. Store 14 has 6."
+        },
+        {
+          "name": "Pause",
+          "body": "Applies your low-stock rule and hides the item from web pickup at that store.",
+          "log": "WB-09 hidden from web pickup at Store 11, so nobody else can order it."
+        },
+        {
+          "name": "Approve",
+          "body": "Brings the oversold order to the store operations lead with the nearest stock.",
+          "log": "Asked the ops lead to offer the customer pickup at Store 14."
+        },
+        {
+          "name": "Sync",
+          "body": "Updates the order and web availability, and asks the store for a count.",
+          "log": "Customer agreed. B-4410 moved to Store 14. Store 11 counts WB-09 at 08:00."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Store 11 is one pair short for web order B-4410. Offer the customer pickup at Store 14, which has 6?",
+        "rejected": "The order stays at Store 11. It asks the store lead for a floor check before anyone contacts the customer."
+      },
+      "motion": {
+        "act": "stock",
+        "cards": [
+          "Till sale",
+          "Web pickup",
+          "ERP count"
+        ],
+        "result": "Count queued"
+      },
+      "exceptions": [
+        {
+          "when": "A sale takes an item below zero while a delivery is still unscanned",
+          "then": "It finds the likely carton on the transfer manifest and asks the backroom to receive it. Web pickup for that item waits until they have."
+        },
+        {
+          "when": "Staff cannot find an item that the ERP says is there",
+          "then": "It takes the item off web pickup for that store and asks for a count of that one SKU, so a second customer does not order it."
+        },
+        {
+          "when": "A store loses its connection and sells offline for two hours",
+          "then": "It raises the safety stock for that store's web pickup until the offline sales arrive and are matched."
+        }
+      ],
+      "keeps": [
+        "Setting safety stock for each channel",
+        "Counting the shelves and signing off shrink",
+        "Deciding what a customer gets when an order is canceled"
+      ],
+      "notFor": "If you sell in stores only, with no web stock, pickup or ship-from-store, a nightly stock update is usually enough.",
+      "systems": [
+        "POS sales and returns",
+        "Order management system and pickup queue",
+        "ERP inventory ledger",
+        "Web store inventory"
+      ],
+      "calc": {
+        "unit": "stock exceptions",
+        "volume": 500,
+        "minutes": 11
+      },
+      "measures": [
+        {
+          "name": "Pickup orders the store could not fill",
+          "why": "This is where a wrong count turns into a customer who made the trip."
+        },
+        {
+          "name": "Hours an item stays below zero",
+          "why": "A negative count is known to be wrong, so the time it stays is pure delay."
+        },
+        {
+          "name": "Delay between a sale and the website",
+          "why": "Measure it on a Saturday. The average for the week hides the hours when you oversell."
+        }
+      ],
+      "discovery": [
+        "Pull 30 days of canceled pickups, negative counts and sync logs",
+        "Follow one SKU through the POS, order system, ERP and website, and note each delay",
+        "Group the oversold orders by cause: late scan, slow sync, wrong count or theft"
+      ],
+      "faqs": [
+        {
+          "q": "Will this fix shoplifting or an untidy backroom?",
+          "a": "No. It shows you where the count and the shelf disagree, usually after the first failed pick. Someone still has to count, and if the same aisle keeps coming up, someone has to ask why."
+        },
+        {
+          "q": "Does it stop a cashier from selling an item with zero stock?",
+          "a": "No, the customer is holding it, so the count is wrong. The sale goes through under your POS rules, and the worker asks the store to look for an unscanned carton or a miscount."
+        },
+        {
+          "q": "Can it correct stock in the ERP by itself?",
+          "a": "Keep adjustments with a manager, because they change your books. The worker can hide a doubtful item from the website and ask for a count, both of which are easy to undo."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Stock Sync Agent",
+        "Order Fulfillment Agent",
+        "Cycle Count Agent"
+      ],
+      "seo": {
+        "title": "Real-time Stock Sync Agent: store and web stock in step",
+        "description": "An AI worker that compares store sales, returns and web pickup orders, spots counts that cannot be right and asks your store lead what to do."
+      }
+    }
+  ]
+}

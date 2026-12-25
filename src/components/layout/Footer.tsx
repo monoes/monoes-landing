@@ -17,7 +17,8 @@ const footerSections = [
     links: [
       { label: "Overview", href: "/workforce" },
       { label: "How it works", href: "/workforce/how-it-works" },
-      { label: "Capabilities", href: "/workforce/capabilities" },
+      { label: "Meet the workers", href: "/workforce/capabilities" },
+      { label: "Request a worker", href: "/workforce/request" },
       { label: "Build First: companies", href: "/build-first/companies" },
       { label: "Build First: startups", href: "/build-first/startups" },
     ],

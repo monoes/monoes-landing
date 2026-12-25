@@ -1,0 +1,1696 @@
+{
+  "department": "Sales & CRM",
+  "headline": "Less time feeding the CRM, more time with customers.",
+  "sub": "Twelve AI workers for the work around the sale: leads, quotes, POs, prices, contracts, forecasts and commission. They run on your CRM and ERP, and wait for a person where you say so.",
+  "heard": [
+    "The close date is wrong, but ask me again on Friday",
+    "Can you just honour the old quote, they sent the PO today",
+    "Whose account is this, because I have been calling them since March",
+    "My commission is off by two deals again"
+  ],
+  "today": {
+    "title": "The selling is fine. The paperwork behind it is where deals leak.",
+    "body": "A deal passes through five or six pairs of hands after the rep hears yes. Someone checks the price against a cost that changed last week. Someone retypes the PO. Legal has version three and the customer has version four. In the background, sales ops is patching the forecast spreadsheet, settling who owns an account and rebuilding commission from emails. Each fix is small and sensible. Together they mean the CRM describes the company you had last quarter, and your best people spend Thursday explaining the difference to finance."
+  },
+  "start": {
+    "worker": "Quote-to-Order Agent",
+    "why": "It has a clear right answer: the order either agrees with the PO and the quote or it doesn't. You can judge it on a stack of real orders, and anyone in order entry can tell you if it got one wrong. It also exposes the lapsed prices and missing part numbers that cause trouble in invoicing and commission later."
+  },
+  "relay": [
+    {
+      "from": "Dynamic Pricing Agent",
+      "to": "Quote-to-Order Agent",
+      "what": "The approved price, its reason and the date it lapses"
+    },
+    {
+      "from": "Opportunity Nudge Agent",
+      "to": "Sales Forecasting Agent",
+      "what": "Close dates the rep has confirmed, and the buyer's last words"
+    },
+    {
+      "from": "Territory Assignment Agent",
+      "to": "Commission Calculation Agent",
+      "what": "Who owned the account on the day, and any agreed split"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Will it embarrass us in front of a key account?",
+      "a": "Not if you keep key accounts behind a person, which is how we would set it up. You name the accounts, and nothing goes to them until their owner has approved it. For other customers you decide which messages may be sent and which stay as drafts."
+    },
+    {
+      "q": "Our CRM is a mess. Should we clean it first?",
+      "a": "No need to clean all of it. Pick one process and Discovery will show which fields that process depends on. Those are worth fixing. A full clean-up with no purpose tends to wear off by the next quarter, and we do not offer to repair years of data."
+    },
+    {
+      "q": "Is this meant to replace our salespeople?",
+      "a": "No, it takes on the checking, retyping and chasing around the sale. Judgment about a customer, a price below the floor or a legal position stays with named people. What you do with the time is your decision, and we would tell the team early."
+    },
+    {
+      "q": "Can we see results from other sales teams?",
+      "a": "No, we have no client case studies yet, and we won't dress up examples as if we had. The cases on these pages are illustrations. A 1-Day Discovery on your own process costs $3,000, paid after delivery."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "The average seller spends 40% of their time selling, in a 2025 survey of 4,050 sales professionals by Salesforce, which sells CRM and sales software.",
+      "source": "Salesforce, State of Sales 2026",
+      "url": "https://www.salesforce.com/news/stories/state-of-sales-report-announcement-2026/",
+      "year": 2026
+    },
+    {
+      "claim": "Over half of sales leaders with AI (51%) say disconnected systems are slowing down their AI initiatives, in a 2025 survey by Salesforce, which sells CRM and sales software.",
+      "source": "Salesforce, State of Sales 2026",
+      "url": "https://www.salesforce.com/news/stories/state-of-sales-report-announcement-2026/",
+      "year": 2026
+    }
+  ],
+  "seo": {
+    "title": "AI workers for Sales and CRM teams | Monoes",
+    "description": "Twelve AI workers for leads, quotes, POs, pricing, contracts, forecasts and commission. They run on your CRM and ERP, and your people approve."
+  },
+  "workers": [
+    {
+      "name": "Lead Scoring Agent",
+      "headline": "Your reps open the day knowing who to call first, and why.",
+      "sub": "It checks each new lead against your CRM and your ideal customer profile, ranks it with the reason written beside it, and gets it to the rep who should have it.",
+      "today": {
+        "title": "Sales stopped trusting the score a while ago.",
+        "body": "Points pile up for opening emails and nothing takes them away again. A student who downloads three guides outranks a plant manager who asked for a price once. So reps sort by company names they recognize, and the badge-scan list from the trade show goes in as 200 hot leads on a Monday. The good one was in there. Somebody found it eleven days later.",
+        "signs": [
+          "Marketing reports MQLs hit target and sales says there was nothing to call",
+          "A new lead turns out to be an existing customer, and two reps have phoned them",
+          "Leads are rejected with the reason left as Other",
+          "The score threshold was set by someone who has since left"
+        ]
+      },
+      "caseTitle": "A demo request at 16:40 from a Gmail address",
+      "steps": [
+        {
+          "name": "Receive",
+          "body": "Picks up form fills, event lists, chat and inbound email, and opens one record per person.",
+          "log": "Demo request, 16:40. Name, mobile and a Gmail address. Company field says KF Bakery."
+        },
+        {
+          "name": "Identify",
+          "body": "Checks for duplicates, finds the company behind the person and looks for an existing account.",
+          "log": "KF Bakery is a subsidiary of Kestrel Foods, a customer since 2021. Owner: Priya Nair."
+        },
+        {
+          "name": "Score",
+          "body": "Weighs fit and recent intent separately, lets old activity fade, and writes the reason in one line.",
+          "log": "Fit high: food producer, 140 staff. Intent high: asked for a demo, viewed pricing twice."
+        },
+        {
+          "name": "Assign",
+          "body": "Assigns by your routing rules. A lead that touches an owned account waits for the sales manager.",
+          "log": "Inbound rota says Marcus. Account rule says Priya. Rules conflict, sent to sales manager."
+        },
+        {
+          "name": "Learn",
+          "body": "Tracks what the rep did, records why leads are rejected, and shows which signals led to real meetings.",
+          "log": "Manager approved Priya. Call logged at 17:05, meeting booked. Outcome tied to score."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Give this lead to Priya Nair, who owns the parent account, and skip the inbound rota?",
+        "rejected": "Assigned to Marcus on the inbound rota. Parent link to Kestrel Foods stays noted on the record."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": [
+          "Call today",
+          "Nurture",
+          "Not a fit"
+        ],
+        "result": "Ranked call list"
+      },
+      "exceptions": [
+        {
+          "when": "The lead is a competitor, a student or a job seeker",
+          "then": "It marks the lead as not a fit with the evidence, keeps it out of the call list and leaves it searchable, so a rep who knows better can pull it back."
+        },
+        {
+          "when": "The person asked you not to contact them last year",
+          "then": "It stops. The opt-out on the old record wins over the new form fill until the person who owns consent in your company has looked at it."
+        },
+        {
+          "when": "A trade-show list arrives with half the fields empty",
+          "then": "It fills in what your CRM and permitted sources support, labels each filled field, and leaves the rest blank. A badge scan alone never counts as intent."
+        }
+      ],
+      "keeps": [
+        "Agreeing what a qualified lead is, sales and marketing together",
+        "Settling account ownership when two reps have a claim",
+        "Changing the weights and the cut-off"
+      ],
+      "notFor": "If a rep can read every lead that comes in before lunch, let them. You also need some won and lost deals to learn from. With a new product and no history, start with a written fit checklist.",
+      "systems": [
+        "CRM, such as Salesforce, HubSpot or Dynamics 365",
+        "Marketing automation, such as Marketo or Pardot",
+        "Website forms and chat",
+        "Event and badge-scan lists"
+      ],
+      "calc": {
+        "unit": "new leads",
+        "volume": 500,
+        "minutes": 8
+      },
+      "measures": [
+        {
+          "name": "Leads accepted by sales",
+          "why": "If reps keep rejecting the top band, the model is wrong, whatever the number of MQLs says."
+        },
+        {
+          "name": "Time from form fill to first call",
+          "why": "Shows whether a high score leads to a phone call or just to a nicer list."
+        },
+        {
+          "name": "Rejection reasons",
+          "why": "A pile of wrong region or too small usually traces back to one campaign or one bought list."
+        }
+      ],
+      "discovery": [
+        "Read a sample of last quarter's won, lost and rejected leads with a rep and a marketer in the room",
+        "Trace one form fill through every tool until a rep calls, and time each handoff",
+        "Compare the written MQL definition with what reps use when they pick whom to call"
+      ],
+      "faqs": [
+        {
+          "q": "We already have lead scoring in our CRM. What does this add?",
+          "a": "Reasons, duplicate checks and routing. Built-in scoring gives a number. This worker also finds the parent account, reads what the person wrote in the message box and tells the rep why the lead is worth a call. If your current score is trusted and used, keep it."
+        },
+        {
+          "q": "How do we know it isn't burying good leads?",
+          "a": "You sample the low band. We suggest a rep reads a handful of the rejected leads each week and marks the ones it got wrong. Those marks feed the next change to the weights, which you approve."
+        },
+        {
+          "q": "Will it contact leads by itself?",
+          "a": "Only if you allow it. Many teams would start with ranking and routing, with reps doing all the talking. If you later let it send a first reply, the wording and the types of lead it may answer are set by you."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Campaign ROI Agent",
+        "Territory Assignment Agent",
+        "Drip Sequence Agent"
+      ],
+      "seo": {
+        "title": "Lead Scoring Agent: ranked leads with the reason attached",
+        "description": "An AI worker that checks, ranks and routes new leads in your CRM, writes down why each one matters, and leaves ownership disputes to your manager."
+      }
+    },
+    {
+      "name": "Opportunity Nudge Agent",
+      "headline": "No deal drifts past its close date without a straight question.",
+      "sub": "It reads the email, calendar and CRM history behind each open deal, spots the ones that have stalled, and prepares a drafted next step for the rep to review.",
+      "today": {
+        "title": "Pipeline review is where you find out what died last month.",
+        "body": "The close date is the last day of the quarter because the CRM made someone enter one. When the quarter ends, it moves to the last day of the next. The rep knows the buyer went quiet, the manager suspects it, and the record says Proposal Sent. So the Tuesday review becomes data entry with six people watching, and the deals that needed a phone call get thirty seconds each.",
+        "signs": [
+          "Dozens of open deals share the same close date",
+          "Next step reads follow up, and has done since spring",
+          "Reps update the CRM on Monday night because the review is on Tuesday",
+          "You learn that your champion left from a bounced email"
+        ]
+      },
+      "caseTitle": "A 64,000 deal in Proposal whose close date has moved three times",
+      "steps": [
+        {
+          "name": "Scan",
+          "body": "Checks each open deal against your stage rules: age in stage, last customer reply, next meeting, close date.",
+          "log": "Marlow Packaging, 64,000. Close date 30 June, moved three times. No meeting booked."
+        },
+        {
+          "name": "Read",
+          "body": "Goes through the thread and calendar to find what the customer last said and who has stopped replying.",
+          "log": "Last reply 19 days ago: board meets in August. Bounce on 2 June: Dana Vance has left."
+        },
+        {
+          "name": "Draft",
+          "body": "Writes the next move for the rep: the message, whom to send it to, and what the record should say.",
+          "log": "Drafted note to Dana's deputy, Owen Marsh. Suggested new close date: 15 August."
+        },
+        {
+          "name": "Confirm",
+          "body": "The rep decides on the message and on any change to stage, amount or date. Nothing goes to the buyer before that.",
+          "log": "Sent to rep. The change takes 64,000 out of this quarter."
+        },
+        {
+          "name": "Update",
+          "body": "Writes the agreed changes to the CRM, books the follow-up and tells the manager only when your rules say so.",
+          "log": "Rep approved. Close date 15 August, Owen Marsh added, note sent from rep's mailbox."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Move Marlow Packaging to 15 August and send the drafted note to Owen Marsh?",
+        "rejected": "Date and stage stay as they are. The rep's reason goes on the deal, and it asks again in seven days."
+      },
+      "motion": {
+        "act": "chase",
+        "cards": [
+          "Stalled deal",
+          "Drafted note",
+          "Buyer reply"
+        ],
+        "result": "Next step agreed"
+      },
+      "exceptions": [
+        {
+          "when": "The rep is working the deal by phone and nothing is logged",
+          "then": "It asks one question, takes a one-line answer and writes it to the deal. It then leaves that deal alone for as long as you have set."
+        },
+        {
+          "when": "The buyer says the project is cancelled",
+          "then": "It drafts the closed-lost entry with the buyer's own words as the reason and asks the rep to confirm. It does not close a deal by itself."
+        },
+        {
+          "when": "A key account is involved",
+          "then": "It speaks to the account owner only. No draft to the customer is prepared unless the owner asks for one."
+        }
+      ],
+      "keeps": [
+        "Deciding whether a deal is still alive",
+        "Every message to a named key account",
+        "Setting how long a deal may sit in each stage"
+      ],
+      "notFor": "A team of three with twenty open deals should talk to each other. It is also the wrong tool if your stages have no exit criteria yet: agree those first, or it will nag people about rules nobody accepted.",
+      "systems": [
+        "CRM, such as Salesforce, HubSpot or Pipedrive",
+        "Outlook or Gmail",
+        "Shared calendar",
+        "Teams or Slack"
+      ],
+      "calc": {
+        "unit": "open deals checked",
+        "volume": 250,
+        "minutes": 10
+      },
+      "measures": [
+        {
+          "name": "Open deals with a dated next step",
+          "why": "A deal with a meeting on the calendar is alive. This shows how much of your pipeline is."
+        },
+        {
+          "name": "Close dates pushed, by rep and by stage",
+          "why": "Repeated pushes at one stage usually mean the step before it was skipped."
+        },
+        {
+          "name": "Nudges ignored",
+          "why": "If reps dismiss most of them, the rules are wrong. You want to see that early."
+        }
+      ],
+      "discovery": [
+        "Go through your oldest open deals with two reps and note what the CRM leaves out",
+        "Write down the real test for each stage, as your best managers apply it",
+        "Count how much of the weekly review is spent on updating records"
+      ],
+      "faqs": [
+        {
+          "q": "My reps already ignore CRM reminders. Why would they read this?",
+          "a": "Because it brings the work half done. A reminder says a deal is overdue. This says the buyer left, here is the deputy and here is the email. Reps who dismiss it can say why, and the rule gets changed."
+        },
+        {
+          "q": "Is this a way to spy on salespeople?",
+          "a": "It reads deal activity, so tell your team exactly what it checks before turn-on. You pick which mailboxes and folders are in scope, and whether managers see single nudges or only updated deal records. Depending on where your staff work, employment rules may require consulting employee representatives first."
+        },
+        {
+          "q": "What if reps work deals by phone and barely use email?",
+          "a": "Then the worker has less thread history to read, so it falls back to calendar entries, stage age and a short check-in with the rep. If most of your selling happens over unlogged phone calls, Discovery will test whether enough signals exist to make nudges useful."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Sales Forecasting Agent",
+        "Sales Performance Agent",
+        "Lead Scoring Agent"
+      ],
+      "seo": {
+        "title": "Opportunity Nudge Agent: stalled deals, next step drafted",
+        "description": "An AI worker that spots stalled deals in your CRM, finds out what the buyer last said and drafts the next step for the rep to approve."
+      }
+    },
+    {
+      "name": "Quote-to-Order Agent",
+      "headline": "Customer PO in, clean sales order out, differences settled first.",
+      "sub": "It compares each customer PO with the quote behind it, line by line, clears up what does not agree, and enters the sales order in your ERP.",
+      "today": {
+        "title": "Retyping customer POs turns clean quotes into billing disputes.",
+        "body": "The customer's PO comes in as a PDF with their part numbers, their unit of measure and sometimes last year's price. Someone in order entry keys it into the ERP with the quote open on the other screen. They order in boxes, you sell in eaches. The ship-to is a new site nobody set up. It gets noticed when the wrong quantity is on the dock, or when AP at the customer rejects the invoice.",
+        "signs": [
+          "Order entry staff keep a private list of customers' part numbers",
+          "Invoices are disputed because the PO number or price does not agree",
+          "Orders sit on credit hold and the rep hears about it from the customer",
+          "Friday afternoon POs ship on Tuesday"
+        ]
+      },
+      "caseTitle": "A PO for 38,450.00 against a quote that lapsed four days ago",
+      "steps": [
+        {
+          "name": "Capture",
+          "body": "Takes POs from the order inbox, portal or EDI rejects, and finds the quote each one belongs to.",
+          "log": "PO 4500917 from Aldane Pumps, 38,450.00. Matched to quote Q-2217, 37,730.00."
+        },
+        {
+          "name": "Translate",
+          "body": "Maps the customer's part numbers and units to your item codes, using the cross-references you hold.",
+          "log": "14 lines read. Line 9 ordered as 5 boxes of 50, converted to 250 each."
+        },
+        {
+          "name": "Compare",
+          "body": "Checks items, price, quantity, terms and ship-to against the quote and the customer record.",
+          "log": "13 lines match. Line 4 adds 20 units (+720.00). Quote Q-2217 lapsed 4 days ago."
+        },
+        {
+          "name": "Decide",
+          "body": "Anything outside your rules goes to the person who owns it, with the PO and quote side by side.",
+          "log": "Lapsed quote and +20 units sent to sales manager; current list would add 1,140.00."
+        },
+        {
+          "name": "Enter",
+          "body": "Creates the sales order, runs the ERP's own credit and availability checks, and prepares the acknowledgement.",
+          "log": "Manager honoured Q-2217. Order 88214 entered at 38,450.00. Acknowledgement sent."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Quote Q-2217 lapsed 4 days ago; current list is 1,140.00 higher. Honour 38,450.00?",
+        "rejected": "Order held. A new quote at current prices is drafted for the rep to send to Aldane Pumps."
+      },
+      "motion": {
+        "act": "match",
+        "cards": [
+          "Quote",
+          "Customer PO",
+          "Item master"
+        ],
+        "result": "Sales order"
+      },
+      "exceptions": [
+        {
+          "when": "The customer's PO carries different payment terms from the quote",
+          "then": "It points out the clause and holds the order. Accepting a customer's terms by booking the order is a decision for sales or legal, whoever you name."
+        },
+        {
+          "when": "An item on the PO has been discontinued",
+          "then": "It finds the replacement listed in your item master, drafts the question to the customer and keeps the line open. It never swaps an item silently."
+        },
+        {
+          "when": "The same PO arrives twice, by email and by post",
+          "then": "It compares PO number, customer, lines and dates, holds the second one and asks whether it is a confirmation copy or a real repeat order."
+        },
+        {
+          "when": "The order trips the credit limit",
+          "then": "It leaves the hold in place, tells the rep and passes credit control the open balance and the order value. Only credit control releases it."
+        }
+      ],
+      "keeps": [
+        "Honouring lapsed prices or accepting changed terms",
+        "Releasing a credit hold",
+        "Creating or changing a customer's delivery address"
+      ],
+      "notFor": "If most of your orders already come through EDI or a web shop, this has little left to do. It suits companies whose customers still send POs by email in their own format, a few hundred or more each month.",
+      "systems": [
+        "ERP, such as SAP, NetSuite, Dynamics 365 or Infor",
+        "CPQ or quoting tool",
+        "CRM",
+        "Shared orders inbox",
+        "EDI error queue"
+      ],
+      "calc": {
+        "unit": "customer POs",
+        "volume": 400,
+        "minutes": 12
+      },
+      "measures": [
+        {
+          "name": "Orders entered with no correction afterwards",
+          "why": "The honest test of order entry. Count credit notes and re-ships against it."
+        },
+        {
+          "name": "PO differences by cause",
+          "why": "Shows whether price lists, units or lapsed quotes make the work, and with which customers."
+        },
+        {
+          "name": "Hours from PO received to order acknowledged",
+          "why": "Customers ask for this one. So does the warehouse when the carrier cut-off is at three."
+        }
+      ],
+      "discovery": [
+        "Follow a batch of real POs from the inbox to the sales order with your order entry team",
+        "Collect the part number and unit conversions people carry in their heads or in private lists",
+        "List each reason an order goes on hold and who may release it"
+      ],
+      "faqs": [
+        {
+          "q": "Our customers use their own part numbers. Can it cope?",
+          "a": "Yes, as long as there is a cross-reference or a past order to learn from. The first time it meets an unknown number it proposes a match and asks. Once your team confirms, the pair is saved for next time."
+        },
+        {
+          "q": "What if it enters the wrong quantity?",
+          "a": "It can happen, so start with orders entered as drafts that a person releases. Units and pack sizes are checked against your item master and past orders, and anything unusual is held. Each order keeps the PO it was built from."
+        },
+        {
+          "q": "Do we need a CPQ system first?",
+          "a": "No. It can work from quotes in your ERP, CRM or even a spreadsheet, provided each quote has a number and a validity date. If quotes live only in reps' sent mail, Discovery will point to that as the first thing to fix."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "KPMG notes that manual re-keying or disconnected handoffs can trigger order errors, billing disputes, fulfillment issues, cash delays or customer frustration.",
+          "source": "KPMG, Integrated CPQ to Enhance Quote-to-Cash Value",
+          "url": "https://kpmg.com/us/en/articles/2026/integrated-cpq-quote-to-cash.html",
+          "year": 2026
+        }
+      ],
+      "related": [
+        "Dynamic Pricing Agent",
+        "Sales Contract Agent",
+        "Order Fulfillment Agent"
+      ],
+      "seo": {
+        "title": "Quote-to-Order Agent: customer POs checked and entered",
+        "description": "An AI worker that checks customer POs against your quotes, asks about differences in price, units or address, and enters the sales order."
+      }
+    },
+    {
+      "name": "Sales Contract Agent",
+      "headline": "Redlines sorted by risk before legal opens the file.",
+      "sub": "It reads the customer's paper or their markup against your playbook, proposes the fallback wording you have already agreed, and sends counsel only the clauses that need a lawyer.",
+      "today": {
+        "title": "Quarter end is two days away and counsel is reading page one.",
+        "body": "The customer insists on their own paper. The rep forwards 31 pages to legal with the note quick look please, two days before quarter end. Counsel starts at page one, though most of it is fine. Meanwhile someone accepted a tracked change in the wrong version, and the pricing exhibit still shows the old discount. When it is finally signed, the notice date goes into a PDF nobody opens again.",
+        "signs": [
+          "Files named MSA final v4 clean legal comments",
+          "Reps ask legal for status by chat, several times a day",
+          "The same liability clause is argued from scratch with each customer",
+          "A contract renewed itself because the notice window passed"
+        ]
+      },
+      "caseTitle": "A customer's 31-page MSA with unlimited liability on page 19",
+      "steps": [
+        {
+          "name": "Intake",
+          "body": "Logs the request, finds the deal in the CRM and checks that all exhibits and referenced documents are there.",
+          "log": "MSA from Corvane Group, 31 pages, linked to deal 4092. Order form and exhibits present."
+        },
+        {
+          "name": "Read",
+          "body": "Pulls out liability, indemnity, term, renewal, payment, data and governing law, with page references.",
+          "log": "22 clauses extracted with page refs. Data breach liability is uncapped in clause 14.2."
+        },
+        {
+          "name": "Compare",
+          "body": "Sets each clause against your playbook: acceptable, has an approved fallback, or outside the rules.",
+          "log": "17 acceptable. 4 have approved fallbacks, drafted. 1 outside the playbook: clause 14.2."
+        },
+        {
+          "name": "Escalate",
+          "body": "Sends counsel the open clause with your past positions on it. The redline waits for their decision.",
+          "log": "Counsel asked about 14.2. Two earlier deals settled at twice annual fees."
+        },
+        {
+          "name": "File",
+          "body": "Checks the signing copy against the agreed draft, then records dates and obligations where people look.",
+          "log": "Counsel approved twice-fees cap; customer signed. Notice date 2 March logged in CRM."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Offer a cap of twice annual fees on data breach in place of unlimited liability?",
+        "rejected": "Clause 14.2 stays open. Counsel's note goes to the rep, and no redline is sent to the customer."
+      },
+      "motion": {
+        "act": "read",
+        "cards": [
+          "Draft MSA",
+          "Playbook",
+          "Open clauses"
+        ],
+        "result": "Redline ready"
+      },
+      "exceptions": [
+        {
+          "when": "The customer changed text without tracking it",
+          "then": "It compares the returned file with the version you sent, word by word, and lists untracked changes first."
+        },
+        {
+          "when": "The order form and the master agreement contradict each other",
+          "then": "It shows both passages, says which one the order of precedence clause favours, and asks counsel. It does not pick a winner by itself."
+        },
+        {
+          "when": "The contract is in a language or under a law your playbook does not cover",
+          "then": "It summarizes what it can, says the playbook does not apply, and sends the whole document to counsel. No fallback wording is proposed."
+        }
+      ],
+      "keeps": [
+        "Every legal position outside the playbook",
+        "Signing, and deciding who may sign",
+        "Writing and updating the playbook itself"
+      ],
+      "notFor": "If customers nearly always sign your standard terms, a template and an e-signature tool will do. Without a written playbook, or a lawyer willing to spend time on one, there is nothing for it to compare against.",
+      "systems": [
+        "Word and shared contract folders",
+        "CRM",
+        "CLM, if you have one",
+        "e-signature tool",
+        "Outlook or Gmail"
+      ],
+      "calc": {
+        "unit": "contracts reviewed",
+        "volume": 25,
+        "minutes": 120
+      },
+      "measures": [
+        {
+          "name": "Contracts that needed no lawyer",
+          "why": "Shows how much standard work was landing on counsel's desk."
+        },
+        {
+          "name": "Clauses most often fought over",
+          "why": "If one clause is conceded in most deals, your standard position may be the problem."
+        },
+        {
+          "name": "Days with us, days with the customer",
+          "why": "Ends the argument about who is holding up the deal."
+        }
+      ],
+      "discovery": [
+        "Take a set of recent signed contracts and list where each one left your standard terms",
+        "Sit with counsel and write down the fallbacks they use from memory",
+        "Map who touches a contract between verbal yes and signature, and where versions split"
+      ],
+      "faqs": [
+        {
+          "q": "Is this giving legal advice?",
+          "a": "No. It compares text with positions your lawyers approved and points out the differences. Anything the playbook does not cover goes to counsel. Your lawyers remain responsible for the position you take, and the page reference is there so they can check the source."
+        },
+        {
+          "q": "Our contracts are confidential. Where do they go?",
+          "a": "The files, the playbook and the log stay in your environment. Text sent to a language model goes to the provider you pick, under your agreement with them. If that is unacceptable for some contracts, a model can run locally and nothing leaves."
+        },
+        {
+          "q": "What if it misses a bad clause?",
+          "a": "That is a real risk, so it reports what it could not find as well as what it found. If a contract has no liability cap at all, that shows as missing. Counsel can read contracts above a value you set in full, whatever the worker says."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "Average contract value erosion was 8.6% across more than 1,200 organizations, from a little over 3% for top performers to more than 20% for the worst, in a 2022 WorldCC and Deloitte survey.",
+          "source": "Deloitte and World Commerce & Contracting, ROI of Contract Excellence",
+          "url": "https://www.deloitte.com/us/en/services/tax/articles/contract-management-lifecycle-insights.html",
+          "year": 2023
+        }
+      ],
+      "related": [
+        "Contract Lifecycle Agent",
+        "e-Signature Agent",
+        "Quote-to-Order Agent"
+      ],
+      "seo": {
+        "title": "Sales Contract Agent: customer redlines checked first",
+        "description": "An AI worker that reads customer contracts against your playbook, drafts agreed fallback wording and sends your lawyers only the open clauses."
+      }
+    },
+    {
+      "name": "Dynamic Pricing Agent",
+      "headline": "A quote price you can defend, with the margin on show.",
+      "sub": "For each price request it pulls current cost, the customer's agreement and past deals, suggests a price inside your floors, and sends anything lower to the person who may approve it.",
+      "today": {
+        "title": "Your real price list is a folder of exceptions.",
+        "body": "A rep needs a price by two o'clock, so they open the last invoice and use that. It was a one-time concession from March, before the supplier's increase. The special price agreement in the ERP has no end date, and the pricing manager finds it in a margin report six weeks after the month has closed. Asking who approved it gets you a forwarded email from someone in another branch.",
+        "signs": [
+          "Two branches quote the same customer different prices",
+          "Discount approvals arrive by text message",
+          "Temporary prices from last year are still live",
+          "Supplier increases reach your price list weeks after they reach your costs"
+        ]
+      },
+      "caseTitle": "400 valves at 6% under list, a week after the cost went up",
+      "steps": [
+        {
+          "name": "Gather",
+          "body": "Collects list price, current and incoming cost, the customer's agreement and what they paid before.",
+          "log": "400 units of V-310. List 25.00. Customer asks for 23.50. No active agreement."
+        },
+        {
+          "name": "Check",
+          "body": "Looks for what has changed since the last quote: cost, volume, freight, an agreement that ran out.",
+          "log": "Cost rose from 17.50 to 18.80 last week. The last quote used the old cost."
+        },
+        {
+          "name": "Price",
+          "body": "Works out margin at the requested price and suggests one inside your floor for that product and customer.",
+          "log": "At 23.50 margin is 20.0%. Floor is 22%. Suggested 24.25, margin 22.5%."
+        },
+        {
+          "name": "Approve",
+          "body": "A price above the floor goes back to the rep. Below it, the named approver sees the numbers and decides.",
+          "log": "Rep keeps 23.50: rival quote attached. Sent to J. Okafor, pricing manager."
+        },
+        {
+          "name": "Record",
+          "body": "Saves the price with its reason, owner and end date, and brings it back for review before it lapses.",
+          "log": "J. Okafor approved 23.50 to 31 March for 400 units. Expiry review set for 17 March."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Approve 23.50 for 400 units at 20.0% margin, under the 22% floor, until 31 March?",
+        "rejected": "Returns 24.25 (22.5% margin) to the rep with the cost change note, and logs the refusal."
+      },
+      "motion": {
+        "act": "match",
+        "cards": [
+          "Current cost",
+          "Agreement",
+          "Margin floor"
+        ],
+        "result": "Price to quote"
+      },
+      "exceptions": [
+        {
+          "when": "The item is covered by a supplier special pricing agreement",
+          "then": "It checks that the customer, quantity and dates qualify, prices on the supported cost and flags the claim, so somebody files it before the deadline."
+        },
+        {
+          "when": "The cost in the ERP looks wrong",
+          "then": "It compares the cost with recent purchase orders. When they disagree it stops, shows both figures and asks purchasing which one to use."
+        },
+        {
+          "when": "Two similar customers would get very different prices",
+          "then": "It shows the approver the gap and the reasons on file. Whether a difference is justified, commercially or legally, stays with your people."
+        }
+      ],
+      "keeps": [
+        "Setting floors, target margins and who may go below them",
+        "Any price for a named key account",
+        "General price increases and when customers are told"
+      ],
+      "notFor": "If you sell from a fixed price list and rarely bend, you do not need this. It also will not suit you if item costs in the ERP are unreliable, because each margin it shows would be wrong. Fix costing first.",
+      "systems": [
+        "ERP price lists and customer agreements",
+        "CPQ or quoting tool",
+        "Supplier cost files",
+        "CRM",
+        "Margin reports"
+      ],
+      "calc": {
+        "unit": "price requests",
+        "volume": 300,
+        "minutes": 15
+      },
+      "measures": [
+        {
+          "name": "Quotes below floor, by reason",
+          "why": "Tells you whether you have a competitor problem, a cost problem or a habit."
+        },
+        {
+          "name": "Exceptions past their end date",
+          "why": "Should sit near zero. Anything else is a discount nobody is deciding to give."
+        },
+        {
+          "name": "Time to answer a price request",
+          "why": "A rep who waits a day for a price will use the last invoice instead."
+        }
+      ],
+      "discovery": [
+        "Pull your live customer prices and overrides, and find those with no owner or no end date",
+        "Follow several recent price requests from the rep's question to the approved figure",
+        "Write down the floors and approval levels as people apply them, then compare them with the policy"
+      ],
+      "faqs": [
+        {
+          "q": "Will prices change without us knowing?",
+          "a": "No. It suggests prices on requests and prepares list changes for approval. Despite the name, nothing has to move by itself. You can allow it to answer requests inside the floor alone, and that is a rule you set and can withdraw."
+        },
+        {
+          "q": "Our reps know their customers. Why should they listen to a system?",
+          "a": "They still decide what to ask for. The worker makes sure they see today's cost and the margin before they do. If a rep has a good reason to go lower, that reason travels with the request, and the approver sees both sides."
+        },
+        {
+          "q": "Can it track competitors' prices?",
+          "a": "It can use the competitor quotes your reps attach and market data you are allowed to use. Most B2B prices are not published, so be careful with anyone who says they can see them all. Win and loss reasons in your CRM are often the better source."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "Advice to distributors: \"Every temporary pricing exception should expire unless someone deliberately renews it.\"",
+          "source": "Distribution Strategy Group, Daniel Dinh",
+          "url": "https://distributionstrategy.com/2026/06/when-the-exception-layer-becomes-the-pricing-system/",
+          "year": 2026
+        }
+      ],
+      "related": [
+        "Quote-to-Order Agent",
+        "Cost Accounting Agent",
+        "Price Benchmarking Agent"
+      ],
+      "seo": {
+        "title": "Dynamic Pricing Agent: prices with margin and approval",
+        "description": "An AI worker that prices B2B quotes from current cost, agreements and margin floors, and sends anything below the floor to a named approver."
+      }
+    },
+    {
+      "name": "Sales Forecasting Agent",
+      "headline": "See what moved in the forecast before the Monday call.",
+      "sub": "It takes a weekly snapshot of the pipeline, tests each committed deal against what the customer has done, and shows the number, the changes and the doubts on one page.",
+      "today": {
+        "title": "The number gets rolled up. The doubt gets left out.",
+        "body": "Reps send a number to managers, managers shave a bit off, and the VP applies a private haircut before it goes to finance. Nobody writes down the haircuts. The CRM keeps only today's version, so when commit drops by a quarter of a million, the first half of the call goes on working out which deal it was. Operations bought material against last week's figure.",
+        "signs": [
+          "The forecast lives in a spreadsheet exported from the CRM each Sunday night",
+          "Finance keeps its own version, and it is lower",
+          "Some reps always sandbag, some always have happy ears, and everyone knows who",
+          "Deals appear in the last week that nobody had mentioned"
+        ]
+      },
+      "caseTitle": "Week 9 of 13: commit says 2.40m, the evidence says 2.15m",
+      "steps": [
+        {
+          "name": "Snapshot",
+          "body": "Saves the state of the pipeline at a fixed time each week, so any two weeks can be compared.",
+          "log": "Closed 1.32m. Open commit 1.08m. Total 2.40m, the same as last week."
+        },
+        {
+          "name": "Test",
+          "body": "Checks each committed deal for recent contact, a confirmed decision maker, paperwork under way and a real date.",
+          "log": "9 deals in commit. 6 pass. 3 have no buyer contact in 14 days or more."
+        },
+        {
+          "name": "Rebuild",
+          "body": "Builds the forecast from evidence and past conversion, and sets it beside the reps' own call.",
+          "log": "Doubtful: 120,000, 85,000 and 45,000. Evidence supports 2.15m."
+        },
+        {
+          "name": "Challenge",
+          "body": "Puts the doubtful deals to the sales manager with the reason for each. The manager makes the call.",
+          "log": "Sent 3 deals (250,000) to manager. Top deal (120,000) has no vendor setup; takes 5 weeks."
+        },
+        {
+          "name": "Publish",
+          "body": "Issues one version to sales, finance and operations, with changes since last week and who decided them.",
+          "log": "Commit 2.15m. 250,000 moved to best case by the manager. Sent to finance at 08:30."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Move three deals worth 250,000 from commit to best case?",
+        "rejected": "They stay in commit, marked as the manager's judgment with the reason given. Finance sees the note."
+      },
+      "motion": {
+        "act": "forecast",
+        "cards": [
+          "Closed",
+          "Commit",
+          "Best case"
+        ],
+        "result": "Weekly forecast"
+      },
+      "exceptions": [
+        {
+          "when": "One very large deal would make or break the quarter",
+          "then": "It shows the forecast with and without that deal. Averaging it at half its value gives a number that cannot happen."
+        },
+        {
+          "when": "You launched a product and have no history for it",
+          "then": "It says so and keeps that line separate, based on the reps' call alone. It will not borrow conversion rates from another product without your agreement."
+        },
+        {
+          "when": "Reps change stages after the snapshot",
+          "then": "The snapshot stays as it was. Late changes appear in a list with name and time, so the call starts from one version."
+        }
+      ],
+      "keeps": [
+        "The number you commit to the board",
+        "Overruling the evidence on a particular deal, with a reason",
+        "Deciding what counts as commit, best case and pipeline"
+      ],
+      "notFor": "With fewer than about thirty open deals, a good manager and a whiteboard will beat it. If you sell mostly repeat orders from stock, look at the Demand Planning Agent instead, which works from products and order history.",
+      "systems": [
+        "CRM, such as Salesforce, HubSpot or Dynamics 365",
+        "ERP orders and invoices",
+        "Shared calendar and email metadata",
+        "Excel or a BI tool"
+      ],
+      "calc": {
+        "unit": "deals reviewed",
+        "volume": 160,
+        "minutes": 10
+      },
+      "measures": [
+        {
+          "name": "Forecast against actual, by week of the quarter",
+          "why": "Being right in week 12 is easy. Week 6 is the one operations can use."
+        },
+        {
+          "name": "Error by rep and manager",
+          "why": "Separates steady optimists from people whose deals really did slip. The two need different conversations."
+        },
+        {
+          "name": "Value that slipped, and why",
+          "why": "Paperwork, budget and a lost champion are different problems with different fixes."
+        }
+      ],
+      "discovery": [
+        "Rebuild your last two quarters week by week, as far as your CRM history allows",
+        "Interview the people who adjust the number and write down each haircut",
+        "Agree with sales and finance on one definition of commit"
+      ],
+      "faqs": [
+        {
+          "q": "Our CRM data is poor. Does that make this pointless?",
+          "a": "No, but it limits what the forecast can say at first. The worker reports which deals it could not test and why, and that list is worth having by itself. If most deals fail the test for lack of records, begin with the Opportunity Nudge Agent."
+        },
+        {
+          "q": "How accurate will it be?",
+          "a": "We will not give you a figure before seeing your history. What we can do is rebuild past quarters where the CRM kept enough history, and compare the result with what your team called at the time. You judge from that."
+        },
+        {
+          "q": "Does it replace the forecast call?",
+          "a": "No. It changes what the call is about. The roll-up and the list of changes are ready beforehand, so you spend the time on the few deals where the evidence and the rep disagree."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "Less than half (45%) of sales leaders and sellers have high confidence in their organization's forecasting accuracy, according to Gartner research.",
+          "source": "CIO Dive, reporting Gartner research",
+          "url": "https://www.ciodive.com/news/sales-forecasting-data-quality-enterprise-sales/572664/",
+          "year": 2020
+        }
+      ],
+      "related": [
+        "Opportunity Nudge Agent",
+        "Demand Planning Agent",
+        "Cash Flow Forecasting Agent"
+      ],
+      "seo": {
+        "title": "Sales Forecasting Agent: commit tested against evidence",
+        "description": "An AI worker that snapshots your pipeline weekly, tests each committed deal and shows sales and finance what changed and who decided it."
+      }
+    },
+    {
+      "name": "Customer Segmentation Agent",
+      "headline": "Segments that still describe how your customers buy.",
+      "sub": "It joins up duplicate accounts, groups customers by what they buy and what they cost to serve, and tells you who has moved before anyone changes their terms.",
+      "today": {
+        "title": "Key account status was handed out years ago.",
+        "body": "The A, B and C codes were set during the last ERP migration. Nobody has dared touch them, because the code also drives the price list, the credit terms and who gets free delivery. One group buys through four account numbers and looks like four small customers. Another has been an A since a single big project in 2019, and still gets a quarterly visit.",
+        "signs": [
+          "The segment field is empty for most accounts created since the migration",
+          "Marketing and sales keep separate lists of top customers",
+          "A customer complains about service, and you learn they are among your largest",
+          "Small accounts on key account terms cost more to serve than they bring in"
+        ]
+      },
+      "caseTitle": "1,860 accounts, 47 of them Key and hardly buying",
+      "steps": [
+        {
+          "name": "Gather",
+          "body": "Pulls orders, margin, returns, deliveries, support tickets and payment habits for the period you choose.",
+          "log": "1,860 active accounts pulled with 24 months of invoices, returns and delivery costs."
+        },
+        {
+          "name": "Join",
+          "body": "Finds duplicates and companies under the same parent, and proposes which records belong together.",
+          "log": "Tarn Group linked across 4 account numbers (210,000/yr); 86 duplicate pairs flagged."
+        },
+        {
+          "name": "Group",
+          "body": "Sorts by the rules you agreed, such as yearly margin, order pattern and cost to serve. Each has a reason.",
+          "log": "Tarn Group meets Key criteria. 47 current Key accounts fall below the margin line."
+        },
+        {
+          "name": "Review",
+          "body": "Lists who would move and what each move changes: price list, terms, delivery, account manager.",
+          "log": "Moving the 47 ends free delivery on new orders; 6 hold open quotes. Sent to director."
+        },
+        {
+          "name": "Apply",
+          "body": "Updates the segment in CRM and ERP after sign-off, with the old value kept, and tells the account owners.",
+          "log": "Director approved 47 downgrades from 1 July; open quotes keep terms. Owners notified."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Move 47 accounts from Key to Standard from 1 July, ending free delivery on new orders?",
+        "rejected": "All 47 stay in Key. The list goes to their account managers for comment, and nothing changes in the ERP."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": [
+          "Key",
+          "Growing",
+          "Standard"
+        ],
+        "result": "Segment list"
+      },
+      "exceptions": [
+        {
+          "when": "A customer has only just started buying",
+          "then": "It places them in a new-customer group with a review date. Two months of orders are too few to call anyone small."
+        },
+        {
+          "when": "The parent company is unclear",
+          "then": "It shows the evidence, such as a shared tax number, address or email domain, and leaves the accounts apart until someone confirms."
+        },
+        {
+          "when": "A customer sits right on the line between two segments",
+          "then": "It applies the margin you set around the line, so an account does not switch terms back and forth each quarter."
+        }
+      ],
+      "keeps": [
+        "Choosing what makes a customer important to you",
+        "Any change that alters a customer's price, terms or service",
+        "Naming strategic accounts that the numbers would miss"
+      ],
+      "notFor": "If you serve under a hundred customers, your sales team can sort them in an afternoon. It is also wasted effort if no price, visit plan or campaign depends on the segment. Decide what will change first.",
+      "systems": [
+        "ERP customer master and invoices",
+        "CRM",
+        "Helpdesk",
+        "Delivery and returns records",
+        "Email marketing tool"
+      ],
+      "calc": {
+        "unit": "accounts reviewed",
+        "volume": 300,
+        "minutes": 8
+      },
+      "measures": [
+        {
+          "name": "Accounts that changed segment",
+          "why": "A slow trickle is healthy. A flood means the rules or the data are off."
+        },
+        {
+          "name": "Margin after cost to serve, by segment",
+          "why": "Shows whether your best service goes to the customers who pay for it."
+        },
+        {
+          "name": "Duplicate accounts still open",
+          "why": "Each one splits a customer's history and understates what they are worth."
+        }
+      ],
+      "discovery": [
+        "Trace what the segment field drives today: prices, terms, delivery, visits, campaigns",
+        "Check a sample of accounts for duplicates and hidden parent companies",
+        "Ask sales, finance and service who their top customers are, and compare the lists"
+      ],
+      "faqs": [
+        {
+          "q": "Can't our BI team do this with a query?",
+          "a": "They can, and the grouping itself may only take them a day. The work is in joining duplicates, asking account managers about odd cases, writing the changes to CRM and ERP, and doing it again next quarter. If your BI team has time for that, use them."
+        },
+        {
+          "q": "What will customers notice?",
+          "a": "Only what you approve. The segment is a label until someone ties it to a price list or a service level. The review step lists those effects by account before anything changes, so you can warn a customer or leave them where they are."
+        },
+        {
+          "q": "Does it use personal data?",
+          "a": "Mostly company records, though contacts and sole traders are personal data under many privacy laws. Your team chooses which fields are in scope, data and logs stay on your servers, and you can run a local model so nothing leaves your environment."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Dynamic Pricing Agent",
+        "Customer Journey Agent",
+        "Churn Prevention Agent"
+      ],
+      "seo": {
+        "title": "Customer Segmentation Agent: who your key accounts are",
+        "description": "An AI worker that joins duplicate accounts, groups customers by margin and cost to serve, and shows what each change affects before you approve."
+      }
+    },
+    {
+      "name": "Loyalty Rewards Agent",
+      "headline": "Points that add up, on your side and on the customer's.",
+      "sub": "It credits points from real invoices, takes them back on returns, answers the customers who say some are missing, and gives finance a balance they can reconcile.",
+      "today": {
+        "title": "The points desk is one person with three spreadsheets.",
+        "body": "The scheme rules look simple until a customer returns half an order after spending the points from it. Then there is the double points weekend that head office extended by a day and the system did not. A contractor rings the counter about missing points, the counter gives them some to end the call, and nobody records why. At year end finance asks what you owe in unredeemed points.",
+        "signs": [
+          "Counter staff add goodwill points to stop an argument",
+          "Points were earned on an order that was later returned or never paid",
+          "Customers with two account numbers have two balances",
+          "The liability figure is an estimate that marketing and finance disagree on"
+        ]
+      },
+      "caseTitle": "Points missing on a 6,000.00 order, part of it returned",
+      "steps": [
+        {
+          "name": "Open",
+          "body": "Takes the query from email, the counter or the portal, and finds the member and the purchase.",
+          "log": "Dalby Electrical says 6,000 points are missing from order 71903, at one point per 1.00."
+        },
+        {
+          "name": "Trace",
+          "body": "Follows the purchase through invoice, payment, return and any promotion that applied that day.",
+          "log": "Order was billed to their old trade account, unlinked from the scheme in April."
+        },
+        {
+          "name": "Work out",
+          "body": "Applies the scheme rules as written on the date of purchase and shows the sum.",
+          "log": "6,000.00 less 1,800.00 returned. 4,200 points due. No promotion that day."
+        },
+        {
+          "name": "Approve",
+          "body": "Small corrections post within your limit. Larger ones, and goodwill, wait for the scheme manager.",
+          "log": "4,200 is above the 2,500 limit. Sent to scheme manager with invoice and return note."
+        },
+        {
+          "name": "Post",
+          "body": "Credits the points with a reason code, updates the liability report and replies to the customer.",
+          "log": "Manager approved. 4,200 points posted (wrong account) and reply sent showing the return."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Credit 4,200 points to Dalby Electrical for order 71903, less the goods returned?",
+        "rejected": "Nothing posted. The customer is told the query is still open, and the manager's question goes to the branch."
+      },
+      "motion": {
+        "act": "post",
+        "cards": [
+          "Purchase",
+          "Return",
+          "Correction"
+        ],
+        "result": "Points balance"
+      },
+      "exceptions": [
+        {
+          "when": "Goods are returned after the points were spent",
+          "then": "It follows your rule, whether that is a negative balance, a deduction from the refund or a write-off. If there is no rule, it asks and records the answer."
+        },
+        {
+          "when": "One account earns points at an odd rate",
+          "then": "It pauses redemptions within the limits you set and shows the pattern to a person, for example one cashier's card on many customers' sales."
+        },
+        {
+          "when": "A business customer's employee claims the reward personally",
+          "then": "It checks who is named as entitled on the account and stops if the names differ. Gift and tax rules for such rewards are for your finance team."
+        }
+      ],
+      "keeps": [
+        "The scheme rules, and any change to what a point is worth",
+        "Goodwill credits above your limit",
+        "The breakage estimate and the accounting treatment"
+      ],
+      "notFor": "If your till or shop platform runs a simple stamp or points scheme and few people complain, leave it alone. This is for schemes where returns, several accounts or trade customers make balances hard to keep right.",
+      "systems": [
+        "Loyalty platform",
+        "POS or web shop",
+        "ERP invoices and credit notes",
+        "CRM",
+        "Support inbox"
+      ],
+      "calc": {
+        "unit": "points queries",
+        "volume": 180,
+        "minutes": 12
+      },
+      "measures": [
+        {
+          "name": "Missing points queries by cause",
+          "why": "Tells you whether the fault lies with the till, the promotion setup or duplicate accounts."
+        },
+        {
+          "name": "Manual credits by branch",
+          "why": "Goodwill has its place. A branch that gives far more of it needs a look."
+        },
+        {
+          "name": "Points ledger against purchases",
+          "why": "Finance needs the balance to reconcile before it can value what you owe."
+        }
+      ],
+      "discovery": [
+        "Rebuild a handful of disputed balances from the invoices with the person who handles them",
+        "Write down the unwritten rules for returns, old accounts and extended promotions",
+        "Trace how the points balance reaches finance and where it stops reconciling"
+      ],
+      "faqs": [
+        {
+          "q": "Does it design the loyalty scheme for us?",
+          "a": "No. It runs the scheme you have and shows you where the rules cost money or cause queries. Whether a point should be worth more, or whether you need a scheme at all, is a commercial decision for you."
+        },
+        {
+          "q": "Could it give points away by mistake?",
+          "a": "A wrong credit is possible, so credits have a limit per case and per customer, set by you. Each posting carries the purchase it came from and can be reversed. Anything without a matching invoice goes to a person."
+        },
+        {
+          "q": "Will customers be talking to a bot?",
+          "a": "Only if you want that. It can draft the answer for your staff to send, or reply directly to simple balance questions. A customer who asks for a person gets one, with the history attached."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Customer Segmentation Agent",
+        "POS Sales Agent",
+        "Promotion Engine Agent"
+      ],
+      "seo": {
+        "title": "Loyalty Rewards Agent: points balances that reconcile",
+        "description": "An AI worker that credits points from real purchases, reverses them on returns, answers missing points queries and keeps the balance for finance."
+      }
+    },
+    {
+      "name": "Commission Calculation Agent",
+      "headline": "Show each rep exactly how their commission was worked out.",
+      "sub": "It gathers bookings, invoices and credit notes, applies your plan with its splits, accelerators and clawbacks, and gives each rep a statement they can check line by line.",
+      "today": {
+        "title": "Reps keep their own spreadsheet, and yours disagrees.",
+        "body": "One person in finance or sales ops knows how the workbook works. They wait for the invoice export, paste it in, fix the VLOOKUPs, then go through emails for the splits a manager promised in week two. The statement shows one total. So every rep rebuilds it at home, and payroll cut-off arrives with four disputes open and a credit note from March nobody has clawed back.",
+        "signs": [
+          "Reps spend part of payday checking your sums",
+          "Split deals are settled by whoever kept the email",
+          "Corrections turn up two or three months late, in the next payroll",
+          "Side letters and recoverable draws sit outside the calculation"
+        ]
+      },
+      "caseTitle": "May statement: a split deal, an accelerator and a credit note",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Brings in invoiced sales, credit notes, deal owners and plan terms for the period, and lists what is missing.",
+          "log": "Tom Morales, May. Own deals 90,000; shared Halden 40,000; 6,000 March credit note."
+        },
+        {
+          "name": "Credit",
+          "body": "Decides whose sale it is under your crediting rules and flags any deal where the records disagree.",
+          "log": "Halden split: CRM says 50/50, the deal email says 70/30 to Claire. Flagged."
+        },
+        {
+          "name": "Calculate",
+          "body": "Applies rates, thresholds, accelerators and clawbacks in the order your plan sets out.",
+          "log": "At 50/50: 100k at 5% + 10k at 8% = 5,800, less 300 clawback (5% of 6k) = 5,500."
+        },
+        {
+          "name": "Approve",
+          "body": "Sends the run to the plan owner, exceptions first. Nothing reaches payroll without their sign-off.",
+          "log": "Sent to plan owner: 50/50 pays 5,500; 30% pays 4,860. Payroll cut-off 8 June."
+        },
+        {
+          "name": "Explain",
+          "body": "Gives each rep a statement showing the deals, the rate and the rule, and answers questions from it.",
+          "log": "50/50 confirmed. Statement issued to Tom for 5,500: 14 deals, 1 split, 1 clawback."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Pay Tom 5,500.00 for May with Halden split 50/50, as the CRM records it?",
+        "rejected": "Halden is held out of this run. Both managers are asked to confirm the shares in writing before cut-off."
+      },
+      "motion": {
+        "act": "build",
+        "cards": [
+          "Deal splits",
+          "Accelerator",
+          "Clawback"
+        ],
+        "result": "Rep statement"
+      },
+      "exceptions": [
+        {
+          "when": "The plan changed in the middle of the quarter",
+          "then": "It applies each version to the deals dated under it and shows the switch on the statement. If the plan does not say which date counts, it asks the plan owner."
+        },
+        {
+          "when": "A rep has left and deals close after their last day",
+          "then": "It lists the deals with the leaver clause from the plan and stops. What a leaver is owed can be a legal question, so HR decides."
+        },
+        {
+          "when": "One enormous order would pay out several times the usual amount",
+          "then": "It calculates the amount under the plan as written and sends it to the plan owner before anyone sees a statement."
+        },
+        {
+          "when": "A rep disputes the statement",
+          "then": "It opens a case with the deal, the rule and the rep's evidence, answers what the records settle and passes the rest to the manager."
+        }
+      ],
+      "keeps": [
+        "Writing the plan and interpreting it when it is unclear",
+        "Settling splits that were never recorded",
+        "Releasing the amounts to payroll"
+      ],
+      "notFor": "Ten reps on one flat rate need a tidy spreadsheet. If managers renegotiate terms deal by deal, no calculation will hold still long enough. Get the plan in writing and signed before you automate it.",
+      "systems": [
+        "ERP invoices and credit notes",
+        "CRM deal ownership and splits",
+        "Signed plan documents",
+        "Payroll import file",
+        "Excel workbook you use now"
+      ],
+      "calc": {
+        "unit": "rep statements",
+        "volume": 40,
+        "minutes": 75
+      },
+      "measures": [
+        {
+          "name": "Disputes raised, by cause",
+          "why": "Unclear splits and late invoices look alike to a rep. They have different owners."
+        },
+        {
+          "name": "Corrections after payday",
+          "why": "Each one means a rep was paid wrongly and had to notice it themselves."
+        },
+        {
+          "name": "Days from period end to statement",
+          "why": "The longer the wait, the more reps rely on their own spreadsheet."
+        }
+      ],
+      "discovery": [
+        "Recalculate one past month from source documents with the person who runs it",
+        "Compare the signed plan with what the workbook does, formula by formula",
+        "Collect the splits, draws and side deals agreed outside the plan"
+      ],
+      "faqs": [
+        {
+          "q": "Can we trust an AI with pay?",
+          "a": "Fixed rules do the arithmetic while the language model reads plan documents and drafts the plain-word explanation. A person approves every run, and you can run it alongside your workbook for several periods before relying on it."
+        },
+        {
+          "q": "Our plan has forty special cases. Is it too complicated?",
+          "a": "Probably not, provided each case is written down. Special cases usually turn out to be a few rules and some old favours. Discovery sorts one from the other, and you decide which favours to keep."
+        },
+        {
+          "q": "Who sees what each rep earns?",
+          "a": "Whoever you authorise. Statements go out through your existing permissions so reps see only their own numbers and managers see their team. Pay figures and audit history remain inside your environment, and a local model keeps them from leaving at all."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "In a WorldatWork column, sales compensation consultant David Cichelli writes that 20% to 25% of companies report some type of annual legal issue with their sales compensation plans.",
+          "source": "WorldatWork, Workspan Daily, David Cichelli",
+          "url": "https://worldatwork.org/publications/workspan-daily/accounting-for-errors-in-your-new-fiscal-year-sales-compensation-plan",
+          "year": 2022
+        }
+      ],
+      "related": [
+        "Payroll Agent",
+        "Territory Assignment Agent",
+        "AR Collections Agent"
+      ],
+      "seo": {
+        "title": "Commission Calculation Agent: statements reps can check",
+        "description": "An AI worker that applies your commission plan to invoices, splits and credit notes, shows reps the working and waits for sign-off before payroll."
+      }
+    },
+    {
+      "name": "Territory Assignment Agent",
+      "headline": "Accounts find their owner by rule, even when a rep leaves.",
+      "sub": "It applies your territory rules to new and orphaned accounts, checks for named accounts and open deals first, and puts the disputed ones in front of a manager.",
+      "today": {
+        "title": "Last year's postcodes still decide who gets today's leads.",
+        "body": "Patches were redrawn in January on a slide. The assignment rules in the CRM still use last year's postcodes, so leads for the new patch go to someone who moved to another team. When a rep resigns, their accounts sit under their name until a customer complains. Head office is in one patch and the site that buys is in another, and both reps have a screenshot to prove it is theirs.",
+        "signs": [
+          "Accounts are owned by users who have been deactivated",
+          "Two reps turn up at the same customer",
+          "One patch has twice the accounts and half the time to visit them",
+          "Ownership arguments start in the week commission is calculated"
+        ]
+      },
+      "caseTitle": "A rep resigns and 138 accounts need new owners",
+      "steps": [
+        {
+          "name": "Notice",
+          "body": "Reacts to new accounts, address changes, leavers and rule changes, and lists the accounts affected.",
+          "log": "Joel Ferris leaves 31 May. 138 accounts need owners, 11 with open deals (186,000)."
+        },
+        {
+          "name": "Check",
+          "body": "Looks for parent companies, named account lists, open deals and past promises before applying a rule.",
+          "log": "Postcode rules alone put Lena Brandt at 212 accounts, 32 over the 180 cap."
+        },
+        {
+          "name": "Propose",
+          "body": "Assigns by your rules, balances the load and writes the reason beside each account.",
+          "log": "94 by postcode, 33 to neighbours (Lena at 168); 11 open deals held for manager."
+        },
+        {
+          "name": "Decide",
+          "body": "The sales manager settles splits, exceptions and accounts with deals in progress.",
+          "log": "11 open-deal accounts sent to manager; giving all 11 to Lena keeps her at 179."
+        },
+        {
+          "name": "Reassign",
+          "body": "Changes the owner in the CRM, moves open tasks, and drafts the introduction to the customer.",
+          "log": "Manager approved. 138 reassigned from 1 June; tasks moved and intro drafts ready."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Assign all 11 open-deal accounts (186,000) to Lena Brandt through quarter end?",
+        "rejected": "The other 127 move on 1 June. The 11 open-deal accounts sit with the manager until assigned one by one."
+      },
+      "motion": {
+        "act": "route",
+        "cards": [
+          "North patch",
+          "West patch",
+          "South patch"
+        ],
+        "result": "Owner assigned"
+      },
+      "exceptions": [
+        {
+          "when": "Head office and the buying site are in different territories",
+          "then": "It applies the rule you chose, such as where the order is placed. Without a rule it shows both claims to the manager, with order history by site."
+        },
+        {
+          "when": "A rep claims an account outside their patch",
+          "then": "It looks for real activity, such as meetings, quotes and orders, and passes that to the manager. A note saying mine is not enough to move an account."
+        },
+        {
+          "when": "The redesign would move accounts in the middle of a quarter",
+          "then": "It lists the open deals and the commission effect, and suggests a date after quarter end. You choose whether to go ahead."
+        }
+      ],
+      "keeps": [
+        "Drawing the territories and choosing the named accounts",
+        "Settling ownership disputes and commission splits",
+        "Telling a rep that an account is moving"
+      ],
+      "notFor": "If your patches are plain postcodes and rarely change, the assignment rules in your CRM are enough. You probably need this when named accounts, parent companies and overlays sit on top of geography, or when people move often.",
+      "systems": [
+        "CRM ownership and assignment rules",
+        "ERP customer and ship-to addresses",
+        "HR list of joiners and leavers",
+        "Territory spreadsheet or map"
+      ],
+      "calc": {
+        "unit": "account assignments",
+        "volume": 220,
+        "minutes": 9
+      },
+      "measures": [
+        {
+          "name": "Accounts with no active owner",
+          "why": "The plainest measure there is. It should be zero on any Monday."
+        },
+        {
+          "name": "Workload per rep",
+          "why": "Compare accounts, travel and open pipeline. Equal counts can hide a very unequal week."
+        },
+        {
+          "name": "Ownership disputes per quarter",
+          "why": "If they cluster around one rule, rewrite the rule."
+        }
+      ],
+      "discovery": [
+        "Compare the territory plan with who owns each account in the CRM today",
+        "Go through recent ownership disputes and find the rule that was missing",
+        "Trace what happens to a leaver's accounts, tasks and open quotes"
+      ],
+      "faqs": [
+        {
+          "q": "What happens to open quotes and tasks when an account moves?",
+          "a": "You set the handover rule. Open quotes, tasks and active deals can stay with the previous owner until a cutoff date, move to the new owner with context attached, or go to the manager to assign one by one. Nothing shifts mid-deal without the rule you chose."
+        },
+        {
+          "q": "What about reps who lose accounts?",
+          "a": "They should hear it from their manager, before the CRM changes. The worker prepares the list with reasons and waits. It can also record a handover period or a commission split, if you grant one."
+        },
+        {
+          "q": "How does it handle parent companies with sites in different patches?",
+          "a": "It follows the rule you set: assign by headquarters, by buying site, or keep all subsidiaries under one named account owner. When records disagree or a parent link is uncertain, it holds the account and shows order history by site so a manager can decide."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Lead Scoring Agent",
+        "Commission Calculation Agent",
+        "Sales Performance Agent"
+      ],
+      "seo": {
+        "title": "Territory Assignment Agent: every account has an owner",
+        "description": "An AI worker that assigns new and orphaned accounts by your territory rules, checks parents and open deals, and sends disputes to a manager."
+      }
+    },
+    {
+      "name": "Sales Performance Agent",
+      "headline": "Learn why the quarter is slipping while you can still coach it.",
+      "sub": "It looks behind quota numbers for the stage, product or habit that changed, checks the reading with the rep, and prepares a short coaching note for the manager.",
+      "today": {
+        "title": "You have eleven dashboards and no explanation.",
+        "body": "The board pack says win rate is down. The manager answers with a call blitz, because activity is the thing the dashboard counts. Two people on the team have the same quota and very different patches, and the one ranked bottom inherited a dead book of business. By the time somebody listens to the lost deals, the quarter is over and the note says do more demos.",
+        "signs": [
+          "One-to-ones are spent reading numbers aloud",
+          "Reps log calls to hit the activity target",
+          "New hires are compared with people who have had their patch for six years",
+          "Win rate depends on who built the report"
+        ]
+      },
+      "caseTitle": "Win rate falls from 28% to 19% after a quiet change of stage",
+      "steps": [
+        {
+          "name": "Pull",
+          "body": "Takes deals, activity, quota and patch data for the period, and checks that both periods count the same way.",
+          "log": "Q2 against Q1. 28% to 19%. Proposal stage was redefined on 3 April."
+        },
+        {
+          "name": "Compare",
+          "body": "Restates the figures on one definition, then looks by stage, product, source, tenure and patch.",
+          "log": "On one definition the drop is 28% to 23%. All of it falls after the demo."
+        },
+        {
+          "name": "Ask",
+          "body": "Reads the lost deals and puts one or two questions to the reps involved before drawing a conclusion.",
+          "log": "14 lost after demo, 11 with no follow-up. Sam and Ines report demos booked back to back."
+        },
+        {
+          "name": "Decide",
+          "body": "Gives the manager the finding, the deals behind it and the rep's side. The manager decides what to do.",
+          "log": "Sent to sales manager: finding, 14 lost deals and draft coaching note for Sam and Ines."
+        },
+        {
+          "name": "Follow",
+          "body": "Looks again after the period you choose and says whether anything changed, including when it did not.",
+          "log": "Manager shared note. Four weeks on: 9 of 12 demos had follow-up in 2 days."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Share this with Sam and Ines as a coaching note on follow-up after demos?",
+        "rejected": "The note stays with you. Nothing goes to the reps, and your reason is kept with the finding."
+      },
+      "motion": {
+        "act": "converse",
+        "cards": [
+          "Why the dip?",
+          "No follow-up",
+          "Leave a slot"
+        ],
+        "result": "Coaching note"
+      },
+      "exceptions": [
+        {
+          "when": "There are too few deals to say anything",
+          "then": "It says so. Four deals lost out of nine is not a trend, and it will not dress it up as one."
+        },
+        {
+          "when": "A rep's numbers dropped during sick leave or parental leave",
+          "then": "It leaves the period out of comparisons if your HR calendar shows an absence. It does not see or ask for the reason."
+        },
+        {
+          "when": "A manager wants a ranking to support a dismissal",
+          "then": "It gives the figures with their context and stops there. It makes no recommendation about employment. That belongs with the manager and HR."
+        }
+      ],
+      "keeps": [
+        "Judging a person's performance, pay or future",
+        "Setting quotas and targets",
+        "Deciding what is shared with the rep and how"
+      ],
+      "notFor": "A manager with four reps who sits in on calls already knows this. It is also the wrong purchase if you want surveillance, because reps will learn to feed it and your data will get worse.",
+      "systems": [
+        "CRM deals and activity history",
+        "Quota and territory sheets",
+        "Call recording tool, if staff have agreed",
+        "BI tool, such as Power BI or Tableau"
+      ],
+      "calc": {
+        "unit": "rep reviews",
+        "volume": 30,
+        "minutes": 90
+      },
+      "measures": [
+        {
+          "name": "Findings that managers acted on",
+          "why": "If they are read and ignored, they are too vague or too late."
+        },
+        {
+          "name": "Stage conversion by tenure",
+          "why": "Compares new hires with new hires, which is fair and shows where onboarding falls short."
+        },
+        {
+          "name": "Win rate on one fixed definition",
+          "why": "Stops the meeting from turning into a debate about whose report is right."
+        }
+      ],
+      "discovery": [
+        "Rebuild one disputed number, such as win rate, and document each version in use",
+        "Read a set of recently lost deals with a manager and note what the CRM left out",
+        "Sit in on a pipeline meeting and a one-to-one to see what managers prepare by hand"
+      ],
+      "faqs": [
+        {
+          "q": "What if a rep's drop is just a rough quarter, not a habit?",
+          "a": "That is why it checks deal counts, patch history and stage definitions before raising a flag, and asks the rep for context first. When a sample is too small to mean anything, it says so. It prepares coaching notes for managers and never makes employment or pay recommendations."
+        },
+        {
+          "q": "How do you compare a rep on a mature patch with a new hire?",
+          "a": "You group them by tenure and book of business rather than putting everyone on one raw quota table. A rep six months into a cold territory has different conversion patterns from someone managing renewals built over six years. You set the peer bands during setup."
+        },
+        {
+          "q": "Can it listen to sales calls?",
+          "a": "It can work from transcripts if you record calls lawfully and your staff know. Consent rules differ by country and by state, so your legal team decides. It is useful without them: most findings start with dates, stages and emails."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Sales Forecasting Agent",
+        "Training Recommendation Agent",
+        "KPI Monitoring Agent"
+      ],
+      "seo": {
+        "title": "Sales Performance Agent: why the number moved",
+        "description": "An AI worker that finds which stage or habit changed behind a missed target, asks the rep for their side and drafts a coaching note."
+      }
+    },
+    {
+      "name": "Churn Prevention Agent",
+      "headline": "Orders down, tickets up: the accounts quietly leaving.",
+      "sub": "It joins order patterns, tickets, payments and contacts for each customer, flags the ones pulling away, and prepares the account manager's next conversation.",
+      "today": {
+        "title": "The signs were there in spring, in three different systems.",
+        "body": "Customers seldom slam the door. The weekly order becomes fortnightly. The person who liked you changes jobs. Support closes three tickets as solved, and the account still shows green because the invoices are paid. The account manager looks after 120 others and hears about it when procurement asks for a copy of the contract to check the notice period.",
+        "signs": [
+          "Health scores are green until the cancellation email arrives",
+          "The renewal date is known to finance and news to the account manager",
+          "Save offers are made in the last week, always as a discount",
+          "Lost customers are put down to price because the form requires a reason"
+        ]
+      },
+      "caseTitle": "An account that pays on time and orders half as much",
+      "steps": [
+        {
+          "name": "Watch",
+          "body": "Follows order rhythm, product mix, usage, tickets and payment for each account against its own past.",
+          "log": "Carrow Dental: orders average 9,200 a month, down from 18,000. Invoices all paid."
+        },
+        {
+          "name": "Connect",
+          "body": "Puts the signals from sales, support and finance together, and rules out innocent reasons.",
+          "log": "No seasonal dip last year. Two late deliveries in March. Main contact left in April."
+        },
+        {
+          "name": "Judge",
+          "body": "Says how serious it looks, what probably caused it and how long you have before notice is due.",
+          "log": "High risk. Likely cause: late deliveries, no new contact made. Notice due in 74 days."
+        },
+        {
+          "name": "Decide",
+          "body": "The account manager chooses the approach. Credits, discounts and offers wait for the right approval.",
+          "log": "Plan drafted: visit, delivery review and 640.00 credit (>500 limit, sent to manager)."
+        },
+        {
+          "name": "Follow",
+          "body": "Books what was agreed, tracks whether orders come back and records the real reason if they do not.",
+          "log": "Credit approved; visit booked 12 June with new practice manager. Orders tracked weekly."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Offer Carrow Dental a service visit and credit 640.00 for express charges in March?",
+        "rejected": "No credit is offered. The visit request is drafted alone, and the reason goes on the account."
+      },
+      "motion": {
+        "act": "watch",
+        "cards": [
+          "Orders",
+          "Tickets",
+          "Contacts"
+        ],
+        "result": "Account at risk"
+      },
+      "exceptions": [
+        {
+          "when": "The drop has an ordinary explanation",
+          "then": "It checks holidays, seasons, a site closure and a one-time project in last year's figures. If the account manager supplies a reason, it stops flagging for a period you set."
+        },
+        {
+          "when": "The customer owes you money and has a dispute open",
+          "then": "It brings collections and the account manager together on one case, so the customer does not get a save call and a final demand on the same day."
+        },
+        {
+          "when": "The customer has already given notice",
+          "then": "It records the notice date and terms, tells the owner and drafts an exit conversation. Nothing it sends will make leaving harder."
+        }
+      ],
+      "keeps": [
+        "What to offer, and who may offer it",
+        "The conversation with the customer",
+        "Deciding to let an unprofitable account go"
+      ],
+      "notFor": "If you have forty customers and speak to each of them every month, you will know before it does. It also needs a pattern to compare with, so one-off project sales are a poor fit.",
+      "systems": [
+        "ERP orders and invoices",
+        "CRM",
+        "Helpdesk, such as Zendesk or Freshdesk",
+        "Product usage data, if you have it",
+        "Contract and renewal dates"
+      ],
+      "calc": {
+        "unit": "account checks",
+        "volume": 250,
+        "minutes": 12
+      },
+      "measures": [
+        {
+          "name": "Warnings that proved right",
+          "why": "Count the lost accounts it never flagged as well. Those teach you more than the hits."
+        },
+        {
+          "name": "Days between first warning and notice date",
+          "why": "A correct warning a week before notice is of little use to anyone."
+        },
+        {
+          "name": "Real reasons for leaving",
+          "why": "Kept apart from the form's drop-down. Late deliveries will never be fixed if the record says price."
+        }
+      ],
+      "discovery": [
+        "Go back through customers you lost and find the first sign in orders, tickets or email",
+        "List who holds each signal today, and who never sees it",
+        "Follow one recent save attempt from first worry to outcome"
+      ],
+      "faqs": [
+        {
+          "q": "How is this different from the health score we have?",
+          "a": "It reads the evidence and says what probably happened. Many health scores add up points from one system. If yours has predicted your last few losses in time to act, keep it. If those accounts were green when they left, look here."
+        },
+        {
+          "q": "What if our ERP and helpdesk do not share customer IDs?",
+          "a": "That is common, and Discovery checks how tightly your records can be linked by company name, domain, address or billing code. Accounts that cannot be matched reliably are flagged for a person to link rather than guessed, so signals do not land on the wrong customer."
+        },
+        {
+          "q": "How many customers will this save?",
+          "a": "We can't tell you, and be wary of anyone who gives a figure before seeing your accounts. Discovery looks back at customers you lost to see whether the signs were there. If they were not, this is the wrong place to spend."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Customer Segmentation Agent",
+        "CSAT Analysis Agent",
+        "AR Collections Agent"
+      ],
+      "seo": {
+        "title": "Churn Prevention Agent: spot accounts going quiet",
+        "description": "An AI worker that watches orders, tickets and contacts for signs a customer is leaving, and prepares the account manager's next conversation."
+      }
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "department": "Facilities/Real Estate Management",
+  "headline": "CAM charges, seat records and vendor bills checked line by line.",
+  "sub": "AI workers that audit CAM true-ups, track renewal windows, reconcile floor plans to badge data and check vendor invoices against NTE caps inside your systems.",
+  "heard": [
+    "We missed the 180-day renewal notice and lost our rent cap on Dallas",
+    "The landlord slipped roof replacement into our CAM reconciliation again",
+    "Finance thinks Floor 3 is full because twenty people who left still own desks",
+    "HVAC billed double time on a routine call and AP already paid it"
+  ],
+  "today": {
+    "title": "Five portals, stale floor plans and bills nobody has time to audit.",
+    "body": "Corporate real estate and facilities teams sit between landlords, maintenance vendors, HR and finance. Lease clauses live in scanned PDFs while rent rolls sit in spreadsheets. Badge swipes disagree with the CAFM floor plan every time a team reorganizes. At month end, hundreds of HVAC, janitorial and utility bills land across dozens of sites, and lean teams wave them through because checking every rate card, NTE cap and CAM exclusion by hand takes weeks."
+  },
+  "start": {
+    "worker": "Facilities Cost Agent",
+    "why": "Vendor repair bills and utility statements arrive every week, so there is enough volume to see quickly whether the checks hold up. The work also gives you cost records by building, which the lease and space workers can use later."
+  },
+  "relay": [
+    {
+      "from": "Space Planning Agent",
+      "to": "Lease Management Agent",
+      "what": "Twelve-month site utilization and Tuesday-Thursday peak loads ahead of renewal or contraction notice windows."
+    },
+    {
+      "from": "Lease Management Agent",
+      "to": "Facilities Cost Agent",
+      "what": "Lease CAM caps, landlord-vs-tenant repair splits and cost-center rules for checking incoming site bills."
+    },
+    {
+      "from": "Facilities Cost Agent",
+      "to": "Space Planning Agent",
+      "what": "Actual operating cost per square foot by building so restack and consolidation models use real spend."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "We run Yardi, Corrigo or Archibus alongside Excel. Do we have to migrate?",
+      "a": "No. The workers run inside your environment and work with the IWMS, CMMS, badge system, ERP and shared inboxes you already use. Which connection suits each system and version is something Discovery settles."
+    },
+    {
+      "q": "Will a worker send a legal notice or dispute letter to a landlord on its own?",
+      "a": "No. Fixed rules decide what waits for a person. Lease notices, CAM dispute letters, seat moves and short payments to vendors all stop for a named manager to approve."
+    },
+    {
+      "q": "What if our lease files are scanned PDFs with four amendments each?",
+      "a": "That is standard in multi-site portfolios. The worker reads executed leases and amendments together, flags conflicting clauses or missing pages and asks your lease administrator to verify anything ambiguous."
+    },
+    {
+      "q": "Will my team spend as long checking the worker's output as auditing bills ourselves?",
+      "a": "At first, yes: you check everything until you trust the rules. After that, items inside your limits clear and your team sees the variances with the clause or rate card attached. A 1-Day Discovery on one process is $3,000, paid after delivery; the 5-Day is $12,000. Implementation is quoted afterwards."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "In a survey of more than 400 property managers and business leaders commissioned by VTS, which sells property software, just over 60% of property managers said their time goes to work order management.",
+      "source": "Facilities Dive, on the VTS 2025 Global Workplace report",
+      "url": "https://www.facilitiesdive.com/news/administrative-tasks-burden-facility-managers/743986/",
+      "year": 2025
+    },
+    {
+      "claim": "CBRE, which sells workplace and property services, reports that global average building utilization rose from 38% in 2024 to 53% in 2025, with average peak utilization at 80%.",
+      "source": "Facilities Dive, on CBRE's 2026 workplace and occupancy insights",
+      "url": "https://www.facilitiesdive.com/news/all-eyes-on-utilization-how-cre-leaders-are-rethinking-building-space/811839/",
+      "year": 2026
+    }
+  ],
+  "seo": {
+    "title": "Facilities & Real Estate AI Workers: leases, space, costs",
+    "description": "AI workers for corporate real estate and facilities teams that check CAM bills, compare floor plans with badge data and hold vendor invoices to NTE limits."
+  },
+  "workers": [
+    {
+      "name": "Lease Management Agent",
+      "headline": "Notice dates watched and CAM true-ups read against the lease.",
+      "sub": "It tracks critical lease dates across your portfolio, checks landlord CAM reconciliations against caps and exclusions, and tells accounting when a lease changes.",
+      "today": {
+        "title": "One missed notice date can cost you the renewal terms you negotiated.",
+        "body": "Lease obligations sit across original agreements, side letters and three amendments. Calendar reminders break when a lease administrator leaves, so a 180-day renewal notice passes and the option is gone. Every spring, landlord CAM true-up packets arrive with a limited time to object. Nobody has time to check whether operating costs were grossed up properly or whether a chiller replacement was booked as a repair.",
+        "signs": [
+          "Critical dates live in a master spreadsheet only two people understand",
+          "Landlord CAM reconciliations get paid because the audit window ran out",
+          "Accounting learns about a lease extension or TI credit after quarter close",
+          "Expired tenant or vendor COIs surface only after an incident or lender request"
+        ]
+      },
+      "caseTitle": "Austin warehouse lease, a $24,800 CAM true-up with a paving bill inside",
+      "steps": [
+        {
+          "name": "Monitor",
+          "body": "Watches lease abstracts and the real estate inbox for option dates, CPI increases, COI expiries and CAM packets.",
+          "log": "Austin Suite B CAM true-up received: $24,800, due in 30 days."
+        },
+        {
+          "name": "Abstract",
+          "body": "Finds the clauses that govern the charge in the signed lease and every amendment, and cites the page.",
+          "log": "Section 6.4: controllable costs capped at 5% a year, capital work excluded. 6.7: may withhold."
+        },
+        {
+          "name": "Audit",
+          "body": "Checks the landlord's ledger backup against your pro-rata share, the gross-up and the lease exclusions.",
+          "log": "$11,200 is lot repaving, booked as repairs. Controllable costs are $2,250 over the cap."
+        },
+        {
+          "name": "Dispute",
+          "body": "Drafts an objection letter that cites the clauses, and holds the disputed part until your real estate lead decides.",
+          "log": "Draft letter for $13,450 sent to real estate director. $11,350 is not in dispute."
+        },
+        {
+          "name": "Sync",
+          "body": "Sends the approved letter, passes the undisputed balance to AP and tells accounting what changed.",
+          "log": "Director approved. Letter sent, $11,350 to AP, $13,450 noted to accounting as disputed."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Austin's CAM true-up is $13,450 over what Section 6.4 allows. Pay $11,350 and dispute the rest?",
+        "rejected": "Full $24,800 released to AP. The $13,450 finding is kept in the file for the renewal talks."
+      },
+      "motion": {
+        "act": "read",
+        "cards": [
+          "Cap clause",
+          "Repairs line",
+          "Our share"
+        ],
+        "result": "Clause checked"
+      },
+      "exceptions": [
+        {
+          "when": "A landlord sends a CAM total with no ledger backup while the audit window is running",
+          "then": "It drafts a request for the backup that cites the audit clause, and puts the last day to object on the lease administrator's calendar."
+        },
+        {
+          "when": "A lease has a CPI rent escalation tied to a regional index published on a lag",
+          "then": "It finds the index series and any cap or floor named in the lease, recalculates the landlord's notice and raises a difference before AP changes the recurring rent."
+        },
+        {
+          "when": "A renewal or termination option window opens while site occupancy is below 50%",
+          "then": "It adds the utilization record from Space Planning and the holdover terms, and brings the notice deadline to real estate leadership at the lead time you set."
+        },
+        {
+          "when": "An amendment contradicts the base lease on repair responsibility or base year",
+          "then": "It stops and shows both clauses to your counsel or lease administrator, who confirms which one controls. The answer is recorded in the abstract."
+        }
+      ],
+      "keeps": [
+        "Deciding whether to exercise a renewal, contraction or termination option",
+        "Negotiating lease modifications, subleases and landlord dispute settlements",
+        "Making ASC 842 judgments and posting the journal entries"
+      ],
+      "notFor": "Fewer than ten offices on gross rent, with no CAM pass-throughs, can be run from a shared calendar and a spreadsheet. The reading only gets heavy with amendments, caps and yearly true-ups.",
+      "systems": [
+        "Lease admin, such as CoStar, Visual Lease, Yardi or MRI",
+        "Document repository for executed leases and amendments",
+        "ERP accounts payable and general ledger",
+        "Shared real estate inbox",
+        "ASC 842 lease accounting module"
+      ],
+      "calc": {
+        "unit": "lease checks",
+        "volume": 90,
+        "minutes": 35
+      },
+      "measures": [
+        {
+          "name": "Critical dates acted on before deadline",
+          "why": "Shows whether options, COIs and allowance claims get a decision while there is still a choice."
+        },
+        {
+          "name": "CAM and escalation errors found",
+          "why": "Lists over-cap costs, wrong gross-ups and index mistakes by landlord, so you know whom to audit first."
+        },
+        {
+          "name": "Days from lease change to accounting",
+          "why": "Shows how late finance hears about renewals and amendments that affect the lease schedules."
+        }
+      ],
+      "discovery": [
+        "Audit a sample of your real leases, amendments and recent CAM true-up statements with your lease admin",
+        "Map every handoff between real estate, legal and accounting around renewals and rent changes",
+        "Rank where renewal dates, COIs or CAM objections slip, and propose how to catch each"
+      ],
+      "faqs": [
+        {
+          "q": "Can it calculate ASC 842 right-of-use asset remeasurements on its own?",
+          "a": "No. Accounting owns that judgment. The worker spots modifications, option exercises and rent changes, gathers the signed documents and dates, and hands them to your accounting team, who decide whether a remeasurement is needed."
+        },
+        {
+          "q": "What if a landlord bills us in a format that changes every year?",
+          "a": "That is normal for CAM statements. The worker reads the PDF or spreadsheet as it comes and maps each line to a lease category. When a line could belong to two categories, it asks your lease administrator."
+        },
+        {
+          "q": "Do our executed leases leave our servers?",
+          "a": "The lease files, abstracts and logs stay on your servers or in your cloud. A model call does carry the clause being read to the provider you picked. If counsel wants no lease text to go out at all, the worker can run on a local model."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Facilities Cost Agent",
+        "Space Planning Agent",
+        "Contract Lifecycle Agent"
+      ],
+      "seo": {
+        "title": "Lease Management Agent: CAM audits and critical dates",
+        "description": "An AI worker that tracks commercial lease notice dates, checks CAM true-ups against lease caps and tells accounting when a lease changes."
+      }
+    },
+    {
+      "name": "Space Planning Agent",
+      "headline": "Empty assigned desks found, and moves drafted for the crowded teams.",
+      "sub": "It compares badge swipes, desk bookings and the HR roster with your CAFM floor plan, lists seats nobody uses and drafts the moves for approval.",
+      "today": {
+        "title": "Managers hoard empty rows while Tuesday mornings run out of desks.",
+        "body": "HR onboards forty people, transfers twelve and exits eighteen in a quarter, and half those changes never reach the CAFM floor plan. Department heads guard assigned banks of desks for employees who badge in twice a month, while another team has nowhere to sit on Wednesdays. Space planners spend Fridays stitching badge CSVs, Workday exports and CAD drawings just to answer one CFO question about whether to renew the fifth floor.",
+        "signs": [
+          "Exited employees still show as seated on the CAFM floor plan months later",
+          "Teams complain the office is packed on Tuesdays while average occupancy looks low",
+          "Quarterly cost-center space chargebacks trigger arguments over stale headcount",
+          "MAC move requests arrive by email with no link to IT or furniture tickets"
+        ]
+      },
+      "caseTitle": "Chicago HQ Floor 4, full on Tuesdays next to 34 unused desks",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Brings badge logs, desk bookings, Wi-Fi counts and HR roster changes into one weekly record per floor.",
+          "log": "Chicago HQ Floor 4: 8 weeks of badge data joined to the current HR roster."
+        },
+        {
+          "name": "Reconcile",
+          "body": "Compares assigned seats in the CAFM system with current staff, leavers, transfers and actual attendance.",
+          "log": "34 desks unused: 21 still assigned to leavers, 13 to staff who moved to Floor 6."
+        },
+        {
+          "name": "Model",
+          "body": "Tests peak-day demand against your seat-sharing ratios and approved hiring, keeping teams together.",
+          "log": "Engineering Tuesday peak: 141 people on 147 desks, 96%. With 34 more desks, 78%."
+        },
+        {
+          "name": "Approve",
+          "body": "Sends the seat map, chargeback effect and move list to the workplace lead before anyone is told.",
+          "log": "Floor 4 plan and 18 moves sent to workplace director. No notices out yet."
+        },
+        {
+          "name": "Update",
+          "body": "Writes approved seats to the CAFM floor plan, opens the move tickets and updates the chargeback sheet.",
+          "log": "Director approved. 34 desks reassigned to Engineering, 18 move tickets opened with IT."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Give Engineering the 34 unused Floor 4 desks and open 18 move tickets?",
+        "rejected": "Desks stay with their departments. The 34 stale names are listed for the space planner to correct."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": [
+          "Keep seat",
+          "Share pool",
+          "Release"
+        ],
+        "result": "Floor synced"
+      },
+      "exceptions": [
+        {
+          "when": "A seat shows zero badge swipes for six weeks but belongs to an employee on approved leave",
+          "then": "It checks leave status in the HR system before calling a desk abandoned, and leaves that seat off the list without giving the reason."
+        },
+        {
+          "when": "A proposed restack moves a team near a seat with a documented ergonomic or ADA accommodation",
+          "then": "It keeps that workstation where it is and sends any layout change near it to HR and facilities to review by hand."
+        },
+        {
+          "when": "Badge entries suggest a floor is close to its posted occupant limit on peak days",
+          "then": "It tells workplace operations, stops proposing extra desks on that floor and suggests other floors with room. Entry counts are an estimate, so a person checks."
+        },
+        {
+          "when": "Tailgating makes badge counts disagree with Wi-Fi or bookings by over 15%",
+          "then": "It reports the gap and gives headcount as a range, so nobody signs a lease on raw swipe counts."
+        }
+      ],
+      "keeps": [
+        "Deciding hybrid attendance policies and departmental desk-sharing ratios",
+        "Approving neighborhood restacks, floor consolidations and employee move notices",
+        "Handling ADA, ergonomic and executive seating exceptions"
+      ],
+      "notFor": "One small office where everybody has a desk and headcount barely moves does not need this. Neither does a company without badge or booking data, because there would be nothing to compare with the floor plan.",
+      "systems": [
+        "CAFM or IWMS, such as Archibus, Planon or Serraview",
+        "Access control badge logs, such as Lenel or Brivo",
+        "HRIS roster, such as Workday or BambooHR",
+        "Desk and room booking tools, such as Envoy or Robin",
+        "ITSM ticketing for MAC handoffs"
+      ],
+      "calc": {
+        "unit": "seat and move checks",
+        "volume": 160,
+        "minutes": 20
+      },
+      "measures": [
+        {
+          "name": "Unused assigned desks by department",
+          "why": "Shows how many desks still carry the name of someone who has left or moved."
+        },
+        {
+          "name": "Peak-day desk utilization by floor",
+          "why": "Keeps the Tuesday to Thursday crowd visible when the weekly average looks comfortable."
+        },
+        {
+          "name": "Floor plan accuracy vs HR roster",
+          "why": "Measures whether CAFM records and space chargebacks reflect actual headcount."
+        }
+      ],
+      "discovery": [
+        "Reconcile one building's badge logs, HR roster and CAFM floor plan with your workplace planner",
+        "Document your seat-sharing rules, protected seating exceptions and MAC handoffs to IT",
+        "Rank the data gaps behind stale chargebacks and full floors, with a way to close each one"
+      ],
+      "faqs": [
+        {
+          "q": "Does this track individual employees to police return-to-office mandates?",
+          "a": "It does not have to, and you set the rule. Many teams group badge and booking data by team or neighborhood for planning, and look at a single seat only to see whether its owner has left or moved. Agree the rule with HR and, where you have one, the works council."
+        },
+        {
+          "q": "Our CAD floor plans are months out of date. Can it still work?",
+          "a": "It starts by flagging every mismatch between your current CAFM export and HRIS so you see exactly which floors need cleanup. It does not redraw architectural CAD files on its own."
+        },
+        {
+          "q": "Who gets to see badge records once the worker uses them?",
+          "a": "The people you name. Badge logs and rosters stay on your own systems, and the workplace lead can be given floor totals without names. Model calls go to your chosen provider, so decide in Discovery whether names are left out or a local model is used."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "In a 2025 benchmark of 99 organizations by JLL, which sells occupancy planning services, 25% audit their occupancy data quarterly and another 25% monthly.",
+          "source": "IFMA's FMJ, article by a JLL author",
+          "url": "https://fmj.ifma.org/planning-not-guesswork",
+          "year": 2025
+        }
+      ],
+      "related": [
+        "Lease Management Agent",
+        "Facilities Cost Agent",
+        "Onboarding Agent"
+      ],
+      "seo": {
+        "title": "Space Planning Agent: badge data, CAFM and MAC moves",
+        "description": "An AI worker that compares badge swipes, desk bookings and HR changes with your CAFM floor plan and prepares seat moves for approval."
+      }
+    },
+    {
+      "name": "Facilities Cost Agent",
+      "headline": "Vendor bills checked against NTE limits and rate cards before AP pays.",
+      "sub": "It compares maintenance invoices, utility statements and service contracts with work orders, check-in logs and your CapEx rules before anything is posted.",
+      "today": {
+        "title": "Maintenance and utility invoices leak cash one line item at a time.",
+        "body": "HVAC, plumbing, electrical and janitorial bills arrive through the CMMS portal and the AP inbox from dozens of sites. A contractor bills seven overtime hours when the check-in log shows four and a half on a Thursday morning. A utility bills an estimated read for a half-empty warehouse. AP sees a work order number, pays, and moves on, because comparing every line with the rate card is nobody's job.",
+        "signs": [
+          "Contractors exceed work-order NTE caps without submitting a prior increase request",
+          "Trip charges, truck fees and overtime multipliers slip past AP unchallenged",
+          "Utility bills spike on estimated meter reads and nobody notices for three months",
+          "Month-end accruals miss open work orders sitting in the CMMS"
+        ]
+      },
+      "caseTitle": "Dallas plant HVAC invoice, $3,310 billed against a $2,500 NTE",
+      "steps": [
+        {
+          "name": "Capture",
+          "body": "Collects repair invoices, recurring service bills and utility statements from the CMMS portal and AP inbox.",
+          "log": "HVAC invoice 44912, $3,310, tied to the Dallas RTU-3 no-cooling work order."
+        },
+        {
+          "name": "Verify",
+          "body": "Checks labor hours, trip fees and parts markup against check-in times, the NTE limit and the rate card.",
+          "log": "Billed 7 hrs at $225 overtime. Check-in shows 4.5 hrs Thursday morning, $150 rate: $900 over."
+        },
+        {
+          "name": "Classify",
+          "body": "Checks asset warranty, applies your CapEx threshold and looks for estimated reads on utility bills.",
+          "log": "RTU-3 out of warranty. Repair is OpEx. No increase over the $2,500 NTE on file."
+        },
+        {
+          "name": "Hold",
+          "body": "Keeps a bill that breaks an NTE or rate-card rule out of AP and sends the variance to the facilities manager.",
+          "log": "44912 held at $810 over NTE. Rate card and check-in log sent to regional manager."
+        },
+        {
+          "name": "Post",
+          "body": "Codes the approved bill to property, asset and GL account, updates accruals and passes the voucher to AP.",
+          "log": "Manager rejected it. Corrected bill $2,410 received, inside NTE, coded to RTU-3, sent to AP."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Invoice 44912 is $810 over the NTE, with overtime the check-in log does not show. Ask for a corrected bill?",
+        "rejected": "Paid at $3,310 on the manager's override. Rate-card breach noted for the vendor's quarterly review."
+      },
+      "motion": {
+        "act": "match",
+        "cards": [
+          "Work order",
+          "Rate card",
+          "Invoice"
+        ],
+        "result": "Ready for AP"
+      },
+      "exceptions": [
+        {
+          "when": "A utility invoice arrives marked as an estimated read or jumps more than 25% above seasonal baseline",
+          "then": "It holds the bill for the site manager, compares earlier reads and the weather for the period, and asks for an actual meter reading or a look for a leak."
+        },
+        {
+          "when": "A vendor emails an invoice straight to AP and skips your CMMS portal",
+          "then": "It looks for the same site and service date in the portal, holds a second copy if one exists and asks the vendor to submit through the agreed channel."
+        },
+        {
+          "when": "A repair bill splits into several small invoices just below your CapEx or approval threshold",
+          "then": "It groups the invoices by asset, vendor and 30-day window, shows the facilities controller the combined total and waits for the CapEx or OpEx decision."
+        },
+        {
+          "when": "A contractor bills you for a system the landlord is meant to maintain",
+          "then": "It checks the repair responsibilities in the lease, holds the invoice and drafts a reimbursement claim to the landlord for your approval."
+        }
+      ],
+      "keeps": [
+        "Approving emergency NTE overrides and out-of-contract vendor rates",
+        "Deciding CapEx vs OpEx treatment on borderline capital replacements",
+        "Negotiating annual master service agreements and utility supply contracts"
+      ],
+      "notFor": "A single leased office where gross rent covers HVAC, cleaning and utilities produces too few bills to bother. This is for several sites, many contractors and rate cards that somebody has to look up.",
+      "systems": [
+        "CMMS, such as ServiceChannel, Corrigo, UpKeep or Maximo",
+        "Utility billing portals and PDF statements",
+        "Contract rate cards and master service agreements",
+        "ERP accounts payable and property GL"
+      ],
+      "calc": {
+        "unit": "facility bills",
+        "volume": 480,
+        "minutes": 12
+      },
+      "measures": [
+        {
+          "name": "Invoices checked against a rate card",
+          "why": "Shows how much vendor spend has a contract price to check, and how much is paid on trust."
+        },
+        {
+          "name": "NTE and rate-card breaches by vendor",
+          "why": "Tells you which contractors to raise it with at the next service review."
+        },
+        {
+          "name": "Open work orders accrued at close",
+          "why": "Shows how many finished jobs reach the month they belong to before the invoice arrives."
+        }
+      ],
+      "discovery": [
+        "Review a sample of recent HVAC, janitorial and utility bills against your CMMS logs and rate cards",
+        "Document your NTE caps, emergency override rules, CapEx thresholds and landlord repair splits",
+        "Rank rate-card and accrual gaps by site and cost, and suggest an automation for each"
+      ],
+      "faqs": [
+        {
+          "q": "Will holding a disputed bill cause a critical HVAC contractor to stop answering emergency calls?",
+          "a": "It is a fair worry, so you set the rule per vendor. You can pay the undisputed part on time and hold only the overtime or markup in question, and a full hold can always wait for your regional manager."
+        },
+        {
+          "q": "Does this replace our CMMS or AP automation tool?",
+          "a": "No. The CMMS still runs the work orders and AP still pays. This worker does the check in between: check-in times, rate cards, NTE limits and meter reads, then a coded voucher for whichever AP process you have."
+        },
+        {
+          "q": "Can it handle multi-site budgets across dozens of properties and cost centers?",
+          "a": "Yes, if the mapping exists. Fixed rules tie each meter, asset and work order to its building, cost center and GL code. Where a site has no clean mapping, Discovery lists what is missing and who has to decide it."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Lease Management Agent",
+        "AP Automation Agent",
+        "Budget Variance Agent"
+      ],
+      "seo": {
+        "title": "Facilities Cost Agent: NTE, rate card and utility audits",
+        "description": "An AI worker that checks facility vendor invoices and utility bills against NTE limits, rate cards and work orders inside your own systems."
+      }
+    }
+  ]
+}

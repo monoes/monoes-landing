@@ -17,7 +17,8 @@ const groups = [
     links: [
       { label: "Workforce", href: "/workforce" },
       { label: "How it works", href: "/workforce/how-it-works" },
-      { label: "Capabilities", href: "/workforce/capabilities" },
+      { label: "Meet the workers", href: "/workforce/capabilities" },
+      { label: "Request a worker", href: "/workforce/request" },
     ],
   },
   {

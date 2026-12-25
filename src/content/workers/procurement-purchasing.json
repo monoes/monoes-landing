@@ -1,0 +1,1080 @@
+{
+  "department": "Procurement & Purchasing",
+  "headline": "Give buyers their day back for suppliers and negotiation",
+  "sub": "Nine workers for the paperwork around a purchase: the vague request, quotes that do not line up, the blocked invoice, the contract that renews itself. Your buyers choose the suppliers and sign.",
+  "heard": [
+    "The invoice is here, so now they want a PO for it",
+    "Which of these three Brandts in the vendor list is the real one",
+    "We only found the auto-renewal when the new invoice came in",
+    "They sent me a screenshot and asked how soon it can arrive"
+  ],
+  "today": {
+    "title": "Procurement hears about the purchase after it has happened.",
+    "body": "A requester picks a supplier, agrees a price by email and then asks for a PO number. The buyer backfills the paperwork, chases a receipt that nobody booked, and explains to AP why the invoice is blocked. Sourcing waits for a quiet week. Meanwhile the framework agreement you spent months negotiating sits in a shared folder, and two sites are still buying the same item outside it at list price."
+  },
+  "start": {
+    "worker": "3-Way Match Agent",
+    "why": "Blocked invoices already sit in a list, so you can see the work and check the results from the first batch. The reasons behind the blocks also show you what to fix next: missing receipts, stale prices or orders raised after the fact."
+  },
+  "relay": [
+    {
+      "from": "Purchase Requisition Agent",
+      "to": "Purchase Approval Agent",
+      "what": "A request with item, supplier, account code and quote attached, ready for a budget owner"
+    },
+    {
+      "from": "Price Benchmarking Agent",
+      "to": "RFQ Agent",
+      "what": "Items priced above the range your own history supports, with volumes and the current supplier"
+    },
+    {
+      "from": "RFQ Agent",
+      "to": "Supplier Contract Agent",
+      "what": "The awarded price, validity, tooling terms and lead time, to check against the signed agreement"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Will it place orders without us?",
+      "a": "Only if you write a rule that says so. Many teams would allow a catalog reorder under a set value and nothing else. New suppliers, awards and contract terms wait for a named buyer, and the rule is fixed logic that the AI cannot talk its way around."
+    },
+    {
+      "q": "Our vendor master is a mess. Do we have to clean it first?",
+      "a": "No, but the mess decides where you start. Matching invoices to orders can work with duplicate vendor records. Spend analysis and scorecards cannot be trusted until the duplicates are mapped, so that mapping becomes the first piece of the work."
+    },
+    {
+      "q": "People here go around procurement. Will this stop them?",
+      "a": "It will not stop someone with a company card and a deadline. It does make the correct route shorter, and it shows you which teams, suppliers and amounts are going around you. What happens to a repeat offender is still a management decision."
+    },
+    {
+      "q": "We already have a purchasing suite. Why add this?",
+      "a": "Keep the suite. It holds the order and runs the workflow. The workers handle what your people do around it, such as reading a PDF quote, asking the warehouse for a missing receipt or finding a clause in an amendment. If your suite already does one of these well, leave that worker out."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "WorldCC's report 'Closing the procurement value gap' identifies 11% value erosion in procurement contracts.",
+      "source": "World Commerce & Contracting",
+      "url": "https://news.worldcc.com/news-from-worldcc/contracting-the-overlooked-source-of-procurement-value",
+      "year": 2026
+    }
+  ],
+  "seo": {
+    "title": "AI workers for procurement and purchasing teams | Monoes",
+    "description": "Nine AI workers for requisitions, RFQs, approvals, invoice matching, contracts and spend. They work in your own systems and your buyers keep the decisions."
+  },
+  "workers": [
+    {
+      "name": "Vendor Scorecard Agent",
+      "headline": "Walk into supplier reviews knowing which late lines were yours",
+      "sub": "It scores suppliers from your orders, receipts and rejections, separates their late deliveries from the ones you caused, and shows the PO lines behind each number.",
+      "today": {
+        "title": "The supplier brings their own on-time figure, and it is higher.",
+        "body": "The quarterly review is on Thursday, so someone exports receipts on Tuesday. Half the argument is about which date counts: the one you requested, the one the supplier confirmed, or the one a planner pushed out by phone and never changed on the PO. Quality keeps rejections in another file. The score gets built for the ten suppliers with a meeting, and the rest go unmeasured.",
+        "signs": [
+          "Review meetings start with an argument about whose data is right",
+          "Rescheduled lines count as late because nobody updated the PO date",
+          "Rejections and credit notes never reach the scorecard",
+          "Small suppliers get attention only after they stop a line"
+        ]
+      },
+      "caseTitle": "Dunmore Castings, third quarter, 48 order lines due",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Pulls each PO line due in the period with its confirmed date, its receipts and any rejection or credit note.",
+          "log": "48 lines due. 37 received by the first confirmed date, 11 after it."
+        },
+        {
+          "name": "Attribute",
+          "body": "Reads the change history and buyer emails on late lines to see who moved the date.",
+          "log": "4 of the 11 late lines were pushed out by our planner and met the new date."
+        },
+        {
+          "name": "Score",
+          "body": "Applies your definitions and weights for delivery, quality and price, and lists the lines behind each figure.",
+          "log": "On time: 77.1% as recorded, 85.4% if the 4 rescheduled lines are corrected. Target 90%."
+        },
+        {
+          "name": "Review",
+          "body": "Shows the buyer any adjustment that changes a score before the supplier sees it.",
+          "log": "Sent to the category buyer with the 4 lines and the planner's emails."
+        },
+        {
+          "name": "Share",
+          "body": "Prepares the supplier's copy, the line list and the open corrective actions for the meeting.",
+          "log": "Scorecard issued at 85.4%. 7 late lines listed for Dunmore to explain."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Our planner moved 4 lines. Count them as on time and issue the scorecard at 85.4%?",
+        "rejected": "Scorecard held. The 4 lines go back to the planner to confirm the dates, then the score is run again."
+      },
+      "motion": {
+        "act": "watch",
+        "cards": ["Delivery", "Quality", "Price"],
+        "result": "Scorecard"
+      },
+      "exceptions": [
+        {
+          "when": "A supplier had only three deliveries in the quarter",
+          "then": "It lists the three deliveries and gives no percentage. One late truck would otherwise look like a collapse."
+        },
+        {
+          "when": "The warehouse booked a receipt days after the goods arrived",
+          "then": "It compares the booking date with the delivery note or gate log. If they differ, it flags the line and asks receiving before the supplier is marked late."
+        },
+        {
+          "when": "One supplier exists under several vendor numbers",
+          "then": "It proposes which records belong together and scores them separately until someone confirms the grouping."
+        }
+      ],
+      "keeps": [
+        "Choosing the weights, targets and which date counts as on time",
+        "Putting a supplier on a corrective action plan or ending the relationship",
+        "Running the review meeting and the conversation with the account manager"
+      ],
+      "notFor": "If you review fewer than about ten suppliers and your ERP already reports receipts against confirmed dates, use that report. A scorecard also cannot help until planners record date changes somewhere it can read.",
+      "systems": [
+        "ERP purchase orders and goods receipts",
+        "Quality system or rejection log",
+        "Shared purchasing inbox",
+        "Supplier portal"
+      ],
+      "calc": { "unit": "supplier scorecards", "volume": 40, "minutes": 75 },
+      "measures": [
+        { "name": "Late lines by cause", "why": "Separates supplier failures from your own reschedules and late receipt bookings, which need different fixes." },
+        { "name": "Share of spend that gets scored", "why": "Shows how much of your supply base is still judged by memory." },
+        { "name": "Scores disputed by suppliers", "why": "If disputes keep coming, the definition or the receipt data is wrong and needs work before the next round." }
+      ],
+      "discovery": [
+        "Take one supplier's last quarter and rebuild the on-time figure line by line with the buyer",
+        "Agree on paper which date counts and who may change it on an open PO",
+        "Find where rejections, credit notes and reschedules are recorded today, if anywhere"
+      ],
+      "faqs": [
+        {
+          "q": "Our suppliers will dispute the scores anyway. What changes?",
+          "a": "The dispute moves from the total to a specific line. Each figure opens to the PO, the confirmed date, the receipt and any change request, so a supplier can show you a wrong line and you can correct it in the meeting."
+        },
+        {
+          "q": "Should we measure against the requested or the confirmed date?",
+          "a": "Pick one as the score and keep the other visible. The confirmed date is fairer to the supplier. The requested date shows whether they can meet your need at all. The worker can report both, but your team has to decide which one carries consequences."
+        },
+        {
+          "q": "Can it include things that are not in the ERP, like responsiveness?",
+          "a": "Yes, as long as a person gives the rating. It can ask buyers for a short score each quarter and show it apart from the measured figures. It does not invent a responsiveness score from the tone of emails."
+        }
+      ],
+      "evidence": [],
+      "related": ["Incoming QC Agent", "Supplier Collaboration Agent", "RFQ Agent"],
+      "seo": {
+        "title": "Vendor Scorecard Agent: supplier scores you can trace",
+        "description": "An AI worker that scores suppliers from your own orders, receipts and rejections, and shows the PO lines behind every figure before the review."
+      }
+    },
+    {
+      "name": "RFQ Agent",
+      "headline": "Five quotes arrive. You compare them on one basis.",
+      "sub": "It sends the request, answers routine questions, chases the silent suppliers and puts price, freight, tooling and minimum order on the same footing before you award.",
+      "today": {
+        "title": "The cheapest quote is cheapest until you read the footnote.",
+        "body": "You ask five suppliers and get a PDF, two spreadsheets, a price in the body of an email and silence. One quotes ex works, one delivered. Tooling is a separate line, or a sentence on page three. Drawing revision C went to four of them and revision B to the fifth. By the time it is all in one table, the first quote is close to expiring.",
+        "signs": [
+          "The comparison sheet is rebuilt from scratch for each RFQ",
+          "The same three suppliers get asked because finding a fourth takes too long",
+          "Quotes expire while you wait for the last reply",
+          "Nobody can say later why the second-lowest price won"
+        ]
+      },
+      "caseTitle": "Machined brackets, 2,400 a year, five suppliers invited",
+      "steps": [
+        {
+          "name": "Prepare",
+          "body": "Builds the request from the item, the drawing, annual volume and your terms, and checks the revision before anything leaves.",
+          "log": "Drawing 4471 rev C attached. Quote on delivered terms, 12-month validity."
+        },
+        {
+          "name": "Invite",
+          "body": "Sends the same pack to each supplier you picked and shares the answer to any question with all of them.",
+          "log": "5 invited. One asked about surface finish. Engineer's answer sent to all 5."
+        },
+        {
+          "name": "Chase",
+          "body": "Reminds suppliers before the due date, records who declined and asks for whatever a quote leaves out.",
+          "log": "4 quotes in, 1 declined. Varley left out freight. Asked, and got 0.65 a piece."
+        },
+        {
+          "name": "Level",
+          "body": "Restates the quotes at your volume and delivery point, with tooling and minimum order in view.",
+          "log": "Kestrel 12.90 all in. Varley 11.20 becomes 14.56 in year one with freight and 6,500 tooling."
+        },
+        {
+          "name": "Award",
+          "body": "Recommends with reasons and waits for the buyer. Award and decline letters go out after the decision.",
+          "log": "Kestrel for one year. Over three years Varley falls to 12.75. Buyer to decide."
+        }
+      ],
+      "gate": {
+        "step": 4,
+        "ask": "Award one year to Kestrel at 12.90 delivered, although Varley is cheaper if you commit to three?",
+        "rejected": "No letters go out. It asks both suppliers for a three-year price and updates the comparison."
+      },
+      "motion": {
+        "act": "chase",
+        "cards": ["Request", "Question", "Quote"],
+        "result": "Level comparison"
+      },
+      "exceptions": [
+        {
+          "when": "A supplier quotes an alternative material or part",
+          "then": "It keeps the alternative out of the ranking, lists the difference from the drawing and sends it to engineering for a yes or no."
+        },
+        {
+          "when": "A quote arrives after the closing time",
+          "then": "It logs the arrival time and keeps the quote out of the comparison. The buyer decides under your bidding rules whether a late one counts."
+        },
+        {
+          "when": "One supplier asks what the others are charging",
+          "then": "It declines and records the request for the buyer. Each bidder runs in a separate thread with no access to competing quotes, and you can require buyer release on replies."
+        },
+        {
+          "when": "The drawing changes while the RFQ is open",
+          "then": "It stops the comparison, sends the new revision to all invited suppliers and marks earlier prices as quoted to the old one."
+        }
+      ],
+      "keeps": [
+        "Deciding who is invited and approving a new supplier",
+        "Negotiating, including any second round",
+        "Awarding the business and signing the agreement"
+      ],
+      "notFor": "Leave it if you run a handful of RFQs a year, or if each one is a one-off project where the specification is half the work. It pays where you quote similar parts, materials or services again and again.",
+      "systems": [
+        "ERP item master and sourcing module",
+        "Purchasing inbox",
+        "Drawing store or PLM",
+        "Supplier portal or e-sourcing tool"
+      ],
+      "calc": { "unit": "RFQs", "volume": 25, "minutes": 180 },
+      "measures": [
+        { "name": "Quotes received per request", "why": "One quote is a price, and three are a market. This shows whether you really have competition." },
+        { "name": "Days from request to comparison", "why": "Tells you whether the award decision still falls inside the quote validity." },
+        { "name": "Awards not given to the lowest total cost", "why": "Often right, and each should carry a reason that an auditor can read a year later." }
+      ],
+      "discovery": [
+        "Rebuild two recent comparisons and see what the original table missed",
+        "List the cost elements your buyers add from experience: freight, tooling, minimums, packaging",
+        "Write down who may invite, answer technical questions, extend a deadline and award"
+      ],
+      "faqs": [
+        {
+          "q": "Do suppliers have to log in to something new?",
+          "a": "No. They can answer by email with their own PDF or spreadsheet, as they do now. If you already use a sourcing portal, the worker collects responses from there and handles the ones that arrive by email anyway."
+        },
+        {
+          "q": "Could it leak one supplier's price to another?",
+          "a": "Each supplier runs in a separate thread with no access to competing quotes, and you can require a buyer to release every outgoing message. All messages stay filed with the RFQ."
+        },
+        {
+          "q": "Who answers a technical question from a supplier?",
+          "a": "Your engineer does. The worker answers only from the pack you sent, such as volume, delivery address or closing date. Anything about tolerance, finish or substitutes goes to the named engineer, and the reply is shared with all bidders."
+        }
+      ],
+      "evidence": [],
+      "related": ["Price Benchmarking Agent", "Supplier Contract Agent", "BOM Management Agent"],
+      "seo": {
+        "title": "RFQ Agent: supplier quotes compared on the same basis",
+        "description": "An AI worker that sends RFQs, chases replies and levels freight, tooling and minimum order, so your buyer awards on total cost and keeps the reasons."
+      }
+    },
+    {
+      "name": "Purchase Requisition Agent",
+      "headline": "Requests arrive coded, quoted and tied to a real part",
+      "sub": "It turns a loose request into a proper requisition: the right item, supplier, account code, need-by date and quote, with one short question to the requester when something is missing.",
+      "today": {
+        "title": "Same as last time, please. Urgent.",
+        "body": "That is the whole description. The buyer searches old orders to learn what last time was, finds the part has been superseded, asks for a cost center and gets a colleague's name back. The need-by date is today because the form would not accept a blank. Half the lines are typed as free text, so the ERP treats a stock item as something nobody has ever bought.",
+        "signs": [
+          "Buyers spend mornings asking for part numbers and cost centers",
+          "Free-text lines describe items you already have a number for",
+          "Need-by dates are fiction, so real emergencies look like the rest",
+          "The PO is created after the invoice arrives"
+        ]
+      },
+      "caseTitle": "A coolant pump, 3,850.00, described as \"same as last time\"",
+      "steps": [
+        {
+          "name": "Intake",
+          "body": "Takes requests from the ERP form, email or chat and opens one record for each.",
+          "log": "Request from line 2 maintenance. No part number. Marked urgent."
+        },
+        {
+          "name": "Identify",
+          "body": "Searches past orders, the item master and equipment records to find what is really being asked for.",
+          "log": "Last pump bought 26 months ago. That model is discontinued. Maker lists a successor."
+        },
+        {
+          "name": "Complete",
+          "body": "Fills supplier, price, account and lead time, then asks the requester only what it could not find.",
+          "log": "Asked technician if the successor's flange fits. Confirmed. Quote 3,850.00."
+        },
+        {
+          "name": "Check",
+          "body": "Tests the request against budget, contract and accounting rules before a buyer opens it.",
+          "log": "Coded to repairs, but over the 3,000.00 capitalization limit. Sent to the controller."
+        },
+        {
+          "name": "Hand over",
+          "body": "Submits the finished requisition into your approval workflow with the quote and answers attached.",
+          "log": "Recoded to capex. Quote and technician's reply attached. Sent to capex approval."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "This pump is over your 3,000.00 capitalization limit. Move it from repairs to capex?",
+        "rejected": "It stays in repairs with your reason on the record, and the requisition moves on to approval."
+      },
+      "motion": {
+        "act": "read",
+        "cards": ["Request", "Past order", "Quote"],
+        "result": "Complete request"
+      },
+      "exceptions": [
+        {
+          "when": "The goods have arrived and the request is only to get a PO number",
+          "then": "It labels the request as after the fact, attaches the invoice and sends it to whoever you named for those. It will not backdate anything."
+        },
+        {
+          "when": "The requested supplier is not in the vendor master",
+          "then": "It checks for an approved supplier of the same item first. If there is none, it starts your onboarding request and holds the order until the supplier is approved."
+        },
+        {
+          "when": "The item is already sitting in the storeroom",
+          "then": "It shows the stock location and quantity and asks the requester whether to reserve it. No order is drafted while that question is open."
+        }
+      ],
+      "keeps": [
+        "Deciding whether the purchase is needed at all",
+        "Accepting a technical substitute for the part that was requested",
+        "Approving a new supplier and releasing the order"
+      ],
+      "notFor": "If most of what you buy already comes from a well-kept catalog with fixed codes, there is little left to fill in. The same goes for a company where one buyer knows all the requesters and handles a few requests a day.",
+      "systems": [
+        "ERP purchasing module",
+        "Item master and stock records",
+        "Email, Teams or Slack for requests",
+        "Maintenance system for equipment records"
+      ],
+      "calc": { "unit": "requisitions", "volume": 350, "minutes": 14 },
+      "measures": [
+        { "name": "Requests returned to the requester", "why": "Each return adds a wait of hours or days. This is the delay people blame on procurement." },
+        { "name": "Free-text lines", "why": "Shows how much buying bypasses the item master and is lost to spend analysis later." },
+        { "name": "Orders created after the invoice", "why": "The plainest measure of whether people use the process before they commit your money." }
+      ],
+      "discovery": [
+        "Read fifty recent requisitions and mark what the buyer had to add or correct",
+        "Collect the coding rules that live in people's heads, including the capex limit",
+        "Trace after-the-fact orders to the teams and suppliers they come from"
+      ],
+      "faqs": [
+        {
+          "q": "Will our people fill in even less if a machine tidies up after them?",
+          "a": "Some will. The worker answers that by asking the requester, never by guessing a cost center or a specification. The request waits for the reply, and you can see which teams regularly send blanks."
+        },
+        {
+          "q": "What if it picks the wrong part?",
+          "a": "The requester confirms the part whenever the match is not exact. A discontinued item, a changed specification or two similar numbers always produce a question. The answer is saved, so the next request for that machine starts from it."
+        },
+        {
+          "q": "Can people keep sending requests by email?",
+          "a": "Yes. It reads the email and creates the requisition in the ERP, where the approval and the audit record belong. The requester gets the requisition number back, so nobody has to ask whether the mail was seen."
+        }
+      ],
+      "evidence": [],
+      "related": ["Purchase Approval Agent", "Catalog Recommendation Agent", "Spare Parts Agent"],
+      "seo": {
+        "title": "Purchase Requisition Agent: complete requests for buyers",
+        "description": "An AI worker that turns vague purchase requests into complete ERP requisitions with part numbers, pricing and coding, asking when unsure."
+      }
+    },
+    {
+      "name": "3-Way Match Agent",
+      "headline": "Blocked invoices, each traced to the line that caused it",
+      "sub": "It works the blocked list and the open GR/IR items: finds whether the order, the receipt or the invoice is wrong, asks the person who can fix it, and proposes the correction.",
+      "today": {
+        "title": "AP says ask the buyer. The buyer says ask the warehouse.",
+        "body": "The ERP tells you an invoice is blocked for quantity. It does not tell you that the order was in boxes and the invoice in pieces, or that the receipt is on a clipboard at dock 3. So the invoice moves between three inboxes while the supplier threatens credit hold. At month end the GR/IR account holds old balances that nobody can explain without opening the POs one at a time.",
+        "signs": [
+          "The blocked invoice list is worked by age, or by who calls loudest",
+          "Freight and small surcharges stop invoices that are otherwise fine",
+          "Receipts get booked only when AP asks for them",
+          "Old GR/IR balances are written off at year end without a cause"
+        ]
+      },
+      "caseTitle": "Gaskets: 126 boxes ordered, 12,600 pieces invoiced",
+      "steps": [
+        {
+          "name": "Pick up",
+          "body": "Takes each blocked invoice with its order, receipts, price conditions and earlier invoices on the same PO.",
+          "log": "Invoice 1,058.40 blocked for quantity: 12,600 invoiced against 126 ordered."
+        },
+        {
+          "name": "Compare",
+          "body": "Lines up quantity, unit, price and extra charges, and converts units using the item master or supplier pack size.",
+          "log": "Pack size is 100 pieces. 12,600 pieces is 126 boxes. Price agrees at 8.40 a box."
+        },
+        {
+          "name": "Ask",
+          "body": "Sends one precise question to the person who can settle what is left.",
+          "log": "Receipt shows 120 boxes. Receiving confirms 6 boxes are still on back order."
+        },
+        {
+          "name": "Decide",
+          "body": "Puts the cause, the evidence and a proposed correction in front of the owner when the gap is outside tolerance.",
+          "log": "Proposed: pay 1,008.00 for 120 boxes and hold 50.40 for the missing 6."
+        },
+        {
+          "name": "Clear",
+          "body": "Records the correction, releases the matched part and leaves the rest open with an owner and a date.",
+          "log": "1,008.00 released. GR/IR cleared for 120 boxes. 6 boxes open, due the 18th."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Pay 1,008.00 for the 120 boxes received and hold 50.40 until the last 6 arrive?",
+        "rejected": "The whole invoice stays blocked, and the supplier is asked to rebill for what was delivered."
+      },
+      "motion": {
+        "act": "match",
+        "cards": ["Order", "Receipt", "Invoice"],
+        "result": "Block cleared"
+      },
+      "exceptions": [
+        {
+          "when": "The invoice arrived before anyone booked the goods receipt",
+          "then": "It looks for the delivery note and asks receiving to confirm. It never books a receipt itself just to make an invoice match."
+        },
+        {
+          "when": "The supplier added freight that is not on the order",
+          "then": "It checks the delivery terms on the PO. If you agreed delivered pricing it proposes to dispute the line. If freight was yours to pay, it asks for the account code."
+        },
+        {
+          "when": "The invoice covers several orders and partial deliveries",
+          "then": "It allocates line by line against the open quantity on each PO and shows the allocation. Lines with more than one possible order wait for a person."
+        },
+        {
+          "when": "The same small price gap appears on each invoice from one supplier",
+          "then": "It stops treating them one by one and tells the buyer that the PO price or the supplier's price list is out of date, with the invoices attached."
+        }
+      ],
+      "keeps": [
+        "Setting tolerances for price, quantity and freight",
+        "Accepting a price that differs from the order",
+        "Writing off a GR/IR balance"
+      ],
+      "notFor": "It will not help where nobody books goods receipts, or where most invoices have no PO. Settle those habits first. If your ERP clears nearly everything within tolerance already, the remaining handful is not worth a worker.",
+      "systems": [
+        "ERP purchasing and accounts payable",
+        "Warehouse system or receiving log",
+        "AP and purchasing inboxes",
+        "Supplier portal"
+      ],
+      "calc": { "unit": "blocked invoices", "volume": 180, "minutes": 22 },
+      "measures": [
+        { "name": "Blocks by root cause", "why": "Price, quantity, unit, freight and missing receipt each have a different owner. This tells you whom to talk to." },
+        { "name": "Age of the oldest blocked invoice", "why": "An average hides the one that puts you on credit hold." },
+        { "name": "GR/IR items older than 90 days", "why": "These are goods or invoices that never arrived, and your auditor will ask about them." }
+      ],
+      "discovery": [
+        "Work through this month's blocked list and name the real cause of each block",
+        "Sort the oldest GR/IR items into missing invoice, missing receipt and wrong posting",
+        "Test whether your current tolerances stop the right invoices or simply many of them"
+      ],
+      "faqs": [
+        {
+          "q": "How is this different from the AP Automation Agent?",
+          "a": "The AP worker takes invoices from the inbox to the ledger. This one works on the ones that fail to match, and on what sits in GR/IR. If your invoice capture is already in place and the blocked list is the problem, start here."
+        },
+        {
+          "q": "Our ERP already does three-way matching. What is left?",
+          "a": "The part after the ERP says no. It applies the tolerance and sets the block. Someone still has to find out why, get an answer from receiving or the buyer, and correct the right document. That follow-up is this worker's job."
+        },
+        {
+          "q": "Does it change purchase orders to make them fit?",
+          "a": "No. Editing a PO to fit an invoice defeats the control. It proposes the change with the evidence, the buyer who owns the order accepts or refuses, and both versions stay on record."
+        }
+      ],
+      "evidence": [],
+      "related": ["AP Automation Agent", "Purchase Approval Agent", "Inventory Reconciliation Agent"],
+      "seo": {
+        "title": "3-Way Match Agent: find out why an invoice is blocked",
+        "description": "An AI worker that traces blocked invoices and open GR/IR items to the order, receipt or invoice line at fault and proposes the fix to the right person."
+      }
+    },
+    {
+      "name": "Supplier Contract Agent",
+      "headline": "Notice dates found before the contract renews itself",
+      "sub": "It reads supplier agreements with all their amendments, tracks notice periods, price clauses and rebates, and checks that what you are invoiced is what you signed.",
+      "today": {
+        "title": "The contract was negotiated hard, then filed.",
+        "body": "The signed PDF is in a shared folder. The second amendment is in the inbox of someone who left. Nobody remembers that notice moved from 60 days to 90, or that annual increases are capped. The supplier's new price arrives as a line on an invoice, small enough to pass. The volume rebate depends on you claiming it, and nobody has.",
+        "signs": [
+          "You learn about a renewal from the invoice for the new term",
+          "Nobody can produce the full set of amendments for a key supplier",
+          "Rebates and service credits are owed but never claimed",
+          "Contract dates live in one person's calendar"
+        ]
+      },
+      "caseTitle": "Waste services, 84,000.00 a year, renews on 31 March",
+      "steps": [
+        {
+          "name": "Gather",
+          "body": "Finds the agreement, amendments and order forms and puts them in order of precedence.",
+          "log": "Master agreement and 2 amendments found. Amendment 2 was in the site manager's mail."
+        },
+        {
+          "name": "Read",
+          "body": "Extracts term, notice, price, volume and liability clauses, with the page each one came from.",
+          "log": "Renews for 24 months. Notice is 90 days, not 60: amendment 2, clause 4. Due 31 December."
+        },
+        {
+          "name": "Compare",
+          "body": "Checks invoiced prices, rebates and service levels against the clause in force.",
+          "log": "Supplier raised prices 5.5%. The cap is 4%. Difference is 1,260.00 a year."
+        },
+        {
+          "name": "Decide",
+          "body": "Brings the contract owner the choice while there is still time to act, with the clause and the figures.",
+          "log": "Owner asked on 2 December. 29 days left to serve notice."
+        },
+        {
+          "name": "Prepare",
+          "body": "Drafts the notice in the form the contract requires and logs proof of delivery once sent.",
+          "log": "Notice drafted for signature. Contract requires registered post. Overcharge query attached."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Prepare notice so this does not roll for 24 months while you renegotiate the price?",
+        "rejected": "No notice is drafted. The renewal is recorded with your reason, and the price cap query still goes to you."
+      },
+      "motion": {
+        "act": "schedule",
+        "cards": ["Notice date", "Price review", "Renewal"],
+        "result": "Dated actions"
+      },
+      "exceptions": [
+        {
+          "when": "Two amendments say different things about the same clause",
+          "then": "It shows both passages with their dates and asks legal which one governs. No date enters the calendar as certain until that is settled."
+        },
+        {
+          "when": "The signed copy cannot be found",
+          "then": "It works from the draft only as a marked draft and asks the supplier contact for the signed version. It does not send notice based on an unsigned document."
+        },
+        {
+          "when": "Notice depends on an event and not on a date",
+          "then": "It records the trigger, such as a volume level or an acceptance date, names who will know when it happens and asks that person at the interval you set."
+        }
+      ],
+      "keeps": [
+        "Interpreting an ambiguous clause, with your lawyer where needed",
+        "Deciding to renew, renegotiate or leave",
+        "Signing and sending any notice"
+      ],
+      "notFor": "If you have a couple of dozen supplier contracts, one careful afternoon and a shared calendar will do. It also cannot replace legal review of new terms. It suits a few hundred agreements that nobody has read since signature.",
+      "systems": [
+        "Contract folder, SharePoint or CLM tool",
+        "ERP purchasing agreements and invoices",
+        "e-Signature platform",
+        "Shared calendar"
+      ],
+      "calc": { "unit": "contract checks", "volume": 60, "minutes": 50 },
+      "measures": [
+        { "name": "Renewals decided before the notice date", "why": "A renewal that nobody chose is the most avoidable cost in the folder." },
+        { "name": "Contracts with all amendments on file", "why": "Until the set is complete, any extracted date or price may be out of date." },
+        { "name": "Billing that breaks the agreed price", "why": "Shows which suppliers invoice above the clause and how long it has gone on." }
+      ],
+      "discovery": [
+        "Read a sample of live agreements and list the notice dates nobody had written down",
+        "Compare one large supplier's invoices with the price clause in force",
+        "Find out where amendments and side letters end up after signature"
+      ],
+      "faqs": [
+        {
+          "q": "Can we trust its reading of a clause?",
+          "a": "Check it against the page, which it always shows next to the extract. Dates and figures are straightforward to verify. Where wording is ambiguous it says so and sends the clause to a person. It does not give you a legal opinion."
+        },
+        {
+          "q": "Our contracts are confidential. Where do they go?",
+          "a": "The files, the extracted terms and the audit trail stay in your environment. Text is sent only to the model provider you choose for reading. If that is not acceptable for some agreements, a local model keeps those calls inside as well."
+        },
+        {
+          "q": "Is this the same as contract lifecycle software?",
+          "a": "No. That software manages drafting, approval and signature. This worker looks after what you have already signed: dates, prices and entitlements. It can read from a contract tool if you have one, or from a folder if you do not."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "WorldCC puts average contract value erosion, meaning the deviation from expected results, at 8.6%.",
+          "source": "World Commerce & Contracting",
+          "url": "https://info.worldcc.com/contract-management-aug-2025",
+          "year": 2025
+        }
+      ],
+      "related": ["Contract Lifecycle Agent", "Price Benchmarking Agent", "AP Automation Agent"],
+      "seo": {
+        "title": "Supplier Contract Agent: notice dates and price clauses",
+        "description": "An AI worker that reads supplier contracts and amendments, warns you before notice dates pass and checks invoices against the price you signed."
+      }
+    },
+    {
+      "name": "Spend Analysis Agent",
+      "headline": "See who you really buy from, down to the invoice line",
+      "sub": "It cleans supplier names, sorts each invoice line into your categories and shows what was bought off contract, with a list of the lines it could not place.",
+      "today": {
+        "title": "The largest category in the report is called Other.",
+        "body": "The export has the same supplier spelled five ways, a freight forwarder coded as office supplies and a GL account that says Miscellaneous. Someone spends two weeks in pivot tables before the category review. The slides are good for one meeting. Next quarter it starts again, because the mapping lived in a column of last quarter's file.",
+        "signs": [
+          "Nobody agrees how much you spent with your largest supplier",
+          "Category reports depend on one person's spreadsheet",
+          "Sites pay different prices for the same item and find out by accident",
+          "Card spend and expense claims are missing from the picture"
+        ]
+      },
+      "caseTitle": "MRO spend: 412,000.00 across 63 vendor records",
+      "steps": [
+        {
+          "name": "Gather",
+          "body": "Pulls invoice lines, POs, card transactions and vendor records for the period, and ties the total to the ledger.",
+          "log": "412,000.00 from 4 sites. Agrees with the general ledger."
+        },
+        {
+          "name": "Clean",
+          "body": "Groups vendor records by tax number, address and bank account, and lists the pairs it is unsure of.",
+          "log": "63 records look like 48 suppliers. One pair is uncertain: two Brandt companies."
+        },
+        {
+          "name": "Classify",
+          "body": "Reads the invoice line text alongside the GL code and places each line in your category tree.",
+          "log": "268,000 on contract, 117,000 off contract, 27,000 with text too thin to place."
+        },
+        {
+          "name": "Confirm",
+          "body": "Asks the category owner about the groupings and rules that would move the result.",
+          "log": "Brandt GmbH and Brandt Service: same address, different tax numbers. Sent to MRO buyer."
+        },
+        {
+          "name": "Report",
+          "body": "Delivers the category view with lines you can open, and keeps the mapping for next month.",
+          "log": "Brandt kept separate. Report issued: 74,000 off contract sits with 2 local distributors."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Report the two Brandt companies as one supplier group? Address matches, tax numbers differ.",
+        "rejected": "They stay separate in the report, and the decision is stored so the question does not return."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": ["On contract", "Off contract", "Unclear"],
+        "result": "Spend by category"
+      },
+      "exceptions": [
+        {
+          "when": "An invoice line says only \"services as agreed\"",
+          "then": "It looks at the PO, the supplier's other work and the requester. If that is not enough, the line stays in Unclear with its value visible."
+        },
+        {
+          "when": "One supplier sells you things in several categories",
+          "then": "It classifies by line, so a distributor's gloves and its forklift rental end up in different places. The supplier total is still shown."
+        },
+        {
+          "when": "Credit notes and accruals distort the period",
+          "then": "It matches credits to the original invoice, keeps accruals out and shows the bridge from its total to the ledger balance."
+        }
+      ],
+      "keeps": [
+        "Owning the category tree and what belongs in it",
+        "Deciding which suppliers to consolidate and which to keep local",
+        "Merging or blocking records in the vendor master"
+      ],
+      "notFor": "If a few suppliers make up most of your spend, you already know the answer. It also cannot recover detail that was never captured. If most invoices are posted as a single total, start with line-level capture.",
+      "systems": [
+        "ERP invoices, POs and vendor master",
+        "Corporate card export",
+        "Expense tool",
+        "Power BI or Excel for the output"
+      ],
+      "calc": { "unit": "invoice lines classified", "volume": 3000, "minutes": 1.5 },
+      "measures": [
+        { "name": "Spend left unclassified", "why": "Keeps the report honest. If this grows, the line descriptions are getting worse." },
+        { "name": "Off-contract spend by site", "why": "Points to where an agreement is unknown, inconvenient or simply worse than the local offer." },
+        { "name": "Price spread on identical items", "why": "The quickest thing to act on, because you already have the lower price somewhere." }
+      ],
+      "discovery": [
+        "Take one category for one year and classify a sample of lines with its buyer",
+        "Count duplicate vendor records and see how each one came to exist",
+        "Check which spend never reaches the ledger with a usable description"
+      ],
+      "faqs": [
+        {
+          "q": "How accurate is the classification?",
+          "a": "You find out on your own data before you rely on it. A buyer reviews a sample of lines, the corrections become rules, and lines it is unsure of are left visible in their own group. Any single accuracy figure quoted in advance would mean little for your descriptions."
+        },
+        {
+          "q": "We did a spend cube two years ago. Why again?",
+          "a": "That one aged the day after it was delivered. This worker keeps the supplier grouping and the category rules and applies them to each month's lines, so you see off-contract buying while the order is still recent enough to discuss."
+        },
+        {
+          "q": "Will it find us savings?",
+          "a": "It finds places to look, such as one item at three prices or a contract that two sites ignore. Whether that turns into a saving depends on your buyer, the supplier and the reason the site went elsewhere. We do not promise an amount."
+        }
+      ],
+      "evidence": [],
+      "related": ["Price Benchmarking Agent", "Catalog Recommendation Agent", "Data Warehouse Agent"],
+      "seo": {
+        "title": "Spend Analysis Agent: spend by supplier and category",
+        "description": "An AI worker that cleans supplier names, classifies invoice lines and shows off-contract buying, with every total tied back to your own ledger."
+      }
+    },
+    {
+      "name": "Catalog Recommendation Agent",
+      "headline": "The contracted item turns up first when people go to buy",
+      "sub": "Someone describes what they need or pastes a web link. It answers with the approved item, the contract price and the real difference, or says plainly that you have nothing suitable.",
+      "today": {
+        "title": "Your catalog search returns 214 gloves, so they use Google.",
+        "body": "The item is in the catalog as GLV NTR 6M L BLU. The person typed blue nitrile gloves, got nothing useful and sent a link from a web shop. The buyer either orders it and loses the contract price, or writes back with an alternative and waits. Nobody tells the requester why the contracted glove is acceptable, so next month the same link arrives again.",
+        "signs": [
+          "People paste shop links into requisitions for things you have on contract",
+          "Item descriptions are abbreviations that only the storeroom can read",
+          "Expired supplier prices are still visible in the catalog",
+          "The same item exists under several numbers"
+        ]
+      },
+      "caseTitle": "A lab wants 40 boxes of gloves from a web shop link",
+      "steps": [
+        {
+          "name": "Listen",
+          "body": "Takes the request in plain words or as a link and works out the attributes that matter.",
+          "log": "Link: nitrile, blue, size L, 6 mil, 9.80 a box. 40 boxes."
+        },
+        {
+          "name": "Search",
+          "body": "Looks through catalog items, supplier price files and stock by attribute, whatever the description says.",
+          "log": "Catalog glove found at 8.15, but it is 4 mil. A 6 mil version is on contract at 8.95."
+        },
+        {
+          "name": "Compare",
+          "body": "Shows the options with price, lead time and the differences that affect use.",
+          "log": "6 mil contract glove: 34.00 less for 40 boxes, two days later than the shop."
+        },
+        {
+          "name": "Check",
+          "body": "Asks the category or safety owner before a substitute is offered for the first time.",
+          "log": "Lab handles solvents. Data sheets for both gloves sent to the safety officer."
+        },
+        {
+          "name": "Offer",
+          "body": "Gives the requester the approved choice with the reason, and creates the line on the requisition.",
+          "log": "Safety officer approved; lab accepted. 40 boxes at 8.95 added to the requisition."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Accept the 6 mil contract glove in place of the branded one for solvent handling?",
+        "rejected": "The substitute is not offered. The branded glove goes to the buyer as a non-catalog request."
+      },
+      "motion": {
+        "act": "converse",
+        "cards": ["Need gloves?", "6 mil, 8.95", "Add 40 boxes"],
+        "result": "Approved item"
+      },
+      "exceptions": [
+        {
+          "when": "The web shop really is cheaper than your contract",
+          "then": "It says so, checks whether freight and pack size are included and sends the gap to the category buyer. It does not hide the lower price."
+        },
+        {
+          "when": "The item is controlled, such as a chemical or medical product",
+          "then": "It offers only items on your approved list for that user and site. Anything else goes to the responsible officer before it can be requested."
+        },
+        {
+          "when": "Nothing in the catalog fits the need",
+          "then": "It says there is no match and opens a normal requisition with the attributes filled in. The nearest item is never presented as if it were the same."
+        }
+      ],
+      "keeps": [
+        "Deciding which items and suppliers are in the catalog",
+        "Approving a substitute where safety, quality or a customer specification is involved",
+        "Making the final choice of item, which belongs to the requester"
+      ],
+      "notFor": "If you have a small catalog that people already find their way around, better descriptions will do more than a worker. The same applies if you buy mainly direct material against a BOM, where no one is choosing.",
+      "systems": [
+        "ERP item master and price records",
+        "Procurement catalog or punchout",
+        "Supplier price files",
+        "Teams, Slack or email for requests"
+      ],
+      "calc": { "unit": "item requests", "volume": 300, "minutes": 8 },
+      "measures": [
+        { "name": "Requests met from the catalog", "why": "Shows whether your negotiated prices reach the people doing the buying." },
+        { "name": "Suggestions declined, with the reason", "why": "Repeated refusals usually mean that the contracted item is wrong for the job." },
+        { "name": "Searches that found nothing", "why": "A ready-made list of what to add to the catalog or put out for quotation." }
+      ],
+      "discovery": [
+        "Take recent non-catalog requests and check how many had a contracted equivalent",
+        "Try finding ten common items using the words your people really use",
+        "List the categories where a substitute needs a safety or quality opinion"
+      ],
+      "faqs": [
+        {
+          "q": "Do we have to rewrite our item descriptions first?",
+          "a": "No. It reads the abbreviations, supplier data sheets and past orders to work out what an item is. It will propose better descriptions as it goes, and whoever owns your master data accepts or rejects them."
+        },
+        {
+          "q": "Will it push people to the cheapest item?",
+          "a": "Only if that is the rule you set. You can rank by contract, stock on hand, lead time or price. It shows the requester the differences that matter for use, because an unsuitable item gets bought twice."
+        },
+        {
+          "q": "What happens when a contract price expires?",
+          "a": "It stops offering that price as valid and tells the category buyer. The item remains visible with the expiry noted, so people are not sent back to the open web while you wait for the supplier's new file."
+        }
+      ],
+      "evidence": [],
+      "related": ["Purchase Requisition Agent", "Spend Analysis Agent", "Auto-Replenishment Agent"],
+      "seo": {
+        "title": "Catalog Recommendation Agent: contracted items first",
+        "description": "An AI worker that turns a plain request or a web shop link into the approved catalog item, with price and differences shown before anyone orders."
+      }
+    },
+    {
+      "name": "Purchase Approval Agent",
+      "headline": "Approval requests that show budget, contract and split orders",
+      "sub": "It routes each request by your authority matrix, puts budget, contract and earlier orders on one page, and notices when two small requests are really one large one.",
+      "today": {
+        "title": "Approved from a phone, between two meetings.",
+        "body": "The approver sees an amount, a supplier code and a green button. Whether there is budget left, whether a contract exists and whether the same team bought the same thing last week are all somewhere else. So people approve what they trust, and the rest waits. When a manager goes on leave without a delegate, their queue stands still and someone orders by phone instead.",
+        "signs": [
+          "Requests cluster just below an approval limit",
+          "Approvers write back to ask what the purchase is for",
+          "Orders stop when one manager is on holiday",
+          "The authority matrix in the policy is not the one in the ERP"
+        ]
+      },
+      "caseTitle": "Packaging for 9,600.00, four days after one for 8,900.00",
+      "steps": [
+        {
+          "name": "Receive",
+          "body": "Takes the requisition and finds the approver from cost center, amount, category and current delegation.",
+          "log": "9,600.00, packaging, Linden Pack. Under the plant manager's 10,000.00 limit."
+        },
+        {
+          "name": "Check",
+          "body": "Looks at budget, contract, quotes and recent requests from the same team or supplier.",
+          "log": "Same requester, same supplier, 8,900.00 four days earlier. Together 18,500.00."
+        },
+        {
+          "name": "Brief",
+          "body": "Writes a short note for the approver with the facts, what is unusual and the missing documents.",
+          "log": "Note written. Policy asks for two quotes above 10,000.00. One is attached."
+        },
+        {
+          "name": "Decide",
+          "body": "Requests that break a rule or show a pattern wait for the person your policy names.",
+          "log": "Sent to the procurement manager. Requester says the second order was a forgotten size."
+        },
+        {
+          "name": "Release",
+          "body": "Records the decision, tells the requester and passes the approved request on for ordering.",
+          "log": "Procurement agreed. Second quote added; operations director approved 18,500.00."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Treat both packaging requests as one 18,500.00 purchase that needs the director and a second quote?",
+        "rejected": "The second request goes to the plant manager as normal, with your reason noted on both."
+      },
+      "motion": {
+        "act": "route",
+        "cards": ["Requester", "Procurement", "Director"],
+        "result": "Signed off"
+      },
+      "exceptions": [
+        {
+          "when": "The approver is also the person who asked for the purchase",
+          "then": "It sends the request to the next level up, whatever the amount, and records why the normal route was skipped."
+        },
+        {
+          "when": "The approver is away and has not named a delegate",
+          "then": "After the waiting time you set, it asks the approver's manager. It never picks a stand-in who has no authority on paper."
+        },
+        {
+          "when": "A line is down and the part is needed tonight",
+          "then": "It uses your emergency route: one named person by phone or chat, a value limit, and the missing documents listed for the next working day."
+        }
+      ],
+      "keeps": [
+        "Saying yes or no to spending the money",
+        "Owning the authority matrix and who may delegate",
+        "Judging whether a split was an honest mistake or a workaround"
+      ],
+      "notFor": "If your ERP already routes by amount and approvers answer the same day, the built-in workflow is enough. If nobody has agreed who may approve what, write the authority matrix first. A worker cannot settle that for you.",
+      "systems": [
+        "ERP purchasing workflow",
+        "Budget and cost center reports",
+        "Authority matrix, often a spreadsheet",
+        "Teams, Slack or email for approvals"
+      ],
+      "calc": { "unit": "approval requests", "volume": 400, "minutes": 7 },
+      "measures": [
+        { "name": "Hours waiting per approver", "why": "Shows whether the delay is the process or two particular inboxes." },
+        { "name": "Related requests found under a limit", "why": "Most have an innocent reason. The pattern by team or supplier tells you which do not." },
+        { "name": "Requests sent back for information", "why": "If approvers still have to ask, the brief is missing something and should change." }
+      ],
+      "discovery": [
+        "Compare the authority matrix in your policy with the one your ERP enforces",
+        "Look for pairs of requests that together cross an approval limit",
+        "Follow several slow approvals and record where each hour went"
+      ],
+      "faqs": [
+        {
+          "q": "Does the AI approve purchases?",
+          "a": "Not unless you write a rule for it, for example a contracted reorder under a small amount with budget available. That is a fixed rule you can read, not a judgment by the model. All other requests need the person your matrix names."
+        },
+        {
+          "q": "Will it accuse people of splitting orders?",
+          "a": "No. It puts related requests side by side and states the total. A forgotten size and a deliberate split look the same in the data, so a person asks the question and decides. The wording of the note is yours to set."
+        },
+        {
+          "q": "Can approvers answer from email or chat?",
+          "a": "Yes, if your policy accepts it. The brief and the two choices arrive where they work, and the decision is written back to the ERP with name and time. For larger amounts you can insist that they sign in to the ERP."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "A Richmond, Virginia city audit found at least 140 split purchase orders totaling approximately $536,000 in fiscal year 2018.",
+          "source": "Richmond City Auditor, Split-Purchases Audit",
+          "url": "https://rva.gov/sites/default/files/2019-09/2019-13_SplitPurchasesAudit.pdf",
+          "year": 2019
+        }
+      ],
+      "related": ["Purchase Requisition Agent", "Document Approval Agent", "Internal Audit Agent"],
+      "seo": {
+        "title": "Purchase Approval Agent: the facts beside each request",
+        "description": "An AI worker that routes purchase requests by your authority matrix, briefs the approver and spots related orders that together cross a limit."
+      }
+    },
+    {
+      "name": "Price Benchmarking Agent",
+      "headline": "Answer a price increase with the index and your own history",
+      "sub": "It compares what you are asked to pay with your past prices, other quotes and the public index for the material, and shows how much of an increase the evidence supports.",
+      "today": {
+        "title": "Due to market conditions, prices will rise on the first.",
+        "body": "The letter gives a percentage and two weeks. The buyer knows steel moved, but not by how much since the last change, or how much of this part is steel. Digging out old POs, finding the index and doing the sum takes an afternoon, and there are eleven letters. So the largest gets a fight and the others go through. When the index falls again, nobody writes a letter.",
+        "signs": [
+          "Increases are accepted because nobody has time to test them",
+          "Buyers negotiate from the last price paid and nothing else",
+          "Nobody asks for a reduction when the material gets cheaper",
+          "Cost breakdowns from the last tender are never opened again"
+        ]
+      },
+      "caseTitle": "A steel bracket supplier asks for 8.0% from 1 April",
+      "steps": [
+        {
+          "name": "Receive",
+          "body": "Reads the supplier's letter and finds the items, contract and annual volume it touches.",
+          "log": "One item, 6.50 to 7.02. 30,000 a year. Request is worth 15,600.00."
+        },
+        {
+          "name": "Look back",
+          "body": "Lists what you paid, when the price last moved and what the contract says about changes.",
+          "log": "Last change 14 months ago. No index clause. Tender breakdown shows 45% material."
+        },
+        {
+          "name": "Benchmark",
+          "body": "Compares the index over the same period, other quotes you hold and similar parts you buy.",
+          "log": "Steel index up 6.2% since the last change. On 45% of the price that supports 2.8%."
+        },
+        {
+          "name": "Position",
+          "body": "Proposes an answer with the calculation, states its assumptions and waits for the buyer.",
+          "log": "Supported price 6.68. Labor and energy claims have no evidence attached."
+        },
+        {
+          "name": "Reply",
+          "body": "Drafts the response, tracks the supplier's evidence and stores the agreed price with its reason.",
+          "log": "Offer of 6.68 sent by the buyer. Labor and energy evidence requested by the 14th."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Offer 6.68 from 1 April and ask the supplier for evidence on the rest of the increase?",
+        "rejected": "No reply is drafted. It reruns the figures with the material share or date you give it."
+      },
+      "motion": {
+        "act": "forecast",
+        "cards": ["Last price", "Index", "New price"],
+        "result": "Supported price"
+      },
+      "exceptions": [
+        {
+          "when": "There is no public index for what you buy",
+          "then": "It uses your quotes and price history only and says that the basis is thinner. It does not borrow an index for a different material to fill the gap."
+        },
+        {
+          "when": "The two quotes being compared are for different volumes",
+          "then": "It compares price breaks at your volume. Where a supplier gave only one quantity, it marks the comparison as indicative and drafts a request for the missing break."
+        },
+        {
+          "when": "Your price is already well below the range",
+          "then": "It tells the buyer and suggests no counteroffer. A supplier losing money on your part may stop making it, so a small increase can be the cheaper outcome."
+        }
+      ],
+      "keeps": [
+        "Choosing what to accept, given the relationship and the risk of losing supply",
+        "Agreeing the material share and the index used for a category",
+        "Speaking to the supplier and closing the negotiation"
+      ],
+      "notFor": "It adds little for branded items with a list price and one distributor, or for custom work you buy once. It is meant for repeat parts, packaging, materials and freight, where a history and a market both exist.",
+      "systems": [
+        "ERP purchase history and price records",
+        "Quote and tender files",
+        "Public or subscribed price indices",
+        "Purchasing inbox"
+      ],
+      "calc": { "unit": "price checks", "volume": 50, "minutes": 60 },
+      "measures": [
+        { "name": "Increase asked against increase agreed", "why": "The clearest view of what preparation is worth, category by category." },
+        { "name": "Increases accepted without a check", "why": "Small ones add up. This should fall to the few you chose to let through." },
+        { "name": "Items where the index has since fallen", "why": "Gives you a reason to write the letter the supplier will not send." }
+      ],
+      "discovery": [
+        "Take the last ten price increases and work out what the evidence would have supported",
+        "Find the cost breakdowns you already hold from tenders",
+        "Choose the categories where an index is public and agreed by both sides"
+      ],
+      "faqs": [
+        {
+          "q": "Where do the market prices come from?",
+          "a": "From sources you pick: published indices, a subscription you already pay for, and your own quotes. The worker names the source and date beside each figure. We do not bring a hidden price database or data from other clients."
+        },
+        {
+          "q": "Is this a should-cost model?",
+          "a": "It is a lighter version. It works from a material share, an index and your history, which is enough to test an increase. A full should-cost with machine hours and scrap needs your engineers, and it can use their figures when they exist."
+        },
+        {
+          "q": "Will suppliers resent being answered with a formula?",
+          "a": "Some will push back, and a good supplier will answer with evidence. That usually makes for a shorter discussion. The buyer sees each draft first and can drop the calculation where the relationship calls for a phone call."
+        }
+      ],
+      "evidence": [],
+      "related": ["RFQ Agent", "Supplier Contract Agent", "Dynamic Pricing Agent"],
+      "seo": {
+        "title": "Price Benchmarking Agent: test a supplier price increase",
+        "description": "An AI worker that checks supplier prices against your purchase history, other quotes and public indices, then shows what the evidence supports."
+      }
+    }
+  ]
+}

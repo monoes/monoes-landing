@@ -1,0 +1,1261 @@
+{
+  "department": "Inventory & Warehouse Management",
+  "headline": "Stock figures your pickers and your controller both believe",
+  "sub": "Nine workers for the desk side of the warehouse: receipts, counts, transfers, lots, replenishment and the month-end tie-out. Your people keep the floor, the forklifts and the final word.",
+  "heard": [
+    "The system says 40, the bin says none, and the truck is at the door",
+    "Do not touch that pallet, it is on hold, I just have not told the system yet",
+    "Ask Dave, he knows where the overflow went",
+    "We will fix it at the annual count"
+  ],
+  "today": {
+    "title": "The stock is in the building. The record is somewhere else.",
+    "body": "A receipt gets booked as cases when the supplier shipped eaches. A pallet goes to overflow with no move posted. A picker finds an empty face, shorts the line and walks on. Each one is small, and each leaves a wrong number behind for the next person. By month end the WMS, the ERP and the 3PL report give three answers, and your best supervisor spends the morning in the aisles with a clipboard finding out which one is true."
+  },
+  "start": {
+    "worker": "Cycle Count Agent",
+    "why": "Replenishment, transfers and valuation all inherit whatever is wrong in the bin record. Counting shows you how wrong it is and why, and it asks little of your systems: a count list out, a result back, and adjustments that wait for your approval."
+  },
+  "relay": [
+    {
+      "from": "Barcode Capture Agent",
+      "to": "Lot Traceability Agent",
+      "what": "Lot and expiry from the receiving label, tied to the pallet and the bin it went to"
+    },
+    {
+      "from": "Cycle Count Agent",
+      "to": "Auto-Replenishment Agent",
+      "what": "Corrected on-hand quantities, so the next order is not built on phantom stock"
+    },
+    {
+      "from": "Stock Transfer Agent",
+      "to": "Inventory Reconciliation Agent",
+      "what": "Transfers still in transit at cut-off, with the shipped and received quantities"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Our WMS is old and nobody wants to touch it. Does that rule us out?",
+      "a": "Not by itself. Many older systems can still export a file, print to a queue or be read through the database, and that can be enough for a first worker. Discovery checks what yours can do. If it cannot be connected safely, the report says so."
+    },
+    {
+      "q": "Will my pickers have to learn another app?",
+      "a": "No, the aim is that they keep the scanners and screens they have. These workers sit behind the floor, on the WMS, the ERP and the supervisor's inbox. Where a better scan step would remove a problem, you get that as a recommendation and decide yourself."
+    },
+    {
+      "q": "Can a worker change stock on its own?",
+      "a": "Only inside limits you set. You might let it post bin moves and small count differences, and hold every write-off above a value for the warehouse manager. The limit is a fixed rule. The AI cannot talk itself past it, and each posting shows who or what approved it."
+    },
+    {
+      "q": "We are changing WMS next year. Should we wait?",
+      "a": "Wait with implementation if the change is already signed. The process work is still useful before then: your real receiving, counting and hold rules, written down, are what the new WMS project will ask you for. Build workers once the new system has settled."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "In a field quasi-experiment in grocery stores, an inventory audit raised store-wide sales by 11%, and the gain came from items where the system showed more stock than was physically there.",
+      "source": "Rekik, Oliva, Glock and Syntetos, arXiv",
+      "url": "https://arxiv.org/abs/2506.05357",
+      "year": 2026
+    }
+  ],
+  "seo": {
+    "title": "AI workers for inventory and warehouse management | Monoes",
+    "description": "Nine AI workers for receipts, cycle counts, transfers, lots and month-end stock, on the WMS and ERP you run. Write-offs wait for your approval."
+  },
+  "workers": [
+    {
+      "name": "Stock Sync Agent",
+      "headline": "One available figure for the ERP, the 3PL and the web shop",
+      "sub": "It reads stock from each system, translates holds, units and reservations into the same terms, and publishes a quantity you can sell without crossing your fingers.",
+      "today": {
+        "title": "On hand is easy. Available is where it goes wrong.",
+        "body": "The 3PL sends a file at six. The ERP has its own number. The web shop shows whichever one loaded last. Someone lines them up in a spreadsheet and adds a safety buffer because nobody trusts the feed. Then a pallet of returns, blocked in the WMS under a status code the ERP has never heard of, gets sold as good stock.",
+        "signs": [
+          "You oversell the same fast movers after each promotion",
+          "The web shop hides a buffer because the feed is not trusted",
+          "Hold codes in the 3PL file have no match in your ERP",
+          "Customer service calls the warehouse to ask if stock is really there"
+        ]
+      },
+      "caseTitle": "148 cordless drills on file, 12 of them blocked returns",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Reads on-hand stock, holds and open orders from the ERP, the WMS and the 3PL file, and notes the time of each snapshot.",
+          "log": "Drill CD-18: ERP 148, 3PL 148, web shop 148. 3PL file cut at 06:00."
+        },
+        {
+          "name": "Translate",
+          "body": "Maps each site's status codes and units to yours, so a blocked return or a case of ten means the same thing everywhere.",
+          "log": "3PL status R2 means return awaiting inspection. 12 drills are not sellable."
+        },
+        {
+          "name": "Compare",
+          "body": "Works out what is free to sell: on hand, less holds, less open orders. Differences are listed by cause.",
+          "log": "148 less 12 on hold is 136. Open orders need 141. Short by 5."
+        },
+        {
+          "name": "Approve",
+          "body": "Routine updates go through. Taking an item off sale or holding customer orders waits for the person who owns that channel.",
+          "log": "Sent to channel manager: five single-unit orders affected and Thursday's receipt."
+        },
+        {
+          "name": "Publish",
+          "body": "Writes the agreed figure to each system, reads it back, and logs the old value, the new value and the reason.",
+          "log": "Web shop set to 0. Five orders held for Thursday. Code R2 now mapped as blocked."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "We are 5 drills short. Hold the five newest single-unit orders and pause web sales until Thursday?",
+        "rejected": "The drill stays on sale as a backorder. The five short orders go to customer service with the receipt date."
+      },
+      "motion": {
+        "act": "post",
+        "cards": [
+          "ERP",
+          "3PL file",
+          "Web shop"
+        ],
+        "result": "Available synced"
+      },
+      "exceptions": [
+        {
+          "when": "The 3PL file does not arrive, or arrives half empty",
+          "then": "It keeps the last good figures, marks them with their age and alerts you. A missing file is never read as zero stock."
+        },
+        {
+          "when": "A site sends a status code it has not seen before",
+          "then": "The stock under that code is treated as not sellable until someone says what the code means. The answer is stored with that person's name."
+        },
+        {
+          "when": "An order is picked while the snapshot is being read",
+          "then": "It compares transaction times with the snapshot time, so a pick in progress is not counted twice or reported as a difference."
+        }
+      ],
+      "keeps": [
+        "Deciding which status codes count as sellable",
+        "Setting buffers for each sales channel",
+        "Choosing which customers go short when there is not enough"
+      ],
+      "notFor": "One warehouse, one system and a shop plugged straight into it: use the built-in connector. You need this when a 3PL, a second site or a marketplace has its own idea of what available means.",
+      "systems": [
+        "ERP inventory module",
+        "Warehouse management system",
+        "3PL stock files or API",
+        "Web shop or marketplace account"
+      ],
+      "calc": {
+        "unit": "stock differences",
+        "volume": 350,
+        "minutes": 8
+      },
+      "measures": [
+        {
+          "name": "Orders accepted without stock",
+          "why": "Each one is an apology email, and proof that the published figure was wrong when the customer clicked."
+        },
+        {
+          "name": "Age of the published figure",
+          "why": "A correct number from yesterday can still oversell a fast mover this morning."
+        },
+        {
+          "name": "Differences by status code",
+          "why": "Points at the hold or unit mapping that keeps producing the same error."
+        }
+      ],
+      "discovery": [
+        "Trace ten of your fast movers through each system and explain every gap between them",
+        "List the hold and status codes in use at each site, and what people think they mean",
+        "Record when each feed runs, and what your team does by hand when one fails"
+      ],
+      "faqs": [
+        {
+          "q": "We already have an integration between ERP and web shop. What does this add?",
+          "a": "It deals with what the integration passes on without question. A connector moves a number from one field to another. This worker checks whether the number makes sense against holds, open orders and the other sites, and stops when it does not."
+        },
+        {
+          "q": "Is it real time?",
+          "a": "It is as current as your slowest source. If the 3PL sends one file a day, no worker can know what happened there at noon. It can add orders taken since the file, and it shows the age of each figure so you can choose a sensible buffer."
+        },
+        {
+          "q": "Which system wins when two disagree?",
+          "a": "The one you name, per site and per type of stock. Most companies trust the WMS for what is physically there and the ERP for what is promised. That rule is written down in Discovery and the worker follows it."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Inventory Reconciliation Agent",
+        "Catalog Sync Agent",
+        "Order Fulfillment Agent"
+      ],
+      "seo": {
+        "title": "Stock Sync Agent: one available figure across systems",
+        "description": "An AI worker that lines up ERP, WMS, 3PL and web shop stock, understands holds and units, and asks before it takes an item off sale."
+      }
+    },
+    {
+      "name": "Barcode Capture Agent",
+      "headline": "Receipts booked in the right unit, lot and pack size",
+      "sub": "It decodes what your scanners pick up at the dock, checks it against the order and the item master, and stops a wrong pack size before it reaches the bin.",
+      "today": {
+        "title": "The scanner beeped, so everyone assumed it was right.",
+        "body": "The supplier changed the inner pack and kept the same barcode. The scan goes through, the ERP multiplies by the old pack size, and stock is wrong before the pallet leaves the dock. Other labels do not scan at all, so someone keys in the item number, picks a lot from memory and prints a new sticker. You find out weeks later, from a short pick.",
+        "signs": [
+          "Receivers keep a cheat sheet of labels that do not scan",
+          "Stock is out by exact multiples of a case",
+          "Expiry dates are typed in from the carton",
+          "Unknown barcodes pile up on a desk near the dock"
+        ]
+      },
+      "caseTitle": "40 cartons received, and the pack size had changed",
+      "steps": [
+        {
+          "name": "Scan",
+          "body": "Takes the raw scan, and a photo of the label if your devices allow it, and links both to the dock appointment and the order.",
+          "log": "Pallet scanned at door 3 against PO 70412. 40 cartons, one item."
+        },
+        {
+          "name": "Decode",
+          "body": "Splits a GS1 label into item, lot, expiry and count, and reads the printed text when the barcode leaves something out.",
+          "log": "GTIN known. Lot K2207, expiry 03/2028. Carton print says 10 PCS."
+        },
+        {
+          "name": "Check",
+          "body": "Compares the label with the item master and the open order: unit, pack size, lot format and remaining shelf life.",
+          "log": "Item master says 12 per carton. Label gives 400 pieces, the order expects 480."
+        },
+        {
+          "name": "Confirm",
+          "body": "Clean receipts go on. A mismatch goes to the receiving lead, with the photo, while the pallet is still on the dock.",
+          "log": "Sent to the receiving lead: photo, order line, and a request to open one carton."
+        },
+        {
+          "name": "Book",
+          "body": "Posts the receipt with the confirmed quantity, lot and expiry, and tells purchasing about any shortage.",
+          "log": "400 pieces received to lot K2207. Buyer told 80 remain open; pack change logged."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Count confirmed 10 per carton, not 12. Book 400 pieces now and flag the pack change to master data?",
+        "rejected": "Nothing is booked. The pallet moves to the hold lane and the buyer asks the supplier about the pack change."
+      },
+      "motion": {
+        "act": "read",
+        "cards": [
+          "Pallet label",
+          "Carton print",
+          "Order line"
+        ],
+        "result": "400 pcs booked"
+      },
+      "exceptions": [
+        {
+          "when": "The barcode is torn, smeared or wrapped around a corner",
+          "then": "It reads the printed digits from the photo and tests the check digit. If that fails, it asks for a second photo and does not guess the item."
+        },
+        {
+          "when": "The barcode belongs to two items in your master data",
+          "then": "It uses the order to suggest the likely one and asks the receiver to confirm. The duplicate goes on a clean-up list for whoever owns item data."
+        },
+        {
+          "when": "The lot is already in stock with a different expiry date",
+          "then": "It stops the receipt line and shows both records. One of the dates is wrong, and quality decides which before the stock can be picked."
+        }
+      ],
+      "keeps": [
+        "Opening the carton and counting what is in it",
+        "Approving changes to pack sizes and item data",
+        "Refusing a delivery at the dock"
+      ],
+      "notFor": "If your suppliers label well and your WMS already reads GS1 codes, leave it alone. This is for docks with mixed suppliers, relabelling and a steady supply of codes nobody recognises.",
+      "systems": [
+        "Handheld scanners and label printers",
+        "Warehouse management system",
+        "ERP item master and open purchase orders",
+        "Supplier advance ship notices"
+      ],
+      "calc": {
+        "unit": "receipt lines",
+        "volume": 2200,
+        "minutes": 3
+      },
+      "measures": [
+        {
+          "name": "Lines keyed by hand",
+          "why": "Each typed line is a chance to pick the wrong unit or lot, so this should fall first."
+        },
+        {
+          "name": "Pack size mismatches by supplier",
+          "why": "Gives purchasing something specific to raise with the supplier who changes cartons quietly."
+        },
+        {
+          "name": "Time from dock to available",
+          "why": "Shows how long good stock sits on the floor waiting for its label problem to be solved."
+        }
+      ],
+      "discovery": [
+        "Stand at the dock with your receivers and collect a real sample of labels that cause trouble",
+        "Compare pack sizes and barcodes in the item master with what is printed on the cartons",
+        "Write down the workarounds: cheat sheets, relabelling, dummy lots and codes keyed by hand"
+      ],
+      "faqs": [
+        {
+          "q": "Do we need new scanners?",
+          "a": "Probably not for the decoding, since it works on what the scanner already sends. Reading printed text or damaged labels does need a camera on some device at the dock. Discovery looks at the devices you own before anyone talks about buying more."
+        },
+        {
+          "q": "Will it slow down receiving?",
+          "a": "It should not get in the way of a clean pallet, because clean scans pass without a question. It stops the odd one while it is still on the dock. That costs a carton opened now, against a search through the racks later."
+        },
+        {
+          "q": "What about suppliers with no barcodes at all?",
+          "a": "It can read the delivery note and the carton text, propose the matching order lines and prepare a label for you to print. The receiver confirms the match. For a supplier who ships weekly, asking for proper labels is still the better cure."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Lot Traceability Agent",
+        "Incoming QC Agent",
+        "3-Way Match Agent"
+      ],
+      "seo": {
+        "title": "Barcode Capture Agent: right unit, lot and pack size",
+        "description": "An AI worker that decodes dock scans, checks pack size, lot and expiry against the order, and asks before a wrong quantity is booked."
+      }
+    },
+    {
+      "name": "Inventory Valuation Agent",
+      "headline": "Freight and duty land on the stock they belong to",
+      "sub": "It gathers purchase price, freight, duty and late invoices for each receipt, works out the landed cost, and prepares the entry that splits it between stock and cost of sales.",
+      "today": {
+        "title": "The margin looked fine until the freight bill came.",
+        "body": "Goods are received at the order price plus an estimate. Weeks later the forwarder's invoice arrives, half the stock has been sold, and someone in cost accounting has to work out in a spreadsheet how much of the difference still belongs on the shelf. In moving average, one receipt posted against negative stock can bend the unit cost for months.",
+        "signs": [
+          "Landed cost is a flat percentage nobody has checked in years",
+          "Unit costs jump for no reason a buyer can explain",
+          "The stock subledger and the general ledger need a plug at close",
+          "Dead stock is still valued at what you paid for it"
+        ]
+      },
+      "caseTitle": "500 pumps, and a freight bill 1,200.00 over the estimate",
+      "steps": [
+        {
+          "name": "Gather",
+          "body": "Collects the order, the receipt, the freight and duty invoices and the estimate booked when the goods came in.",
+          "log": "500 pumps at 84.00. Estimated freight and duty 4,000.00, booked at 92.00 each."
+        },
+        {
+          "name": "Allocate",
+          "body": "Spreads each cost over the lines in the shipment by the rule you use: value, weight, volume or quantity.",
+          "log": "Freight 3,100.00, duty 2,100.00. Actual landed cost is 94.40 per pump."
+        },
+        {
+          "name": "Split",
+          "body": "Checks how much of the receipt is still in stock and how much has been sold, by your costing method.",
+          "log": "180 sold, 320 on hand. The extra 2.40 per pump is 432.00 and 768.00."
+        },
+        {
+          "name": "Approve",
+          "body": "Puts the revaluation in front of the cost accountant when it passes your limit, with the invoices and the sums attached.",
+          "log": "Total 1,200.00, over the 500.00 limit. Sent to the cost accountant."
+        },
+        {
+          "name": "Record",
+          "body": "Posts the approved entry, updates the item cost and keeps the working behind it for your auditor.",
+          "log": "768.00 to inventory, 432.00 to cost of sales. Freight accrual cleared to zero."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Add 768.00 to stock value and charge 432.00 to cost of sales for the 180 pumps already sold?",
+        "rejected": "Nothing is posted. The difference stays on the accrual account, listed as open with your comment."
+      },
+      "motion": {
+        "act": "build",
+        "cards": [
+          "Unit price",
+          "Freight",
+          "Duty"
+        ],
+        "result": "Landed cost 94.40"
+      },
+      "exceptions": [
+        {
+          "when": "An item shows negative stock",
+          "then": "It does not recalculate the cost on top of it. It finds the missing receipt or the early issue, lists the postings in order and asks for the quantity to be fixed first."
+        },
+        {
+          "when": "One freight invoice covers three containers",
+          "then": "It splits the bill by the shipment references on it. If the references are missing, it proposes a split by weight and waits for you to confirm."
+        },
+        {
+          "when": "An item has not moved for a year",
+          "then": "It puts the item on the provision list with age, last sale and any recent selling price. The write-down itself is an accounting decision and stays with you."
+        },
+        {
+          "when": "A freight bill arrives after the period has closed",
+          "then": "It never reopens the period. It prepares the entry for the current month and shows which month the cost relates to."
+        }
+      ],
+      "keeps": [
+        "Choosing the costing method and the allocation rule",
+        "Deciding write-downs and provisions for slow stock",
+        "Signing off the stock value at period end"
+      ],
+      "notFor": "If you buy locally, delivered, at a fixed price, your ERP's costing already does this. It fits importers and manufacturers whose freight, duty and purchase prices keep moving after the goods arrive.",
+      "systems": [
+        "ERP inventory and costing modules",
+        "General ledger",
+        "Freight forwarder and customs broker invoices",
+        "Cost spreadsheets in use today"
+      ],
+      "calc": {
+        "unit": "cost adjustments",
+        "volume": 180,
+        "minutes": 20
+      },
+      "measures": [
+        {
+          "name": "Estimate against actual landed cost",
+          "why": "Tells you which lanes and suppliers need a better estimate before you quote on them."
+        },
+        {
+          "name": "Subledger to ledger difference",
+          "why": "It should be explained item by item at close, with no balancing entry."
+        },
+        {
+          "name": "Age of open freight accruals",
+          "why": "Old accruals are either missing invoices or costs that were booked twice."
+        }
+      ],
+      "discovery": [
+        "Rebuild the true landed cost of a few recent shipments and compare it with what was booked",
+        "Tie the stock subledger to the general ledger and explain what sits in the gap",
+        "Document how slow stock is reviewed today, and who decides on a write-down"
+      ],
+      "faqs": [
+        {
+          "q": "Does it work with standard cost as well as moving average or FIFO?",
+          "a": "Yes, it follows the method you already use. With standard cost, the freight difference is prepared as a variance and not as a change to the item cost. The method is an accounting policy, so the worker reads it and never changes it."
+        },
+        {
+          "q": "Will our auditors accept entries prepared by AI?",
+          "a": "That is your auditor's call, and worth asking them early. What you can show is the source invoices, the allocation rule, the calculation and the person who approved each entry. The sums follow fixed rules, so anyone can work them through again."
+        },
+        {
+          "q": "Our item costs are already a mess. Will it clean them up?",
+          "a": "Partly. It can list the items whose cost no longer agrees with recent receipts, largest value first, and show the posting that caused it. Correcting them is a one-time project you approve entry by entry."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Cost Accounting Agent",
+        "Period Close Agent",
+        "Customs Documentation Agent"
+      ],
+      "seo": {
+        "title": "Inventory Valuation Agent: true landed cost on your stock",
+        "description": "An AI worker that adds freight, duty and late invoices to stock cost, splits the difference with cost of sales, and waits for your sign-off."
+      }
+    },
+    {
+      "name": "Cycle Count Agent",
+      "headline": "Count the bins that are probably wrong, and learn why",
+      "sub": "It picks today's bins by value, movement and past errors, sends blind counts to the floor, and looks for the cause of a gap before anyone writes stock off.",
+      "today": {
+        "title": "The count gets done. The cause never gets found.",
+        "body": "A list is printed on Monday. Whoever is free walks it, often with the system quantity printed on the sheet, so the count comes back suspiciously perfect. Real gaps are adjusted before lunch, and the pallet turns up on Thursday in the next bay, so it is adjusted back. On a busy day counting is the first job to be dropped.",
+        "signs": [
+          "Adjustments up and down on the same item in the same month",
+          "The annual count still closes the warehouse",
+          "Count sheets show the expected quantity",
+          "Pickers know which bins are wrong, and nobody asks them"
+        ]
+      },
+      "caseTitle": "Bin C-14-03: 96 valve kits in the system, 60 on the shelf",
+      "steps": [
+        {
+          "name": "Select",
+          "body": "Builds the daily list from ABC class, recent short picks, odd movements and bins that were wrong before.",
+          "log": "C-14-03 added: A item, short pick yesterday, last counted 71 days ago."
+        },
+        {
+          "name": "Count",
+          "body": "Sends a blind count to the handheld or a sheet. If the result is off, a second person is asked to count again.",
+          "log": "First count 60. Recount by a second person 60. System says 96."
+        },
+        {
+          "name": "Explain",
+          "body": "Checks open picks, unposted receipts, recent moves and neighbouring bins before calling anything a loss.",
+          "log": "24 kits picked to door 4, pick not yet confirmed. 12 are unexplained."
+        },
+        {
+          "name": "Approve",
+          "body": "Differences above your limit go to the warehouse manager with both counts and the list of what was checked.",
+          "log": "12 kits at 41.50 come to 498.00. Limit is 250.00. Sent to the manager."
+        },
+        {
+          "name": "Adjust",
+          "body": "Posts the approved quantity with a reason code and schedules a follow-up count on the same bin.",
+          "log": "12 written off, reason unknown. Follow-up count set for next Tuesday."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "12 valve kits, 498.00, cannot be explained. Write them off from C-14-03?",
+        "rejected": "No adjustment. The bin is blocked for picking and bins C-14-02 and C-14-04 are added to today's count."
+      },
+      "motion": {
+        "act": "match",
+        "cards": [
+          "System 96",
+          "Count 60",
+          "Recount 60"
+        ],
+        "result": "12 to explain"
+      },
+      "exceptions": [
+        {
+          "when": "Someone picks from the bin while it is being counted",
+          "then": "It lines the count time up with the pick confirmation. If the order of events is unclear, the count is thrown out and asked for again."
+        },
+        {
+          "when": "The two counts disagree with each other",
+          "then": "It posts neither. A supervisor count is requested, with the unit of measure spelled out, since eaches against inners is the usual reason."
+        },
+        {
+          "when": "There are more goods in the bin than the system knows about",
+          "then": "It searches for a matching shortage nearby and for unposted receipts. Found stock gets the same scrutiny as lost stock."
+        },
+        {
+          "when": "The same item is short three times in a row",
+          "then": "It stops proposing write-offs and opens a case for the manager with each loss, the shift and the last movements. It names no one as a suspect."
+        }
+      ],
+      "keeps": [
+        "Walking to the bin and counting it",
+        "Approving write-offs above your limit",
+        "Handling suspected theft"
+      ],
+      "notFor": "If you can count the whole building in an afternoon, do that and skip this. If moves are not recorded at all, fix that habit first, because counting only shows you the same mess again.",
+      "systems": [
+        "Warehouse management system or ERP bin records",
+        "Handhelds or printed count sheets",
+        "Open pick, receipt and shipment records",
+        "General ledger adjustment accounts"
+      ],
+      "calc": {
+        "unit": "bin counts",
+        "volume": 900,
+        "minutes": 7
+      },
+      "measures": [
+        {
+          "name": "Bins correct on the first count",
+          "why": "Measured per bin, before any recount. A total by item hides stock sitting in the wrong place."
+        },
+        {
+          "name": "Gaps explained before adjusting",
+          "why": "An explained gap can be prevented. A written-off one comes back."
+        },
+        {
+          "name": "Adjustments reversed within a month",
+          "why": "Shows how often stock was declared lost when it was only in the wrong place."
+        }
+      ],
+      "discovery": [
+        "Count a sample of bins with your team and trace each gap back to the posting that caused it",
+        "Review last year's adjustments by reason, item and value, including the ones later reversed",
+        "Write down who may adjust what today, and what the limits are in practice"
+      ],
+      "faqs": [
+        {
+          "q": "Can we drop the annual physical count?",
+          "a": "Ask your auditor before you plan on it. Many accept a cycle count programme if it is documented, covers the stock over the year and shows good accuracy. The worker keeps the records you would need for that conversation. It cannot give the permission."
+        },
+        {
+          "q": "Who does the counting?",
+          "a": "Your people do. The worker chooses the bins, sends the task, checks the result and does the detective work in the system. A person still climbs the reach truck, opens the carton and notices that the label is on the wrong pallet."
+        },
+        {
+          "q": "Our supervisors never have time for counts. Why would this change it?",
+          "a": "Because the list gets shorter and better timed. It can put a count next to a pick that is going there anyway, or ask for one when a bin should be empty. If a day is full, it carries over the most important bins and tells you what was skipped."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Inventory Reconciliation Agent",
+        "Auto-Replenishment Agent",
+        "Internal Audit Agent"
+      ],
+      "seo": {
+        "title": "Cycle Count Agent: count the right bins and find the cause",
+        "description": "An AI worker that picks which bins to count, runs blind recounts, looks for the cause of each gap and holds write-offs for your approval."
+      }
+    },
+    {
+      "name": "Auto-Replenishment Agent",
+      "headline": "Reorder points that follow real lead times",
+      "sub": "It watches stock against actual use and supplier dates, drafts the order with minimums and pack sizes applied, and warns you when the lead time in the ERP is no longer true.",
+      "today": {
+        "title": "The min and max were set when the ERP went live.",
+        "body": "Nobody has touched them since. The supplier now takes five weeks, the item card still says three, and the system's order proposals are so far off that the planner exports them, deletes half and orders by feel. It works until that planner is on holiday. Then you have too much of the slow stuff and a line down for a part that costs two euros.",
+        "signs": [
+          "Planners delete more order proposals than they release",
+          "Lead times on item cards end in a tidy zero",
+          "You pay for air freight on items you use each week",
+          "Slow stock grows while fast items run out"
+        ]
+      },
+      "caseTitle": "Hydraulic hose: 17 days of stock, 35 days to the next delivery",
+      "steps": [
+        {
+          "name": "Watch",
+          "body": "Follows on-hand, on-order and reserved stock for each item, and reacts when it drops below the reorder point.",
+          "log": "Hose HH-12 at 310 m, nothing on order. Reorder point is 450 m."
+        },
+        {
+          "name": "Check",
+          "body": "Tests the item card against recent receipts and actual use before trusting the reorder point.",
+          "log": "ERP lead time 21 days. Kessler now confirms 35. Use is 18 m a day."
+        },
+        {
+          "name": "Propose",
+          "body": "Sizes the order with minimum quantity, pack size and price breaks, and looks for a way to cover any gap.",
+          "log": "Stock-out in 17 days. Minimum order 1,000 m. Air for 400 m closes the gap."
+        },
+        {
+          "name": "Approve",
+          "body": "Orders inside your limits can be released. Extra freight, large values and new suppliers wait for the buyer.",
+          "log": "Sent to the buyer: 400 m by air, 600 m by sea, 620.00 extra freight."
+        },
+        {
+          "name": "Order",
+          "body": "Creates the purchase order in the ERP, watches for the confirmation and puts forward the parameter change.",
+          "log": "PO 88213 sent. New lead time of 35 days proposed for the item card."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Order 1,000 m of hose from Kessler, with 400 m by air for 620.00 extra?",
+        "rejected": "Air split removed. The order comes back to you at standard delivery, with the 18 days without stock marked."
+      },
+      "motion": {
+        "act": "stock",
+        "cards": [
+          "310 m left",
+          "18 m a day",
+          "35 days out"
+        ],
+        "result": "1,000 m ordered"
+      },
+      "exceptions": [
+        {
+          "when": "One large order distorts the usage history",
+          "then": "It takes the spike out of the average and says so. If the customer has ordered that way before, it asks you whether to plan for it again."
+        },
+        {
+          "when": "The supplier's minimum is more than a year of use",
+          "then": "It does not order. You see the months of cover, the cash tied up and any alternative supplier or item already in your system."
+        },
+        {
+          "when": "On-hand stock looks wrong",
+          "then": "If the item was short picked or the balance is negative, it asks for a count first. Ordering against a wrong balance only hides the error."
+        },
+        {
+          "when": "An item is being phased out",
+          "then": "It orders only for confirmed demand and warns you when remaining stock will outlast the last known order."
+        }
+      ],
+      "keeps": [
+        "Setting service levels and the budget for stock",
+        "Choosing suppliers and negotiating minimums",
+        "Approving extra freight and large orders"
+      ],
+      "notFor": "A stable range with a few hundred items and steady suppliers runs well on the ERP's own min and max, if someone reviews it twice a year. Do that first.",
+      "systems": [
+        "ERP purchasing and inventory modules",
+        "Supplier order confirmations by email or portal",
+        "Warehouse management system",
+        "Planner spreadsheets"
+      ],
+      "calc": {
+        "unit": "order proposals",
+        "volume": 800,
+        "minutes": 6
+      },
+      "measures": [
+        {
+          "name": "Proposals released unchanged",
+          "why": "When planners stop editing the proposals, the parameters have become believable."
+        },
+        {
+          "name": "Stock-outs on A items",
+          "why": "Separates a real supply problem from a setting that nobody maintained."
+        },
+        {
+          "name": "Lead time on card against actual",
+          "why": "The gap between the two explains both your shortages and your surplus."
+        }
+      ],
+      "discovery": [
+        "Compare item card lead times with the last year of receipts for your main suppliers",
+        "Sit with a planner through one order run and note each change they make and the reason",
+        "Rank recent stock-outs and rush freight by cause: setting, supplier, forecast or wrong stock"
+      ],
+      "faqs": [
+        {
+          "q": "Will it place orders without us?",
+          "a": "Only if you allow it, and only inside the limits you set. A common start is that it drafts and the buyer releases. Later you might let it release repeat orders below a value with approved suppliers, and keep the rest for a person."
+        },
+        {
+          "q": "How is this different from the MRP run we have?",
+          "a": "MRP calculates from the parameters it is given and does not ask if they are still true. This worker checks lead times, use and stock accuracy first, and explains each proposal in words. For parts driven by a bill of materials it works next to MRP and does not replace it."
+        },
+        {
+          "q": "Our demand is lumpy. Can it cope?",
+          "a": "Partly. It can recognise lumpy items and stop treating them like steady ones, which avoids the worst orders. It cannot predict a customer who calls twice a year. For those it shows the cost of holding stock against the cost of running out, and you choose."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Demand Planning Agent",
+        "Purchase Requisition Agent",
+        "MRP Agent"
+      ],
+      "seo": {
+        "title": "Auto-Replenishment Agent: orders based on real lead times",
+        "description": "An AI worker that checks reorder points against real use and supplier dates, drafts the purchase order and waits for the buyer to release it."
+      }
+    },
+    {
+      "name": "Lot Traceability Agent",
+      "headline": "Trace lot 2291 to every batch and customer it reached",
+      "sub": "It follows a lot from the supplier's delivery through bins and production batches to the customers who received it, and shows you every kilo it cannot account for.",
+      "today": {
+        "title": "The lot trail holds until someone skips a scan.",
+        "body": "A supplier calls about a bad lot. Quality opens the ERP, production finds the batch sheets, and shipping goes through delivery notes. The mock recall went well last spring, because everyone knew it was coming. In the real one a bag was tipped without a scan, the ERP backflushed the oldest lot, and the record now says something that did not happen.",
+        "signs": [
+          "A trace needs three departments and a binder",
+          "The ERP assigns the oldest lot when nobody scans one",
+          "Rework goes back into production without a new lot number",
+          "Your last mock recall never balanced to the full quantity"
+        ]
+      },
+      "caseTitle": "Supplier withdraws paprika lot 2291, 1,000 kg received",
+      "steps": [
+        {
+          "name": "Receive",
+          "body": "Reads the supplier's notice, finds each receipt of that lot and blocks what is still in your warehouse.",
+          "log": "Lot 2291: 40 bags, 1,000 kg, received 4 March. 12 bags left, put on hold."
+        },
+        {
+          "name": "Trace",
+          "body": "Follows the lot forward through moves, issues, batches and shipments, and back to the original receipt.",
+          "log": "24 bags used in batches B-115 and B-116. Shipped to five customers."
+        },
+        {
+          "name": "Balance",
+          "body": "Adds up what is found and compares it with what came in. A gap is reported, never rounded away.",
+          "log": "36 of 40 bags found. 100 kg missing. B-118 backflushed that day, no scan."
+        },
+        {
+          "name": "Decide",
+          "body": "Brings the scope to the quality manager: proven batches, suspected batches and the evidence for each.",
+          "log": "B-118 used exactly 100 kg of paprika. Sent to quality as suspected."
+        },
+        {
+          "name": "Report",
+          "body": "Places the approved holds and prepares the customer list, quantities and notices for a person to send.",
+          "log": "Three batches on hold. Customer list and notices ready for quality to send."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "No scan proves batch B-118 used lot 2291, but the quantity fits. Include it in the hold?",
+        "rejected": "B-118 stays off the hold list. Your reason is recorded and the 100 kg gap stays open in the report."
+      },
+      "motion": {
+        "act": "route",
+        "cards": [
+          "Supplier lot",
+          "Batch",
+          "Customers"
+        ],
+        "result": "Hold list ready"
+      },
+      "exceptions": [
+        {
+          "when": "Two lots were mixed in one silo, tank or bin",
+          "then": "It treats everything drawn from the mix as affected, from the first moment of contact until the last recorded clean-out or empty reading."
+        },
+        {
+          "when": "The supplier's lot number was typed with an error",
+          "then": "It looks for near matches by item, date and delivery note and shows the candidates. A person confirms before the records are linked."
+        },
+        {
+          "when": "Rework from an affected batch went into later batches",
+          "then": "It follows the rework as if it were an ingredient, batch by batch. If rework was not recorded, the later batches are marked as unknown."
+        }
+      ],
+      "keeps": [
+        "Deciding the scope of a hold or recall",
+        "Contacting customers and the authority",
+        "Releasing stock from quarantine"
+      ],
+      "notFor": "If you do not record lots at receipt and at issue, no worker can invent the trail. Start with scanning. If your ERP already traces a lot cleanly in one screen, you do not need this either.",
+      "systems": [
+        "ERP lot and batch records",
+        "Warehouse management system",
+        "Production batch sheets, digital or scanned",
+        "Shipping records and delivery notes",
+        "Quality management system"
+      ],
+      "calc": {
+        "unit": "lot checks",
+        "volume": 120,
+        "minutes": 25
+      },
+      "measures": [
+        {
+          "name": "Quantity accounted for in a trace",
+          "why": "A trace that does not balance leaves you guessing how wide the recall should be."
+        },
+        {
+          "name": "Time from notice to customer list",
+          "why": "This is what a customer or an inspector will ask about first."
+        },
+        {
+          "name": "Issues posted without a lot scan",
+          "why": "Shows where the trail will break next time, by line and by shift."
+        }
+      ],
+      "discovery": [
+        "Run a trace on a real lot, forward and back, and see how much of the quantity you can place",
+        "Find the points where a lot is assumed and not scanned: backflush, rework, bulk and returns",
+        "Set down who decides on a hold today, who is told, and in what order"
+      ],
+      "faqs": [
+        {
+          "q": "Will it start a recall by itself?",
+          "a": "No. It gathers the facts, proposes the scope and prepares the notices. Whether to hold, withdraw or recall is decided by the person you name. You can allow it to block stock in your own warehouse at once, since that is easy to undo."
+        },
+        {
+          "q": "Our batch records are on paper. Can it still help?",
+          "a": "Yes, if the sheets are scanned and the lot numbers can be read. It takes them from the page and flags the ones it is unsure about. Handwriting is the weak spot, so expect a person to confirm some of them."
+        },
+        {
+          "q": "Does this make us compliant with food or medical device rules?",
+          "a": "No tool does that by itself. It keeps the records linked and produces them quickly when asked. Which records your rules demand, and whether your procedure meets them, stays with your quality or regulatory lead."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Barcode Capture Agent",
+        "Non-conformance Agent",
+        "Quality Audit Agent"
+      ],
+      "seo": {
+        "title": "Lot Traceability Agent: from supplier lot to customer list",
+        "description": "An AI worker that traces a lot through bins, batches and shipments, shows what does not balance, and leaves the recall decision to you."
+      }
+    },
+    {
+      "name": "Warehouse Ops Agent",
+      "headline": "A shift plan that still makes the carrier cut-off at 5 p.m.",
+      "sub": "It sets orders, people and dock slots against each other before the shift, replans when something slips, and tells the supervisor early which trucks are in danger.",
+      "today": {
+        "title": "The plan is good until 9:15.",
+        "body": "Your supervisor builds the day on a whiteboard: waves, doors, who drives the reach truck. Then two people call in sick, a container shows up early and the pick face for your best seller runs dry in the middle of a wave. From there it is radio calls and walking. Nobody sees that the parcel cut-off is lost until the last hour, when only overtime can help.",
+        "signs": [
+          "The last hour before the cut-off is always a scramble",
+          "Pickers wait at empty faces for a reach truck",
+          "Trucks queue in the yard while two doors stand idle",
+          "Only one supervisor can plan a Monday"
+        ]
+      },
+      "caseTitle": "1,180 lines due by 17:00, two pickers out, a container at 11:00",
+      "steps": [
+        {
+          "name": "Load",
+          "body": "Reads open orders, carrier cut-offs, dock bookings and who is on shift, along with your own pick rates.",
+          "log": "1,180 lines for the 17:00 truck. 4 pickers of 6. Container due at 11:00."
+        },
+        {
+          "name": "Test",
+          "body": "Checks if the work fits the hours, and names the point in the day where it stops fitting.",
+          "log": "The unload takes 2 pickers for 3 hours. Capacity 1,125 lines, short by 55."
+        },
+        {
+          "name": "Replan",
+          "body": "Reorders waves, refills and door times. It looks for the smallest change that saves the cut-off.",
+          "log": "Refill face A-02 before wave 2. Haulier can move the container to 07:00."
+        },
+        {
+          "name": "Approve",
+          "body": "Shows the supervisor the change, what it protects and what it costs. Nothing moves on the floor before a yes.",
+          "log": "Sent at 08:20. Haulier confirmed free reschedule; terminal free time runs to Thursday."
+        },
+        {
+          "name": "Release",
+          "body": "Releases the waves and tasks in the WMS, tells the carrier, and compares progress with the plan during the shift.",
+          "log": "Waves released. Last line picked 16:10. Container set for 07:00 tomorrow."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Move the container to 07:00 tomorrow so all four pickers stay on the 17:00 truck?",
+        "rejected": "The container stays at 11:00. It lists the 55 lines that will miss the truck, lowest priority first, for you to confirm."
+      },
+      "motion": {
+        "act": "schedule",
+        "cards": [
+          "Pick waves",
+          "Refills",
+          "Container"
+        ],
+        "result": "17:00 truck made"
+      },
+      "exceptions": [
+        {
+          "when": "A rush order arrives after the waves are released",
+          "then": "It checks which open wave passes the same aisles and proposes adding it there. If the order would push others past the cut-off, it asks who should wait."
+        },
+        {
+          "when": "The WMS goes down in the middle of a shift",
+          "then": "It stops releasing work and gives you the last known list by zone. When the system is back, it shows what was picked and not confirmed."
+        },
+        {
+          "when": "The carrier turns up two hours early",
+          "then": "It lists what is staged and ready, what could be in 30 minutes, and what would be left. You decide if the truck waits."
+        }
+      ],
+      "keeps": [
+        "Assigning people to jobs and judging who is fit for which truck",
+        "Anything to do with safety on the floor",
+        "Approving overtime and temporary staff"
+      ],
+      "notFor": "With one shift, one door and a handful of pickers, a good supervisor and a whiteboard are quicker. If your WMS has labour planning that you pay for and never set up, try that before you call us.",
+      "systems": [
+        "Warehouse management system",
+        "ERP sales orders",
+        "Dock booking calendar",
+        "Shift roster or time system",
+        "Carrier portals and email"
+      ],
+      "calc": {
+        "unit": "plan changes",
+        "volume": 260,
+        "minutes": 15
+      },
+      "measures": [
+        {
+          "name": "Orders on the truck they were planned for",
+          "why": "This is the promise your customer sees, whatever happened inside the building."
+        },
+        {
+          "name": "Warning time before a missed cut-off",
+          "why": "Three hours of notice leaves you choices. Twenty minutes leaves you overtime."
+        },
+        {
+          "name": "Pick stops caused by empty faces",
+          "why": "Counts the walking and waiting that a better refill order would have avoided."
+        }
+      ],
+      "discovery": [
+        "Follow one shift from planning to the last truck and note each point where the plan changed",
+        "Measure real pick, refill and unload rates against the ones used for planning",
+        "Map cut-offs, dock slots and staffing by weekday to see where the crunch always comes"
+      ],
+      "faqs": [
+        {
+          "q": "Will this be used to track my pickers?",
+          "a": "It does not need to be, and we advise against it. Planning works with rates per zone or team. If you leave names out, the worker never sees them. Decide this before you start and tell your people, because they will ask on the first day."
+        },
+        {
+          "q": "Does it control the conveyors or robots?",
+          "a": "No. Equipment stays under its own control system with its own safety rules. This worker plans orders, people and doors, and releases tasks through the WMS the way a planner would."
+        },
+        {
+          "q": "What if the supervisor disagrees with the plan?",
+          "a": "The supervisor wins. They can reject it or change it, and the worker plans again around the change. A reason is worth writing down, since it often turns out to be a rule nobody had recorded."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Transportation Agent",
+        "Order Fulfillment Agent",
+        "Attendance Agent"
+      ],
+      "seo": {
+        "title": "Warehouse Ops Agent: a shift plan that makes the cut-off",
+        "description": "An AI worker that plans waves, refills, people and dock slots, warns you hours before a missed cut-off and asks before it changes the plan."
+      }
+    },
+    {
+      "name": "Stock Transfer Agent",
+      "headline": "No more transfers stuck in transit for six weeks",
+      "sub": "It raises transfers between your sites, checks what was picked, loaded and received, and chases each open one until the quantities agree and the order can close.",
+      "today": {
+        "title": "In transit is where stock goes to be forgotten.",
+        "body": "One site ships. The other puts the goods away and forgets to post the receipt, or posts it short and says nothing. The system still shows the stock on a truck that was unloaded weeks ago. Branches learn to phone each other and swap things on a handshake. At year end someone clears the in-transit location with one large adjustment.",
+        "signs": [
+          "The in-transit location holds stock older than a month",
+          "Branches order from the supplier what another branch has too much of",
+          "Short receipts are settled by phone",
+          "Nobody knows who owns a loss between two sites"
+        ]
+      },
+      "caseTitle": "25 cartons picked for Bristol, 24 loaded and received",
+      "steps": [
+        {
+          "name": "Request",
+          "body": "Spots a shortage at one site and spare stock at another, or picks up a branch's request, and checks what can be missed.",
+          "log": "Bristol needs 1,200 filters. Main DC can spare 1,900 and stay covered."
+        },
+        {
+          "name": "Raise",
+          "body": "Creates the transfer order in full cartons, reserves the stock and puts it on a truck that already runs.",
+          "log": "Transfer 3381: 25 cartons of 48. Booked on Wednesday's branch truck."
+        },
+        {
+          "name": "Compare",
+          "body": "Follows picked, loaded and received quantities, and asks the receiving site when a truck has arrived and nothing is posted.",
+          "log": "Picked 25, loaded 24, received 24. Bristol confirmed after one reminder."
+        },
+        {
+          "name": "Locate",
+          "body": "Looks for the missing part between the last good scan and the first bad one, then asks the right site to check.",
+          "log": "Last scan of carton 17: staging lane 6. Main DC found it there."
+        },
+        {
+          "name": "Settle",
+          "body": "Asks the stock owner to approve the correction, then closes the order so nothing stays in transit.",
+          "log": "Waiting for the stock controller to approve closing at 24 cartons."
+        }
+      ],
+      "gate": {
+        "step": 4,
+        "ask": "Close transfer 3381 at 24 cartons and return the carton in lane 6 to main DC stock?",
+        "rejected": "The transfer stays open. Carton 17 is reserved for Bristol and goes on the next branch truck."
+      },
+      "motion": {
+        "act": "route",
+        "cards": [
+          "Main DC",
+          "Truck",
+          "Bristol"
+        ],
+        "result": "Transfer closed"
+      },
+      "exceptions": [
+        {
+          "when": "Both sites say the other one is wrong",
+          "then": "It lays out the scans, times and signatures side by side and names the last point where the count is proven. The decision goes to the person above both sites."
+        },
+        {
+          "when": "The transfer crosses a company or tax border",
+          "then": "It stops before creating a simple stock move. That is a sale or an export with its own papers, so it goes to finance or customs first."
+        },
+        {
+          "when": "Goods arrive damaged",
+          "then": "It books them to a blocked status at the receiving site, attaches the photos and opens the carrier claim for someone to review."
+        }
+      ],
+      "keeps": [
+        "Deciding which site goes short when stock is tight",
+        "Accepting losses between sites, and who bears them",
+        "Approving special trips outside the normal truck runs"
+      ],
+      "notFor": "Two sites with one truck a week can manage with a shared list and a phone. You want this once branches trade stock daily, or when your in-transit balance is a number nobody can explain.",
+      "systems": [
+        "ERP transfer orders",
+        "Warehouse management system at each site",
+        "Handheld scans for loading and receipt",
+        "Internal truck schedule"
+      ],
+      "calc": {
+        "unit": "transfers",
+        "volume": 320,
+        "minutes": 12
+      },
+      "measures": [
+        {
+          "name": "Age of stock in transit",
+          "why": "A transfer older than the drive takes is a receipt that nobody posted."
+        },
+        {
+          "name": "Transfers received in full",
+          "why": "A site that is always one carton short has a loading problem or a posting problem."
+        },
+        {
+          "name": "Purchases avoided by a transfer",
+          "why": "Counts the times the stock you needed was already yours, one site away."
+        }
+      ],
+      "discovery": [
+        "Go through the open in-transit balance line by line and establish what is really still moving",
+        "Follow a transfer at both ends and note where the scans stop and the phone calls start",
+        "Agree the unwritten rules: who may take stock from whom, and who carries a shortage"
+      ],
+      "faqs": [
+        {
+          "q": "Can it clear out our old in-transit balance?",
+          "a": "It can do the research and you approve the clearing. For each old transfer it looks for the receipt, the later counts and any adjustment that may already have covered it. That last check matters, since clearing without it can book the same loss twice."
+        },
+        {
+          "q": "Our branches do not scan. Is that a problem?",
+          "a": "It is a limit. Without a scan at loading and at receipt, the worker can tell that a carton is missing but not where it was last seen. It can still chase receipts by email and keep the open list short."
+        },
+        {
+          "q": "Will branch managers lose control of their stock?",
+          "a": "Only as far as you decide. You set how much each branch keeps for itself and when it is asked first. A request that would take a branch below its own cover goes to that manager for a yes or no."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Distribution Planning Agent",
+        "Inventory Reconciliation Agent",
+        "Vehicle Tracking Agent"
+      ],
+      "seo": {
+        "title": "Stock Transfer Agent: close every transfer between sites",
+        "description": "An AI worker that raises transfers, compares picked, loaded and received, finds the missing carton and asks before it closes the order."
+      }
+    },
+    {
+      "name": "Inventory Reconciliation Agent",
+      "headline": "Month-end stock differences, sorted by cause",
+      "sub": "It compares the ERP, the WMS or 3PL and the ledger at one cut-off, separates timing from unit errors and real losses, and gives you a short list to sign.",
+      "today": {
+        "title": "Two exports, one VLOOKUP and a long evening.",
+        "body": "The 3PL report was run at midnight local time and the ERP at close of business, so hundreds of lines differ before you begin. Someone works down the list, finds that most of it is shipments crossing midnight, and runs out of evening before reaching the lines that matter. What is left goes to an adjustment account with the comment 3PL diff.",
+        "signs": [
+          "The same differences come back each month",
+          "Snapshots are taken at different hours",
+          "The adjustment account has no reason codes",
+          "Finance asks what the difference is, and the warehouse asks which one"
+        ]
+      },
+      "caseTitle": "June close: 31 of 2,140 SKUs differ between the ERP and the 3PL",
+      "steps": [
+        {
+          "name": "Align",
+          "body": "Takes both stock reports and brings them to the same cut-off, using the movements posted in between.",
+          "log": "ERP at 18:00, 3PL at 00:00. 212 cut-off window movements bridged."
+        },
+        {
+          "name": "Compare",
+          "body": "Matches item, lot, status and unit across the systems, then values each difference at your current cost.",
+          "log": "2,140 SKUs compared, 31 differ. Total value of the differences 9,860.00."
+        },
+        {
+          "name": "Sort",
+          "body": "Puts each difference under a cause: timing, unit or status error, or a real gap that needs an adjustment.",
+          "log": "19 in-transit timing, 8 case-vs-each errors at 3PL, 4 unexplained."
+        },
+        {
+          "name": "Approve",
+          "body": "Sends the controller only the real gaps, with movement history and the 3PL's answer attached.",
+          "log": "4 SKUs, net loss 1,240.00 (1,410.00 short, 170.00 over). 3PL recount confirms."
+        },
+        {
+          "name": "Close",
+          "body": "Posts what was approved, files the reconciliation and lists the causes to fix before next month.",
+          "log": "1,240.00 posted with reason codes. 8 unit errors sent to the 3PL to correct."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Four SKUs are short after a recount. Post the 1,240.00 adjustment before June closes?",
+        "rejected": "Not posted. The four SKUs go into the close file as open differences, and the 3PL is asked for its movement log."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": [
+          "Timing",
+          "Unit error",
+          "Real gap"
+        ],
+        "result": "4 SKUs to sign"
+      },
+      "exceptions": [
+        {
+          "when": "The 3PL file has items that are not in your ERP",
+          "then": "It searches old item numbers, customer part numbers and returns. Whatever stays unknown is reported as unidentified stock, with no value put on it."
+        },
+        {
+          "when": "Two errors cancel each other out in the total",
+          "then": "It reconciles by item, lot and status, so a plus on one lot and a minus on another both appear, even when the totals agree."
+        },
+        {
+          "when": "The quantities agree but the ledger does not",
+          "then": "It stops looking in the warehouse. The difference goes to cost accounting with the manual journals and price changes on that account."
+        }
+      ],
+      "keeps": [
+        "Approving adjustments and signing the reconciliation",
+        "Claiming losses from the 3PL under your contract",
+        "Deciding what difference is small enough to accept"
+      ],
+      "notFor": "If one system holds both your bins and your books, there is little to reconcile, and a cycle count programme will help you more. This is for companies with a 3PL, a separate WMS or several legal entities.",
+      "systems": [
+        "ERP stock and general ledger",
+        "Warehouse management system",
+        "3PL stock and movement reports",
+        "Reconciliation spreadsheets"
+      ],
+      "calc": {
+        "unit": "SKU variances",
+        "volume": 400,
+        "minutes": 10
+      },
+      "measures": [
+        {
+          "name": "Differences without a cause",
+          "why": "The only part of the list that deserves a controller's time."
+        },
+        {
+          "name": "Causes that repeat next month",
+          "why": "A repeat means that the figure was corrected and the process was left alone."
+        },
+        {
+          "name": "Hours from cut-off to signed file",
+          "why": "Stock is often what the rest of the close is waiting for."
+        }
+      ],
+      "discovery": [
+        "Rebuild last month's reconciliation and sort each difference by its real cause",
+        "Check when each snapshot is taken, in which time zone, and what moves in between",
+        "Read the 3PL contract for the shrinkage allowance and the claim deadline your team works to"
+      ],
+      "faqs": [
+        {
+          "q": "Where does this stop and cycle counting or stock sync begin?",
+          "a": "It works on the books. Cycle counting checks the shelf against the system, and stock sync keeps the sellable figure right during the day. Reconciliation proves at a cut-off that the systems and the ledger agree, and gives finance a file to sign."
+        },
+        {
+          "q": "Our 3PL only sends a spreadsheet by email. Is that enough?",
+          "a": "Yes, as long as it shows item, quantity, unit, status and the time it was run. A movement report as well makes a large difference, because without it timing gaps have to be guessed. Asking for that report is often the first fix."
+        },
+        {
+          "q": "Can it net off gains against losses?",
+          "a": "Not without telling you. It shows gross gains and gross losses next to the net figure, because a small net number can hide two large problems. How you post them follows your own accounting policy."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Period Close Agent",
+        "Cycle Count Agent",
+        "Audit Trail Agent"
+      ],
+      "seo": {
+        "title": "Inventory Reconciliation Agent: ERP, 3PL and ledger agree",
+        "description": "An AI worker that compares ERP, WMS or 3PL and ledger stock at one cut-off, sorts differences by cause and brings you a short list to sign."
+      }
+    }
+  ]
+}

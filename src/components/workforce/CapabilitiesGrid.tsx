@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import { DEPARTMENT_SLUGS } from "@/lib/department-slugs";
 import { capabilities } from "@/lib/workforce";
 
 const expo = [0.16, 1, 0.3, 1] as const;
@@ -30,7 +31,7 @@ export function CapabilitiesGrid() {
             href="/workforce/capabilities"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-dark hover:text-espresso transition-colors"
           >
-            Browse the full catalog (23 departments, 136 workers) →
+            Meet all 136 workers in 23 departments →
           </Link>
         </motion.div>
 
@@ -45,7 +46,9 @@ export function CapabilitiesGrid() {
               className="rounded-2xl border border-espresso/10 bg-white p-6 shadow-soft"
             >
               <h3 className="text-sm font-semibold text-espresso mb-4 leading-snug">
-                {cap.department}
+                <Link href={`/workforce/capabilities/${DEPARTMENT_SLUGS[cap.department === "HR / Human Capital" ? "HR / Human Capital Management" : cap.department]}`} className="hover:text-gold-dark">
+                  {cap.department} →
+                </Link>
               </h3>
               <ul className="space-y-2">
                 {cap.workers.map((worker) => (

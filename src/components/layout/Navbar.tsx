@@ -20,7 +20,8 @@ const navLinks: NavLink[] = [
     children: [
       { label: "Overview", href: "/workforce" },
       { label: "How it works", href: "/workforce/how-it-works" },
-      { label: "Capabilities", href: "/workforce/capabilities" },
+      { label: "Meet the workers", href: "/workforce/capabilities" },
+      { label: "Request a worker", href: "/workforce/request" },
       { label: "Build First for companies", href: "/build-first/companies" },
       { label: "Build First for startups", href: "/build-first/startups" },
       { label: "Build First terms", href: "/build-first/terms" },
@@ -45,7 +46,7 @@ export function Navbar() {
         aria-label="Primary"
         className="pointer-events-auto relative flex w-full max-w-[1080px] items-center gap-2 rounded-full border border-gold/20 bg-espresso/90 py-2 pl-4 pr-2.5 text-ivory shadow-[0_10px_30px_-18px_#1a1208] backdrop-blur-md"
       >
-        <Link href="/" className="mr-auto flex items-center" aria-label="Monoes home">
+        <Link href="/" className="mr-auto flex shrink-0 items-center" aria-label="Monoes home">
           <Image
             src="/images/logo-wordmark-light.svg"
             alt="Monoes"
@@ -56,7 +57,7 @@ export function Navbar() {
           />
         </Link>
 
-        <ul className="hidden items-center md:flex">
+        <ul className="hidden items-center lg:flex">
           {navLinks.map((link) => (
             <li key={link.href} className="group relative">
               <Link
@@ -99,7 +100,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ivory/80 transition-colors hover:text-gold md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ivory/80 transition-colors hover:text-gold lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
           aria-expanded={open}
@@ -111,7 +112,7 @@ export function Navbar() {
         </button>
 
         {open && (
-          <ul id="mobile-menu" className="absolute inset-x-0 top-[calc(100%+8px)] flex flex-col rounded-3xl border border-gold/20 bg-espresso-deep p-2 md:hidden">
+          <ul id="mobile-menu" className="absolute inset-x-0 top-[calc(100%+8px)] flex flex-col rounded-3xl border border-gold/20 bg-espresso-deep p-2 lg:hidden">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link

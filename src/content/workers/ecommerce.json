@@ -1,0 +1,565 @@
+{
+  "department": "eCommerce",
+  "headline": "Sell what you have, at the price you meant, and ship it once.",
+  "sub": "Four workers for the listing, the checkout, the order and the next suggestion. They work between your shop, your ERP and your marketplaces, where the mistakes happen.",
+  "heard": [
+    "Why is that on the site for 8.90",
+    "Marketplace sold the last three and so did we",
+    "Paid on Tuesday, still not in the ERP",
+    "Turn the banner off, it is out of stock again"
+  ],
+  "today": {
+    "title": "The storefront is polished. The back of it is spreadsheets.",
+    "body": "Prices leave the ERP as a file, get adjusted by a rule nobody remembers writing and reach three channels at three different times. The marketplace feed rejects forty listings for a missing attribute. A shipping app updates itself and one country can no longer check out, which you learn from the conversion chart two days later. Out back, somebody works through the paid but unfulfilled list by hand: a held payment here, an oversold line there, a customer who wrote the wrong postcode. Peak season is the same work, with less sleep."
+  },
+  "start": {
+    "worker": "Order Fulfillment Agent",
+    "why": "Stuck paid orders are easy to count, each has a customer waiting, and most have a small set of causes. The worker can begin by sorting and proposing while your team releases. If your bigger trouble is wrong prices or rejected listings, start with the Catalog Sync Agent."
+  },
+  "relay": [
+    {
+      "from": "Catalog Sync Agent",
+      "to": "Product Recommendation Agent",
+      "what": "Which items are live, in stock and correctly priced, so nothing unavailable is suggested"
+    },
+    {
+      "from": "Checkout Agent",
+      "to": "Order Fulfillment Agent",
+      "what": "Orders paid after a payment retry or address correction, marked so they are checked before picking"
+    },
+    {
+      "from": "Order Fulfillment Agent",
+      "to": "Catalog Sync Agent",
+      "what": "An item that oversold, so its channel buffer can be reviewed"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "One wrong price goes live everywhere. How do you stop that?",
+      "a": "Price changes pass fixed limits before they are published. You set the largest allowed move and the lowest margin, and anything outside waits for a named person. Start with every price change held if you like, then release the harmless kinds as you gain confidence."
+    },
+    {
+      "q": "We are on Shopify, Magento or something older. Does that matter?",
+      "a": "It affects how the connection is made, and the workers are set up for each client. Shop, ERP and marketplace usually offer an API or a file exchange. Discovery checks your actual setup and says plainly if something cannot be connected."
+    },
+    {
+      "q": "Can it cope with peak season?",
+      "a": "Do not find out in November. Bring it in during a normal month, run it beside your team and set limits for peak: how many orders it may release, which price changes are frozen and who is on call. Your shop and ERP still set the ceiling on throughput."
+    },
+    {
+      "q": "Do shoppers end up talking to a robot?",
+      "a": "Not through these four. They work on listings, checkout faults, orders and suggestions behind the shop. Where a message goes to a customer, such as a delay notice, you approve the wording and decide which kinds may be sent without review."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Baymard Institute calculates an average online shopping cart abandonment rate of 70.22%, an unweighted average of 50 studies published from 2006 to 2025.",
+      "source": "Baymard Institute, Cart Abandonment Rate Statistics",
+      "url": "https://baymard.com/blog/cart-abandonment-rate",
+      "year": 2026
+    },
+    {
+      "claim": "Retailers estimated that 19.3% of 2025 online sales would be returned, in an October 2025 report by the National Retail Federation and Happy Returns, a UPS company that sells returns services.",
+      "source": "National Retail Federation and Happy Returns, 2025 Retail Returns Landscape",
+      "url": "https://nrf.com/media-center/press-releases/consumers-expected-to-return-nearly-850-billion-in-merchandise-in-2025",
+      "year": 2025
+    }
+  ],
+  "seo": {
+    "title": "AI workers for ecommerce operations teams",
+    "description": "Four AI workers for product listings, checkout faults, order fulfillment and recommendations, working between your shop, ERP and marketplaces."
+  },
+  "workers": [
+    {
+      "name": "Catalog Sync Agent",
+      "headline": "The ERP, the shop and the marketplace show the same price.",
+      "sub": "It carries prices, stock and product data from your ERP to each sales channel, holds changes that look wrong and repairs listings the marketplace rejected.",
+      "today": {
+        "title": "A decimal point moves, and strangers notice before you do.",
+        "body": "The price file goes out at night. One line says 8.90 where it meant 89.00, and by morning a deal forum has found it. Elsewhere the feed shows Friday's sale price while the product page is back to normal, so the ad gets disapproved. New variants wait for a missing size chart, color says navy in one system and dark blue in another, and parent listings fall apart.",
+        "signs": [
+          "You learn about price errors from customers",
+          "Rejected listings sit in the marketplace console for weeks",
+          "Someone edits products in the shop, and the next sync overwrites them",
+          "Every channel has its own spreadsheet"
+        ]
+      },
+      "caseTitle": "1,240 price changes on a Thursday, one of them down 90%",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Takes changed prices, stock and attributes from the ERP or PIM and compares them with what each channel shows now.",
+          "log": "1,240 price changes received. 3 channels compared."
+        },
+        {
+          "name": "Check",
+          "body": "Tests each change against your limits: size of the move, margin floor, currency, tax and required attributes.",
+          "log": "1,239 inside limits. SKU KT-318 falls from 89.00 to 8.59, below cost of 41.20."
+        },
+        {
+          "name": "Hold",
+          "body": "Keeps the doubtful change and its linked variants off all channels, and lets the rest continue.",
+          "log": "KT-318 held at 89.00 everywhere. Last ten price changes attached."
+        },
+        {
+          "name": "Approve",
+          "body": "The pricing owner sees old price, new price, cost and margin, with the likely error named.",
+          "log": "Looks like a shifted decimal, 85.90 meant. Sent to the category manager."
+        },
+        {
+          "name": "Publish",
+          "body": "Updates every channel, reads the live values back and works through any listing that was refused.",
+          "log": "1,239 live on 3 channels. KT-318 approved at 85.90, updated in ERP and synced."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "KT-318 came in at 8.59 and was 89.00. Correct it to 85.90 and publish?",
+        "rejected": "KT-318 stays at 89.00 on all channels, and the ERP price owner is asked for the right figure."
+      },
+      "motion": {
+        "act": "match",
+        "cards": ["ERP", "Webshop", "Marketplace"],
+        "result": "Listings agree"
+      },
+      "exceptions": [
+        {
+          "when": "Somebody edited the product directly in the shop",
+          "then": "It shows the two versions and asks which one is right. Your rule on which system owns each field then applies, so good copy is not overwritten in the night."
+        },
+        {
+          "when": "The marketplace rejects a listing",
+          "then": "It reads the reason, fills the attribute if your product data holds the answer and resubmits. If the answer is missing, it asks the product owner. It never guesses a material or a safety claim."
+        },
+        {
+          "when": "The stock file arrives empty or far too short",
+          "then": "It does not set the shop to zero. It keeps the last good stock, tightens the buffer as you have agreed and alerts the ERP owner."
+        },
+        {
+          "when": "A sale has to start and end at an exact hour",
+          "then": "It prepares the change, confirms start and end on every channel, and reports any that lag. Slow marketplace feeds are sent earlier where the channel allows a scheduled price."
+        }
+      ],
+      "keeps": [
+        "Setting prices, margin floors and promotion dates",
+        "Deciding which products go on which channel",
+        "Approving claims about safety, origin or materials"
+      ],
+      "notFor": "If you sell a few hundred steady products on one shop, the connector from your ERP or platform will do. If the product data is missing in the first place, start with the data. A sync only spreads what you already have.",
+      "systems": [
+        "ERP item, price and stock records",
+        "Shop platform, such as Shopify or WooCommerce",
+        "Amazon, eBay and other marketplaces",
+        "Google Merchant Center and ad feeds",
+        "PIM or product spreadsheets"
+      ],
+      "calc": { "unit": "listings fixed or updated", "volume": 900, "minutes": 5 },
+      "measures": [
+        {
+          "name": "Listings that differ from the ERP",
+          "why": "Counted per channel by reading the live page, since a sent update is no proof it arrived."
+        },
+        {
+          "name": "Price errors stopped before publishing",
+          "why": "Shows whether your limits are set sensibly and where the bad prices start."
+        },
+        {
+          "name": "Days a rejected listing stays offline",
+          "why": "A product nobody can buy is easy to miss, because it creates no complaint."
+        }
+      ],
+      "discovery": [
+        "Compare a sample of products across ERP, shop and marketplaces, field by field",
+        "Trace how one price change travels, including the rules and spreadsheets along the way",
+        "Sort the listings now rejected or hidden by the reason they are stuck"
+      ],
+      "faqs": [
+        {
+          "q": "Isn't this what our connector app does?",
+          "a": "Partly. A connector copies fields on a timer, and copies mistakes just as faithfully. The worker questions a change before it goes out, reads the live listing afterwards and works through the rejections. You can keep the connector and run the worker around it."
+        },
+        {
+          "q": "Will it prevent overselling?",
+          "a": "It reduces the causes it can see, and it cannot rule overselling out. Channels update at different speeds, so two people can buy the last item. The worker keeps buffers per channel by your rules and flags items whose buffer is too thin."
+        },
+        {
+          "q": "Can it write our product descriptions?",
+          "a": "It can draft them from facts in your product data, for a person to approve. It flags a missing dimension or material and leaves the gap open. If you mainly need copy, the Content Generation Agent is the closer fit."
+        }
+      ],
+      "evidence": [],
+      "related": ["Stock Sync Agent", "Dynamic Pricing Agent", "Content Generation Agent"],
+      "seo": {
+        "title": "Catalog Sync Agent: one price across all your channels",
+        "description": "An AI worker that syncs prices, stock and product data from ERP to shop and marketplaces, holds suspicious changes and repairs rejected listings."
+      }
+    },
+    {
+      "name": "Checkout Agent",
+      "headline": "Finds the broken checkout while the ads are still running.",
+      "sub": "It watches carts, shipping options and payments by country and device, places test orders when something dips, and brings you the fault with a fix to approve.",
+      "today": {
+        "title": "Nobody writes in to say your checkout is broken.",
+        "body": "They close the tab. A shipping app updates, and customers in Ireland see no delivery options because a postcode rule changed. Overall conversion dips by a hair, so it looks like a slow Tuesday. Your team tests with the office address and a desktop browser, where it all works. The payment provider's log knew on day one, under a decline code no one reads.",
+        "signs": [
+          "Checkout faults are found in the weekly numbers",
+          "Test orders only use your home country",
+          "Nobody separates a declined card from a failed payment page",
+          "App updates go live without a test purchase"
+        ]
+      },
+      "caseTitle": "Irish shoppers reach the shipping step and vanish",
+      "steps": [
+        {
+          "name": "Watch",
+          "body": "Follows each step from cart to paid order by country, device and payment method, against the same weekday.",
+          "log": "Ireland: 118 carts at shipping, 3 went on to payment. Usual: about 70."
+        },
+        {
+          "name": "Test",
+          "body": "Places a test order the way the affected shopper would, and records the screen where it stops.",
+          "log": "Test cart to Cork, Eircode typed with a space. No shipping options shown."
+        },
+        {
+          "name": "Trace",
+          "body": "Compares the start of the fault with app updates, rule changes and provider notices.",
+          "log": "Shipping app updated 09:12. Its new zone file rejects Eircodes with a space."
+        },
+        {
+          "name": "Approve",
+          "body": "A change to the live checkout goes to the shop owner with the fault, the fix and the way back.",
+          "log": "Proposed: restore yesterday's zone file for Ireland. Sent to the shop manager."
+        },
+        {
+          "name": "Confirm",
+          "body": "Repeats the test order, watches real carts recover and reports the fault to the vendor.",
+          "log": "Test order passed 11:40. 9 of 14 new Irish carts reached payment. Vendor told."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Restore yesterday's shipping zones for Ireland on the live shop now?",
+        "rejected": "Live shop unchanged. The evidence goes to your developer and the app vendor, and the test repeats hourly."
+      },
+      "motion": {
+        "act": "watch",
+        "cards": ["Cart", "Shipping", "Payment"],
+        "result": "Fault located"
+      },
+      "exceptions": [
+        {
+          "when": "Payments fail because banks are declining them",
+          "then": "It separates bank declines from technical errors by code and card region. A rise in one bank's refusals goes to your payment provider, since changing your page would fix nothing."
+        },
+        {
+          "when": "A customer paid and no order was created",
+          "then": "It matches the provider's payment to the cart, holds both and asks a person to create the order or refund. It moves no money by itself."
+        },
+        {
+          "when": "Hundreds of tiny payments arrive from new accounts",
+          "then": "It treats this as possible card testing, alerts your fraud contact and suggests the limits your provider offers. It leaves the carts alone and sends them no reminder."
+        }
+      ],
+      "keeps": [
+        "Setting shipping charges, payment methods and discount rules",
+        "Approving any change to the live checkout",
+        "Deciding on refunds and suspected fraud"
+      ],
+      "notFor": "If you run a standard checkout in one country with a handful of orders a day, a weekly test purchase will do. It also will not rescue a checkout where shoppers leave because delivery costs too much. That is a pricing decision.",
+      "systems": [
+        "Shop platform and checkout settings",
+        "Payment provider, such as Stripe, Adyen or PayPal",
+        "Shipping rate and address apps",
+        "Web analytics with consent settings",
+        "Email tool for cart reminders"
+      ],
+      "calc": { "unit": "checkout and payment issues", "volume": 220, "minutes": 15 },
+      "measures": [
+        {
+          "name": "Hours from first failure to first alert",
+          "why": "Each hour is traffic you paid for that could not buy."
+        },
+        {
+          "name": "Completion by country, device and method",
+          "why": "The average hides a broken corner. This is where it shows up."
+        },
+        {
+          "name": "Payments without an order",
+          "why": "Few in number, and each one is a customer who thinks you took the money."
+        }
+      ],
+      "discovery": [
+        "Buy from your shop as real customers do: other countries, phones, wallets and guest checkout",
+        "Go through recent failed payments with their codes and sort bank, page and setup faults",
+        "List every app and rule in the checkout, who may change it and how it is tested"
+      ],
+      "faqs": [
+        {
+          "q": "Does it see our customers' card numbers?",
+          "a": "No. Card entry stays with your payment provider. The worker reads payment status, decline codes and amounts, plus order data you allow. Your team should confirm that scope against your PCI obligations before it is connected."
+        },
+        {
+          "q": "Will it pester people who left a cart?",
+          "a": "Not unless you ask for reminders, and then only within the consent customers gave. It can also hold them back when the cart failed through your fault. An apology with a working link reads better than a discount code."
+        },
+        {
+          "q": "Can it raise our conversion rate?",
+          "a": "We make no promise on that. It finds faults that stop willing buyers and shows how many were affected. Shoppers also leave over price, delivery time or because they were only browsing, and this worker cannot change those."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "Leaving aside shoppers who were just browsing, 40% of US online shoppers gave extra costs such as shipping, tax and fees as a reason for abandoning a cart; 17% named website errors or crashes.",
+          "source": "Baymard Institute, Cart Abandonment Rate Statistics",
+          "url": "https://baymard.com/blog/cart-abandonment-rate",
+          "year": 2026
+        }
+      ],
+      "related": ["Order Fulfillment Agent", "A/B Testing Agent", "System Health Agent"],
+      "seo": {
+        "title": "Checkout Agent: finds the fault that loses the sale",
+        "description": "An AI worker that watches cart, shipping and payment by country, places test orders when something dips and brings you the fault with a fix to approve."
+      }
+    },
+    {
+      "name": "Order Fulfillment Agent",
+      "headline": "Every paid order has shipped, or has a reason and a next step.",
+      "sub": "It takes each paid order to the right warehouse, sorts out stock, address and payment snags, tells the customer about delays and closes the order when it ships.",
+      "today": {
+        "title": "Most orders flow. Your day goes to the other list.",
+        "body": "Paid, unfulfilled, two days old. One address has no house number. One order has a line that a marketplace sold first. Another waits in fraud review that nobody owns after four o'clock. Meanwhile the card authorization is running down, and if it lapses before you capture, you have to ask the customer to pay again. Then they write in to ask where the parcel is, and that is a ticket too.",
+        "signs": [
+          "Someone exports unfulfilled orders to a spreadsheet each morning",
+          "Oversold lines come to light at the packing bench",
+          "Card authorizations expire before the order ships",
+          "Where is my order is your largest group of tickets"
+        ]
+      },
+      "caseTitle": "Order 58213: three lines, one of them oversold",
+      "steps": [
+        {
+          "name": "Accept",
+          "body": "Checks payment, address and fraud status, and makes sure the order exists once in the ERP.",
+          "log": "Order 58213, 146.00, payment authorized 2 days ago. Address valid. No duplicate."
+        },
+        {
+          "name": "Allocate",
+          "body": "Reserves stock at the location that can ship by the promised date at a sensible cost.",
+          "log": "Lines 1 and 2 reserved at Leeds. Line 3, a blue throw, sold out an hour earlier."
+        },
+        {
+          "name": "Solve",
+          "body": "Looks for another warehouse, a store, an inbound delivery or an agreed substitute for what is short.",
+          "log": "Throw due in 11 days. The card authorization lapses in 5."
+        },
+        {
+          "name": "Approve",
+          "body": "Splits, substitutions and refunds outside your rules go to a person, with cost and dates shown.",
+          "log": "Proposed: ship 2 lines, capture 104.00, ask customer to cancel or wait on throw."
+        },
+        {
+          "name": "Ship",
+          "body": "Sends the pick request, returns tracking to the shop, tells the customer and closes what has shipped.",
+          "log": "2 lines shipped, 104.00 captured. Customer will wait and pay for the throw by link."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Ship two lines today for an extra 4.90 in postage and ask the customer about the throw?",
+        "rejected": "Order held whole. The customer can cancel, or pay by a new link when the throw arrives."
+      },
+      "motion": {
+        "act": "route",
+        "cards": ["Webshop", "Warehouse", "Customer"],
+        "result": "Order shipped"
+      },
+      "exceptions": [
+        {
+          "when": "The customer wants to cancel or change an order being picked",
+          "then": "It checks the real warehouse status. Before picking it can stop the order under your rules. After that it asks the warehouse, and tells the customer only what has been confirmed."
+        },
+        {
+          "when": "The delivery address differs from the card, on a high-value order",
+          "then": "It holds the order for your fraud reviewer with the provider's signals and order history. It does not tell the customer they are suspected, and does not clear the order itself."
+        },
+        {
+          "when": "The carrier has a label but never scanned the parcel",
+          "then": "It checks with the warehouse whether the parcel left, then opens a trace with the carrier. A replacement or refund waits for the limit or the person you named."
+        }
+      ],
+      "keeps": [
+        "Setting the promise: cut-off times, split rules and free shipping limits",
+        "Clearing orders held for suspected fraud",
+        "Approving refunds and goodwill above your limit"
+      ],
+      "notFor": "If you ship a few dozen orders a day from one stockroom, your shop platform and carrier app can handle it. If stock records are wrong at the shelf, fix counting first, or this will allocate goods that are not there.",
+      "systems": [
+        "Shop platform and marketplace orders",
+        "ERP sales orders and stock",
+        "WMS or 3PL portal",
+        "Carrier labels and tracking",
+        "Payment provider and helpdesk"
+      ],
+      "calc": { "unit": "orders needing a hand", "volume": 700, "minutes": 9 },
+      "measures": [
+        {
+          "name": "Paid orders older than your promise",
+          "why": "One list, sorted by age and cause. It should be short enough to read aloud."
+        },
+        {
+          "name": "Orders that needed a person, by cause",
+          "why": "Separates address, stock, payment and fraud work, so you can fix the largest one upstream."
+        },
+        {
+          "name": "Customers told before they asked",
+          "why": "A delay is forgiven more easily when you mention it first, and it saves a ticket."
+        }
+      ],
+      "discovery": [
+        "Stand with the team that clears stuck orders and log each cause and each system opened",
+        "Follow sample orders from payment to doorstep, including a split, a cancellation and a lost parcel",
+        "Write down the rules for splits, substitutes and refunds that people now carry in their heads"
+      ],
+      "faqs": [
+        {
+          "q": "We use a 3PL. Can it still help?",
+          "a": "Yes, as far as the 3PL shares status. The worker compares what you sent with what they confirm and chases the gaps by portal, file or email. It cannot see inside their building, so scan and cut-off data matter a great deal."
+        },
+        {
+          "q": "Could it ship an order twice?",
+          "a": "That is the risk it checks for first. It looks up the shop's order number in the ERP and WMS before releasing anything, and an unclear result is held. Any resend after an interface fault runs through that same check before anything reaches the warehouse."
+        },
+        {
+          "q": "Who talks to an unhappy customer?",
+          "a": "Your people do. The worker sends factual updates in wording you approved, such as a delay with a new date and a choice. Complaints, repeat problems and anything outside the pattern go to your service team with the order history attached."
+        }
+      ],
+      "evidence": [],
+      "related": ["Warehouse Ops Agent", "Shipment Tracking Agent", "Ticket Triage Agent"],
+      "seo": {
+        "title": "Order Fulfillment Agent: paid orders out of the door",
+        "description": "An AI worker that takes paid orders to the right warehouse, sorts out stock, address and payment snags, and asks a person about splits and refunds."
+      }
+    },
+    {
+      "name": "Product Recommendation Agent",
+      "headline": "Product pairings filtered by fit, stock and return rates.",
+      "sub": "It builds suggestions from what customers buy together, removes what does not fit, is out of stock or keeps coming back, and lets your merchandiser rule on the rest.",
+      "today": {
+        "title": "You may also like: the thing you just bought.",
+        "body": "The widget came with the theme and shows best sellers to everyone. It offers a second kettle to someone who bought a kettle, and filters for a different model. The merchandiser fixes the top fifty by hand before a campaign, and by the next week half of those are out of stock. Nobody reports how many suggested items came back as returns, because the widget only counts clicks.",
+        "signs": [
+          "Suggested items are often sold out",
+          "New products never appear because they have no history",
+          "Accessories that do not fit are bought together and returned",
+          "Pairings for top products are maintained in a spreadsheet"
+        ]
+      },
+      "caseTitle": "What to show beside a coffee grinder with a new burr size",
+      "steps": [
+        {
+          "name": "Gather",
+          "body": "Finds what is really bought with a product, using orders, returns and stock instead of clicks alone.",
+          "log": "Grinder G2: 640 orders. Top partners: burr set B1, brush, 1 kg beans, scale."
+        },
+        {
+          "name": "Filter",
+          "body": "Removes items that do not fit, are nearly out of stock, fall below margin or are often sent back.",
+          "log": "Burr set B1: 31% returned with G2. Scale has 4 left. Both taken off the list."
+        },
+        {
+          "name": "Explain",
+          "body": "Looks for the reason behind an odd pattern in product data, return notes and reviews.",
+          "log": "Return notes: does not fit. G2 takes 40 mm burrs. B1 is 38 mm. B2 is 40 mm."
+        },
+        {
+          "name": "Approve",
+          "body": "New pairings and compatibility claims go to the merchandiser, with the evidence and a preview.",
+          "log": "Proposed B2 for B1 on G2. B2 has no sales history with G2 yet. Sent."
+        },
+        {
+          "name": "Publish",
+          "body": "Updates shop and email blocks, keeps a control group and reports orders and returns against it.",
+          "log": "B2, brush and beans live on G2. Control group on. First review in 14 days."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Show burr set B2 with grinder G2? The size matches, but no customer has bought the pair yet.",
+        "rejected": "B2 stays hidden. Only brush and beans are shown, and product support is asked to confirm the fit."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": ["Show", "Hold back", "Ask"],
+        "result": "Pairings live"
+      },
+      "exceptions": [
+        {
+          "when": "A product is new and has no sales history",
+          "then": "It proposes pairings from attributes such as size, series and use, and marks them as untested. Your merchandiser approves the first set, and sales data takes over from there."
+        },
+        {
+          "when": "The purchase was sensitive or clearly a gift",
+          "then": "It leaves out the categories you list, such as health items, from personal suggestions and emails. One gift order does not turn into months of baby products."
+        },
+        {
+          "when": "A suggested item sells out during a campaign",
+          "then": "It moves to the next approved item and tells the campaign owner. If no approved item remains, the block is hidden, because an empty shelf makes a poor advert."
+        }
+      ],
+      "keeps": [
+        "Choosing which brands and products to push, and which never appear together",
+        "Confirming compatibility where safety or warranty depends on it",
+        "Deciding what customer data may be used for suggestions"
+      ],
+      "notFor": "With a small range or few repeat orders there is little to learn from, and a merchandiser with a list does it better. If your platform's own recommendations already respect stock and fit, keep them.",
+      "systems": [
+        "Shop platform and product blocks",
+        "ERP orders, stock and margin",
+        "Returns records and reason codes",
+        "Email tool, such as Klaviyo or Mailchimp",
+        "Product attributes in PIM or spreadsheets"
+      ],
+      "calc": { "unit": "product pairings reviewed", "volume": 500, "minutes": 6 },
+      "measures": [
+        {
+          "name": "Added items kept after the return window",
+          "why": "A suggestion that comes back cost you postage twice. Clicks will not tell you that."
+        },
+        {
+          "name": "Order value against the control group",
+          "why": "The only fair test, because many buyers would have added the item anyway."
+        },
+        {
+          "name": "Suggestions shown while out of stock",
+          "why": "Easy to count, embarrassing to see, and a quick sign that stock data is late."
+        }
+      ],
+      "discovery": [
+        "Review the suggestions on your best-selling products with the merchandiser, line by line",
+        "Compare items bought together with items returned, and read the reasons",
+        "Check which product attributes are filled well enough to judge whether things fit"
+      ],
+      "faqs": [
+        {
+          "q": "Our platform already has recommendations. Why change?",
+          "a": "Maybe you should not. Check whether it skips sold-out items, respects compatibility rules, and drops pairings with high return rates. If it already handles those, keep it. This worker is for ranges where a wrong pairing causes a return or a complaint."
+        },
+        {
+          "q": "Is this going to be a privacy problem?",
+          "a": "It does not have to be. Pairings can be built from orders without any names, and that covers most product pages. Personal suggestions need the consent your policy promises. Your privacy lead decides on the data before anything is connected."
+        },
+        {
+          "q": "How will we know it did anything?",
+          "a": "Keep a group of shoppers who see your current suggestions and compare the two. The report covers order value, margin and returns. If the difference is too small to tell from chance, the worker says so, and you may decide to stop."
+        }
+      ],
+      "evidence": [],
+      "related": ["Catalog Sync Agent", "Customer Segmentation Agent", "Campaign Automation Agent"],
+      "seo": {
+        "title": "Product Recommendation Agent: pairings that fit and ship",
+        "description": "An AI worker that suggests products from real orders and returns, removes items that do not fit or are out of stock, and asks your merchandiser first."
+      }
+    }
+  ]
+}

@@ -1,0 +1,621 @@
+{
+  "department": "Maintenance / EAM",
+  "headline": "Keep the maintenance schedule ahead of breakdowns.",
+  "sub": "Workers that run inside your CMMS and ERP to kit preventive jobs, triage break-in repairs, track asset spend and turn sensor warnings into planned work.",
+  "heard": [
+    "Production cancelled our PM window again and now the gearbox is screaming",
+    "Three operators logged the same conveyor fault and two techs went out for it",
+    "We spent forty grand rebuilding a pump that was still under OEM warranty",
+    "The vibration portal threw sixty alerts on Monday and nobody cut a work order"
+  ],
+  "today": {
+    "title": "Your CMMS holds the history, while the floor runs on radios and memory.",
+    "body": "Preventive jobs come due every Monday, yet half the week disappears into break-in repairs. Someone draws parts for a job and finds the seal out of stock, or arrives at a line production never released. Failure codes get left blank at shift change because the terminal is back in the shop. Condition-monitoring dashboards flash warnings nobody has time to turn into work orders. By Friday, PM compliance looks tidy on paper only because crews closed inspections late or pushed them another month."
+  },
+  "start": {
+    "worker": "Preventive Maintenance Agent",
+    "why": "PM work orders repeat on a fixed rhythm and touch every part of the shop: calendar or meter triggers, MRO kitting, LOTO procedures and production windows. The work is predictable enough to check the worker against your planner week by week, and emergency response stays as it is while you do."
+  },
+  "relay": [
+    {
+      "from": "Predictive Maintenance Agent",
+      "to": "Repair Dispatch Agent",
+      "what": "Verified condition alarms turned into prioritized corrective work orders with sensor trends attached"
+    },
+    {
+      "from": "Repair Dispatch Agent",
+      "to": "Asset Lifecycle Agent",
+      "what": "Closed repair work orders, labor hours, MRO parts used and failure codes rolled up against each asset"
+    },
+    {
+      "from": "Asset Lifecycle Agent",
+      "to": "Preventive Maintenance Agent",
+      "what": "Repeat failure patterns and OEM warranty rules used to tighten or retire calendar PM tasks"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "We bought maintenance tools before and unplanned downtime did not move. Why is this different?",
+      "a": "We make no promise about downtime. In many plants the software is fine and the coordination around it is what slips: kitting jobs, chasing parts, coding closed tickets, turning sensor alerts into work orders. These workers take on that coordination inside the CMMS you already run, and you can see every planner override from the first week."
+    },
+    {
+      "q": "My technicians refuse to learn another app on the shop floor. Will they have to?",
+      "a": "No. The workers read and update the CMMS, email, radio log or kiosk forms your crew already uses. During Discovery we sit with technicians and planners on the floor, not only managers, so nothing adds extra clicks to closing a job."
+    },
+    {
+      "q": "Can a worker change a safety permit, override LOTO or pull a machine off a running line?",
+      "a": "No. Fixed rules you set decide what the worker may prepare and what waits for a named person. Lockout/tagout sign-off, hot-work permits and line-stop decisions stay with your supervisors and authorized employees, and every preparation step is logged."
+    },
+    {
+      "q": "How do we test this on our plant without committing to a multi-site rollout?",
+      "a": "Start with a 1-Day Discovery on one process for $3,000, paid after delivery, or a 5-Day Discovery across departments for $12,000. You get the mapped workflow, org chart, ranked bottlenecks, a suggested fix and an automation for each before any implementation is quoted."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "NIST researchers, working from a survey with 71 usable responses, estimated that machinery maintenance costs and losses in U.S. manufacturing average $222.0 billion a year.",
+      "source": "International Journal of Prognostics and Health Management (NIST authors)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9890517/",
+      "year": 2021
+    },
+    {
+      "claim": "In a survey of 2,234 U.S. and Canadian maintenance and operations leaders by MaintainX, which sells maintenance software, 79% of teams saw unplanned downtime stay the same or increase over the past year.",
+      "source": "MaintainX, 2026 State of Industrial Maintenance",
+      "url": "https://www.getmaintainx.com/newsroom/ai-goes-mainstream-on-the-factory-floor-maintainx-report-finds",
+      "year": 2026
+    }
+  ],
+  "seo": {
+    "title": "Maintenance / EAM AI Workers for CMMS and Plant Ops",
+    "description": "AI workers running inside your CMMS and ERP to kit PMs, triage break-in repairs, track asset spend and turn condition alerts into planned work orders."
+  },
+  "workers": [
+    {
+      "name": "Preventive Maintenance Agent",
+      "headline": "PM work orders kitted and slotted before the Monday meeting.",
+      "sub": "It reads meter counts and PM calendars in your CMMS, checks MRO bin stock, attaches LOTO procedures and proposes line windows, so planners spend their time on the conflicts.",
+      "today": {
+        "title": "Half the weekly PM schedule breaks before Tuesday morning.",
+        "body": "Planners print stacks of recurring work orders on Friday, then spend Monday morning discovering that the hydraulic filter is on backorder or production added a double shift on Press 04. Technicians walk to the MRO crib, leave empty-handed and pencil-whip the checklist just to clear the backlog. By month end, PM compliance looks green while the same bearings fail early.",
+        "signs": [
+          "Technicians burn the first hour of a PM hunting for seals and LOTO sheets",
+          "Calendar PMs fire on idle machines while high-hour lines run past service intervals",
+          "Production pushes back half the weekly PM slots at the Monday morning meeting",
+          "Inspections close in two minutes with blank failure and measurement fields"
+        ]
+      },
+      "caseTitle": "Press 04 500-hour hydraulic PM due Friday with a delayed seal kit",
+      "steps": [
+        {
+          "name": "Trigger",
+          "body": "Watches CMMS calendar rules and run-hour counters, and opens the preventive work order ahead of the lead time you set.",
+          "log": "Press 04 at 462 of 500 run-hours. PM-4082 opened, due Friday."
+        },
+        {
+          "name": "Check crib",
+          "body": "Checks storeroom quantities and open purchase orders for every part on the job's parts list.",
+          "log": "Filter HF-90 in Bin C4. Seal kit SK-412 at zero; PO-7714 is due Tuesday."
+        },
+        {
+          "name": "Assemble",
+          "body": "Attaches the current checklist, LOTO procedure, torque specs and the last three repair notes on that asset.",
+          "log": "SOP-HYD-14, LOTO-P04 and last quarter's relief-valve note attached. Seal kit still open."
+        },
+        {
+          "name": "Slot",
+          "body": "Compares craft hours with production changeovers, and asks the planner when a missing part or a busy line blocks the due date.",
+          "log": "Asked planner: Tuesday 22:00 changeover, about 525 run-hours, inside the 10% window."
+        },
+        {
+          "name": "Release",
+          "body": "Puts the approved job on the weekly schedule, reserves the kit in the crib and records who agreed to the new date.",
+          "log": "Planner agreed. PM-4082 set for Tuesday 22:00. HF-90 reserved; SK-412 tied to PO-7714."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Seal kit SK-412 lands Tuesday. Move the Press 04 PM from Friday to Tuesday 22:00, inside the 10% window?",
+        "rejected": "Friday kept for the filter and inspection. Seal change split into a follow-up order against PO-7714."
+      },
+      "motion": {
+        "act": "schedule",
+        "cards": [
+          "Press 04 PM",
+          "Fan greasing",
+          "Crane check"
+        ],
+        "result": "Week is set"
+      },
+      "exceptions": [
+        {
+          "when": "Production cancels a planned line outage after the schedule is published",
+          "then": "It releases the reserved crib kit, checks the remaining grace window for each affected PM and proposes the next changeover slot to the planner."
+        },
+        {
+          "when": "A PLC reset causes a machine's run-hour counter to drop below the previous reading",
+          "then": "It stops automatic triggering on that meter, flags the reset to the instrumentation lead and keeps the last good reading until someone enters the offset."
+        },
+        {
+          "when": "A recurring inspection closes in under three minutes with identical readings three times running",
+          "then": "It does not alter the record; it adds the asset to the supervisor's PM audit list so a person checks whether the task is still useful."
+        },
+        {
+          "when": "A calendar PM fires on seasonal equipment with zero run-hours since the last service",
+          "then": "It checks runtime logs against your idle-asset rule and asks the planner whether to switch the job to a visual preservation check."
+        }
+      ],
+      "keeps": [
+        "Setting PM frequencies, grace windows and criticality tiers",
+        "Signing off LOTO isolation and confined-space permits",
+        "Negotiating major shutdown dates with production management"
+      ],
+      "notFor": "A plant with fewer than 40 PM work orders a month, simple calendar intervals and one crib shelf can stay with the scheduler in its CMMS. The case is stronger when parts, meters and line windows collide every week.",
+      "systems": [
+        "CMMS / EAM, such as SAP PM, Maximo, MaintainX or Fiix",
+        "ERP MRO inventory and purchasing",
+        "PLC or SCADA run-hour counters",
+        "Production schedule export"
+      ],
+      "calc": {
+        "unit": "PM work orders",
+        "volume": 240,
+        "minutes": 18
+      },
+      "measures": [
+        {
+          "name": "PMs kitted before schedule lock",
+          "why": "Counts how many jobs enter the week with every spare reserved and no crib surprises."
+        },
+        {
+          "name": "Schedule breaks by cause",
+          "why": "Separates missing MRO parts from cancelled production windows so you fix the real bottleneck."
+        },
+        {
+          "name": "PM compliance inside grace window",
+          "why": "Tracks genuine on-time completion without padded dates or silent deferrals."
+        }
+      ],
+      "discovery": [
+        "Walk a full week of real PM work orders with your planner from trigger to crib kitting",
+        "Document the unwritten rules connecting run-hours, grace windows and production changeovers",
+        "Rank the reasons PMs slip or get deferred, and propose a remedy per cause"
+      ],
+      "faqs": [
+        {
+          "q": "Our CMMS already generates recurring work orders. What does this add?",
+          "a": "A CMMS opens the order on a date or a meter count. Someone still has to compare bin stock, PO arrival dates and next week's changeovers before the job can be scheduled. This worker does that comparison for each order and hands the planner a complete packet or a specific question."
+        },
+        {
+          "q": "What if our asset BOMs and spare parts lists are incomplete?",
+          "a": "Discovery shows which critical assets lack a usable parts list. Where a PM has none, the worker looks at past closed work orders on that asset and suggests candidate spares for the planner to confirm."
+        },
+        {
+          "q": "Can it reschedule a regulatory or safety-critical inspection without approval?",
+          "a": "No. You tag the jobs that carry a legal or insurer deadline, such as pressure vessels, fire systems and cranes. For those the worker can only remind and escalate; a named supervisor decides, and the reason is logged."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Spare Parts Agent",
+        "Shop Floor Monitoring Agent",
+        "Repair Dispatch Agent"
+      ],
+      "seo": {
+        "title": "Preventive Maintenance Agent: kitted PMs in your CMMS",
+        "description": "An AI worker that checks meter counts, MRO stock and production windows in your CMMS so preventive work orders arrive kitted and ready to slot."
+      }
+    },
+    {
+      "name": "Repair Dispatch Agent",
+      "headline": "Break-in repairs triaged, matched to craft and sent with parts.",
+      "sub": "It reads operator fault reports, merges duplicates, checks asset criticality and shift rosters, and asks the supervisor before pulling a tech off planned work.",
+      "today": {
+        "title": "Every radio call sounds like an emergency until someone walks out there.",
+        "body": "Operators call the shop, email the shift lead and submit kiosk tickets for the same stopped conveyor. Without asset criticality or past fault context, the nearest technician drops a planned boiler PM to chase a loose photo-eye. Halfway through the repair they discover the replacement sensor is sitting under a different SKU in the crib, and the shift ends before anyone enters failure codes in the CMMS.",
+        "signs": [
+          "Two technicians arrive at the same breakdown logged under different descriptions",
+          "Planned PM crews get pulled off schedule for non-critical cosmetic fixes",
+          "Break-in tickets arrive with no asset tag, fault code or symptom history",
+          "Night-shift handovers rely on whiteboard scribbles instead of CMMS logs"
+        ]
+      },
+      "caseTitle": "Line 2 palletizer conveyor fault logged twice during second shift",
+      "steps": [
+        {
+          "name": "Intake",
+          "body": "Watches operator kiosks, shift emails and CMMS requests, ties each report to an asset tag and merges duplicates.",
+          "log": "Kiosk ticket 9104 and the Line 2 lead's email merged as WO-9104 on conveyor CONV-L2-08."
+        },
+        {
+          "name": "Score",
+          "body": "Sets priority from your criticality matrix, line-stop status, safety tags and recent failures on the same asset.",
+          "log": "Priority 1: palletizer line stopped. Second fault on CONV-L2-08 in 11 days."
+        },
+        {
+          "name": "Match",
+          "body": "Checks the shift roster, craft qualifications, likely spares and the jobs already under way.",
+          "log": "Last fix was photo-eye PE-22; one in Bin A12. Only electrician on shift is on the Boiler 1 PM."
+        },
+        {
+          "name": "Confirm",
+          "body": "Waits for the shift supervisor when a break-in job would interrupt a scheduled PM or need overtime.",
+          "log": "Asked second-shift supervisor: pause Boiler 1 PM or call someone in."
+        },
+        {
+          "name": "Dispatch",
+          "body": "Assigns the job to the named technician, sets the spare aside in the crib and leaves a note for the next shift.",
+          "log": "Supervisor chose the pause. WO-9104 to M. Ortiz, PE-22 reserved, Boiler 1 PM marked paused."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Line 2 palletizer is down and needs an electrician. Pull M. Ortiz off the Boiler 1 PM?",
+        "rejected": "Boiler 1 PM carries on. WO-9104 waits for a call-in electrician and the Line 2 lead has been told."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": [
+          "Line down",
+          "Safety",
+          "Backlog"
+        ],
+        "result": "Craft assigned"
+      },
+      "exceptions": [
+        {
+          "when": "A report mentions a bypassed guard, a chemical leak or an electrical arc",
+          "then": "It skips the normal queue, alerts the on-duty EHS and maintenance leads by the route you set, and marks the job as needing isolation checks. Your emergency procedure still comes first."
+        },
+        {
+          "when": "An operator submits a vague ticket like 'back filler leaking' with no asset tag",
+          "then": "It checks recent tickets from that zone, suggests the two matching asset IDs and asks the area lead to confirm before dispatching a craft."
+        },
+        {
+          "when": "The same asset breaks down twice within 72 hours of a closed repair",
+          "then": "It attaches the previous technician's closeout notes and parts used, and flags the work order for root-cause review rather than a repeat patch."
+        },
+        {
+          "when": "The required spare is at zero in the local crib",
+          "then": "It checks sister-plant stock and approved cross-reference SKUs, alerts the MRO buyer and tells the supervisor before sending a tech to the line."
+        }
+      ],
+      "keeps": [
+        "Authorizing overtime, contractor call-ins and PM interruptions",
+        "Diagnosing mechanical or electrical faults on the equipment",
+        "Approving temporary workarounds or running an asset in degraded mode"
+      ],
+      "notFor": "Three technicians in one bay who hear every line stop do not need a dispatcher. This is for multi-shift plants where fault calls arrive by radio, email and kiosk at once and keep breaking into planned work.",
+      "systems": [
+        "CMMS / EAM work order queue",
+        "Operator HMI or shop-floor request kiosk",
+        "Shift roster and craft certification matrix",
+        "MRO storeroom inventory"
+      ],
+      "calc": {
+        "unit": "repair requests",
+        "volume": 180,
+        "minutes": 15
+      },
+      "measures": [
+        {
+          "name": "Duplicate requests merged before dispatch",
+          "why": "Shows wasted trips avoided when multiple operators flag the same line stoppage."
+        },
+        {
+          "name": "Break-in interruptions to planned PMs",
+          "why": "Tracks how often reactive calls steal hours from the weekly maintenance schedule."
+        },
+        {
+          "name": "Work orders closed with full failure codes",
+          "why": "Measures whether technicians leave clean problem-cause-remedy data for reliability review."
+        }
+      ],
+      "discovery": [
+        "Trace a week of real break-in calls from operator report to work-order closeout",
+        "Capture the unwritten priority rules supervisors use to rank Tier-A lines against routine fixes",
+        "List where dispatch stalls, from missing asset tags to unreserved spares, with a remedy proposed for each"
+      ],
+      "faqs": [
+        {
+          "q": "Will it override my shift supervisor and move technicians around on its own?",
+          "a": "No. Your rules set which routine requests can auto-queue into the ready backlog and which break-in calls wait for the supervisor. Pulling a technician off a planned job or calling overtime always waits for a named person."
+        },
+        {
+          "q": "Our operators write terrible ticket descriptions. Can it still find the right machine?",
+          "a": "Often. It maps shop nicknames, line numbers and zone names to your CMMS asset hierarchy. When a report could mean two machines it asks the shift lead, and the answer is kept so the same nickname is understood next time."
+        },
+        {
+          "q": "How does it help with missing failure codes at closeout?",
+          "a": "When a technician finishes a repair and leaves short free-text notes, the worker proposes the matching problem, cause and remedy codes from your catalog for one-tap confirmation before the ticket closes."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Technician Scheduling Agent",
+        "Work Order Agent",
+        "Preventive Maintenance Agent"
+      ],
+      "seo": {
+        "title": "Repair Dispatch Agent: triage break-in work in your CMMS",
+        "description": "An AI worker that deduplicates fault calls, scores asset criticality, checks craft rosters and spares, and routes break-in repairs with supervisor control."
+      }
+    },
+    {
+      "name": "Asset Lifecycle Agent",
+      "headline": "Bad-actor assets flagged before another rebuild burns the budget.",
+      "sub": "It rolls up repair spend, downtime and warranty terms across your CMMS and ERP, then hands finance and reliability a replacement case before the next big PO.",
+      "today": {
+        "title": "You only notice a lemon after three emergency rebuilds and a missed warranty.",
+        "body": "Parts sit on MRO purchase orders, contractor invoices land in accounts payable and technician hours live in the CMMS, rarely added together against replacement asset value. A plant rebuilds the same compressor twice in nine months before anyone notices the OEM warranty still covered the seal housing. When capex budgeting starts in October, reliability engineers spend two weeks copying spreadsheets to prove which machines should be retired.",
+        "signs": [
+          "Maintenance spend gets dumped onto generic parent accounts instead of individual machines",
+          "OEM warranties expire unused because nobody checks serial numbers before issuing repair POs",
+          "Decommissioned equipment still shows active PMs in the CMMS and depreciation in the ledger",
+          "Capex replacement requests rely on gut feel instead of rolling repair-to-RAV ratios"
+        ]
+      },
+      "caseTitle": "Chiller CH-03 crosses 55% of replacement value after a third compressor fault",
+      "steps": [
+        {
+          "name": "Roll up",
+          "body": "Adds up closed work orders, part issues, contractor invoices and logged downtime for each asset ID.",
+          "log": "Chiller CH-03, last 12 months: 58,400 over 7 repairs, 64 hours down. Third compressor fault."
+        },
+        {
+          "name": "Check terms",
+          "body": "Compares serial numbers and failure dates with commissioning files, OEM warranty terms and service contracts.",
+          "log": "OEM warranty ended 4 months ago. Service contract covers labor, not the compressor."
+        },
+        {
+          "name": "Score",
+          "body": "Compares repair spend with replacement asset value (RAV) and the review line you set.",
+          "log": "58,400 is 55% of the 106,000 RAV. Rebuild quote 884, at 14,840, would make it 69%."
+        },
+        {
+          "name": "Escalate",
+          "body": "Sends a repair-or-replace brief with the cost history to the reliability lead and plant controller before the order goes out.",
+          "log": "Rebuild order held. Brief and quote 884 sent to reliability manager and controller."
+        },
+        {
+          "name": "Record",
+          "body": "Files the decision with its paperwork and prepares the register changes for the people who own them.",
+          "log": "Replacement case opened on their decision. Quote 884 parked; retirement checklist drafted."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "CH-03 repairs are at 55% of RAV and quote 884 adds 14%. Hold the rebuild and open a replacement case?",
+        "rejected": "Rebuild order 884 released on the controller's approval. Reason and new total, 69% of RAV, kept on the asset."
+      },
+      "motion": {
+        "act": "post",
+        "cards": [
+          "Repair bill",
+          "Warranty",
+          "Rebuild quote"
+        ],
+        "result": "Capex brief"
+      },
+      "exceptions": [
+        {
+          "when": "A failed part is still under an OEM warranty that wants the core returned within 15 days",
+          "then": "It opens a warranty recovery packet with serial number, failure date and invoice copy, alerts the MRO buyer and sets a return deadline reminder."
+        },
+        {
+          "when": "A technician installs a rebuilt motor with a new serial number without updating the CMMS hierarchy",
+          "then": "It catches the serial mismatch on the work order or vendor invoice and asks the maintenance planner to confirm the swap before rolling up cost history."
+        },
+        {
+          "when": "Repair invoices are coded to a plant-wide 'General Maintenance' cost center",
+          "then": "It matches vendor descriptions and work-order references to candidate assets and asks the planner to re-tag them so asset TCO stays honest."
+        },
+        {
+          "when": "Operations retires a machine physically while it remains active in the fixed asset ledger",
+          "then": "It links the decommissioning work order to finance's retirement form, asks the planner to close the remaining PMs and leaves the depreciation entry to accounting."
+        }
+      ],
+      "keeps": [
+        "Approving capital expenditure and asset retirement decisions",
+        "Negotiating warranty settlements or OEM service agreements",
+        "Setting replacement asset values and depreciation policies"
+      ],
+      "notFor": "With a dozen standard machines and one repair ledger, a quarterly look by hand does the job. This suits plants with hundreds of maintained assets and regular arguments over whether to rebuild or replace.",
+      "systems": [
+        "CMMS / EAM asset register",
+        "ERP accounts payable and fixed asset ledger",
+        "Purchasing and MRO spend history",
+        "OEM warranty and service contract folders"
+      ],
+      "calc": {
+        "unit": "asset reviews",
+        "volume": 45,
+        "minutes": 40
+      },
+      "measures": [
+        {
+          "name": "Warranty cover found before a repair PO",
+          "why": "Shows paid repairs avoided when active OEM or vendor coverage is spotted in time."
+        },
+        {
+          "name": "Spend linked to exact asset IDs",
+          "why": "Tracks how much maintenance cost leaves generic buckets and hits the real machine."
+        },
+        {
+          "name": "Bad-actor reviews ready before capex cycle",
+          "why": "Measures whether capital requests enter budget season with verified cost and downtime data."
+        }
+      ],
+      "discovery": [
+        "Audit twenty recent high-cost repairs across CMMS work orders, MRO issues and AP invoices",
+        "Map your asset hierarchy, warranty files and the threshold where repairs trigger a capex review",
+        "Mark each point where cost data is lost between maintenance and finance, and how to close it"
+      ],
+      "faqs": [
+        {
+          "q": "Can it retire an asset or post a write-off to our fixed asset ledger?",
+          "a": "No. It compiles the cost history, links decommissioning records and prepares the retirement request for finance. Any ledger write-off or capital approval stays with your controller and plant leadership."
+        },
+        {
+          "q": "Our CMMS asset register is messy and has duplicate equipment tags. Will this still work?",
+          "a": "It can start, on part of the register. Discovery samples your highest-spend assets to see how much cost is miscoded or duplicated and writes the cleanup rules. Totals for assets that fail those rules are marked as unreliable until someone fixes the tag."
+        },
+        {
+          "q": "How does it find OEM warranty terms buried in old purchase PDFs?",
+          "a": "It reads commissioning packets, purchase agreements and vendor quotes in your document folders, pulls out coverage dates and exclusions, and cites the page it used. Where the terms are missing or unclear, it asks the buyer before calling anything covered."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Fixed Asset Agent",
+        "Budget Variance Agent",
+        "Purchase Requisition Agent"
+      ],
+      "seo": {
+        "title": "Asset Lifecycle Agent: track asset TCO, warranties and RAV",
+        "description": "An AI worker that rolls up CMMS repairs, MRO spend and warranties to flag bad-actor assets and build repair-versus-replace briefs before capex."
+      }
+    },
+    {
+      "name": "Predictive Maintenance Agent",
+      "headline": "Condition alerts checked and written up as planned work orders.",
+      "sub": "It filters vibration, temperature and oil-analysis feeds against operating state and CMMS history, then brings the reliability engineer only the trends worth a planned job.",
+      "today": {
+        "title": "Sensors catch faults early, then the warnings die in a separate portal.",
+        "body": "Plants invest in wireless vibration pucks, thermography routes and quarterly oil labs, yet the data lives outside the CMMS. Start-up spikes and product changeovers trigger dozens of false alerts a week, so technicians tune the dashboard out. When a real bearing defect climbs along the P-F curve, nobody checks whether the spare bearing is in stock or cuts a corrective work order until the fan trips mid-run.",
+        "signs": [
+          "Condition-monitoring dashboards pile up unacknowledged alarms every Monday",
+          "Vibration or oil reports arrive as PDF attachments nobody converts into CMMS jobs",
+          "False alerts fire every time a line starts up, slows down or runs a washdown cycle",
+          "A bearing fails weeks after a sensor trend first warned about it"
+        ]
+      },
+      "caseTitle": "ID Fan 02 drive-end bearing, vibration up 39% in six days",
+      "steps": [
+        {
+          "name": "Ingest",
+          "body": "Reads vibration trends, bearing temperatures, ultrasound logs and oil-lab PDFs from your monitoring tools.",
+          "log": "ID Fan 02 drive-end velocity up from 3.1 to 4.3 mm/s RMS in 6 days."
+        },
+        {
+          "name": "Filter",
+          "body": "Compares each alert with speed, load, washdown and start-up periods to set aside nuisance spikes.",
+          "log": "Fan steady at 1,480 rpm throughout. Two start-up spikes excluded; the rise is still 39%."
+        },
+        {
+          "name": "Correlate",
+          "body": "Looks up repair history, the last lubrication PM, open work orders and stock of the matching wear parts.",
+          "log": "Greased 19 days ago, no open jobs. Bearing 22216-E: 2 in Bin B07."
+        },
+        {
+          "name": "Review",
+          "body": "Gives the reliability engineer the trend plot, the history and a draft corrective job to accept or turn down.",
+          "log": "Trend and draft WO-4419 sent to reliability engineer, proposed for Sunday's outage."
+        },
+        {
+          "name": "Schedule",
+          "body": "Opens the approved work order in the CMMS, reserves spares and asks for a fresh baseline after the repair.",
+          "log": "Engineer approved. WO-4419 open for Sunday, one 22216-E reserved, new baseline requested."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "ID Fan 02 bearing vibration is up 39% in six days at steady load. Open WO-4419 for Sunday's outage?",
+        "rejected": "No work order opened. Fan stays on watch with a 12-hour re-check, and the engineer's reason is noted."
+      },
+      "motion": {
+        "act": "watch",
+        "cards": [
+          "Vibration",
+          "Bearing temp",
+          "Oil iron"
+        ],
+        "result": "Planned WO"
+      },
+      "exceptions": [
+        {
+          "when": "A wireless sensor drops offline, flatlines or reports battery failure",
+          "then": "It opens a low-priority instrumentation check instead of a mechanical fault, so nobody strips a healthy machine because of a flat battery."
+        },
+        {
+          "when": "Lab oil analysis shows sudden iron and water contamination while vibration still reads normal",
+          "then": "It raises the lab report with the engineer, looks for recent seal repairs and proposes a resample and a seal inspection while the vibration trend is still flat."
+        },
+        {
+          "when": "A confirmed bearing trend points to a part with zero stock and a 6-week vendor lead time",
+          "then": "It escalates both the condition alert and a draft expedite requisition so the reliability engineer can decide whether to derate the machine while parts ship."
+        },
+        {
+          "when": "Vibration rises only during one specific product grade or line speed",
+          "then": "It tags the correlation with PLC speed data and holds the alert for engineering review instead of raising repeat nuisance alarms every shift."
+        }
+      ],
+      "keeps": [
+        "Diagnosing failure modes from vibration spectra and oil chemistry",
+        "Deciding whether to stop a running line early or run to the next outage",
+        "Setting alarm thresholds and P-F criticality rules"
+      ],
+      "notFor": "Without condition sensors, oil sampling or inspection routes there is nothing for it to read. Get basic PMs and a measurement route going first, then come back to this one.",
+      "systems": [
+        "Vibration, thermography or IIoT monitoring portals",
+        "Oil-analysis lab reports (PDF or CSV)",
+        "SCADA or plant historian operating tags",
+        "CMMS / EAM and MRO inventory"
+      ],
+      "calc": {
+        "unit": "condition alerts",
+        "volume": 140,
+        "minutes": 20
+      },
+      "measures": [
+        {
+          "name": "Alerts converted into planned WOs",
+          "why": "Shows how many real warnings reach the weekly schedule before a breakdown."
+        },
+        {
+          "name": "False alarms filtered before review",
+          "why": "Measures how much startup and load-change noise stops hitting your reliability engineer."
+        },
+        {
+          "name": "Lead time from alert to planned repair",
+          "why": "Checks whether your team catches faults early enough to order spares without rush freight."
+        }
+      ],
+      "discovery": [
+        "Review a month of real sensor alerts and oil reports alongside the failures that actually occurred",
+        "Document the operating-state rules that separate true degradation from startup and washdown noise",
+        "Follow one alert from the monitoring portal to a kitted work order and note each place it can die"
+      ],
+      "faqs": [
+        {
+          "q": "Does this replace our vibration analyst or build custom machine-learning models?",
+          "a": "No. It sits between the condition data you already collect and your CMMS. Your analyst still interprets spectra and sets alarm limits. The worker sets aside known operating noise, looks up history and spares, and drafts the work order."
+        },
+        {
+          "q": "What if our oil lab and thermography contractor only email PDF reports?",
+          "a": "Reading emailed lab and route PDFs is part of the job. It extracts asset IDs, severity codes and abnormal readings, links them to the CMMS asset record and brings flagged machines to your engineer with the source page attached."
+        },
+        {
+          "q": "Can it trip a machine or write back to our PLC?",
+          "a": "No. It is set up to read monitoring feeds and historian data, with no path to plant controls. What it produces is a draft work order and a parts check in your CMMS, for an engineer to accept."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "In a small NIST survey of U.S. manufacturers (71 usable responses), those relying more on predictive than preventive maintenance reported 18.5% less unplanned downtime.",
+          "source": "International Journal of Prognostics and Health Management (NIST authors)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9890517/",
+          "year": 2021
+        }
+      ],
+      "related": [
+        "Shop Floor Monitoring Agent",
+        "Preventive Maintenance Agent",
+        "Spare Parts Agent"
+      ],
+      "seo": {
+        "title": "Predictive Maintenance Agent: turn alerts into CMMS jobs",
+        "description": "An AI worker that filters vibration, temperature and oil-lab alerts against operating state and CMMS history, then drafts planned work orders for review."
+      }
+    }
+  ]
+}

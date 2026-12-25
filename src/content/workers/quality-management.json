@@ -1,0 +1,598 @@
+{
+  "department": "Quality Management",
+  "headline": "The paperwork of quality, done while the parts still move.",
+  "sub": "AI workers that run in your environment on your ERP, QMS and email. They check supplier CoAs, prepare NCRs for the review board, chase expiring certificates and collect audit evidence. Your quality leads make the calls.",
+  "heard": [
+    "Production pulled the lot off the dock before anyone checked the CoA",
+    "Half the MRB cage has been there for three weeks",
+    "The registrar arrives Monday and two supplier ISO certificates lapsed last month",
+    "We make good parts, then lose two weeks proving it in binders and spreadsheets"
+  ],
+  "today": {
+    "title": "Good parts get buried under scattered PDFs and overdue spreadsheets.",
+    "body": "A line waits while an inspector searches email for a Material Test Report. Rejected parts fill the quarantine cage because the Material Review Board meets once a week. Supplier 8D reports disappear into inbox threads. Calibration dates are in one spreadsheet, supplier ISO certificates in a shared folder and training sign-offs in a paper binder. Your quality engineers know which process needs fixing. They spend the week chasing documents."
+  },
+  "start": {
+    "worker": "Incoming QC Agent",
+    "why": "Every receipt brings a document, a specification and a decision, so the rules are clear and the volume is steady. A lot record that is right at the dock also makes later NCRs and audits easier. If the MRB cage is what stops your plant, start with non-conformance."
+  },
+  "relay": [
+    {
+      "from": "Incoming QC Agent",
+      "to": "Non-conformance Agent",
+      "what": "Lots that fail the certificate check or the sample, with readings, photos and the ERP hold in place."
+    },
+    {
+      "from": "Non-conformance Agent",
+      "to": "Quality Audit Agent",
+      "what": "Signed dispositions, supplier 8D reports and effectiveness checks, filed as audit evidence."
+    },
+    {
+      "from": "Certification Renewal Agent",
+      "to": "Quality Audit Agent",
+      "what": "Current supplier certificates and calibration records, as evidence for ISO 9001 clauses 8.4 and 7.1.5."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can an AI worker release a quarantined lot or sign off a CAPA on its own?",
+      "a": "It should not. Use-as-is concessions, MRB dispositions, release of a held lot and CAPA closure stay with your named quality people. The worker prepares the record and waits for a signature."
+    },
+    {
+      "q": "Do our drawings, test reports and audit trails leave our network?",
+      "a": "The documents, the lot history and the audit trail stay on your own servers or cloud. If you use a hosted model, the text it has to read goes to the provider you pick. With a local model nothing leaves. For controlled or customer-owned drawings, check the contract before you choose."
+    },
+    {
+      "q": "We do not have a modern QMS, just an ERP and shared folders. Can this still work?",
+      "a": "Yes, many plants work that way. The workers can use an ERP, an inbox, spreadsheets and folders. Discovery finds out where each quality record really is, which often differs from what the procedure says."
+    },
+    {
+      "q": "What is the first step and what does it cost?",
+      "a": "A 1-Day Discovery on one quality process, for $3,000, paid after delivery. Five days across departments is $12,000. You get process documentation, an org chart, ranked bottlenecks, and a suggested solution and automation for each. Implementation is quoted afterwards."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "The ISO Survey 2025 reports 1,611,729 valid accredited ISO 9001 certificates, covering 2,419,972 sites worldwide, as of 31 December 2025.",
+      "source": "Global Accreditation Cooperation Incorporated, ISO Survey 2025",
+      "url": "https://global-aci.org/en/news/iso-survey-2025-trusted-data-for-a-global-view-of-accredited-certification/",
+      "year": 2026
+    },
+    {
+      "claim": "Since February 2, 2026, the FDA's device quality rule, 21 CFR Part 820, incorporates ISO 13485:2016 by reference, and FDA device inspections follow Compliance Program 7382.850.",
+      "source": "U.S. Food and Drug Administration, Quality Management System Regulation",
+      "url": "https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr",
+      "year": 2026
+    }
+  ],
+  "seo": {
+    "title": "AI workers for quality management teams | Monoes",
+    "description": "Four AI workers for incoming inspection, non-conformance, certificate renewals and audit evidence. They run on your ERP and QMS, in your environment."
+  },
+  "workers": [
+    {
+      "name": "Incoming QC Agent",
+      "headline": "Read the supplier's certificate before the line takes the lot.",
+      "sub": "It pairs each delivery with its CoA or test report, compares every value with the purchase order and the drawing, sets the sample size from your plan and holds what fails for a quality engineer.",
+      "today": {
+        "title": "Receiving waits for a PDF while production waits for the stock.",
+        "body": "The pallets arrive at 7 a.m. The Material Test Report is in a buyer's inbox. Production is already asking. Inspectors compare certificates in ten different layouts by eye, measure five pieces because five is quick, and write pass on the traveler. When a heat lot fails later, nobody can show whether the hardness was wrong at the mill or changed on your side.",
+        "signs": [
+          "Production takes material from receiving before the CoA is checked",
+          "Inspectors retype chemistry and dimensions from supplier PDFs",
+          "The sample size is the same after ten clean lots or three rejects",
+          "ERP stock becomes available before the quarantine tag is on"
+        ]
+      },
+      "caseTitle": "Heat lot HT-44819, 2,400 stainless shafts, too hard on the test report",
+      "steps": [
+        {
+          "name": "Receive",
+          "body": "Watches goods receipts and the quality inbox, and pairs each delivery with its PO, drawing and CoA.",
+          "log": "PO 78412 received: 2,400 shafts, heat lot HT-44819. Test report found in vendor email."
+        },
+        {
+          "name": "Read",
+          "body": "Takes lot numbers, chemistry, mechanical readings and signatures from the supplier's document.",
+          "log": "14 values read, 13 in spec. Hardness is 31.4 HRC against a maximum of 30.0."
+        },
+        {
+          "name": "Sample",
+          "body": "Sets the sample size from your inspection plan and records what the inspector measures.",
+          "log": "Inspector measured 13 shafts. 2 are over the limit, at 31.2 and 31.4 HRC."
+        },
+        {
+          "name": "Decide",
+          "body": "Puts a failed or undocumented lot on hold in the ERP and asks the quality engineer what to do.",
+          "log": "Lot on hold. Test report, drawing and 13 readings sent to the quality engineer."
+        },
+        {
+          "name": "File",
+          "body": "Books the decision in the ERP, opens an NCR for a rejected lot and files the documents under the lot.",
+          "log": "Rejected. 2,400 shafts moved to quarantine and NCR-2026-0412 opened."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Hardness on lot HT-44819 is 31.4 HRC, and the maximum is 30.0. Reject the lot and open an NCR?",
+        "rejected": "The lot stays on hold. It sends the readings and the drawing to design engineering for a deviation review."
+      },
+      "motion": {
+        "act": "read",
+        "cards": [
+          "Test report",
+          "Drawing spec",
+          "PO line"
+        ],
+        "result": "Lot on hold"
+      },
+      "exceptions": [
+        {
+          "when": "A delivery arrives with no CoA or CoC",
+          "then": "It puts the lot on inspection hold and drafts a request to the supplier's quality contact, with the PO and heat number. The buyer sees it too, because the buyer is who the supplier answers."
+        },
+        {
+          "when": "The certificate uses another drawing revision or another unit",
+          "then": "It shows the supplier's value, the converted value and your limit side by side. A revision mismatch goes to the engineer even if every number passes."
+        },
+        {
+          "when": "A dock-to-stock supplier sends a lot that fails",
+          "then": "It proposes taking the supplier off dock-to-stock and tells purchasing. Your switching rules decide how many clean lots it takes to return."
+        }
+      ],
+      "keeps": [
+        "Measuring parts and running destructive tests",
+        "Approving a deviation or a conditional release",
+        "Deciding which suppliers earn dock-to-stock or skip-lot status"
+      ],
+      "notFor": "If you buy catalog consumables with no lot tracking and no incoming specification, ordinary receiving is enough.",
+      "systems": [
+        "ERP receiving, such as SAP, NetSuite or Epicor",
+        "QMS inspection plans and AQL tables",
+        "Receiving quality inbox and supplier portal",
+        "PLM drawing revisions and specification sheets"
+      ],
+      "calc": {
+        "unit": "incoming lots",
+        "volume": 320,
+        "minutes": 22
+      },
+      "measures": [
+        {
+          "name": "Hours from dock to stock",
+          "why": "Look at good lots separately. They are the ones that should never have waited."
+        },
+        {
+          "name": "Deliveries with a missing or wrong CoA",
+          "why": "Sorted by vendor, this gives purchasing something specific to raise."
+        },
+        {
+          "name": "Defects found at the dock and on the line",
+          "why": "A defect found on the line has already had labor added to it."
+        }
+      ],
+      "discovery": [
+        "Follow 15 recent receipts from the supplier's email to stock release",
+        "Compare the sampling plan on paper with what inspectors do on a busy morning",
+        "List the lots that were used before anyone checked them, and why"
+      ],
+      "faqs": [
+        {
+          "q": "Every mill has its own certificate layout. Can it read scans?",
+          "a": "Usually, including multi-page scans and tables, with no template for each vendor. Bring your worst ones to Discovery. If a digit is unclear, the worker asks an inspector to read it, because 30.1 and 30.7 can be a different decision."
+        },
+        {
+          "q": "Can it release material to stock by itself?",
+          "a": "You can allow it for low-risk parts when every value is in spec and the supplier has a good record. Most of the risk is in deciding which parts those are, so begin with an inspector approving each release."
+        },
+        {
+          "q": "What if an inspector overrides a failed reading?",
+          "a": "The override needs a name and a reason, and both are kept with the lot and the original certificate. If one reason keeps returning, the drawing limit or the gauge may be what needs a look."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Non-conformance Agent",
+        "Lot Traceability Agent",
+        "Vendor Scorecard Agent"
+      ],
+      "seo": {
+        "title": "Incoming QC Agent: supplier CoAs checked at the dock",
+        "description": "An AI worker that compares supplier CoAs and test reports with your PO and drawing, sets the sample size and holds failed lots for your engineer."
+      }
+    },
+    {
+      "name": "Non-conformance Agent",
+      "headline": "Clear the MRB cage without waiting for Thursday.",
+      "sub": "It opens the NCR, searches the history for the same defect, prepares one packet for all the reviewers and follows the supplier's 8D until your quality owner closes it.",
+      "today": {
+        "title": "The red tag goes on in a minute and stays for a month.",
+        "body": "An operator tags a bin of bad housings and writes a note on a clipboard. Three days later someone types it up, adds two blurry photos and puts it on Thursday's agenda. Engineering wants use-as-is, quality wants rework, and purchasing has not sent the SCAR. When the supplier does reply, the 8D says operator error. The parts have not moved, and the next delivery has the same fault.",
+        "signs": [
+          "The cage fills up because dispositions wait for a weekly meeting",
+          "A SCAR goes unanswered until the next bad delivery",
+          "Trivial defects get a full CAPA while a repeat one is missed",
+          "Scrap cost is never charged back to the vendor or the work order"
+        ]
+      },
+      "caseTitle": "NCR-2026-0418: 180 housings, thin anodizing, third time in 60 days",
+      "steps": [
+        {
+          "name": "Contain",
+          "body": "Opens the NCR, puts the lot on hold and checks where its sibling lots went.",
+          "log": "180 housings on hold, coating 14 microns under spec. Sibling lot A-209 checked, in spec."
+        },
+        {
+          "name": "Link",
+          "body": "Searches past NCRs, complaints and supplier records for the same failure.",
+          "log": "Third thin coating from vendor V-118 in 60 days. Your rule calls for a SCAR."
+        },
+        {
+          "name": "Prepare",
+          "body": "Builds one packet with photos, readings, lot value and rework cost for every reviewer.",
+          "log": "Packet sent to quality, manufacturing engineering and purchasing. Lot value $6,840."
+        },
+        {
+          "name": "Approve",
+          "body": "Collects each reviewer's answer and waits for the MRB chair to sign the disposition.",
+          "log": "All three reviewers favor return to vendor. Waiting for the MRB chair."
+        },
+        {
+          "name": "Follow up",
+          "body": "Prepares the ERP transaction and the SCAR, then tracks the supplier's 8D dates.",
+          "log": "Signed. Return R-712 booked and SCAR-088 sent to V-118. Containment reply due in 48 hours."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Return all 180 housings, $6,840, to vendor V-118 and issue a SCAR for the third coating defect?",
+        "rejected": "Nothing ships back. It drafts a strip and re-anodize plan, with a dimension check, for the board to review."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": [
+          "Rework",
+          "Scrap",
+          "Return"
+        ],
+        "result": "Disposition set"
+      },
+      "exceptions": [
+        {
+          "when": "Use-as-is or repair would depart from a customer's drawing",
+          "then": "It keeps the NCR open until engineering has attached a risk assessment and the customer's written concession is on file."
+        },
+        {
+          "when": "A supplier's 8D blames operator error and stops there",
+          "then": "It checks the reply against your SCAR rules, marks the missing systemic cause and drafts a rejection for the supplier quality engineer."
+        },
+        {
+          "when": "Lots from the same material have already shipped",
+          "then": "It lists the lots, customers and ship dates from the ERP and goes to the quality manager at once, ahead of the normal MRB route."
+        }
+      ],
+      "keeps": [
+        "Deciding the disposition and how far containment goes",
+        "Finding the root cause and judging whether a CAPA worked",
+        "Charging back, putting on probation or dropping a supplier"
+      ],
+      "notFor": "Two or three small scrap tickets a month, with no formal MRB and no customer CAPA requirements, need a scrap reason code in the ERP and nothing more.",
+      "systems": [
+        "QMS or NCR/CAPA register",
+        "ERP lot control, rework and RTV module",
+        "MES or shop-floor inspection log",
+        "Supplier email and quality portal"
+      ],
+      "calc": {
+        "unit": "NCR cases",
+        "volume": 85,
+        "minutes": 45
+      },
+      "measures": [
+        {
+          "name": "Median days in quarantine",
+          "why": "Use the median. One lot in a customer dispute will spoil the average."
+        },
+        {
+          "name": "Supplier 8Ds received on time",
+          "why": "Track containment and root cause apart, since vendors are quick with the first and slow with the second."
+        },
+        {
+          "name": "Repeat defects by failure mode",
+          "why": "If the same one returns after closure, the CAPA fixed the paperwork."
+        }
+      ],
+      "discovery": [
+        "Go through 20 NCRs, open and closed, and mark the days each one waited for a person",
+        "Map who really signs each type of disposition, and what triggers a CAPA",
+        "Check how many SCARs were sent, answered and accepted last year"
+      ],
+      "faqs": [
+        {
+          "q": "Will we get a CAPA for every scratched bracket?",
+          "a": "That depends on your rules for risk and recurrence, and Discovery may show that they are too loose. The worker applies them to each NCR and says which rule it used, so you can see when a rule is wrong."
+        },
+        {
+          "q": "Can it close a CAPA when the supplier replies?",
+          "a": "No. It checks that the 8D sections and evidence are there and schedules the effectiveness check. A named quality owner reads the result and closes it, or reopens it."
+        },
+        {
+          "q": "How do scrap and rework costs reach finance?",
+          "a": "After the board signs, the worker prepares the scrap, rework or vendor debit entry against the work order or PO. Whether it may post it is your choice. Either way the cost carries the NCR number, so finance can trace it."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Incoming QC Agent",
+        "Yield Tracking Agent",
+        "Vendor Scorecard Agent"
+      ],
+      "seo": {
+        "title": "Non-conformance Agent: NCRs, MRB sign-offs and SCARs",
+        "description": "An AI worker that opens NCRs, finds repeat defects, prepares the MRB packet and follows supplier 8Ds, with your board signing each disposition."
+      }
+    },
+    {
+      "name": "Certification Renewal Agent",
+      "headline": "Ask for the new certificate months before the old one ends.",
+      "sub": "It tracks the dates on supplier ISO certificates, gauge calibrations and RoHS or REACH declarations, asks for renewals early, and reads what comes back to see that it covers the right plant.",
+      "today": {
+        "title": "Expiry dates sit in a spreadsheet until an auditor asks.",
+        "body": "Quality keeps the Approved Supplier List in Excel. The metrology lab has its own calibration sheet. A machining vendor's certificate runs out on a Friday, purchasing sends three POs on Monday, and nobody notices before the surveillance audit. Or the vendor does send a renewal, it gets filed, and it covers their sales office and not the plant that makes your parts.",
+        "signs": [
+          "POs go to suppliers whose ISO or IATF certificate has lapsed",
+          "Someone on the floor picks up a torque wrench that is past its calibration date",
+          "A quality admin opens vendor PDFs to retype the dates",
+          "Old RoHS or conflict minerals letters hold up a customer's onboarding"
+        ]
+      },
+      "caseTitle": "A fastener vendor's ISO 9001 renewal that leaves out the plant",
+      "steps": [
+        {
+          "name": "Track",
+          "body": "Watches the dates on supplier certificates, calibrations and material declarations.",
+          "log": "Vendor V-2041: ISO 9001 certificate ends in 90 days. 3 open POs."
+        },
+        {
+          "name": "Chase",
+          "body": "Writes to the supplier or lab at the intervals you set, and says exactly what is needed.",
+          "log": "Reminders sent at 90, 60 and 30 days. Renewal PDF arrived with 14 days left."
+        },
+        {
+          "name": "Verify",
+          "body": "Reads the legal entity, site address, standard, scope, dates and accreditation mark.",
+          "log": "Dates are fine. Scope says warehousing only, and the cold-heading plant is not listed."
+        },
+        {
+          "name": "Approve",
+          "body": "Takes a gap in scope, accreditation or dates to the supplier quality lead.",
+          "log": "Asked supplier quality for a 30-day waiver while the vendor corrects the certificate."
+        },
+        {
+          "name": "Update",
+          "body": "Files what was accepted, and updates the supplier or gauge status in your ERP or QMS.",
+          "log": "Waiver approved. V-2041 set to conditional, and a corrected certificate requested."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "V-2041's renewal leaves out the plant that makes our fasteners. Allow 30 days for a corrected certificate?",
+        "rejected": "New POs to V-2041 go on hold. It tells the buyers of the 3 open orders and drafts a note to the vendor."
+      },
+      "motion": {
+        "act": "chase",
+        "cards": [
+          "ISO 9001",
+          "Gauge cal",
+          "RoHS letter"
+        ],
+        "result": "Renewal checked"
+      },
+      "exceptions": [
+        {
+          "when": "The lab returns a gauge that was out of tolerance as found",
+          "then": "It lists the work orders and inspections that used the gauge since its last good calibration, and opens an impact review for quality engineering."
+        },
+        {
+          "when": "The supplier has passed its audit and the certificate is not issued yet",
+          "then": "It asks for the registrar's letter with the audit date, and gives it to the quality lead, who can allow a short extension."
+        },
+        {
+          "when": "The certificate comes from a body with no accreditation your customers accept",
+          "then": "It points out the missing mark, such as ANAB or UKAS, leaves the supplier's status unchanged and asks supplier quality."
+        }
+      ],
+      "keeps": [
+        "Granting waivers, blocking POs and removing suppliers from the approved list",
+        "Judging product risk after a bad gauge",
+        "Choosing which standards each commodity and customer needs"
+      ],
+      "notFor": "With fewer than twenty suppliers and a dozen gauges in one QMS module, its calendar reminders are enough. The effort pays back with a long supplier list and several standards.",
+      "systems": [
+        "Approved Supplier List and ERP vendor master",
+        "Calibration log",
+        "Compliance inbox and supplier portal",
+        "Document store, such as SharePoint or your QMS"
+      ],
+      "calc": {
+        "unit": "cert renewals",
+        "volume": 140,
+        "minutes": 28
+      },
+      "measures": [
+        {
+          "name": "Active suppliers with a valid certificate",
+          "why": "Count only suppliers with open POs, and only certificates that name the right site."
+        },
+        {
+          "name": "Gauges calibrated before the due date",
+          "why": "A gauge that is a week late puts a week of measurements in question."
+        },
+        {
+          "name": "Renewals sent back for errors",
+          "why": "Wrong site, wrong scope or wrong dates, found before the document was filed."
+        }
+      ],
+      "discovery": [
+        "Compare the Approved Supplier List with the certificates you have on file",
+        "Pick ten gauges on the floor and check their stickers against the calibration log",
+        "Write down when a lapse blocks a PO today, and who can lift the block"
+      ],
+      "faqs": [
+        {
+          "q": "Could it block a sole-source supplier without warning?",
+          "a": "Only if you wrote a rule that does. For a supplier you cannot replace, have it ask well before the date and leave the hold to quality and purchasing together. A stopped line is a risk to weigh too."
+        },
+        {
+          "q": "Does it cover IATF 16949, AS9100, ISO 13485 and Nadcap?",
+          "a": "It can track them, because each supplier carries its own list of required certificates and approvals. You define the list. For schemes with an official register, such as OASIS for AS9100, the entry there should be checked as well as the PDF."
+        },
+        {
+          "q": "How does it handle gauges that are out on the line?",
+          "a": "It tells the cell lead and the lab before the date, and shows where the gauge was last logged. If a work order still records an overdue gauge, quality hears about it that day and can decide what to recheck."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Quality Audit Agent",
+        "Supplier Contract Agent",
+        "Compliance Monitoring Agent"
+      ],
+      "seo": {
+        "title": "Certification Renewal Agent: supplier and gauge certificates",
+        "description": "An AI worker that tracks supplier certificates, calibrations and declarations, asks for renewals early and checks that the scope covers your plant."
+      }
+    },
+    {
+      "name": "Quality Audit Agent",
+      "headline": "Know what the auditor will find on Line 3.",
+      "sub": "It samples work orders through the year, checks them against calibration, training and revision records, and files the proof under the audit clause it answers.",
+      "today": {
+        "title": "Two weeks before the audit, the real quality work stops.",
+        "body": "You build to print all year, then spend ten days in shared drives, ERP screens and paper routers to prove it. Along the way someone finds an operator who signed for a job while still trained on the old revision, or a gauge that nobody pulled during a rush. Internal audits are late, because the people who do them are busy on the floor.",
+        "signs": [
+          "Quality engineers leave production for two weeks before every audit",
+          "A full lot trace means opening four systems",
+          "Training sign-offs come weeks after the engineering change",
+          "Internal audits find the same document-control gap as last year"
+        ]
+      },
+      "caseTitle": "Line 3 before the surveillance audit, and a torque wrench 9 days overdue",
+      "steps": [
+        {
+          "name": "Map",
+          "body": "Links each clause in your audit plan to the records that should prove it.",
+          "log": "Q3 internal audit loaded: ISO 9001 clauses 7.1.5, 7.2 and 8.5 on Line 3."
+        },
+        {
+          "name": "Pull",
+          "body": "Samples work orders with their calibration, training, revision and CAPA records.",
+          "log": "12 work orders pulled, with 18 gauge records and 26 training records."
+        },
+        {
+          "name": "Check",
+          "body": "Compares dates, revisions and signatures, and notes what is missing or does not agree.",
+          "log": "11 work orders are complete. WO-91042 used wrench TW-14, 9 days past calibration."
+        },
+        {
+          "name": "Approve",
+          "body": "Drafts the finding with its evidence and waits for the lead auditor to classify it.",
+          "log": "Sent the TW-14 draft to the lead auditor with the work order and gauge record."
+        },
+        {
+          "name": "File",
+          "body": "Logs the confirmed finding, tracks its corrective action and indexes the evidence by clause.",
+          "log": "Logged as minor finding IA-26-11 under 7.1.5. TW-14 due for recalibration and impact check."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "WO-91042 used wrench TW-14 nine days past calibration. Log it as a minor finding with a corrective action?",
+        "rejected": "It stays a draft. It asks the lab for TW-14's as-found reading, so the auditor can classify it with that in hand."
+      },
+      "motion": {
+        "act": "match",
+        "cards": [
+          "ISO clause",
+          "Work order",
+          "Gauge record"
+        ],
+        "result": "Finding drafted"
+      },
+      "exceptions": [
+        {
+          "when": "An engineering change takes effect while jobs are running on the old revision",
+          "then": "It checks your effectivity date against the open routers and lists the travelers that still carry the old work instruction."
+        },
+        {
+          "when": "A CAPA was closed with no effectiveness check",
+          "then": "It marks the record as incomplete and asks the CAPA owner for the check, with the date it was due."
+        },
+        {
+          "when": "The records are paper travelers with handwritten initials",
+          "then": "It reads the scans for blanks, missing initials and unsigned corrections. A page it cannot read goes to the quality clerk."
+        }
+      ],
+      "keeps": [
+        "Interviewing people on the floor and judging whether a process works",
+        "Classifying findings and hosting the external auditor",
+        "Signing the management review and replies to a regulator"
+      ],
+      "notFor": "If you are preparing for your first ISO 9001 certificate and the procedures are not written, hire a quality consultant first. This needs a working QMS with records in it.",
+      "systems": [
+        "QMS document control and audit register",
+        "ERP or MES work orders and lot history",
+        "Training matrix or LMS",
+        "Calibration and CAPA logs"
+      ],
+      "calc": {
+        "unit": "audit checks",
+        "volume": 60,
+        "minutes": 55
+      },
+      "measures": [
+        {
+          "name": "Sampled work orders with full proof",
+          "why": "The best forecast you have of what an outside auditor will see."
+        },
+        {
+          "name": "Gaps found inside and outside",
+          "why": "Compare internal findings with the registrar's. A gap only they found is one your checks missed."
+        },
+        {
+          "name": "Hours spent preparing for an audit",
+          "why": "Ask the engineers who are pulled in, because their time is rarely booked to it."
+        }
+      ],
+      "discovery": [
+        "Trace five recent work orders through ERP, calibration, training and revision records",
+        "Time how long each proof takes to find, and who had to be asked",
+        "Read the last three audit reports and mark the findings that came back"
+      ],
+      "faqs": [
+        {
+          "q": "Does this replace our internal auditors?",
+          "a": "No. ISO 9001 asks for auditors who are objective and impartial, and an audit means talking to people and watching the work. The worker prepares the records, so the auditor's day is spent on the floor."
+        },
+        {
+          "q": "Does using it make us compliant with FDA requirements?",
+          "a": "No, and no software can do that by itself. We hold no regulatory certification for it. If you use it for regulated records, your quality team has to decide what validation, access control and signatures are needed, and test that before relying on it."
+        },
+        {
+          "q": "We are audited to ISO 9001 and IATF 16949. Is that twice the work?",
+          "a": "Much of the evidence is shared. A calibration record can be filed under both checklists once it has been checked. IATF and customer-specific requirements add items of their own, and those are listed separately."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Certification Renewal Agent",
+        "Non-conformance Agent",
+        "Internal Audit Agent"
+      ],
+      "seo": {
+        "title": "Quality Audit Agent: records checked before the audit",
+        "description": "An AI worker that samples work orders, checks calibration, training and revision records, and files the evidence by clause for your lead auditor."
+      }
+    }
+  ]
+}

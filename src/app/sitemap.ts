@@ -6,6 +6,7 @@ import { orgUpload } from "@/lib/db/schema";
 import { inArray } from "drizzle-orm";
 import { libraryItem } from "@/lib/db/library-schema";
 import { KIND_PATH, type Kind } from "@/lib/library/types";
+import { departments } from "@/lib/workers";
 import { COMPARISONS, GUIDES } from "@/lib/guides";
 
 // Org and library pages are D1-backed and change as runs/comments/uploads are added - generate
@@ -19,6 +20,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/workforce`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date() },
   { url: `${BASE_URL}/workforce/how-it-works`, changeFrequency: "monthly", priority: 0.8, lastModified: new Date() },
   { url: `${BASE_URL}/workforce/capabilities`, changeFrequency: "monthly", priority: 0.8, lastModified: new Date() },
+  { url: `${BASE_URL}/workforce/request`, changeFrequency: "monthly", priority: 0.7, lastModified: new Date() },
   { url: `${BASE_URL}/build-first/companies`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date() },
   { url: `${BASE_URL}/build-first/startups`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date() },
   { url: `${BASE_URL}/build-first/terms`, changeFrequency: "monthly", priority: 0.5, lastModified: new Date() },
@@ -50,6 +52,10 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/docs/errors`, changeFrequency: "monthly", priority: 0.6, lastModified: new Date() },
   { url: `${BASE_URL}/docs/reference`, changeFrequency: "weekly", priority: 0.7, lastModified: new Date() },
 ];
+
+const workerRoutes: MetadataRoute.Sitemap = departments
+  .flatMap((d) => [d.href, ...d.workers.map((w) => w.href)])
+  .map((path) => ({ url: `${BASE_URL}${path}`, changeFrequency: "monthly", priority: 0.7 }));
 
 const docsReferenceRoutes: MetadataRoute.Sitemap = ENDPOINT_GROUPS.map((group) => ({
   url: `${BASE_URL}/docs/reference/${group.slug}`,
@@ -104,6 +110,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticRoutes,
+    ...workerRoutes,
     { url: `${BASE_URL}/community/orgs`, changeFrequency: "weekly", priority: 0.6, lastModified: new Date() },
     ...orgRoutes,
     { url: `${BASE_URL}/community/workflows`, changeFrequency: "daily", priority: 0.6, lastModified: new Date() },

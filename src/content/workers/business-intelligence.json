@@ -1,0 +1,684 @@
+{
+  "department": "Business Intelligence & Reporting",
+  "headline": "One revenue figure in the meeting, with its source attached.",
+  "sub": "Five workers for the load, the definitions, the pack and the questions that follow it. Your analysts decide what a number means. The workers do the refreshing, checking and tying out.",
+  "heard": [
+    "Finance says 4.5, sales says 4.9, and both of them are right",
+    "Can you just pull this quickly, I need it for two o'clock",
+    "The dashboard looked fine, it was simply three days old",
+    "Do not touch that query, nobody knows what the last join does"
+  ],
+  "today": {
+    "title": "The BI backlog is mostly questions about old answers.",
+    "body": "The nightly load finishes, or nearly does. Someone notices a flat line on Tuesday. An analyst drops the churn study to find out why, then spends the afternoon proving that the dashboard and the ledger differ because of credit notes and a cut-off date. Meanwhile six ad-hoc requests arrive by chat, four of them for something that already exists under another name. The semantic model says one thing, an old workbook on the shared drive says another, and the workbook is the one the sales director trusts."
+  },
+  "start": {
+    "worker": "Data Warehouse Agent",
+    "why": "Dashboards, alerts and forecasts all inherit whatever the load let through. Get late, missing and unmapped rows caught before opening time and the other four have something firm to stand on. If you have no warehouse and one main system, begin with the Report Builder Agent."
+  },
+  "relay": [
+    {
+      "from": "Data Warehouse Agent",
+      "to": "KPI Monitoring Agent",
+      "what": "Which tables are complete this morning, so a missing load is never reported as a bad day"
+    },
+    {
+      "from": "KPI Monitoring Agent",
+      "to": "Executive Dashboard Agent",
+      "what": "The breakdown behind a red figure, ready for the commentary in the pack"
+    },
+    {
+      "from": "Report Builder Agent",
+      "to": "Executive Dashboard Agent",
+      "what": "A tied-out report the board keeps asking for, with its agreed definition"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "We already own Power BI or Tableau. Why would we need this?",
+      "a": "Keep it. Those tools draw the chart and refresh it on a timer. The workers do what your analysts do around them: check that the load was complete, tie the total to the ledger, ask what the requester meant by margin, and write down the answer."
+    },
+    {
+      "q": "Will the AI make up a number?",
+      "a": "The figures come from queries against your own data, and each one keeps the query, the filters and the load it came from. The model reads requests and drafts text. A figure that does not tie to its control total is held and shown to a person."
+    },
+    {
+      "q": "Our definitions are a mess. Do we have to fix them first?",
+      "a": "You have to settle the ones you want automated. Discovery finds where the versions of revenue, margin or active customer split, and who can rule on each. A worker can apply a definition consistently. It cannot settle an argument between finance and sales."
+    },
+    {
+      "q": "Who can see salaries, margins and customer names?",
+      "a": "The same people who can see them today. Your existing access rules stay in charge, and a request that would show someone data they do not normally get waits for the data owner. Documents, memory and the audit trail stay in your environment."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Poor data quality was the most frequently reported challenge, named by 56% of respondents, in a late-2024 survey of 459 data practitioners and leaders by dbt Labs, which sells data transformation software.",
+      "source": "dbt Labs, 2025 State of Analytics Engineering",
+      "url": "https://www.getdbt.com/blog/ai-driving-surge-in-data-budgets-2025-state-of-analytics-engineering",
+      "year": 2025
+    },
+    {
+      "claim": "Data quality management took the top position among 2026 trends in BARC's survey of 1,579 data, BI and analytics professionals.",
+      "source": "BARC, Data, BI and Analytics Trend Monitor 2026",
+      "url": "https://barc.com/news/barc-publishes-the-data-bi-and-analytics-trend-monitor-2026/",
+      "year": 2025
+    },
+    {
+      "claim": "Less than half (49%) of 3,852 line-of-business leaders across 18 countries said they could reliably generate timely insights in a 2025 survey by Salesforce, which sells CRM and analytics software.",
+      "source": "Salesforce, State of Data and Analytics",
+      "url": "https://www.salesforce.com/news/stories/data-analytics-trends-2026/",
+      "year": 2025
+    }
+  ],
+  "seo": {
+    "title": "AI workers for business intelligence and reporting teams",
+    "description": "Five AI workers that check the nightly load, tie dashboards to the ledger, watch KPIs, build ad-hoc reports and test forecasts, inside your own environment."
+  },
+  "workers": [
+    {
+      "name": "Executive Dashboard Agent",
+      "headline": "Your Monday pack agrees with the ledger before anyone opens it.",
+      "sub": "It refreshes the leadership pack, ties the headline figures to their source systems, drafts the commentary and holds back any number that does not agree.",
+      "today": {
+        "title": "The meeting starts with ten minutes on whose number is right.",
+        "body": "Somebody exports from the ERP, pastes over last month's tab and nudges the chart range down a row. Sales reports bookings, finance reports invoiced revenue, and both tiles are labeled Revenue. Then a credit note lands after the refresh, the CFO spots it on slide two, and the rest of the pack is under suspicion.",
+        "signs": [
+          "Two tiles on the same page share a name and show different totals",
+          "An analyst blocks out the evening before each leadership meeting",
+          "Commentary is copied from last month and the numbers are changed inside it",
+          "People keep their own spreadsheet to check the dashboard"
+        ]
+      },
+      "caseTitle": "The October pack, with revenue 66,500 above the ledger",
+      "steps": [
+        {
+          "name": "Refresh",
+          "body": "Pulls each figure from its agreed source after the load is confirmed, and stamps every tile with the time of its data.",
+          "log": "18 tiles refreshed. Revenue shows 4,618,200. Invoice data from Sunday's load."
+        },
+        {
+          "name": "Tie out",
+          "body": "Compares headline figures with the trial balance, the order book and the headcount list, down to an agreed tolerance.",
+          "log": "17 tiles agree. Revenue is 66,500 above the October trial balance."
+        },
+        {
+          "name": "Explain",
+          "body": "Follows a difference down to the documents that cause it: late postings, cut-off, currency or a filter somebody changed.",
+          "log": "Cause: three credit notes posted to October on Monday, after the last refresh."
+        },
+        {
+          "name": "Sign off",
+          "body": "A changed headline figure goes to the person who owns it, with both values and the documents behind the gap.",
+          "log": "Sent to the controller with the three credit notes and the draft commentary."
+        },
+        {
+          "name": "Publish",
+          "body": "Issues the pack to the agreed list and keeps a frozen copy, so next month's comparison uses what people actually saw.",
+          "log": "Revenue refreshed to 4,551,700. Pack issued with Monday cut-off noted."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Include Monday's three credit notes (4,551,700) and publish the October pack?",
+        "rejected": "Revenue tile stays marked provisional. The controller is asked which credit notes belong in October."
+      },
+      "motion": {
+        "act": "build",
+        "cards": ["Revenue", "Cash", "Orders"],
+        "result": "Signed-off pack"
+      },
+      "exceptions": [
+        {
+          "when": "One source system has not refreshed",
+          "then": "It publishes nothing stale under a fresh date. The affected tile shows its real data time, and you choose whether the pack goes out with it or waits."
+        },
+        {
+          "when": "A prior month has been restated since the last pack",
+          "then": "It compares against the frozen copy, lists what moved and by how much, and puts the restatement in the commentary for the owner to approve."
+        },
+        {
+          "when": "A figure moved and the data does not show why",
+          "then": "It says the cause is unknown and names the person to ask. It does not write a plausible reason for the board to read."
+        }
+      ],
+      "keeps": [
+        "Choosing which measures leadership sees and what each one means",
+        "Approving the commentary that goes out under your name",
+        "Deciding when a prior period is restated"
+      ],
+      "notFor": "If one system feeds the whole pack and it already ties to the ledger, a scheduled refresh in your BI tool will do. The same goes if leadership has not agreed which figures it wants. Settle that list first.",
+      "systems": [
+        "BI tool, such as Power BI, Tableau or Looker",
+        "ERP general ledger and trial balance",
+        "CRM pipeline and bookings",
+        "Excel workbooks behind the current pack",
+        "PowerPoint, PDF and email distribution"
+      ],
+      "calc": { "unit": "headline figures", "volume": 160, "minutes": 14 },
+      "measures": [
+        {
+          "name": "Tiles tied to source on first pass",
+          "why": "Shows how much of the pack agrees before anyone starts investigating."
+        },
+        {
+          "name": "Corrections after publishing",
+          "why": "The number that costs you trust. Each one should have a cause and a new check beside it."
+        },
+        {
+          "name": "Hours from period close to issued pack",
+          "why": "Tells you whether leadership discusses this month while there is still time to act."
+        }
+      ],
+      "discovery": [
+        "Trace every figure in your current pack to the table, export or person it comes from",
+        "Write down each definition of revenue and margin in use, and who relies on it",
+        "Sit with whoever builds the pack and rank the steps that eat the evening"
+      ],
+      "faqs": [
+        {
+          "q": "Will it write commentary the board takes as our opinion?",
+          "a": "Only as a draft. It states what moved, by how much and which documents or accounts caused it. The named owner edits and approves the text before it goes out. Judgment about what to do next is yours to add."
+        },
+        {
+          "q": "Our CEO wants a figure on her phone, not a new portal.",
+          "a": "Then that is where it goes. The worker publishes to the dashboard, slide deck or email you already use. A pack in the same layout as last month is usually easier to accept than a redesigned one."
+        },
+        {
+          "q": "What if finance and sales will never agree on revenue?",
+          "a": "Show both, under different names. Bookings and invoiced revenue are separate figures, and the pack can carry a bridge between them. The worker maintains the bridge once your finance lead has approved how it is built."
+        }
+      ],
+      "evidence": [],
+      "related": ["Financial Reporting Agent", "KPI Monitoring Agent", "Data Warehouse Agent"],
+      "seo": {
+        "title": "Executive Dashboard Agent: a pack that ties to the ledger",
+        "description": "An AI worker that refreshes your leadership pack, ties headline figures to the ledger, explains the gaps and waits for sign-off before it publishes."
+      }
+    },
+    {
+      "name": "KPI Monitoring Agent",
+      "headline": "A red KPI arrives with the reason and the owner's name.",
+      "sub": "It checks your measures against their targets, rules out bad data first, breaks a drop down to site, customer or product, and takes it to the person who can act.",
+      "today": {
+        "title": "Everyone has alerts. Most people have a rule that hides them.",
+        "body": "Thresholds were set two years ago and fire on every bank holiday. Real slips hide in the average: on-time delivery looks fine overall while one site falls apart. When someone does look, the first hour goes on finding out whether the drop happened or a feed was late. By the review meeting the week in question is two weeks old.",
+        "signs": [
+          "KPI emails are filtered into a folder nobody opens",
+          "The same measure has been amber for months and has no owner",
+          "Each drop starts with someone asking whether the data is complete",
+          "Targets still carry last year's numbers"
+        ]
+      },
+      "caseTitle": "On-time in-full falls from 94.1% to 87.6% in week 41",
+      "steps": [
+        {
+          "name": "Measure",
+          "body": "Calculates each KPI to its written definition and compares it with target, trend and the same week last year.",
+          "log": "OTIF week 41: 87.6% on 3,400 lines. 422 misses. Usual level 94.1%."
+        },
+        {
+          "name": "Test data",
+          "body": "Checks that the feeds behind the figure arrived and are complete before calling it a performance problem.",
+          "log": "160 misses have no delivery scan. One carrier's Friday file never arrived."
+        },
+        {
+          "name": "Break down",
+          "body": "Splits what is left by site, shift, customer and product to find where the misses gather.",
+          "log": "On 3,240 scanned lines, OTIF is 91.9%. 71 of 262 confirmed misses are in pick zone C."
+        },
+        {
+          "name": "Alert",
+          "body": "Takes the finding to the owner with the lines attached, and waits before it opens an action in someone else's name.",
+          "log": "Sent to the operations lead: 71 lines, zone C, with order numbers."
+        },
+        {
+          "name": "Follow up",
+          "body": "Tracks the action, recalculates when late data arrives and reports whether the figure came back.",
+          "log": "Action opened, due Thursday. Carrier file requested. Week 41 marked provisional."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "71 late lines trace to pick zone C. Open an action with the warehouse manager?",
+        "rejected": "No action opened. Your reason is kept with week 41, and zone C is checked again next Monday."
+      },
+      "motion": {
+        "act": "watch",
+        "cards": ["On-time rate", "Backorders", "Returns"],
+        "result": "Owner alerted"
+      },
+      "exceptions": [
+        {
+          "when": "The drop is a public holiday or a planned shutdown",
+          "then": "It compares with an equivalent period and your calendar, records the reason and stays quiet unless the fall is larger than the event explains."
+        },
+        {
+          "when": "The total looks healthy while one site is failing",
+          "then": "It checks the levels under the headline on every run, so a strong site cannot mask a weak one. The alert names the site and leaves the total alone."
+        },
+        {
+          "when": "A measure is based on very few records",
+          "then": "It shows the count next to the rate and holds the alert below the minimum you set. One late order out of four is a phone call to make, and hardly a trend."
+        },
+        {
+          "when": "Somebody has changed the definition or the filter",
+          "then": "It stops the comparison, shows the old and new rule side by side, and asks the KPI owner which one the history should follow."
+        }
+      ],
+      "keeps": [
+        "Setting targets, and deciding when a target is wrong",
+        "Naming one owner for each measure",
+        "Choosing the corrective action and who carries it out"
+      ],
+      "notFor": "If you track a handful of measures and look at them daily, the alert feature in your BI tool is enough. It is also a poor fit where KPIs have no owner, since an alert with nobody to act on it is just more mail.",
+      "systems": [
+        "Data warehouse or reporting database",
+        "BI tool and its KPI definitions",
+        "ERP, WMS or CRM as the source",
+        "Teams, Slack or email",
+        "Task board or action log"
+      ],
+      "calc": { "unit": "KPI checks", "volume": 400, "minutes": 6 },
+      "measures": [
+        {
+          "name": "Alerts that led to an action",
+          "why": "If most alerts are dismissed, the thresholds are wrong and people will stop reading."
+        },
+        {
+          "name": "Days from slip to named cause",
+          "why": "Shows whether you find a problem in the same week or at the monthly review."
+        },
+        {
+          "name": "False alarms from missing data",
+          "why": "Tells you which feeds to repair, and keeps blame off the team that did its job."
+        }
+      ],
+      "discovery": [
+        "List every KPI in circulation with its formula, target and owner, including those that have none",
+        "Replay several recent misses and note how long it took to find the cause",
+        "Agree which measures deserve an alert and which belong in a monthly review"
+      ],
+      "faqs": [
+        {
+          "q": "How is this different from the alerts we already ignore?",
+          "a": "It does the first hour of checking before it writes to you. A threshold alert says a line was crossed. This says whether the data is complete, where the misses sit and which records they are, or it stays silent and logs why."
+        },
+        {
+          "q": "Will managers see it as surveillance?",
+          "a": "They might, so decide early what it may break down to. Site, shift, product and customer are usually enough to act on. If you do not want results by named employee, that becomes a fixed rule and the worker cannot report them."
+        },
+        {
+          "q": "Can it tell us the true root cause?",
+          "a": "No. It tells you where the misses are and what they have in common. Zone C may be short of people, badly slotted or waiting on a broken lift. Someone still has to walk over there and look."
+        }
+      ],
+      "evidence": [],
+      "related": ["Executive Dashboard Agent", "Shop Floor Monitoring Agent", "SLA Monitoring Agent"],
+      "seo": {
+        "title": "KPI Monitoring Agent: the cause behind a red number",
+        "description": "An AI worker that checks KPIs against target, rules out missing data, finds the site or product behind a drop and alerts the owner with the records."
+      }
+    },
+    {
+      "name": "Report Builder Agent",
+      "headline": "Ask for a report in plain words and get one that ties out.",
+      "sub": "It takes the ad-hoc request, asks what the requester really means, builds the query, checks the total against a known figure and clears access before anything is sent.",
+      "today": {
+        "title": "A quick question in chat that turns into three revisions",
+        "body": "Someone asks for margin by customer without saying if freight comes off, if it groups by bill-to or ship-to, or if it uses invoice or order date. The analyst guesses, sends a file, and gets it back twice. Then a join to the address table counts some customers double and nobody sees it until the total beats company profit. The finished query is saved as final_v3 and rebuilt by a colleague in spring.",
+        "signs": [
+          "Most requests need two or three rounds before the file is right",
+          "Several reports answer the same question with different totals",
+          "Analysts cannot say which old reports are still opened",
+          "Files with customer margins travel around by email"
+        ]
+      },
+      "caseTitle": "Q3 margin by customer for the north region, freight excluded",
+      "steps": [
+        {
+          "name": "Clarify",
+          "body": "Looks for an existing report first, then asks the few questions that change the answer: grain, dates, filters and definitions.",
+          "log": "No existing match. Agreed: bill-to customer, invoice date, freight excluded."
+        },
+        {
+          "name": "Build",
+          "body": "Writes the query on your approved tables and measures, and keeps the definition beside the result.",
+          "log": "Query built on invoice lines and customer addresses. 186 customers returned."
+        },
+        {
+          "name": "Tie out",
+          "body": "Checks the total against a figure you already trust, and tests for doubled rows, missing periods and blanks.",
+          "log": "Total 2.31m vs 1.98m in GL. 14 customers doubled on ship-to. Fixed; ties to 1.98m."
+        },
+        {
+          "name": "Clear access",
+          "body": "Compares the content with what the requester may normally see. New access to sensitive fields waits for the data owner.",
+          "log": "Requester has no margin rights. Sent to the finance director with a preview."
+        },
+        {
+          "name": "Deliver",
+          "body": "Sends the report in the format asked for, with its definition, filters and data time, and files the query for reuse.",
+          "log": "Delivered to the north sales manager only. Query saved as customer margin, net."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "The north sales manager has not had customer margins before. Release this report?",
+        "rejected": "Margin columns removed. Revenue by customer is sent, with who handles margin access requests."
+      },
+      "motion": {
+        "act": "converse",
+        "cards": ["Ex-freight?", "Yes, Q3 net", "Tied to GL"],
+        "result": "Tied-out report"
+      },
+      "exceptions": [
+        {
+          "when": "The report already exists under another name",
+          "then": "It sends the existing one with its definition and asks whether that covers the need. A second version is built only if the requester explains what is different."
+        },
+        {
+          "when": "The total will not tie to the control figure",
+          "then": "It does not send the file with a footnote. It reports the size of the gap and what it has ruled out, then passes the case to an analyst."
+        },
+        {
+          "when": "The data asked for was never recorded",
+          "then": "It says so and names the closest field you do have, including what that field cannot tell you. It will not estimate the missing column."
+        }
+      ],
+      "keeps": [
+        "Approving the shared definitions a report may use",
+        "Granting anyone access to pay, margin or personal data",
+        "Drawing the conclusion from the report"
+      ],
+      "notFor": "If your users already build their own reports on a clean semantic model, you do not need this. If every request is a new research question, hire an analyst. This suits repeat questions with small variations.",
+      "systems": [
+        "SQL database or data warehouse",
+        "Semantic model in Power BI, Looker or similar",
+        "ERP and CRM reporting tables",
+        "Request inbox, chat or ticket queue",
+        "Excel and shared folders"
+      ],
+      "calc": { "unit": "report requests", "volume": 60, "minutes": 75 },
+      "measures": [
+        {
+          "name": "Requests right the first time",
+          "why": "Rework is the hidden cost of ad-hoc reporting, and it usually starts with an unasked question."
+        },
+        {
+          "name": "Requests answered by an existing report",
+          "why": "Shows how much of the queue is really a problem of finding things."
+        },
+        {
+          "name": "Working days from request to delivery",
+          "why": "When this is long, people go back to exporting data and building their own version."
+        }
+      ],
+      "discovery": [
+        "Go through the last month of report requests and sort them into new, repeated and already answered",
+        "Rebuild a few of them with your analysts and record every question they had to ask",
+        "Pick the control totals that a report must agree with before it is sent"
+      ],
+      "faqs": [
+        {
+          "q": "Can it write a bad query and take down production?",
+          "a": "It should have no way to. It reads from a warehouse or a replica through an account your team controls, with read-only rights and the time limits you set. Discovery will flag any case where the live ERP is the only source."
+        },
+        {
+          "q": "Do our analysts still see what it did?",
+          "a": "Yes, all of it. The query, filters, definition, control total and approver are kept with each report. An analyst can open the query, correct it and mark the corrected version as the one to use next time."
+        },
+        {
+          "q": "What happens when the request is vague?",
+          "a": "It asks. The questions are short and specific, such as invoice date or order date. If the requester does not answer, the request stays open and visible instead of turning into a file built on a guess."
+        }
+      ],
+      "evidence": [],
+      "related": ["Data Warehouse Agent", "Executive Dashboard Agent", "Spend Analysis Agent"],
+      "seo": {
+        "title": "Report Builder Agent: ad-hoc reports that tie out",
+        "description": "An AI worker that clarifies ad-hoc report requests, builds the query, checks the total against your ledger and clears access before it sends the file."
+      }
+    },
+    {
+      "name": "Predictive Analytics Agent",
+      "headline": "Forecasts that must beat last year's number to be used.",
+      "sub": "It prepares the history, tests each model against a simple baseline, shows how wrong it has been, and republishes the forecast with a range you can plan on.",
+      "today": {
+        "title": "The model was built once, by someone who has since left.",
+        "body": "A consultant or a keen analyst produced a forecast that looked excellent on the slide. Nobody compared it with simply repeating last year. A one-off order sits in the history and inflates every March. Since then the business has moved, planners add their own margin on top, and the error is only measured when somebody runs short of people.",
+        "signs": [
+          "Nobody can quote last quarter's forecast error",
+          "Planners adjust the forecast by feel before using it",
+          "The model lives in a notebook on one laptop",
+          "A single number is given, with no range around it"
+        ]
+      },
+      "caseTitle": "Weekly order volume for 13 weeks, with one odd March in the history",
+      "steps": [
+        {
+          "name": "Frame",
+          "body": "Fixes what is being predicted, for whom, how far ahead, and which decision depends on it.",
+          "log": "Weekly orders, 13 weeks ahead, used to plan warehouse shifts."
+        },
+        {
+          "name": "Clean",
+          "body": "Finds gaps, one-off events and changes in how the data was recorded, and lists each one for review.",
+          "log": "156 weeks loaded. One week in March shows 1,900 extra orders from a single tender."
+        },
+        {
+          "name": "Backtest",
+          "body": "Hides past weeks, forecasts them and compares the error with a baseline that only repeats last year.",
+          "log": "Repeat last year: 11.8% error. Model: 9.6% with the tender, 7.4% without it."
+        },
+        {
+          "name": "Approve",
+          "body": "Choices that change the forecast, such as dropping an event, go to the business owner with both versions.",
+          "log": "Sent to the operations planner with both 13-week curves."
+        },
+        {
+          "name": "Publish",
+          "body": "Writes forecast and range to the planning table, then scores itself each week as real figures come in.",
+          "log": "Published: 4,250 orders for week 1, range 3,940 to 4,560. Assumption recorded."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "The March tender will not repeat, as far as the data shows. Leave its 1,900 orders out?",
+        "rejected": "Tender stays in the history. The forecast is published with 9.6% past error and a wider range for March."
+      },
+      "motion": {
+        "act": "forecast",
+        "cards": ["History", "Baseline", "Forecast"],
+        "result": "Forecast + range"
+      },
+      "exceptions": [
+        {
+          "when": "The model does no better than repeating last year",
+          "then": "It says so and recommends the simple method. You get the comparison, and nothing more complicated is put into use."
+        },
+        {
+          "when": "There is too little history to learn from",
+          "then": "It declines to fit a model and explains what is missing. For a new product or site it can show a comparable one, clearly marked as your assumption."
+        },
+        {
+          "when": "Actual figures drift outside the range",
+          "then": "It flags the misses, checks for a data fault and a business change, and asks the owner before it refits. It never retrains quietly over a real shift."
+        }
+      ],
+      "keeps": [
+        "Saying which past events will not happen again",
+        "Setting the staffing, stock or budget that follows from the forecast",
+        "Overriding the forecast, with the reason written down"
+      ],
+      "notFor": "If you have under two years of steady history, or a few large deals drive the whole figure, a planner's judgment will serve you better. For stock by item, look at the Demand Planning Agent instead.",
+      "systems": [
+        "Data warehouse or ERP history",
+        "Planning spreadsheets",
+        "BI tool for forecast and actuals",
+        "Promotion, holiday and event calendar",
+        "Python or R models you already have"
+      ],
+      "calc": { "unit": "forecasts refreshed", "volume": 40, "minutes": 50 },
+      "measures": [
+        {
+          "name": "Error compared with the simple baseline",
+          "why": "A forecast that cannot beat last year's figure is adding work and nothing else."
+        },
+        {
+          "name": "Actuals that landed inside the range",
+          "why": "Tells planners whether the range is honest or only there for decoration."
+        },
+        {
+          "name": "Gain or loss from manual overrides",
+          "why": "Shows when a planner's knowledge improves the figure and when habit makes it worse."
+        }
+      ],
+      "discovery": [
+        "Compare one forecast you use today with what happened, and with simply repeating last year",
+        "Ask the people who plan from it how they adjust it and why",
+        "Review the history for gaps, one-off events and changes in recording"
+      ],
+      "faqs": [
+        {
+          "q": "How accurate will it be on our data?",
+          "a": "Nobody can say before testing it on your history. The first result is a backtest: the error of the model beside the error of a plain baseline, on weeks it was not shown. You decide from that whether it is worth using."
+        },
+        {
+          "q": "Is this just a language model guessing the future?",
+          "a": "No. The numbers come from statistical models run on your history. The language model helps read the request, describe what was found and explain the result in words. The backtest is stored, so your analyst can rerun it."
+        },
+        {
+          "q": "Can we use it to predict which staff will quit?",
+          "a": "We advise against starting there. Predictions about individual people raise legal and works council questions, and the history is usually thin. Volumes, workload and late payments are better first subjects, since you can check them every week."
+        }
+      ],
+      "evidence": [],
+      "related": ["Demand Planning Agent", "Sales Forecasting Agent", "Cash Flow Forecasting Agent"],
+      "seo": {
+        "title": "Predictive Analytics Agent: forecasts tested on your past",
+        "description": "An AI worker that cleans the history, backtests each forecast against a simple baseline, shows the error and publishes a range your planners can use."
+      }
+    },
+    {
+      "name": "Data Warehouse Agent",
+      "headline": "Partial loads and unmapped codes caught during the nightly run.",
+      "sub": "It follows the nightly load, reconciles row counts and totals with the source, sets aside what fails and tells report owners what is complete before the day starts.",
+      "today": {
+        "title": "The job says succeeded. The table is missing a plant.",
+        "body": "Loads fail loudly or, worse, finish green with half a file. An ERP patch renames a field and a column fills with nulls. Someone opens a new plant code and its sales fall into Unknown, which everybody filters out. Then a rerun loads the day twice. The data engineer hears about all of it from the sales director, at nine.",
+        "signs": [
+          "Business users discover load failures before the data team does",
+          "There is an Unknown category, and it is growing",
+          "Reruns are done by hand, by one person, from memory",
+          "Nobody dares to say which tables are still used"
+        ]
+      },
+      "caseTitle": "Tuesday's order load, with 212 lines from a plant nobody mapped",
+      "steps": [
+        {
+          "name": "Load",
+          "body": "Follows each job in its order, knows what depends on it, and reruns a failed step only where a rerun is safe.",
+          "log": "Order load finished at 02:41 after one retry on a source timeout."
+        },
+        {
+          "name": "Reconcile",
+          "body": "Compares row counts and value totals between source and warehouse for the same cut-off time.",
+          "log": "48,310 lines in source and staging. Net value agrees; no duplicates from retry."
+        },
+        {
+          "name": "Test",
+          "body": "Runs checks on keys, nulls, codes and ranges, and sets failing rows aside with the rule they broke.",
+          "log": "212 lines held: plant code 1400 has no region. First seen today."
+        },
+        {
+          "name": "Decide",
+          "body": "A new mapping changes what reports show, so it goes to the data owner with examples and a proposal.",
+          "log": "Proposed region West from the plant address. Sent to the finance data owner."
+        },
+        {
+          "name": "Release",
+          "body": "Loads the corrected rows, marks tables as ready and records what changed for anyone reading the reports.",
+          "log": "212 lines loaded to West. Sales tables released at 08:20. Mapping dated and saved."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Plant 1400 is new and its address is in the west. Map it to region West from today?",
+        "rejected": "The 212 lines stay held. Regional sales reports carry a note that plant 1400 is missing."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": ["Loaded", "Held", "Rerun"],
+        "result": "Tables released"
+      },
+      "exceptions": [
+        {
+          "when": "A source column was renamed or changed type overnight",
+          "then": "It stops that table, keeps yesterday's version available with its date, and shows which reports depend on the column. It proposes the fix for an engineer to approve."
+        },
+        {
+          "when": "A correction arrives for a month that is already closed",
+          "then": "It holds the change and shows its effect on published figures. Finance decides whether history is restated or the difference goes into the current month."
+        },
+        {
+          "when": "The file is there, but far smaller than usual",
+          "then": "It compares with the same weekday, treats the load as incomplete and asks the source owner. Reports keep the last complete day until the answer comes."
+        }
+      ],
+      "keeps": [
+        "Deciding how the model is structured and what gets built next",
+        "Approving mappings, definitions and any change to history",
+        "Merging code into the production pipeline"
+      ],
+      "notFor": "If you report from a single ERP with built-in analytics, you may not need a warehouse, let alone a worker for it. If you have one with no tests or owner at all, get those basics in place first.",
+      "systems": [
+        "Data warehouse, such as Snowflake, BigQuery or SQL Server",
+        "ETL tools and schedulers, such as ADF or Airflow",
+        "dbt or stored procedures",
+        "ERP, CRM and WMS source tables",
+        "Git and ticket queue"
+      ],
+      "calc": { "unit": "load failures and data issues", "volume": 45, "minutes": 70 },
+      "measures": [
+        {
+          "name": "Issues caught before a user saw them",
+          "why": "The clearest sign that the data team is ahead of the phone calls."
+        },
+        {
+          "name": "Tables ready by opening time",
+          "why": "Shows whether the morning meeting works from yesterday or from the day before."
+        },
+        {
+          "name": "Rows held, by source and rule",
+          "why": "Points to the system or the team where the fault should be fixed for good."
+        }
+      ],
+      "discovery": [
+        "Map the nightly run: jobs, dependencies, owners and what people do when one fails",
+        "Take recent data incidents and find the check that would have caught each one",
+        "Identify the tables your key reports depend on, and test those first"
+      ],
+      "faqs": [
+        {
+          "q": "We already have dbt tests and job alerts. What does this add?",
+          "a": "It works the alert after it fires. Your tests say that something broke. The worker finds the rows, checks the source, looks up which reports are affected, proposes a fix and tells the users. Keep the tests, since it relies on them."
+        },
+        {
+          "q": "Will it change our production code by itself?",
+          "a": "No. It can prepare a change on a branch and explain it, and your engineer reviews and merges as with any colleague. Reruns and holding back rows can be allowed under fixed rules you write."
+        },
+        {
+          "q": "Does our data have to move to your cloud?",
+          "a": "No. The worker runs on your servers or in your own cloud account. Model calls go to the provider you choose, or stay inside if you use a local model. You decide whether sample rows may be part of such a call."
+        }
+      ],
+      "evidence": [],
+      "related": ["Integration Agent", "KPI Monitoring Agent", "Report Builder Agent"],
+      "seo": {
+        "title": "Data Warehouse Agent: load checks before the day starts",
+        "description": "An AI worker that follows the nightly load, reconciles it with the source, holds failing rows and tells report owners what is complete each morning."
+      }
+    }
+  ]
+}

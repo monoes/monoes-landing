@@ -1,0 +1,1474 @@
+{
+  "department": "HR / Human Capital Management",
+  "headline": "The paperwork moves. Decisions about people stay with people.",
+  "sub": "Eleven AI workers for the forms, reminders, cross-checks and packs that fill an HR week. They run on your HRIS and payroll, inside your own environment, and they stop where a judgement about a person begins.",
+  "heard": [
+    "I keyed the same new starter into five systems before lunch",
+    "Payroll closes at noon and I still have three managers who have not approved",
+    "She left in March and we are still paying her dental premium",
+    "The review is due Friday and he has written two sentences"
+  ],
+  "today": {
+    "title": "HR is the integration layer between systems that do not speak.",
+    "body": "A raise is agreed in a meeting, typed into the HRIS, retyped for payroll, and nobody tells the benefits carrier. A leaver's end date reaches IT on Monday, three days late. Your team spends the week carrying facts from one screen to the next and chasing managers for the one field they left blank. The conversations HR was hired for get pushed to Thursday afternoon. When something is missed, an employee finds it first, usually on a payslip."
+  },
+  "start": {
+    "worker": "Attendance-Payroll Reconciliation Agent",
+    "why": "It compares two sets of numbers you already have, it judges no one, and you can check its work against last month's run. Mistakes it finds are mistakes your people would have found on payday. That makes it a calm place to learn how far you want a worker to go."
+  },
+  "relay": [
+    {
+      "from": "Attendance Agent",
+      "to": "Attendance-Payroll Reconciliation Agent",
+      "what": "Approved timesheets, with the open punches listed by name"
+    },
+    {
+      "from": "Attendance-Payroll Reconciliation Agent",
+      "to": "Payroll Agent",
+      "what": "Hours that agree, and a short list of differences someone has ruled on"
+    },
+    {
+      "from": "Onboarding Agent",
+      "to": "Employee Records Agent",
+      "what": "Signed contract, start date, tax form and emergency contact for the new file"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Will any of these workers decide who gets hired, promoted or let go?",
+      "a": "No. In hiring, reviews and succession they gather records and point out gaps, without scoring, ranking or sending rejections on their own. A named person reads the material and decides, and the log records who that was."
+    },
+    {
+      "q": "What about the EU AI Act and New York City's Local Law 144?",
+      "a": "Take both to your counsel before you switch on anything near hiring, promotion or performance. The EU Act lists many of those uses as high-risk, and New York City sets audit and notice conditions for certain hiring tools. We limit what the worker does and log every action it takes. We do not advise which rules apply to you, and having a person decide does not settle that question on its own."
+    },
+    {
+      "q": "This is salary, health and family data. Where does it go?",
+      "a": "Documents, memory and the audit trail stay on your servers or in your cloud. Only model calls leave, to a provider you pick, or none with a local model. You grant each worker its own account so HRIS fields and folders it does not need stay outside its access."
+    },
+    {
+      "q": "What do we tell our own staff about this?",
+      "a": "Tell them early, and say exactly what the worker sees and what it cannot do. HR loses trust quickly when people discover a tool by accident. If you have a works council or a union, bring them in before the first worker goes live; in some countries you must."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "In a 2026 Ipsos survey of 200 U.S. HR professionals for Eagle Hill Consulting, which sells HR and management consulting, 51% said they spend at least half their workweek on routine administrative work.",
+      "source": "Eagle Hill Consulting (PR Newswire)",
+      "url": "https://www.prnewswire.com/news-releases/new-eagle-hill-survey-finds-hrs-problem-isnt-too-much-work--its-poorly-designed-work-302887752.html",
+      "year": 2026
+    },
+    {
+      "claim": "78% of 200 U.S. HR professionals surveyed by Ipsos in 2026 for Eagle Hill Consulting, which sells HR and management consulting, said they regularly enter the same information into multiple systems.",
+      "source": "Eagle Hill Consulting (PR Newswire)",
+      "url": "https://www.prnewswire.com/news-releases/new-eagle-hill-survey-finds-hrs-problem-isnt-too-much-work--its-poorly-designed-work-302887752.html",
+      "year": 2026
+    },
+    {
+      "claim": "Annex III of the EU AI Act lists AI systems intended \"to analyse and filter job applications, and to evaluate candidates\" among its high-risk systems.",
+      "source": "EU AI Act, Annex III, point 4(a) (Future of Life Institute copy)",
+      "url": "https://artificialintelligenceact.eu/annex/3/",
+      "year": 2024
+    }
+  ],
+  "seo": {
+    "title": "AI workers for HR: records, leave, payroll and onboarding",
+    "description": "Eleven AI workers for HR admin that run on your HRIS and payroll in your own environment. They prepare the work. A named person decides about people."
+  },
+  "workers": [
+    {
+      "name": "Employee Records Agent",
+      "headline": "One change form, and the whole file agrees again.",
+      "sub": "It takes job changes, address updates and signed letters, checks them against the record you hold, and prepares the update for HRIS, payroll and the personnel file together.",
+      "today": {
+        "title": "The HRIS says one thing and the signed letter says another.",
+        "body": "A manager emails that someone has moved teams, without an effective date. HR updates the job title, payroll keeps the old cost centre, and the signed letter sits in a mailbox. Months later an auditor pulls ten files and two have no contract. The worst are the backdated changes: overwrite the current row instead of inserting a dated one and the history is gone.",
+        "signs": [
+          "Headcount in the HRIS and headcount in payroll never quite match",
+          "Reporting lines still point at a manager who left",
+          "Signed letters sit buried in personal inboxes",
+          "I-9s sit in the general file, or nobody is sure where they are"
+        ]
+      },
+      "caseTitle": "Maria Keane moves to second shift, on a form with a dead cost centre",
+      "steps": [
+        {
+          "name": "Receive",
+          "body": "Picks up change forms, letters and employee updates from the HR inbox or portal and opens a case for each.",
+          "log": "Change form for M. Keane received 9 March. Effective date 1 March."
+        },
+        {
+          "name": "Read",
+          "body": "Lifts out the person, the effective date, the fields that change and whether the right signatures are there.",
+          "log": "Shift, supervisor, shift premium and cost centre change. Both signatures present."
+        },
+        {
+          "name": "Compare",
+          "body": "Holds the form against the current record and your valid codes, and lists each field before and after.",
+          "log": "Cost centre 4120 closed last June. Second shift is booked to 4210."
+        },
+        {
+          "name": "Approve",
+          "body": "Backdated changes, pay changes and anything that fails a check wait for the HR person you name.",
+          "log": "Sent to HR operations: 4 fields, before and after, premium owed from 1 March."
+        },
+        {
+          "name": "File",
+          "body": "Writes a dated row so history survives, passes the change to payroll and files the signed form.",
+          "log": "Dated row 1 March saved under 4210. Payroll notified of shift premium. Form filed."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "The form names closed cost centre 4120. Record Maria Keane under 4210 from 1 March?",
+        "rejected": "Record left as it was. Form returned to her manager with a request for the correct cost centre."
+      },
+      "motion": {
+        "act": "post",
+        "cards": ["Change form", "Job letter", "Tax form"],
+        "result": "File complete"
+      },
+      "exceptions": [
+        {
+          "when": "An employee asks by email to change their bank account",
+          "then": "It stops. Payroll diversion fraud starts with exactly this email. A person calls the employee on the number already on file before anything is touched."
+        },
+        {
+          "when": "The change is backdated into a pay period that has closed",
+          "then": "It prepares the dated row, lists the closed periods affected and sends both to HR and payroll. Nothing is written until payroll has agreed how to correct the pay."
+        },
+        {
+          "when": "Someone asks for a file to be deleted",
+          "then": "It checks your retention schedule and any legal hold, shows what may go and what must stay, and leaves the deletion to the person responsible for records."
+        }
+      ],
+      "keeps": [
+        "Agreeing the pay, title or contract change in the first place",
+        "Inspecting identity and right-to-work documents",
+        "Setting retention periods and authorising deletion"
+      ],
+      "notFor": "If one HRIS already feeds payroll and benefits, and employees update their own details in it, you have most of this. Clean up who may change what before you add a worker.",
+      "systems": [
+        "HRIS, such as Workday, SAP SuccessFactors or BambooHR",
+        "Payroll system",
+        "Personnel file store or document management",
+        "HR shared inbox",
+        "e-signature tool"
+      ],
+      "calc": { "unit": "record changes", "volume": 160, "minutes": 14 },
+      "measures": [
+        {
+          "name": "Days from signed form to updated record",
+          "why": "Long gaps are where retro pay and wrong reporting lines come from."
+        },
+        {
+          "name": "Mismatches between HRIS and payroll",
+          "why": "Counted by field, this shows which handover keeps failing."
+        },
+        {
+          "name": "Files with a required document missing",
+          "why": "It is the first thing an auditor samples, so you want to know before they do."
+        }
+      ],
+      "discovery": [
+        "Pull a sample of recent job changes and trace each from the manager's request to payroll",
+        "List every system that holds an employee record and agree which one wins for each field",
+        "Check a sample of personnel files against the documents your policy requires"
+      ],
+      "faqs": [
+        {
+          "q": "How does it handle backdated changes without losing history?",
+          "a": "It inserts a new effective-dated row rather than overwriting the current record, so prior job titles, pay rates and reporting lines remain auditable. Changes into closed pay periods pause for HR and payroll to agree on adjustments first."
+        },
+        {
+          "q": "Our data is already a mess. Does it have to be clean first?",
+          "a": "No, but expect a list. It can compare systems and show you where they disagree. Deciding which version is right for a person with three job titles is work for your team, and that backlog should be cleared before the worker writes anything itself."
+        },
+        {
+          "q": "Can employees update their own details through it?",
+          "a": "Yes, for the fields you allow. An address or emergency contact can go through on your rules. Bank details, legal name and anything that affects pay wait for a person and supporting proof."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "US employers must retain a Form I-9 for each hire for three years after the date of hire, or one year after the date employment ends, whichever is later.",
+          "source": "USCIS, Handbook for Employers M-274",
+          "url": "https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/100-retaining-form-i-9",
+          "year": 2023
+        }
+      ],
+      "related": ["Payroll Agent", "Access Provisioning Agent", "Document Archiving Agent"],
+      "seo": {
+        "title": "Employee Records Agent: HRIS, payroll and file in step",
+        "description": "An AI worker that checks employee changes against the record, prepares updates for HRIS and payroll, and asks HR before anything sensitive is written."
+      }
+    },
+    {
+      "name": "Resume Screening Agent",
+      "headline": "Each applicant read against the criteria you wrote, line by line.",
+      "sub": "It puts the licence, the years and the system experience in the same place for everyone, quoted from their own resume. No scores, no ranking, no rejections. Your recruiter decides who gets a call.",
+      "today": {
+        "title": "By application ninety, nobody is reading the way they read the first ten.",
+        "body": "The posting goes live on Monday and the ATS is full by Wednesday. Half the cover letters sound alike. The recruiter skims for a job title, the hiring manager adds a new must-have on Thursday, and the people screened on Tuesday were judged without it. A month later a candidate asks why they were turned down and the ATS holds one word: 'unsuitable'.",
+        "signs": [
+          "The hiring manager's real criteria are not the ones in the posting",
+          "Late applications are never opened because the shortlist is full",
+          "Rejection reasons are one dropdown value, picked in bulk",
+          "Good candidates have taken another job by the time you call"
+        ]
+      },
+      "caseTitle": "Maintenance planner, 143 applications, one criterion set too narrow",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Gathers applications from the ATS and careers inbox and links duplicates from the same person.",
+          "log": "143 received. 6 are repeat applications. 137 people to summarise."
+        },
+        {
+          "name": "Read",
+          "body": "Pulls work history, licences and skills into a standard summary sheet, without copying photo, age or marital status into the output.",
+          "log": "134 read in full. 3 scans unreadable, passed to the recruiter as they are."
+        },
+        {
+          "name": "Cite",
+          "body": "Sets each written criterion beside the line that supports it, or says 'not found'. No score is given.",
+          "log": "SAP PM cited by 31 people. Another 22 cite Maximo or a different CMMS."
+        },
+        {
+          "name": "Decide",
+          "body": "The recruiter reads, settles unclear criteria for everyone alike and chooses whom to call.",
+          "log": "Asked the recruiter whether other maintenance systems should count."
+        },
+        {
+          "name": "Record",
+          "body": "Files the criteria, the summaries and the recruiter's own reasons with the vacancy.",
+          "log": "CMMS rule updated for all 137. Recruiter chose 9 to call (3 with Maximo), reasons logged."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Count Maximo or another CMMS as meeting the SAP PM criterion, for all 137 applicants?",
+        "rejected": "Criterion stays SAP PM. All 22 remain in the recruiter's pile, marked 'other CMMS', to be read."
+      },
+      "motion": {
+        "act": "read",
+        "cards": ["Resume", "Job criteria", "Quoted lines"],
+        "result": "For the recruiter"
+      },
+      "exceptions": [
+        {
+          "when": "A resume has gaps, an unusual layout or a career change",
+          "then": "It reports what is on the page and marks what it could not find. A gap is not treated as a fault, and 'not found' never removes anyone from the recruiter's list."
+        },
+        {
+          "when": "A hiring manager asks for 'a young team' or 'local names only'",
+          "then": "It does not apply the instruction. It stops and passes the request to the HR lead you name, because a criterion like that must never reach the applicants."
+        },
+        {
+          "when": "The resume contains hidden text telling an AI to rate it highly",
+          "then": "Because the worker gives no score and drops no applicant, embedded prompt text cannot push a resume up or down. Any odd text shows up in the quotes for the recruiter to inspect."
+        },
+        {
+          "when": "An applicant asks for an accommodation or for no AI in the process",
+          "then": "It takes the application out of its own queue and sends the original to a recruiter, with the request on top."
+        }
+      ],
+      "keeps": [
+        "Writing the criteria before the first application is opened",
+        "Choosing who is called, who is interviewed and who is turned down",
+        "Answering a candidate who asks why"
+      ],
+      "notFor": "If you want a tool that ranks people and rejects the bottom half, do not buy this one. If you hire a dozen people a year, read the resumes yourself. It pays off with many applications per posting.",
+      "systems": [
+        "ATS, such as Greenhouse, Workable or SmartRecruiters",
+        "Careers inbox",
+        "Job descriptions and written criteria",
+        "Recruiter calendar"
+      ],
+      "calc": { "unit": "applications", "volume": 450, "minutes": 5 },
+      "measures": [
+        {
+          "name": "Applications a person has opened",
+          "why": "The point is that everyone gets read. If this falls, the summaries are being used as a filter."
+        },
+        {
+          "name": "Days from application to first reply",
+          "why": "Candidates judge you on silence, and the good ones have other offers."
+        },
+        {
+          "name": "Criteria changed after posting",
+          "why": "Late must-haves mean early applicants were read against a different job."
+        },
+        {
+          "name": "Corrections to summaries",
+          "why": "Where recruiters fix what the worker wrote, by type of resume. Uneven errors are a reason to stop and look."
+        }
+      ],
+      "discovery": [
+        "Take one closed vacancy and compare the posting, the criteria actually used and the reasons recorded",
+        "Write down who decides at each stage and what they have in front of them",
+        "List the places you hire in, so your counsel can check which rules apply before any build"
+      ],
+      "faqs": [
+        {
+          "q": "Is this high-risk under the EU AI Act, or covered by NYC Local Law 144?",
+          "a": "Plan as if it may be, and ask your counsel. The EU Act names systems that analyse and filter applications. New York City has its own test for which tools need a bias audit and candidate notices. We give no score and no ranking and keep a log of each summary, but that does not decide the legal question for you."
+        },
+        {
+          "q": "Can a summary be biased even if nothing is scored?",
+          "a": "Yes. A summary can leave out something that mattered, or describe an unfamiliar career badly. So each point quotes the resume, the original is one click away, and corrections are counted. Have someone compare summaries with originals on a sample, across different groups, before and after go-live."
+        },
+        {
+          "q": "Then what does it save us, if a person still looks at everyone?",
+          "a": "The hunting. A recruiter sees the licence, the years and the system experience in the same place for each applicant, and opens the original when something needs a closer look. How much time that gives back depends on your resumes, so test it on a closed vacancy first."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "NYC Local Law 144 bars employers and employment agencies from using an automated employment decision tool without a bias audit within one year, public audit details and required notices to candidates or employees.",
+          "source": "NYC Department of Consumer and Worker Protection",
+          "url": "https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page",
+          "year": 2023
+        },
+        {
+          "claim": "Under Annex III of the EU AI Act, high-risk systems include AI intended \"for the recruitment or selection of natural persons\".",
+          "source": "EU AI Act (2024), Annex III(4)(a)",
+          "url": "https://artificialintelligenceact.eu/annex/3/",
+          "year": 2024
+        }
+      ],
+      "related": ["Onboarding Agent", "Compliance Monitoring Agent", "OCR / IDP Agent"],
+      "seo": {
+        "title": "Resume Screening Agent: summaries, no scores or rejections",
+        "description": "An AI worker that sets each application beside your written criteria and quotes the evidence. No score, no ranking. Your recruiter decides whom to call."
+      }
+    },
+    {
+      "name": "Onboarding Agent",
+      "headline": "By Monday morning, the badge works and the laptop is on the desk.",
+      "sub": "From accepted offer to first day, it asks each person for their part, follows up when they go quiet, and tells you by Wednesday what will be missing on Monday.",
+      "today": {
+        "title": "The new hire arrives and reception has never heard of them.",
+        "body": "The offer is signed and then six people each owe something: IT a laptop, facilities a badge, payroll a tax form, the manager a plan for week one. HR keeps the checklist in a spreadsheet and chases by hand. IT says the ticket never came, because the start date moved and only the recruiter knew. The first week goes on waiting for a login.",
+        "signs": [
+          "Managers ask HR on Friday whether someone starts on Monday",
+          "Laptops get ordered only after the signed contract returns, leaving IT days short",
+          "New hires fill in their address three times",
+          "Nobody notices the no-show until payroll runs"
+        ]
+      },
+      "caseTitle": "A warehouse supervisor starts Monday and the laptop is late",
+      "steps": [
+        {
+          "name": "Open",
+          "body": "Starts a checklist from the accepted offer, picked by role, site and contract type.",
+          "log": "Supervisor, Site 2, starts Monday 8 June. 14 items, 6 owners."
+        },
+        {
+          "name": "Request",
+          "body": "Sends each owner only their own items, and the new hire one list of forms and documents.",
+          "log": "Requests sent to IT, facilities, payroll, safety, the manager and the new hire."
+        },
+        {
+          "name": "Chase",
+          "body": "Follows up as dates get close, reads the replies and moves an item to done when there is proof.",
+          "log": "11 of 14 done. IT replied: laptop delivery slipped to Wednesday 10 June."
+        },
+        {
+          "name": "Decide",
+          "body": "When something will miss day one, brings the owner the gap and a workable option.",
+          "log": "Asked the IT lead about loaner L-07, free until 19 June."
+        },
+        {
+          "name": "Day one",
+          "body": "Confirms arrival with the manager, closes the list and hands the file to records and payroll.",
+          "log": "Arrived 8:20. Loaner L-07 issued; 13 of 14 done. Forklift eval open, due Thursday."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "The laptop lands two days after the start date. Issue loaner L-07 for Monday?",
+        "rejected": "Loaner released. Manager told there is no laptop until Wednesday and asked to plan around it."
+      },
+      "motion": {
+        "act": "chase",
+        "cards": ["Forms", "Laptop", "Badge"],
+        "result": "Ready for Monday"
+      },
+      "exceptions": [
+        {
+          "when": "The start date moves after everything has been ordered",
+          "then": "It updates each open request with the new date, tells every owner what changed and asks IT not to activate accounts before the new first day."
+        },
+        {
+          "when": "The background check comes back with something on it",
+          "then": "It stops the checklist items that depend on the check and tells the HR person you name. It does not interpret the result or contact the candidate about it."
+        },
+        {
+          "when": "The new hire does not turn up",
+          "then": "It asks the manager to confirm, then prepares the holds: accounts, payroll entry, benefits. HR decides whether to call it a no-show and releases them."
+        }
+      ],
+      "keeps": [
+        "Examining original identity and work authorisation documents",
+        "Judging a background check result",
+        "Welcoming the person and running the first week"
+      ],
+      "notFor": "A handful of hires a year fits on a checklist. If your HRIS has an onboarding module that nobody has set up, try that first. This helps when starts are frequent and the owners sit in different departments.",
+      "systems": [
+        "ATS and HRIS",
+        "IT ticketing, such as Jira Service Management or ServiceNow",
+        "e-signature tool",
+        "Email, Teams or Slack",
+        "Payroll system"
+      ],
+      "calc": { "unit": "new hires", "volume": 12, "minutes": 240 },
+      "measures": [
+        {
+          "name": "New hires with everything ready on day one",
+          "why": "A plain yes or no per person. It is what the new hire remembers."
+        },
+        {
+          "name": "Late items by owner",
+          "why": "Tells you if the hold-up is IT lead time, a slow manager or a form that asks too much."
+        },
+        {
+          "name": "Reminders per completed item",
+          "why": "If one step always needs three nudges, the step is wrong."
+        }
+      ],
+      "discovery": [
+        "Trace your last ten starters from accepted offer to first full working day",
+        "Write one checklist per role and site, with a named owner and a lead time for each item",
+        "Find out where start date changes get lost and who needs to hear about them"
+      ],
+      "faqs": [
+        {
+          "q": "Will new hires feel they are being welcomed by a machine?",
+          "a": "Not if you keep it to the paperwork. It asks for forms, answers where to park and tells the manager what is missing. The call before day one, the lunch and the introductions belong to your people, and you can have any message go out under their name only after they have read it."
+        },
+        {
+          "q": "Can it complete the I-9 for us?",
+          "a": "No. It can send the employee their section, track the deadline and remind the person who inspects the documents. An authorised person on your side has to examine them and sign. The worker does not judge whether a document is genuine."
+        },
+        {
+          "q": "What if a manager simply ignores the reminders?",
+          "a": "It escalates to the person you name after the number of tries you set, sending only the open item and start date. If the same manager is late each time, the numbers will show it."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "Only 12% of U.S. employees say their company does a good job of onboarding.",
+          "source": "Gallup",
+          "url": "https://www.gallup.com/workplace/353096/create-onboarding-experience-new-hires-love.aspx",
+          "year": 2021
+        }
+      ],
+      "related": ["Employee Records Agent", "Access Provisioning Agent", "Training Recommendation Agent"],
+      "seo": {
+        "title": "Onboarding Agent: everything ready before the first day",
+        "description": "An AI worker that runs the new-hire checklist, chases IT, facilities and managers, and warns HR before day one about whatever will be missing."
+      }
+    },
+    {
+      "name": "Attendance Agent",
+      "headline": "Missed punches settled the next morning, while people still remember.",
+      "sub": "It checks clock data against the rota each day, asks the employee and supervisor about anything that does not add up, and leaves you a timesheet that can be approved.",
+      "today": {
+        "title": "Cut-off day is when everyone tries to remember last Thursday.",
+        "body": "The clock at the back door drops offline and nobody notices. Someone forgets to punch out, a supervisor swaps two shifts on a whiteboard, and the timekeeper finds it all on the morning payroll closes. So the supervisor approves a full screen of exceptions in one go, because there is no time to read them. The disputes start on payday.",
+        "signs": [
+          "Supervisors bulk-approve timesheets in the last hour",
+          "The same clock produces odd gaps every few weeks",
+          "Shift swaps are agreed in a group chat",
+          "Automatic meal deductions run even when people worked through"
+        ]
+      },
+      "caseTitle": "No clock-out for D. Osei on Thursday's late shift",
+      "steps": [
+        {
+          "name": "Compare",
+          "body": "Lines up each day's punches with the published rota, approved leave and agreed swaps.",
+          "log": "Thursday late shift: 46 rostered, 44 complete, 1 on leave, 1 open."
+        },
+        {
+          "name": "Flag",
+          "body": "Lists missed punches, short rests, unplanned overtime and meal breaks that were not taken.",
+          "log": "D. Osei clocked in 13:58. No clock-out. Shift was due to end at 22:00."
+        },
+        {
+          "name": "Ask",
+          "body": "Messages the employee first, then the supervisor, with the shift in question and a simple reply.",
+          "log": "D. Osei replied: left at 22:40, last truck was late. Two trailers logged after 22:00."
+        },
+        {
+          "name": "Approve",
+          "body": "A supervisor confirms each corrected time. The original punch stays visible beside the edit.",
+          "log": "Correction sent to the shift supervisor with the reply and the dock log."
+        },
+        {
+          "name": "Close",
+          "body": "Updates the timesheet, records who agreed what and passes the day on to payroll checks.",
+          "log": "Supervisor confirmed 22:40. 40 minutes logged as overtime. Employee informed."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Record D. Osei's clock-out as 22:40, on a shift that was due to end at 22:00?",
+        "rejected": "Punch stays open. D. Osei is notified so employee and supervisor can agree the time."
+      },
+      "motion": {
+        "act": "watch",
+        "cards": ["Open punches", "Rest gaps", "Overtime"],
+        "result": "Day closed"
+      },
+      "exceptions": [
+        {
+          "when": "A whole group has no punches at the same clock",
+          "then": "It treats a whole-clock gap as a device fault, alerts IT and asks the supervisor for one confirmed list instead of messaging everyone."
+        },
+        {
+          "when": "Somebody worked overtime that was never authorised",
+          "then": "It records the hours as worked and tells the supervisor. Hours are never trimmed to fit the rota; whether to have a word about it is the manager's business."
+        },
+        {
+          "when": "An employee has been absent for days without a message",
+          "then": "It tells the manager and HR so that someone can call. It sends no warning letter and draws no conclusion, because the reason may be a hospital."
+        }
+      ],
+      "keeps": [
+        "Confirming any change to recorded time",
+        "Handling lateness, absence and discipline",
+        "Deciding how breaks, rounding and overtime are treated in your policy"
+      ],
+      "notFor": "Salaried office staff who report exceptions only do not need this. Neither does a single site where the supervisor sees everyone daily. It suits shift work, several clocks and a payroll deadline.",
+      "systems": [
+        "Time clocks and time system, such as UKG or ADP",
+        "Rota or scheduling tool",
+        "HRIS and leave calendar",
+        "Text message, email or Teams"
+      ],
+      "calc": { "unit": "exceptions", "volume": 380, "minutes": 7 },
+      "measures": [
+        {
+          "name": "Exceptions open at cut-off",
+          "why": "What is left here ends up as a guess on someone's payslip."
+        },
+        {
+          "name": "Time from missed punch to answer",
+          "why": "People remember yesterday. They do not remember a week ago."
+        },
+        {
+          "name": "Exceptions by clock and by shift",
+          "why": "Points to a broken reader or an impossible rota, where the fix is not with the employee."
+        }
+      ],
+      "discovery": [
+        "Go through one closed pay period and sort its exceptions by cause, clock and shift",
+        "Sit with a supervisor while they approve timesheets and note what they look at",
+        "Write down your actual rules for breaks, rounding, swaps and early punches"
+      ],
+      "faqs": [
+        {
+          "q": "Is this surveillance of our staff?",
+          "a": "It should not be, and you control that. It reads the clock data you already collect and the rota. It does not follow location, look at screens or score anyone's reliability. If you later want to use attendance to judge people, treat that as a new decision and take advice first."
+        },
+        {
+          "q": "Can it dock someone's pay?",
+          "a": "No. It proposes a corrected time and a supervisor confirms it. The first punch, the edit, the reason and the name of the person who agreed are all kept, so an employee can be shown exactly what changed."
+        },
+        {
+          "q": "Half our people have no work email. How does it reach them?",
+          "a": "Through a channel you already use with them, such as text message, a kiosk or the supervisor. Discovery checks which of those works on your floor and whether staff have agreed to be contacted on their own phones."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "In a 2022 EY survey paid for by Paycom, which sells payroll software, missing or incorrect time punches cost about $78,700 per 1,000 employees a year (508 respondents at U.S. firms with 250 to 10,000 employees).",
+          "source": "HR Dive, on EY research",
+          "url": "https://www.hrdive.com/news/employers-make-15-corrections-per-pay-period-on-average-costing-thousands/640276/",
+          "year": 2023
+        }
+      ],
+      "related": ["Attendance-Payroll Reconciliation Agent", "Leave Approval Agent", "Timesheet Agent"],
+      "seo": {
+        "title": "Attendance Agent: missed punches settled before cut-off",
+        "description": "An AI worker that checks clock data against the rota each day, asks about missed punches, and has a supervisor confirm every corrected time."
+      }
+    },
+    {
+      "name": "Leave Approval Agent",
+      "headline": "A leave request arrives with the balance and the cover already checked.",
+      "sub": "It works out entitlement, looks at who else is off, and gives the manager a request they can answer on the spot. Medical and family leave goes straight to HR.",
+      "today": {
+        "title": "Approving two weeks in August takes one click and four lookups.",
+        "body": "The manager gets a request, opens the team calendar, cannot tell whether the balance includes carry-over, and leaves it for later. The employee has already seen the flights. Two people get the same week because the calendar was never updated. And somewhere in the pile a note says 'my mother is having surgery', which is not annual leave at all, and a legal clock may have started.",
+        "signs": [
+          "Employees ask HR for their balance because the system's number looks wrong",
+          "Everyone finds out in December who still has fifteen days left",
+          "The summer rota is settled by who asked loudest",
+          "A manager said yes in the corridor and nobody recorded it"
+        ]
+      },
+      "caseTitle": "Ten days in August, two of them a person short",
+      "steps": [
+        {
+          "name": "Receive",
+          "body": "Takes requests from the HRIS, email or chat and works out which type of leave is being asked for.",
+          "log": "Annual leave, 3 to 14 August, 10 working days. Asked by L. Moreau."
+        },
+        {
+          "name": "Balance",
+          "body": "Calculates what is available on those dates, including accrual, carry-over and leave already booked.",
+          "log": "14.5 days available by 3 August. 4.5 left after this request."
+        },
+        {
+          "name": "Cover",
+          "body": "Checks the team calendar against the minimum staffing and blackout dates you have set.",
+          "log": "Minimum is 4 on the desk. 13 and 14 August drop to 3."
+        },
+        {
+          "name": "Decide",
+          "body": "Requests inside your rules can pass on your say-so. The rest go to the manager with the facts.",
+          "log": "Sent to the team lead with the two short days marked."
+        },
+        {
+          "name": "Confirm",
+          "body": "Tells the employee, books the calendar and rota, and passes the dates to payroll.",
+          "log": "Approved by the team lead. Rota shows two shifts to fill, 13 and 14 August."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Approve L. Moreau for 3 to 14 August, with the desk one person short on the last two days?",
+        "rejected": "Declined with the lead's reason. Offered 3 to 12 August, or 17 to 28 August, when cover holds."
+      },
+      "motion": {
+        "act": "schedule",
+        "cards": ["Request", "Balance", "Team cover"],
+        "result": "Dates booked"
+      },
+      "exceptions": [
+        {
+          "when": "A request mentions surgery, a birth, a sick parent or military service",
+          "then": "You can set a rule that pulls it out of the holiday queue and routes it straight to HR, showing the manager only the dates and never auto-refusing the request."
+        },
+        {
+          "when": "Two people want the same week and only one can go",
+          "then": "It shows the manager both requests, the order they came in and your written rule. If your rule does not settle it, the manager does."
+        },
+        {
+          "when": "Someone wants more days than they have",
+          "then": "It tells them the gap and the options your policy allows, such as unpaid leave or fewer days, and leaves any exception to the manager and HR."
+        }
+      ],
+      "keeps": [
+        "Refusing a request",
+        "Anything about medical, family, disability or military leave",
+        "Setting minimum cover, blackout dates and the tie-break rule"
+      ],
+      "notFor": "If your HRIS shows correct balances and a team calendar, and managers answer promptly, leave it alone. If your policy lives in custom and practice, write it down before you automate it.",
+      "systems": [
+        "HRIS leave module",
+        "Team calendars in Outlook or Google",
+        "Rota or scheduling tool",
+        "Payroll system",
+        "Teams, Slack or email"
+      ],
+      "calc": { "unit": "leave requests", "volume": 220, "minutes": 8 },
+      "measures": [
+        {
+          "name": "Time from request to answer",
+          "why": "It decides whether people book flights before or after they have permission."
+        },
+        {
+          "name": "Untaken leave by team",
+          "why": "Seen in June it is a conversation. Seen in December it is a liability on the balance sheet."
+        },
+        {
+          "name": "Protected leave spotted in ordinary requests",
+          "why": "Each one is a case a manager might otherwise have handled as holiday."
+        }
+      ],
+      "discovery": [
+        "Recalculate a sample of balances by hand and see where the system disagrees",
+        "Collect the cover rules managers apply without having written them down",
+        "Follow three medical or family leave cases from first mention to final letter"
+      ],
+      "faqs": [
+        {
+          "q": "Can it approve leave without a manager?",
+          "a": "Only where you say so. A common starting point is that annual leave passes when the balance is there, cover holds and no blackout applies. A refusal always comes from a person, and so does anything that is not ordinary holiday."
+        },
+        {
+          "q": "How does it handle FMLA or statutory leave?",
+          "a": "It spots the possible case, tells HR and tracks the dates. HR determines eligibility, writes the designation and deals with the certification. We set the reminders to the deadlines your counsel gives you, for each place you employ people."
+        },
+        {
+          "q": "We have different rules per country and per union agreement. Can it cope?",
+          "a": "Yes, if they are written down. Each employee's group points to its own accrual, carry-over and notice rules. Where an agreement is unclear, it asks HR and records the answer, so the next similar case is treated the same way."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "Under US FMLA rules, a covered employer must notify an employee of eligibility within five business days of a request or learning leave may qualify, absent extenuating circumstances.",
+          "source": "29 CFR 825.300, Cornell Legal Information Institute",
+          "url": "https://www.law.cornell.edu/cfr/text/29/825.300",
+          "year": 2025
+        }
+      ],
+      "related": ["Attendance Agent", "Payroll Agent", "Technician Scheduling Agent"],
+      "seo": {
+        "title": "Leave Approval Agent: balance and cover checked first",
+        "description": "An AI worker that checks leave balances and team cover, gives managers a request they can answer, and sends medical or family leave to HR."
+      }
+    },
+    {
+      "name": "Payroll Agent",
+      "headline": "Every unusual pay movement explained before you sign off the run.",
+      "sub": "It gathers the period's changes, compares the draft run with the last one, and explains every pay movement it can. Your payroll manager gets the few it cannot.",
+      "today": {
+        "title": "The gross-to-net report is 400 lines and you have until two o'clock.",
+        "body": "Starters, leavers, raises, bonuses and new bank accounts come in by email, form and hallway. Two arrive after cut-off from people too senior to refuse. You key them, run the draft, and scroll the register looking for a net that seems odd. You know the raise entered as retro and also as a new rate is in there somewhere. You find it, or the employee does.",
+        "signs": [
+          "The variance check is one experienced person's eye",
+          "Off-cycle payments happen every month",
+          "Leavers have been paid after their last day",
+          "Managers treat the cut-off date as a suggestion"
+        ]
+      },
+      "caseTitle": "March run, 412 people, and one net pay up by 38%",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Brings together starters, leavers, pay changes, hours and deductions, each with its source.",
+          "log": "57 changes for March: 54 on time with signed source, 3 arrived after cut-off."
+        },
+        {
+          "name": "Check",
+          "body": "Tests each change for approval, effective date and duplicates before it goes into the draft.",
+          "log": "Your cut-off rule: 2 late items wait for April, 1 late leaver goes in now."
+        },
+        {
+          "name": "Compare",
+          "body": "Sets the draft against last period, person by person, and ties each movement to a change.",
+          "log": "9 nets moved over 10%. 8 explained. K. Adeyemi is up 38%: two 640.00 back-pay lines."
+        },
+        {
+          "name": "Approve",
+          "body": "Payroll rules on the open items, then reviews the totals and signs off the run.",
+          "log": "Duplicate February back pay (640.00) flagged for K. Adeyemi. Sent to payroll manager."
+        },
+        {
+          "name": "Hand over",
+          "body": "Prepares the final input file, the variance report and the journal for a person to release.",
+          "log": "Duplicate 640.00 removed. Final report: 412 paid, all 9 movements over 10% explained."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "K. Adeyemi's back pay of 640.00 appears twice. Remove the second line before the run?",
+        "rejected": "Both lines kept. The payroll manager's reason is recorded and the movement stays on the report."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": ["Explained", "Needs review", "Next period"],
+        "result": "Run to sign off"
+      },
+      "exceptions": [
+        {
+          "when": "An employee's final pay includes untaken holiday or a repayment",
+          "then": "It pulls the leave balance and any signed loan agreement, flags the lines separately and leaves the final calculation to payroll, because rules on deductions from final pay vary by jurisdiction."
+        },
+        {
+          "when": "An employee turns out to have been overpaid in earlier periods",
+          "then": "It calculates the amount by period and prepares the file. It makes no deduction: recovering pay has legal limits, so HR and payroll agree the plan with the employee."
+        },
+        {
+          "when": "A garnishment or court order arrives",
+          "then": "It reads the order, lists the amounts and dates, and routes it straight to payroll. A person sets it up, because priority and limits depend on the order and the place."
+        },
+        {
+          "when": "An executive sends a bonus after cut-off",
+          "then": "It checks for the approval your policy asks for and shows payroll the choice: next run or off-cycle. It does not make room for anyone on its own."
+        }
+      ],
+      "keeps": [
+        "Signing off the run and releasing the payment file",
+        "Deciding on off-cycle payments and overpayment recovery",
+        "Tax set-up, filings and court orders"
+      ],
+      "notFor": "It is not a payroll engine and does not calculate tax. If a bureau runs a small, salaried payroll with few changes, you will not get your money back. It suits hourly staff, many changes and tight cut-offs.",
+      "systems": [
+        "Payroll engine, such as ADP, UKG or Dayforce",
+        "HRIS",
+        "Time and attendance system",
+        "Payroll inbox and approval forms",
+        "General ledger"
+      ],
+      "calc": { "unit": "payroll changes", "volume": 140, "minutes": 12 },
+      "measures": [
+        {
+          "name": "Corrections after payday",
+          "why": "Counted by cause. This is the number your employees notice."
+        },
+        {
+          "name": "Changes received after cut-off",
+          "why": "By department, so the conversation is with the right manager."
+        },
+        {
+          "name": "Pay movements left unexplained at sign-off",
+          "why": "It should be zero, or have a name and a reason beside it."
+        }
+      ],
+      "discovery": [
+        "Rebuild the timeline of your last pay run, from first input to payment file",
+        "Sort the last three months of corrections and off-cycle payments by cause",
+        "Write down the checks your payroll lead does by eye, with the limits they use"
+      ],
+      "faqs": [
+        {
+          "q": "Can it pay the wrong person or the wrong amount?",
+          "a": "It cannot pay anyone. It prepares inputs and a variance report. A person signs off the run and releases the file from your payroll system or bank. It can miss something, as people do, which is why you see the list of movements and not only a green tick."
+        },
+        {
+          "q": "What happens when a change arrives after payroll cut-off?",
+          "a": "Your written cut-off rules decide. Many teams hold routine allowances for the next period while pulling late leavers into the current run so nobody is overpaid. Anything outside the rule waits for the payroll manager to choose this run, next run or off-cycle."
+        },
+        {
+          "q": "Our payroll is outsourced. Is there still a point?",
+          "a": "Often, yes. The bureau calculates what you send. Late, missing or doubled inputs start on your side, and so does checking the draft they send back. The worker handles those two checks while the bureau runs the calculation."
+        }
+      ],
+      "evidence": [],
+      "related": ["Attendance-Payroll Reconciliation Agent", "Benefits Administration Agent", "GL Posting Agent"],
+      "seo": {
+        "title": "Payroll Agent: every pay movement explained before the run",
+        "description": "An AI worker that gathers payroll changes, checks approvals and compares the draft with last period. Your payroll manager signs off and releases pay."
+      }
+    },
+    {
+      "name": "Performance Review Agent",
+      "headline": "March counts as much as November when the review gets written.",
+      "sub": "It gathers goals, feedback and one-to-one notes into a dated pack, shows where the record is thin, and keeps the cycle moving. The manager writes the review and gives the rating.",
+      "today": {
+        "title": "Two hundred reviews, due Friday, written from memory on Thursday.",
+        "body": "Managers remember November and forget March. Goals set in January were dropped in May and nobody closed them. HR spends the cycle sending reminders and reading forms that say 'good year, keep it up'. Then calibration starts, and two people with the same results have different ratings because one manager writes better than the other.",
+        "signs": [
+          "Most reviews are submitted in the last two days",
+          "Examples all come from the last quarter",
+          "People who changed manager mid-year get half a review",
+          "Calibration argues about wording because there are no facts to argue about"
+        ]
+      },
+      "caseTitle": "A field engineer whose manager changed in July",
+      "steps": [
+        {
+          "name": "Gather",
+          "body": "Collects goals, one-to-one notes, feedback and completed training from the sources you allow.",
+          "log": "Annual review, S. Lindqvist. 6 goals, 11 notes, 3 pieces of peer feedback."
+        },
+        {
+          "name": "Arrange",
+          "body": "Puts the material in date order under each goal, with a link to the source and no verdict.",
+          "log": "4 goals have entries. 2 were replaced in May with no closing note."
+        },
+        {
+          "name": "Show gaps",
+          "body": "Points out months, goals and feedback that are missing, and asks the manager how to fill them.",
+          "log": "No 1:1 notes or feedback on file for January to June, under former manager R. Patel."
+        },
+        {
+          "name": "Write",
+          "body": "The manager writes the assessment and picks the rating. The worker only checks the form is complete.",
+          "log": "R. Patel added 4 dated notes. Manager entered the assessment and rating."
+        },
+        {
+          "name": "File",
+          "body": "Collects the employee's comments and both signatures, then files the review and its sources.",
+          "log": "Employee comment attached. Both signed. Review filed 12 December."
+        }
+      ],
+      "gate": {
+        "step": 2,
+        "ask": "Six months have no notes. Ask former manager R. Patel for input before you write?",
+        "rejected": "Nobody contacted. The pack states plainly that January to June has no record."
+      },
+      "motion": {
+        "act": "build",
+        "cards": ["Goals", "Feedback", "1:1 notes"],
+        "result": "Review pack"
+      },
+      "exceptions": [
+        {
+          "when": "The employee was on parental or medical leave for part of the year",
+          "then": "It marks the period as not under review, without giving the reason, and asks HR how goals should be adjusted. An absence is never shown as missing output."
+        },
+        {
+          "when": "A manager asks it to suggest a rating or write the whole review",
+          "then": "It declines the rating. It can tidy the manager's own text for clarity, and the log keeps the version before and after."
+        },
+        {
+          "when": "Peer feedback contains an allegation, such as harassment",
+          "then": "A workflow rule can flag potential misconduct or harassment language and route the raw comment to a named HR lead instead of the review pack, so HR handles it directly."
+        }
+      ],
+      "keeps": [
+        "The assessment, the rating and anything that follows from them, including pay",
+        "Calibration between teams",
+        "The conversation with the employee"
+      ],
+      "notFor": "If managers hold no one-to-ones and keep no notes, there is nothing to gather, and a worker will not fix that. Below about fifty people, a good form and a calendar reminder will do.",
+      "systems": [
+        "Performance module, such as Workday, Lattice or Culture Amp",
+        "HRIS and org chart",
+        "One-to-one notes you choose to include",
+        "Learning records",
+        "Email or Teams for reminders"
+      ],
+      "calc": { "unit": "reviews", "volume": 25, "minutes": 75 },
+      "measures": [
+        {
+          "name": "Reviews with dated examples from each half",
+          "why": "Shows whether people are reviewed on the year or on the last six weeks."
+        },
+        {
+          "name": "Reviews submitted before the last two days",
+          "why": "Late reviews are short reviews, and HR reads them all at once."
+        },
+        {
+          "name": "Gaps found, by cause",
+          "why": "Manager changes, dropped goals and missing one-to-ones each need a different fix."
+        }
+      ],
+      "discovery": [
+        "Read a sample of last year's reviews, names removed, and count the ones with dated examples",
+        "List the sources a review may draw on and those that are off limits, such as private chat",
+        "Map the cycle from launch to calibration and mark where managers stall"
+      ],
+      "faqs": [
+        {
+          "q": "Does the AI rate our people?",
+          "a": "No. It does not rate, rank, compare employees or predict anything about them. It gathers what was already written, in date order, with the source. The manager forms the view and enters the rating under their own name."
+        },
+        {
+          "q": "What if a manager keeps one-to-one notes in a notebook or private doc?",
+          "a": "The worker can only gather what lives in the sources you connect. If half your managers keep paper notes, their packs will look thin until you agree one shared place for check-ins. Discovery checks where notes actually sit before anything is built."
+        },
+        {
+          "q": "Will it read our people's chat messages and email?",
+          "a": "Not unless you add them, and we advise against it. Start with goals, one-to-one notes and feedback people gave on purpose. Tell employees which sources are used, and let them see their own pack."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "Only 14% of employees strongly agree their performance reviews inspire them to improve.",
+          "source": "Gallup",
+          "url": "https://www.gallup.com/workplace/249332/harm-good-truth-performance-reviews.aspx",
+          "year": 2019
+        },
+        {
+          "claim": "EU AI Act Annex III designates as high-risk AI systems intended \"to monitor and evaluate the performance and behaviour of persons\" in work-related relationships.",
+          "source": "Future of Life Institute: EU AI Act Annex III(4)(b)",
+          "url": "https://artificialintelligenceact.eu/annex/3/",
+          "year": 2024
+        }
+      ],
+      "related": ["Training Recommendation Agent", "Succession Planning Agent", "Sales Performance Agent"],
+      "seo": {
+        "title": "Performance Review Agent: the whole year in one pack",
+        "description": "An AI worker that gathers goals, feedback and notes into a dated review pack and shows the gaps. The manager writes the review and gives the rating."
+      }
+    },
+    {
+      "name": "Training Recommendation Agent",
+      "headline": "Know whose forklift ticket runs out before the auditor does.",
+      "sub": "It compares each role's required training with what people hold, plans sessions around the rota, and suggests optional courses that employee and manager can take or leave.",
+      "today": {
+        "title": "The training matrix is a spreadsheet with a colour code one person understands.",
+        "body": "Certificates arrive as photos. The LMS knows about online courses but not the first-aid day at the fire station. Someone transfers to a new line and keeps the old role's requirements. Refreshers are found when they have lapsed, so twelve people need the same trainer in the same week, and the supervisor has to choose between compliance and running the shift.",
+        "signs": [
+          "An audit request for training records takes days to answer",
+          "Refreshers get booked after the expiry date",
+          "Everyone receives the same annual course list, whatever their job",
+          "No-shows are not recorded, so people look trained"
+        ]
+      },
+      "caseTitle": "Fourteen forklift refreshers, two of them on the night shift",
+      "steps": [
+        {
+          "name": "Compare",
+          "body": "Sets the training each role requires against the certificates and course records on file.",
+          "log": "15 operators show forklift evaluations due by 30 June."
+        },
+        {
+          "name": "Verify",
+          "body": "Checks odd records with the employee or trainer before calling anyone out of date.",
+          "log": "14 confirmed due. 1 recent pass was found filed under a former surname."
+        },
+        {
+          "name": "Plan",
+          "body": "Fits sessions to the rota, the trainer's dates and the number you can spare from each shift.",
+          "log": "12 fit Tuesday. Taking the 2 on nights leaves the dock with no operator."
+        },
+        {
+          "name": "Approve",
+          "body": "The operations or training lead agrees dates, cost and who comes off shift.",
+          "log": "Sent to operations: Tuesday for 12, plus a 380.00 evening session for 2."
+        },
+        {
+          "name": "Record",
+          "body": "Books, reminds, collects the results and files the certificate with its next due date.",
+          "log": "All 14 attended: 13 passed, 1 needs re-evaluation. Supervisor notified."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Train 12 on Tuesday and pay 380.00 for an extra session for the 2 on nights?",
+        "rejected": "Booked the 12 only. The other 2 stay open with their 30 June date, and a new plan is due Friday."
+      },
+      "motion": {
+        "act": "schedule",
+        "cards": ["Role needs", "Certificates", "Open shifts"],
+        "result": "Sessions booked"
+      },
+      "exceptions": [
+        {
+          "when": "A certificate lapses while the person is still on the rota for that task",
+          "then": "It flags the supervisor and the safety lead with the task and shift. They decide on reassignment; the worker never edits the rota on its own."
+        },
+        {
+          "when": "The certificate comes from a previous employer",
+          "then": "It files the document as unverified and asks the training lead whether you accept it. Until then the requirement counts as open."
+        },
+        {
+          "when": "Somebody has failed the same course twice",
+          "then": "It stops rebooking and tells the training lead in private. The reason could be language, eyesight or a poor course, and that calls for a conversation."
+        }
+      ],
+      "keeps": [
+        "Deciding which training each role must have",
+        "Judging whether someone is competent to do the task",
+        "Choosing who gets paid development, such as a degree or a leadership course"
+      ],
+      "notFor": "If your mandatory training is one online course a year, the LMS reminder is enough. If nobody has agreed what each role needs, settle that matrix first, because the worker can only compare against it.",
+      "systems": [
+        "LMS, such as Cornerstone, Docebo or Moodle",
+        "HRIS job and role data",
+        "Training matrix",
+        "Rota or scheduling tool",
+        "Certificate files"
+      ],
+      "calc": { "unit": "training items", "volume": 130, "minutes": 15 },
+      "measures": [
+        {
+          "name": "Required training in date, by role",
+          "why": "Broken down by role and site so a clean office average cannot hide gaps on the dock."
+        },
+        {
+          "name": "Days between booking and expiry",
+          "why": "The longer the margin, the less you pay for rushed sessions and cover."
+        },
+        {
+          "name": "Missed sessions and why",
+          "why": "When shifts keep swallowing training slots, the scheduling rule needs adjustment."
+        }
+      ],
+      "discovery": [
+        "Compare the training matrix with real records for two roles, one on the floor and one in the office",
+        "Find every place certificates are kept, including drawers and phones",
+        "Look at the last lapses and trace why each was noticed late"
+      ],
+      "faqs": [
+        {
+          "q": "How does it choose which optional courses to suggest?",
+          "a": "From the role, the goals the employee and manager wrote down, and your course catalogue. It states the reason beside each suggestion. It does not infer ability or potential from someone's profile, and declining a course is not recorded against anyone."
+        },
+        {
+          "q": "Would an auditor accept its records?",
+          "a": "Auditors look at the evidence, so that is what it keeps: the certificate, the date, the trainer, the requirement it answers and who confirmed it. Whether a given record satisfies your standard or regulator is for your safety or quality lead to confirm."
+        },
+        {
+          "q": "We have an LMS. What does this add?",
+          "a": "The part outside the LMS. Classroom days, external certificates, role changes, rota conflicts and people who did not turn up. If all your training happens online in one system, you probably do not need this worker."
+        }
+      ],
+      "evidence": [],
+      "related": ["Certification Renewal Agent", "Performance Review Agent", "Compliance Monitoring Agent"],
+      "seo": {
+        "title": "Training Recommendation Agent: refreshers booked in time",
+        "description": "An AI worker that compares required training with real certificates, plans refreshers around the rota and asks a lead before anyone comes off shift."
+      }
+    },
+    {
+      "name": "Succession Planning Agent",
+      "headline": "Critical roles flagged the week a named successor resigns.",
+      "sub": "It keeps the succession plan in step with who has joined, moved or left, and prepares the facts for your talent review. It names no successors and scores no one.",
+      "today": {
+        "title": "The succession plan is a slide deck, and two people on it have left.",
+        "body": "Once a year the leadership team fills in a nine-box grid, argues for an afternoon and saves the file. Then a named successor resigns, another moves abroad, and the development actions have no owner. The plan is opened again when someone important hands in their notice. It turns out the same person was listed as the backup for three different roles.",
+        "signs": [
+          "One name appears as successor for several roles",
+          "Nobody has told the successors they are on the list",
+          "Development actions from last year were never started",
+          "Critical roles are defined by job grade, so the one planner who knows the system is not on it"
+        ]
+      },
+      "caseTitle": "The plant controller's named successor left in March",
+      "steps": [
+        {
+          "name": "List roles",
+          "body": "Keeps your agreed list of critical roles, with the holder, notice period and named successors.",
+          "log": "24 critical roles. 31 successor entries, covering 22 people."
+        },
+        {
+          "name": "Refresh",
+          "body": "Checks the list against HRIS changes: leavers, moves, new managers and restructured teams.",
+          "log": "Plant controller: 1 successor, named in 2024. Left the company in March."
+        },
+        {
+          "name": "Show cover",
+          "body": "Sorts critical roles by the cover your committee has recorded, without ranking people.",
+          "log": "15 roles covered, 6 share a successor with another role, 3 have nobody."
+        },
+        {
+          "name": "Review",
+          "body": "HR sets the agenda. The committee discusses people and records its own decisions.",
+          "log": "Asked the HR director to add plant controller to the May review."
+        },
+        {
+          "name": "Follow up",
+          "body": "Opens the actions the committee agreed and asks the owners for progress on the dates set.",
+          "log": "Committee named 2 people to develop. 3 actions opened, first due 30 June."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Plant controller lost its sole successor in March. Add it to the May committee agenda?",
+        "rejected": "Left off the agenda. The role stays marked as without cover, with your name and the date."
+      },
+      "motion": {
+        "act": "sort",
+        "cards": ["Covered", "Shared name", "No cover"],
+        "result": "Review agenda"
+      },
+      "exceptions": [
+        {
+          "when": "A leader asks it who should be the next operations director",
+          "then": "It does not answer. It can show the role profile and whom the committee has recorded, and it can list the facts on file for people the committee names itself."
+        },
+        {
+          "when": "All the names for a role come from the same team or site",
+          "then": "It asks HR whether other sites were invited to nominate. It adds no names, and it does not guess at anyone's age, origin or other personal characteristics."
+        },
+        {
+          "when": "A named successor resigns or transfers to another division",
+          "then": "For a resignation it marks the role uncovered and notifies HR. For an internal transfer it checks whether the person still fits that pipeline and asks the committee to confirm."
+        }
+      ],
+      "keeps": [
+        "Naming successors and judging readiness or potential",
+        "Deciding which roles are critical",
+        "Telling people they are, or are not, part of the plan"
+      ],
+      "notFor": "If your leadership team has never sat down to agree the critical roles, start with that meeting. If you have ten such roles in one building, a page and a quarterly date in the diary will serve you.",
+      "systems": [
+        "HRIS and org chart",
+        "Talent module or succession spreadsheet",
+        "Development plans and learning records",
+        "Calendar and email for the review cycle"
+      ],
+      "calc": { "unit": "role updates", "volume": 8, "minutes": 40 },
+      "measures": [
+        {
+          "name": "Critical roles without recorded cover",
+          "why": "The one figure a board understands, and it is out of date the day someone resigns."
+        },
+        {
+          "name": "Roles that share the same successor",
+          "why": "One person can only step into one job. The plan should admit it."
+        },
+        {
+          "name": "Development actions finished on their date",
+          "why": "Tells you whether the plan is being carried out or only discussed."
+        }
+      ],
+      "discovery": [
+        "Hold your current plan against today's org chart and mark each name that no longer fits",
+        "Agree with leadership what makes a role critical, beyond its grade",
+        "Trace last year's development actions to see which had an owner and a date"
+      ],
+      "faqs": [
+        {
+          "q": "Does it predict who has potential or who is about to leave?",
+          "a": "No, and we would advise you not to ask for it. It gives no potential scores and no flight-risk estimates. It tracks roles, recorded decisions and actions. The judgement about a person is made and signed by your committee."
+        },
+        {
+          "q": "How often does the plan update between annual talent reviews?",
+          "a": "On whatever schedule you set, or whenever an HRIS move, resignation or restructure touches a critical role. Instead of waiting twelve months to notice a gap, HR gets a prompt when cover breaks so the committee can decide whether to act early."
+        },
+        {
+          "q": "This is the most sensitive file we have. Who gets access?",
+          "a": "Only the few people you name, and that can leave out most of HR. Agree with IT who administers the system and what they can open. The plan and the log stay in your environment. If you do not want these names sent to an outside AI model at all, use a local one."
+        }
+      ],
+      "evidence": [],
+      "related": ["Performance Review Agent", "Training Recommendation Agent", "Risk Scoring Agent"],
+      "seo": {
+        "title": "Succession Planning Agent: see which key roles lack cover",
+        "description": "An AI worker that keeps the succession plan current as people join, move and leave, and prepares the talent review. Your committee decides on people."
+      }
+    },
+    {
+      "name": "Benefits Administration Agent",
+      "headline": "Carrier bills checked against real enrolment every month.",
+      "sub": "It answers plan questions from your own documents, checks life events against the deadline, and compares the carrier's bill with who is really enrolled.",
+      "today": {
+        "title": "The carrier's invoice has 318 names and you have 311 people enrolled.",
+        "body": "A new father mentions the baby in week five and the window was thirty days. Open enrolment brings the same eleven questions from two hundred people. The file to the carrier went out, but one dependant was rejected for a missing date of birth, and nobody read the error report. You find out when a pharmacist turns someone away.",
+        "signs": [
+          "The carrier bill is paid as presented because checking it takes a day",
+          "Deductions on the payslip do not match the plan people chose",
+          "Life event forms wait for a document nobody asked for",
+          "Carrier error reports go to a mailbox of someone who left"
+        ]
+      },
+      "caseTitle": "A baby born on 3 March, reported on day 26 of 30",
+      "steps": [
+        {
+          "name": "Answer",
+          "body": "Replies to the employee from your plan documents, quotes the passage and says what to send in.",
+          "log": "Asked: how do I add my daughter? Sent the form, the plan page and the deadline."
+        },
+        {
+          "name": "Check",
+          "body": "Tests the event, the date, the documents and the eligibility rules in your plan.",
+          "log": "Form received 29 March, day 26 of 30. Birth certificate still missing."
+        },
+        {
+          "name": "Approve",
+          "body": "Brings open eligibility questions to the benefits lead with the plan wording beside them.",
+          "log": "Sent to benefits lead: event in time, proof to follow within plan rules."
+        },
+        {
+          "name": "Enrol",
+          "body": "Prepares the change for the carrier file and payroll deduction, and reads the error report.",
+          "log": "Carrier accepted dependant from 3 March. April payroll updated with new tier."
+        },
+        {
+          "name": "Bill check",
+          "body": "Compares the carrier invoice with enrolment and payroll, name by name and tier by tier.",
+          "log": "April carrier invoice still shows employee-only tier. Correction sent to carrier."
+        }
+      ],
+      "gate": {
+        "step": 2,
+        "ask": "The request arrived on time, pending the birth certificate. Enrol the child provisionally from 3 March?",
+        "rejected": "Enrolment held. Employee told today which document is missing and the last day to send it."
+      },
+      "motion": {
+        "act": "converse",
+        "cards": ["Add newborn?", "Within 30 days", "Form sent"],
+        "result": "Child enrolled"
+      },
+      "exceptions": [
+        {
+          "when": "The request arrives after the plan's deadline",
+          "then": "It does not refuse and does not promise. It gathers the dates and any earlier message that mentioned the event, and sends the case to the benefits lead."
+        },
+        {
+          "when": "A leaver is still on the carrier's bill months later",
+          "then": "It lists the months and what payroll deducted, then stops. Ending cover in the past can count as a rescission, so your benefits lead settles the date with the carrier."
+        },
+        {
+          "when": "An employee asks which plan they should choose",
+          "then": "It lays out premiums, deductibles and networks from your documents. It does not recommend a plan, and it offers the broker or benefits lead for advice."
+        },
+        {
+          "when": "A question reveals a diagnosis or a pregnancy",
+          "then": "You can configure it to answer only the plan question, route the thread to benefits alone rather than the manager, and leave medical details out of any summary it writes."
+        }
+      ],
+      "keeps": [
+        "Ruling on eligibility exceptions, late requests and appeals",
+        "Choosing plans, carriers and contributions",
+        "Approving the carrier payment"
+      ],
+      "notFor": "If your broker or a benefits platform already handles enrolment, carrier files and bill checks, do not pay twice. With one plan and under a hundred people, a monthly hour with the invoice is enough.",
+      "systems": [
+        "Benefits platform or HRIS benefits module",
+        "Carrier portals, enrolment files and invoices",
+        "Payroll deductions",
+        "Plan documents and summaries",
+        "HR inbox, Teams or Slack"
+      ],
+      "calc": { "unit": "benefit cases", "volume": 110, "minutes": 18 },
+      "measures": [
+        {
+          "name": "Names billed but not enrolled",
+          "why": "Each is a premium you pay for nobody, and carriers limit how far back they credit."
+        },
+        {
+          "name": "Life events closed inside the window",
+          "why": "A missed window can leave a family waiting until open enrolment."
+        },
+        {
+          "name": "Questions passed to a person",
+          "why": "By topic. It shows which page of your benefits guide nobody understands."
+        }
+      ],
+      "discovery": [
+        "Reconcile one recent carrier invoice against enrolment and payroll, line by line",
+        "Collect the questions from your last open enrolment and check them against the plan documents",
+        "Follow recent life events from first message to carrier confirmation"
+      ],
+      "faqs": [
+        {
+          "q": "What if it gives an employee the wrong answer about cover?",
+          "a": "That is the risk to design for. It answers only from the plan documents you load, shows the passage, and passes the question on when the text does not settle it. Replies about a specific claim, a denial or a serious illness go to a person from the start."
+        },
+        {
+          "q": "Does HIPAA apply when employees email health questions?",
+          "a": "Ask your counsel before go-live, because HIPAA or local health-privacy rules depend on how your plan is structured. The worker runs from enrolment records rather than medical files, keeps cases in your environment away from managers, and sends nothing outside with a local model."
+        },
+        {
+          "q": "Does it help outside open enrolment season?",
+          "a": "Yes, and that is where the quiet losses are. Leavers, new hires, marriages and babies arrive all year, and the carrier bill comes each month. Open enrolment is mainly a question of volume; the bill check is the steady work."
+        }
+      ],
+      "evidence": [],
+      "related": ["Payroll Agent", "Employee Records Agent", "AP Automation Agent"],
+      "seo": {
+        "title": "Benefits Administration Agent: enrolment and bills agree",
+        "description": "An AI worker that answers plan questions from your documents, tracks life event deadlines and checks the carrier bill against who is enrolled."
+      }
+    },
+    {
+      "name": "Attendance-Payroll Reconciliation Agent",
+      "headline": "Hours approved equal hours paid, or you know whose eight are missing.",
+      "sub": "Before the run closes, it ties approved time to the payroll draft person by person and pay code by pay code, finds the cause of each difference and proposes the fix.",
+      "today": {
+        "title": "Total hours are off by eight, and the search starts at row one.",
+        "body": "Time is approved in one system and paid in another, with an export in between. A supervisor approves Saturday's overtime two hours after the export ran. A night shift crosses midnight and lands in the wrong period. Someone builds a VLOOKUP, finds that employee numbers lost their leading zeros, and starts again. When time is short, the total gets a shrug and the difference becomes next month's retro.",
+        "signs": [
+          "The reconciliation is a spreadsheet only one person can run",
+          "It gets skipped when the bank holiday shortens the week",
+          "Retro lines on payslips that nobody can explain to the employee",
+          "A pay code created last year was never mapped to payroll"
+        ]
+      },
+      "caseTitle": "1,284 hours approved, 1,276 in payroll, eight to find",
+      "steps": [
+        {
+          "name": "Pull",
+          "body": "Takes approved time, leave and the payroll draft for the same people and the same dates.",
+          "log": "Night shift, 33 people, one week. Approved 1,284.0 h. Payroll draft 1,276.0 h."
+        },
+        {
+          "name": "Line up",
+          "body": "Matches by employee, date and pay code, and allows for shifts that cross midnight.",
+          "log": "32 of 33 agree. T. Novak is short 8.0 h under overtime."
+        },
+        {
+          "name": "Trace",
+          "body": "Looks for the cause: late approval, unmapped code, wrong period, duplicate or manual edit.",
+          "log": "Saturday overtime approved Monday 11:20. The export had run at 09:00."
+        },
+        {
+          "name": "Decide",
+          "body": "Brings payroll each difference with its cause, the pay effect and a proposed correction.",
+          "log": "Sent to payroll: add 8.0 h at the overtime rate. Approval attached."
+        },
+        {
+          "name": "Prove",
+          "body": "Compares again after the correction and files the agreed totals with every adjustment.",
+          "log": "1,284.0 h on both sides. 1 adjustment, approved by payroll. File closed."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "Add T. Novak's 8.0 Saturday overtime hours to this run, although the cut-off has passed?",
+        "rejected": "Run left as is. 8.0 h logged as owed to T. Novak, and payroll asked for an off-cycle pay date."
+      },
+      "motion": {
+        "act": "match",
+        "cards": ["Timesheets", "Pay codes", "Payroll run"],
+        "result": "Hours agree"
+      },
+      "exceptions": [
+        {
+          "when": "The totals agree but two people's hours are swapped",
+          "then": "It catches this because it compares person by person, never on the total alone. Both lines go to payroll together."
+        },
+        {
+          "when": "An employee has time approved but does not exist in payroll",
+          "then": "It checks for a new starter or a changed employee number and proposes the match. Nobody is created in payroll without a person from HR confirming who it is."
+        },
+        {
+          "when": "Payroll shows hours with no approved time behind them",
+          "then": "It holds them on the list as unsupported and asks who entered them. This is where ghost shifts and honest typing errors look the same, so a person investigates."
+        }
+      ],
+      "keeps": [
+        "Approving each correction to pay",
+        "Deciding between this run, the next one and an off-cycle payment",
+        "Following up unsupported hours with the people involved"
+      ],
+      "notFor": "If time and payroll share one database and nothing is exported, check whether its own exception report already does this. With only salaried staff there are no hours to reconcile.",
+      "systems": [
+        "Time system, such as UKG, Deputy or TimeTrex",
+        "Payroll engine, such as ADP, Paychex or Dayforce",
+        "Export files between the two",
+        "HRIS employee master",
+        "Leave records"
+      ],
+      "calc": { "unit": "timesheets", "volume": 900, "minutes": 3 },
+      "measures": [
+        {
+          "name": "Differences found before and after payday",
+          "why": "You want the second number to shrink as the first gets dealt with."
+        },
+        {
+          "name": "Differences by cause",
+          "why": "Late approvals need a word with a supervisor. Unmapped codes need ten minutes of set-up."
+        },
+        {
+          "name": "Retro pay lines per run",
+          "why": "Each one is an old difference that got through and now has to be explained."
+        }
+      ],
+      "discovery": [
+        "Reconcile one closed period from approved time to payslip and list each difference with its cause",
+        "Map pay codes between the two systems and mark the ones that have no partner",
+        "Note the real timing of approvals, export and cut-off, against what the calendar says"
+      ],
+      "faqs": [
+        {
+          "q": "Our payroll person already does this in Excel. Why change?",
+          "a": "You may not need to, if it gets done each period and someone else could do it. The usual trouble is the week that person is away, or the short week when the check is skipped. The worker runs the same comparison each time and leaves the reasoning on file."
+        },
+        {
+          "q": "Can it change hours or pay on its own?",
+          "a": "Not to begin with, and only within limits you set if you ever allow it. It proposes a correction with the cause and the proof attached. Payroll accepts or sends it back. Approved time in the time system is never edited to make the totals agree."
+        },
+        {
+          "q": "How do we test it without risking a pay run?",
+          "a": "Run it on periods you have already closed. You know which corrections those periods needed, so you can see what it finds, what it misses and what it flags for no reason. After that it can run beside your own check until you trust it."
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "A 2022 EY analysis commissioned by payroll vendor Paycom reported an 80% average payroll accuracy rate and 15 corrections per pay period among 508 U.S. respondents at companies with 250 to 10,000 staff.",
+          "source": "HR Dive, on EY payroll research",
+          "url": "https://www.hrdive.com/news/employers-make-15-corrections-per-pay-period-on-average-costing-thousands/640276/",
+          "year": 2023
+        }
+      ],
+      "related": ["Attendance Agent", "Payroll Agent", "Bank Reconciliation Agent"],
+      "seo": {
+        "title": "Attendance-Payroll Reconciliation Agent: hours that agree",
+        "description": "An AI worker that ties approved time to the payroll draft person by person, finds why hours differ and asks payroll before any correction is made."
+      }
+    }
+  ]
+}

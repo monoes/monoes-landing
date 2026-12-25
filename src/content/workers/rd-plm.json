@@ -1,0 +1,479 @@
+{
+  "department": "R&D / PLM",
+  "headline": "Keep drawings, BOMs and builds on the same revision.",
+  "sub": "Workers that sit on your PDM, PLM and ERP to check design packages before gate review, trace engineering change impact across stock and track every prototype build.",
+  "heard": [
+    "The contract manufacturer built forty boards from the Rev B BOM we retired last Tuesday",
+    "That ECO has been sitting in someone's inbox for eleven days while tooling waits",
+    "Nobody knows which firmware and capacitor swap went into test unit DVT-07",
+    "Half the feedback from last month's design review never made it into the drawing package"
+  ],
+  "today": {
+    "title": "Your PLM stores the files, while changes move through email and spreadsheets.",
+    "body": "Engineers check models into PDM, export a CSV BOM to email purchasing and mark up PDFs in review meetings. When a component goes obsolete or a lab test fails, an ECR spawns side threads across mechanical, electrical, quality and the factory. Nobody sees the full where-used list or the stranded stock in the warehouse until a buyer cuts a purchase order. Meanwhile, prototype units get hand-reworked on the bench without updating the build matrix, so compliance test results end up tied to hardware nobody can reproduce."
+  },
+  "start": {
+    "worker": "Engineering Change Agent",
+    "why": "Every ECO cuts across engineering, purchasing, quality and the shop floor at once. Tracing where-used, counting affected stock and chasing Change Control Board votes is clerical work with clear rules, and none of it touches CAD authoring."
+  },
+  "relay": [
+    {
+      "from": "Product Design Agent",
+      "to": "Prototype Tracking Agent",
+      "what": "Checked design packages, released drawings and baseline BOMs handed off to open an EVT or DVT build matrix"
+    },
+    {
+      "from": "Prototype Tracking Agent",
+      "to": "Engineering Change Agent",
+      "what": "Bench redlines, failed test logs and temporary part deviations packaged into formal ECRs for CCB review"
+    },
+    {
+      "from": "Engineering Change Agent",
+      "to": "Product Design Agent",
+      "what": "Approved redlines, AVL substitutions and factory DFM notes routed back to update CAD models and next-rev drawings"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "We are a small engineering team. Do we have enough volume for R&D / PLM workers?",
+      "a": "Possibly not. If you ship one product line with a handful of ECOs a quarter and one engineer owns the BOM, good PDM templates usually cover it. These workers make sense when several disciplines, contract manufacturers or frequent revisions keep causing rework at release."
+    },
+    {
+      "q": "Will a worker modify our CAD models, drawings or released BOMs on its own?",
+      "a": "No. It checks drawings, BOMs, AVL records and ERP stock, then prepares redline summaries, impact packs and draft change notices. Releasing a drawing, approving an ECO or locking a prototype gate always waits for your named engineers and Change Control Board."
+    },
+    {
+      "q": "Our CAD files and IP cannot leave our network. Where do these workers run?",
+      "a": "Inside your own environment, on your servers or cloud, next to the PDM, PLM and ERP you already run. Files, BOMs, memory and the audit trail stay there. Model calls carry the text being worked on to a provider you choose, so if nothing may leave the network, you run a local model."
+    },
+    {
+      "q": "What does starting look like if our PLM and ERP barely talk to each other today?",
+      "a": "Start with a 1-Day Discovery on one process for $3,000, paid after delivery, or a 5-Day Discovery across departments for $12,000. You get the mapped workflow, org chart, ranked bottlenecks, a suggested fix and an automation for each, and we say plainly if an older system cannot be connected cleanly."
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "In a Dynata survey of 511 U.S. manufacturing professionals commissioned by Hexagon, which sells manufacturing software, 39% reported limited feedback between design, manufacturing and quality teams.",
+      "source": "Automation World, on Hexagon's 2026 America's State of Manufacturing Report",
+      "url": "https://www.automationworld.com/factory/digital-transformation/news/55407282/qa-manufacturers-lack-connected-data-across-company-systems",
+      "year": 2026
+    },
+    {
+      "claim": "NIST writes that using 3D digital models in place of 2D drawings removes the risk of errors from people interpreting the drawings, and calls PLM processes and PDM software key to managing that data.",
+      "source": "National Institute of Standards and Technology (NIST)",
+      "url": "https://www.nist.gov/news-events/news/2023/06/nist-engineer-offers-way-realize-digital-thread-manufacturing",
+      "year": 2023
+    }
+  ],
+  "seo": {
+    "title": "R&D / PLM AI Workers for BOMs, ECOs and Prototypes",
+    "description": "AI workers on your PDM, PLM and ERP to check design release packs, trace ECO stock impact and keep every prototype unit tied to its as-built BOM."
+  },
+  "workers": [
+    {
+      "name": "Product Design Agent",
+      "headline": "Design packages checked for gaps before the gate review starts.",
+      "sub": "It inspects CAD drawings, EBOM exports, AVL status and compliance certs in your PDM and PLM so gate reviews discuss engineering trade-offs instead of missing metadata.",
+      "today": {
+        "title": "Design reviews burn half the hour catching clerical misses.",
+        "body": "Senior engineers open a release binder ten minutes before gate review and spot a title block still stamped Rev B on a Rev C assembly, a fastener that is not on the approved vendor list and a missing RoHS declaration. Review comments land in slide decks, email chains and PDF sticky notes, and weeks later the same manufacturability flaw shows up at the contract manufacturer because nobody tracked whether the markup was closed.",
+        "signs": [
+          "Gate reviews get postponed because drawings, STEP files and the EBOM disagree on revision letters",
+          "Purchasing discovers an obsolete or off-AVL component only after the design is frozen",
+          "DFM comments from manufacturing sit in email threads instead of linked to the part record",
+          "Engineers spend hours chasing compliance certs and title-block fixes before every release"
+        ]
+      },
+      "caseTitle": "Housing assembly H-214 Rev C, with one fastener that is not on the AVL",
+      "steps": [
+        {
+          "name": "Collect",
+          "body": "Pulls the checked-in drawings, STEP exports and draft EBOM for the package from your PDM or PLM workspace.",
+          "log": "H-214 Rev C pulled: 14 drawings, 3 STEP assemblies, 68-line EBOM."
+        },
+        {
+          "name": "Check specs",
+          "body": "Compares title blocks, revision letters, material and finish callouts, and quantities between drawings and BOM.",
+          "log": "All 14 drawings at Rev C. Quantities agree with the EBOM on 68 of 68 lines."
+        },
+        {
+          "name": "Audit parts",
+          "body": "Looks up purchased items on your AVL, along with lifecycle status, RoHS or REACH documents and open DFM actions.",
+          "log": "Line 31, fastener PN-4418: not on the AVL, no RoHS declaration on file. 67 lines clear."
+        },
+        {
+          "name": "Review",
+          "body": "Gives the lead engineer the open items and any approved alternates before the gate packet is compiled.",
+          "log": "PN-4418 sent to lead mechanical engineer with approved alternate PN-4402."
+        },
+        {
+          "name": "Publish",
+          "body": "Compiles the gate packet once the owner has corrected the source files, and files the checks in PLM.",
+          "log": "Engineer changed line 31 to PN-4402. Recheck clear; H-214 Rev C gate packet filed."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "PN-4418 is off the AVL with no RoHS declaration. Change line 31 to approved alternate PN-4402 before the gate?",
+        "rejected": "PN-4418 stays. Gate packet lists it as an open waiver, assigned to component engineering."
+      },
+      "motion": {
+        "act": "read",
+        "cards": [
+          "Title block",
+          "EBOM line",
+          "AVL status"
+        ],
+        "result": "Gate-ready pack"
+      },
+      "exceptions": [
+        {
+          "when": "A 2D PDF drawing shows a different revision letter or quantity than the native CAD assembly and EBOM",
+          "then": "It names the sheet and callout that disagree, holds the gate packet and returns the item to the drawing owner to correct."
+        },
+        {
+          "when": "A purchased IC or connector is marked NRND or end-of-life on the distributor lifecycle feed",
+          "then": "It attaches the lifecycle notice and any alternates already on your AVL, so component engineering can decide before tooling starts."
+        },
+        {
+          "when": "Two reviewers leave conflicting DFM markups on the same tolerance or wall thickness",
+          "then": "It pairs both comments side by side with timestamps and routes the conflict to the lead design engineer instead of closing either item."
+        },
+        {
+          "when": "A custom machined part has no linked inspection spec or approved supplier in the item master",
+          "then": "It holds the part out of the release-ready list and prompts manufacturing engineering to attach the drawing tolerance spec and supplier code."
+        }
+      ],
+      "keeps": [
+        "Making engineering trade-offs on tolerances, materials and geometry",
+        "Approving design-freeze gates and component waivers",
+        "Authoring and signing off CAD models and schematics"
+      ],
+      "notFor": "A team that releases a few simple assemblies a year from standard parts can work from a PDM checklist. This is worth a look when multi-discipline BOMs and outside suppliers keep holding up gate reviews.",
+      "systems": [
+        "PDM or PLM, such as Windchill, Teamcenter or Arena",
+        "MCAD and ECAD BOM exports",
+        "Approved vendor list (AVL) and ERP item master",
+        "Compliance doc repository (RoHS, REACH, UL)"
+      ],
+      "calc": {
+        "unit": "design packages",
+        "volume": 35,
+        "minutes": 45
+      },
+      "measures": [
+        {
+          "name": "Packages passing first gate review",
+          "why": "Tracks how often release meetings finish on schedule without clerical deferrals."
+        },
+        {
+          "name": "Off-AVL or obsolete parts found pre-freeze",
+          "why": "Counts part problems found while a change still costs a BOM edit, before tooling POs go out."
+        },
+        {
+          "name": "Review comments closed with trace link",
+          "why": "Verifies that DFM and quality feedback actually lands in the released revision."
+        }
+      ],
+      "discovery": [
+        "Compare ten recent design-freeze packages with the problems found later in purchasing or production",
+        "Write down your drawing, AVL, tolerance and compliance checks that currently live in senior engineers' heads",
+        "Rank what holds up your gate reviews and sketch an automation for each cause"
+      ],
+      "faqs": [
+        {
+          "q": "Does it inspect 3D CAD geometry or replace finite-element analysis?",
+          "a": "No. Engineering analysis and geometry judgment stay with your designers. The worker checks package completeness: revision alignment across drawings and EBOMs, title-block fields, AVL and lifecycle status, compliance certificates and whether prior review markups were addressed."
+        },
+        {
+          "q": "Our mechanical and electrical teams use different CAD tools and BOM formats. Can it reconcile them?",
+          "a": "That comparison is a large part of the job: MCAD and ECAD exports against the PLM item master, looking for duplicate reference designators and part numbers that disagree. Discovery settles which export formats your tools can give it."
+        },
+        {
+          "q": "Can it release a drawing or override a failed compliance check?",
+          "a": "No. It flags gaps, asks for missing certificates and prepares the review pack. A release stamp or a waiver needs a named engineer."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "BOM Management Agent",
+        "Document Approval Agent",
+        "Engineering Change Agent"
+      ],
+      "seo": {
+        "title": "Product Design Agent: audit release packs before gate review",
+        "description": "An AI worker that checks CAD drawings, EBOMs, AVL status and compliance certs in your PDM and PLM before design-freeze gate reviews."
+      }
+    },
+    {
+      "name": "Engineering Change Agent",
+      "headline": "ECO impact mapped across BOMs, stock and suppliers before CCB vote.",
+      "sub": "It reads ECR redlines, traces every where-used assembly, pulls ERP on-hand stock and open POs, and brings the Change Control Board a complete disposition choice.",
+      "today": {
+        "title": "An ECO takes ten minutes to redline and three weeks to chase through sign-offs.",
+        "body": "An engineer spots a part failure or supplier PCN and emails a redlined PDF to four teams. Nobody compiles the full where-used tree or counts Rev B boards sitting in WIP, receiving inspection and the contract manufacturer's warehouse. Approvers stall without scrap cost, or wave the ECO through only for the factory to keep building the old revision because the MBOM and ERP effectivity date never moved together.",
+        "signs": [
+          "ECOs stall for weeks waiting on one department to calculate stranded stock or rework cost",
+          "The EBOM updates in PLM while the ERP MBOM and shop floor keep building the old revision",
+          "Two overlapping ECOs hit the same sub-assembly and create an undocumented hybrid build",
+          "Contract manufacturers ask which ECN rev applies to an open purchase order"
+        ]
+      },
+      "caseTitle": "ECO-419 swapping motor controller IC across three assemblies with 1,400 units in WIP",
+      "steps": [
+        {
+          "name": "Intake",
+          "body": "Reads the ECR, redlines and any supplier PCN or NCR, and opens a change package in PLM.",
+          "log": "ECO-419 opened from supplier PCN-882: IC-MC40 replaced by IC-MC42."
+        },
+        {
+          "name": "Trace",
+          "body": "Runs where-used across parent EBOMs, MBOMs, drawings, test specs, work instructions and open supplier POs.",
+          "log": "Affects assemblies DRV-10, DRV-14 and DRV-22, 2 test scripts and 4 open POs."
+        },
+        {
+          "name": "Quantify",
+          "body": "Pulls on-hand stock, WIP and in-transit orders from ERP and works out scrap, rework and run-out exposure.",
+          "log": "1,400 units in WIP; 620 still need the old IC and 620 are in stock. Scrapping costs 28%."
+        },
+        {
+          "name": "Vote",
+          "body": "Sends each Change Control Board approver the impact summary, the effectivity options and the cost of each.",
+          "log": "Pack sent to Eng, Ops, Quality and Supply Chain: scrap now, or run out and cut in at 8401."
+        },
+        {
+          "name": "Release",
+          "body": "Issues the approved ECN, prepares the MBOM effectivity change in ERP and drafts notices to buyers and CMs.",
+          "log": "CCB approved run-out. ECN-419 effective from serial 8401; MBOM updated, CM notice sent."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "ECO-419 has 1,400 old-revision units in WIP. Run them out and cut in IC-MC42 from serial 8401?",
+        "rejected": "ECO-419 stays open with the CCB. Rework quote requested from the contract manufacturer."
+      },
+      "motion": {
+        "act": "match",
+        "cards": [
+          "Redline",
+          "Where-used",
+          "ERP stock"
+        ],
+        "result": "Released ECO"
+      },
+      "exceptions": [
+        {
+          "when": "A second open ECO already touches the same sub-assembly or component",
+          "then": "It shows the board both pending changes together and holds the second release until engineering decides which goes first."
+        },
+        {
+          "when": "A supplier PCN alters fit, form or function on a regulated or safety-certified product",
+          "then": "It sends the change down the full CCB track your procedure sets for such products, with quality and regulatory approvers added, and keeps it off the documentation-only route."
+        },
+        {
+          "when": "A Change Control Board approver is away past your reminder window",
+          "then": "It reminds them, then passes the vote to the backup named in your approval matrix. A missing signature stays missing until a person gives it."
+        },
+        {
+          "when": "The EBOM change requires a new assembly fixture or updated work instruction on the shop floor",
+          "then": "It holds ERP MBOM cut-in until manufacturing engineering confirms the fixture and work instruction revision are ready."
+        }
+      ],
+      "keeps": [
+        "Deciding run-out, rework or scrap disposition on inventory and WIP",
+        "Casting Change Control Board votes and safety or regulatory sign-off",
+        "Approving supplier requalification after a fit-form-function change"
+      ],
+      "notFor": "With fewer than five minor ECOs a month, one building and no contract manufacturers or regulated assemblies, the notifications in your PLM will do. Look here when nobody can say what a change does to stock.",
+      "systems": [
+        "PLM change module, such as Arena, Windchill or Propel",
+        "ERP BOM, inventory, WIP and open PO tables",
+        "MES or shop-floor work instructions",
+        "Supplier and contract manufacturer email or portal"
+      ],
+      "calc": {
+        "unit": "ECOs",
+        "volume": 28,
+        "minutes": 90
+      },
+      "measures": [
+        {
+          "name": "ECO cycle time from ECR to ECN release",
+          "why": "Tracks how many days disappear waiting for impact spreadsheets and chased signatures."
+        },
+        {
+          "name": "EBOM-to-MBOM mismatches after release",
+          "why": "Measures whether the factory and ERP actually cut in on the approved revision."
+        },
+        {
+          "name": "Stranded stock surprises after cut-in",
+          "why": "Counts stock and WIP that turned up only after the board had already voted."
+        }
+      ],
+      "discovery": [
+        "Walk five recent ECOs from initial redline through CCB sign-off, ERP cut-in and CM notice",
+        "Map your exact where-used, inventory disposition and fast-track versus full-CCB rules",
+        "Rank what stalls approval or lets the EBOM and MBOM drift apart, and how each could be automated"
+      ],
+      "faqs": [
+        {
+          "q": "Can it auto-approve minor documentation changes without the Change Control Board?",
+          "a": "Only if your written procedure defines a documentation-only class and who approves it. Fixed rules then check that no part number, material, tolerance or supplier changed. Anything touching form, fit or function goes to the full board."
+        },
+        {
+          "q": "How does it prevent the ERP MBOM from drifting out of sync with PLM?",
+          "a": "Before an ECN closes, the worker compares the approved PLM change with the ERP item master, MBOM effectivity and open purchase orders. A mismatch is raised with document control before purchasing or the contract manufacturer hears about the change."
+        },
+        {
+          "q": "Will it email our contract manufacturers directly?",
+          "a": "You set that gate. Most teams have the worker draft the ECN package with affected PO numbers and effectivity serials, then wait for the buyer or document control lead to approve sending it outside the company."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "BOM Management Agent",
+        "Non-conformance Agent",
+        "Supplier Collaboration Agent"
+      ],
+      "seo": {
+        "title": "Engineering Change Agent: trace ECO impact and sync BOMs",
+        "description": "An AI worker that traces where-used trees, calculates ERP stock and WIP exposure, routes CCB votes and keeps EBOMs and MBOMs aligned."
+      }
+    },
+    {
+      "name": "Prototype Tracking Agent",
+      "headline": "Every prototype serial tied to its real BOM, mods and test logs.",
+      "sub": "It maintains the build matrix across EVT, DVT and PVT lots, logs bench rework and deviations per unit, and flags drift before compliance or gate sign-off.",
+      "today": {
+        "title": "The design is frozen on paper while test units drift on the bench.",
+        "body": "During EVT and DVT builds, engineers cut PCB traces, solder substitute capacitors and flash test firmware to hit a lab deadline. Those redlines live in notebooks, chat messages and local spreadsheets. Six weeks later, unit DVT-08 passes thermal and EMC testing, yet nobody can confirm which exact resistor values and enclosure rev were inside the box, leaving compliance sign-off and pilot production built on guesswork.",
+        "signs": [
+          "Nobody can say with certainty which PCB rev, firmware hash and rework sits inside a given test unit",
+          "Temporary part deviations approved for a quick-turn build quietly survive into pilot production",
+          "Certification labs wait while engineers hunt down matching backup units after an ESD failure",
+          "Test results in lab folders cannot be traced back to the as-built BOM of the serial tested"
+        ]
+      },
+      "caseTitle": "DVT build of 15 power modules where units 08 to 11 receive a bench capacitor swap",
+      "steps": [
+        {
+          "name": "Register",
+          "body": "Opens the build matrix from the baseline BOM, assigns serials and tracks receipt of PCBs and machined parts.",
+          "log": "DVT-204 matrix opened: 15 units, DVT-01 to DVT-15, against BOM Rev C."
+        },
+        {
+          "name": "Log mods",
+          "body": "Records assembly notes, firmware versions, bench rework and temporary deviations against each serial.",
+          "log": "Bench note: C24 capacitor swapped on DVT-08 to DVT-11. No deviation number given."
+        },
+        {
+          "name": "Track custody",
+          "body": "Follows each unit between benches, environmental chambers, outside labs and field trials.",
+          "log": "DVT-08 to DVT-11 back from thermal chamber, passed. DVT-12 to DVT-15 unused in the cage."
+        },
+        {
+          "name": "Verify",
+          "body": "Compares the tested serials with the baseline BOM and asks the lead engineer about any difference before gate exit.",
+          "log": "4 of 15 units passed thermal with an unapproved C24. Lead engineer asked what to do."
+        },
+        {
+          "name": "Compile",
+          "body": "Builds the as-built record per serial and turns accepted bench changes into draft ECRs.",
+          "log": "Engineer wants the new C24. ECR-512 drafted; DVT-204 exit pack waits for its approval."
+        }
+      ],
+      "gate": {
+        "step": 3,
+        "ask": "DVT-08 to DVT-11 passed thermal with an unapproved C24 capacitor. Open an ECR to adopt it?",
+        "rejected": "C24 swap not adopted. Units 08 to 11 marked non-baseline; units 12 to 15 queued for the thermal test."
+      },
+      "motion": {
+        "act": "build",
+        "cards": [
+          "Rev C board",
+          "Firmware",
+          "C24 swap"
+        ],
+        "result": "As-built record"
+      },
+      "exceptions": [
+        {
+          "when": "A lab technician records a hand-soldered resistor swap without a linked deviation number",
+          "then": "It marks that serial as non-baseline, leaves it out of the qualification report and asks the lead engineer to issue a deviation or have the original part refitted."
+        },
+        {
+          "when": "A quick-turn PCBA lot arrives with a broker-substituted IC not on the prototype AVL",
+          "then": "It flags the receiving inspection lot against the build matrix and holds assembly release until component engineering approves or rejects the substitute."
+        },
+        {
+          "when": "An external safety or EMC lab damages a test unit and asks for an identical replacement",
+          "then": "It queries the build matrix for available units matching exact PCB rev, mechanical rev, rework and firmware hash before shipping a spare."
+        },
+        {
+          "when": "Someone asks for a prototype for a customer trial or an overseas shipment",
+          "then": "It looks for a safety sign-off, a return date and an export classification on that unit, and asks the program lead for whatever is missing before custody changes."
+        }
+      ],
+      "keeps": [
+        "Deciding which bench redlines roll into production via formal ECR",
+        "Signing off EVT, DVT and PVT stage-gate exits and compliance readiness",
+        "Approving temporary material deviations and field-trial unit releases"
+      ],
+      "notFor": "Two breadboard mockups a year on one engineer's desk belong in a notebook. This is for multi-unit builds that travel between benches, outside labs and quick-turn manufacturers.",
+      "systems": [
+        "PLM / PDM and baseline EBOM",
+        "Prototype build matrix and lab test logs",
+        "Firmware build or version repository",
+        "Quick-turn CM receipts and shipping logs"
+      ],
+      "calc": {
+        "unit": "prototype units",
+        "volume": 60,
+        "minutes": 25
+      },
+      "measures": [
+        {
+          "name": "Test units with verified as-built BOM",
+          "why": "Shows how many tested units have a hardware and firmware record someone else could rebuild from."
+        },
+        {
+          "name": "Open deviations closed before PVT",
+          "why": "Counts temporary swaps that were decided on, one way or the other, before pilot production."
+        },
+        {
+          "name": "Lab retests caused by wrong build rev",
+          "why": "Counts chamber and certification runs repeated because the unit tested was the wrong build."
+        }
+      ],
+      "discovery": [
+        "Trace one completed EVT or DVT build from BOM export through bench mods, lab testing and gate exit",
+        "Document where rework notes, firmware hashes and part substitutions get dropped between EE, ME and test labs",
+        "Rank the record-keeping gaps that lead to retests or late ECRs, with a proposed fix"
+      ],
+      "faqs": [
+        {
+          "q": "Will this slow down our engineers with heavy ECO bureaucracy during early prototyping?",
+          "a": "It should not. Early builds need quick bench changes, so the worker only collects short rework notes, photos and firmware versions against each serial. The formal comparison comes before qualification tests and gate exit, where you decide how strict to be."
+        },
+        {
+          "q": "Our contract manufacturer sends as-built redlines as messy Excel sheets and emails. Can it read those?",
+          "a": "Usually. It reads CM build reports, receiving logs and emailed substitution lists, compares them with your baseline BOM serial by serial and asks your NPI engineer about any swap that was not listed."
+        },
+        {
+          "q": "Can it pass or fail a unit for compliance or stage-gate sign-off?",
+          "a": "No. It checks whether the tested unit matches its documented configuration and whether each open deviation has a decision. Pass, fail and gate exit belong to your engineering and quality leads."
+        }
+      ],
+      "evidence": [],
+      "related": [
+        "Lot Traceability Agent",
+        "Incoming QC Agent",
+        "Engineering Change Agent"
+      ],
+      "seo": {
+        "title": "Prototype Tracking Agent: link serials, mods and test logs",
+        "description": "An AI worker that maintains EVT, DVT and PVT build matrices, tracks bench redlines and deviations per serial and flags drift before compliance sign-off."
+      }
+    }
+  ]
+}
