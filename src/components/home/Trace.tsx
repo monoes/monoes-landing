@@ -79,11 +79,36 @@ export function Trace() {
 
       // the scene is built a few seconds in, or as soon as the section gets close
       let loading = false;
+      let losses = 0;
+      let retry = 0;
+      const drop = (canvas: HTMLCanvasElement) => {
+        canvas.remove();
+        scene.current?.dispose();
+        scene.current = null;
+        delete el.dataset.ready;
+      };
       const load = async () => {
         if (loading || gone) return;
         loading = true;
         near.disconnect();
         const canvas = document.createElement("canvas");
+        const fail = (error: unknown) => {
+          if (gone || !loading) return;
+          console.error("paper plan scene unavailable", error);
+          drop(canvas);
+          el.dataset.static = "";
+          ScrollTrigger.refresh();
+        };
+        // phones take graphics memory back when they run short; build the scene again, but not forever
+        canvas.addEventListener("webglcontextlost", (e) => {
+          if (gone || !canvas.isConnected) return;
+          if (++losses > 2) return fail(e);
+          drop(canvas);
+          retry = window.setTimeout(() => {
+            loading = false;
+            near.observe(el);
+          }, 600);
+        });
         canvas.className = "trace-canvas";
         canvas.setAttribute("aria-hidden", "true");
         try {
@@ -97,15 +122,13 @@ export function Trace() {
             copy: sheetCopy(activeRef.current),
             lite: matchMedia("(pointer: coarse), (max-width: 900px)").matches,
             onReady: () => (el.dataset.ready = ""),
+            onFail: fail,
           });
           scene.current = plan;
           plan.setProgress(st.progress);
           sync();
         } catch (error) {
-          console.error("paper plan scene unavailable", error);
-          canvas.remove();
-          el.dataset.static = "";
-          ScrollTrigger.refresh();
+          fail(error);
         }
       };
       const near = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && load(), { rootMargin: "60% 0px" });
@@ -124,6 +147,7 @@ export function Trace() {
       return () => {
         gone = true;
         window.clearTimeout(early);
+        window.clearTimeout(retry);
         near.disconnect();
         visible.disconnect();
         el.removeEventListener("pointermove", onMove);
