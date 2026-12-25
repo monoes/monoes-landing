@@ -22,6 +22,7 @@ export interface PlanSceneOptions {
   copy: SheetCopy;
   lite: boolean;
   onReady: () => void;
+  onFail: (error: unknown) => void;
 }
 
 interface Station {
@@ -96,7 +97,8 @@ export class PlanScene {
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
   private camera = new THREE.PerspectiveCamera(28, 1, 1, 260);
-  private lens: Lens;
+  /** Not on phones: they never use the blur, and some cannot render to the float buffer it needs. */
+  private lens: Lens | null = null;
   private shared: SharedUniforms = {
     uDrawX: { value: -SHEET_W },
     uResolution: { value: new THREE.Vector2(1, 1) },
@@ -143,14 +145,13 @@ export class PlanScene {
 
   constructor(private opts: PlanSceneOptions) {
     const { canvas, lite } = opts;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: lite, powerPreference: "high-performance" });
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.toneMappingExposure = 1;
     this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    this.lens = new Lens(this.renderer);
-    this.lens.enabled = !lite;
+    if (!lite) this.lens = new Lens(this.renderer);
     this.scene.background = new THREE.Color(0x0d0804);
     this.scene.fog = new THREE.Fog(0x0d0804, 34, 80);
 
@@ -162,7 +163,7 @@ export class PlanScene {
     this.buildLight(lite);
     this.buildSheet();
     this.load().catch((e) => {
-      if (!this.disposed) console.error("paper plan scene failed to load", e);
+      if (!this.disposed) opts.onFail(e);
     });
   }
 
@@ -406,7 +407,7 @@ export class PlanScene {
     this.renderer.setSize(w, h, false);
     const W = Math.round(w * this.dpr);
     const H = Math.round(h * this.dpr);
-    this.lens.setSize(W, H);
+    this.lens?.setSize(W, H);
     this.shared.uResolution.value.set(W, H);
     this.shared.uInkWidth.value = 1.5 * this.dpr;
     this.camera.aspect = w / h;
@@ -466,7 +467,7 @@ export class PlanScene {
     this.docTex.forEach((t) => t.dispose());
     this.lamp.shadow.dispose();
     this.sun.shadow.dispose();
-    this.lens.dispose();
+    this.lens?.dispose();
     this.renderer.dispose();
   }
 
@@ -493,7 +494,7 @@ export class PlanScene {
     if (this.slow < 45) return;
     this.slow = 0;
     if (this.dpr > 1.25) this.dpr = Math.max(1.25, this.dpr * 0.78);
-    else if (this.lens.enabled) this.lens.enabled = false;
+    else if (this.lens?.enabled) this.lens.enabled = false;
     else if (this.dpr > 0.8) this.dpr = 0.8;
     else return;
     this.resize();
@@ -879,7 +880,7 @@ export class PlanScene {
     this.scene.fog!.color.copy(bg);
     this.motes.material.opacity = lerp(0.35, 0.8, a);
     this.renderer.toneMappingExposure = lerp(1, 1.08, a);
-    this.lens.grade.uniforms.uVignette.value = lerp(1, 0.55, a);
+    if (this.lens) this.lens.grade.uniforms.uVignette.value = lerp(1, 0.55, a);
   }
 
   private moveCamera(s: TimelineState, dt: number) {
@@ -929,6 +930,7 @@ export class PlanScene {
   private aperture = 2;
 
   private draw() {
+    if (!this.lens) return this.renderer.render(this.scene, this.camera);
     this.lens.grade.uniforms.uTime.value = (this.time * 60) % 100;
     this.lens.render(this.scene, this.camera, this.focus, this.aperture);
   }

@@ -62,8 +62,8 @@
 .lp .btn-line:hover { background: var(--ink); color: #fffaf0; box-shadow: inset 0 0 0 1.5px var(--ink); }
 .lp .hero-outro { display: none; }
 
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .lp .hero:not([data-static]) {
+@media (prefers-reduced-motion: no-preference) {
+  .lp:where(:not(:has(.nojs))) .hero:not([data-static]) {
     height: 230svh;
 
     .hero-stick { position: sticky; top: 0; height: 100svh; min-height: 0; }
@@ -82,12 +82,12 @@
     }
     .hero-outro-title { margin-bottom: 0.5em; font: 200 clamp(2.1rem, 3.4vw, 3.7rem) / 1 var(--font-display); letter-spacing: -0.04em; color: #fffff0; }
   }
-  .lp .hero-sun { animation: lp-dawn 2.2s var(--ease) both; }
-  .lp .hero h1 .hl, .lp .hero-sub, .lp .hero-copy .hero-ctas { animation: lp-rise 1s var(--ease) both; }
-  .lp .hl-2 { animation-delay: 0.1s; }
-  .lp .hl-3 { animation-delay: 0.2s; }
-  .lp .hero-sub { animation-delay: 0.32s; }
-  .lp .hero-copy .hero-ctas { animation-delay: 0.42s; }
+  .lp:where(:not(:has(.nojs))) .hero-sun { animation: lp-dawn 2.2s var(--ease) both; }
+  .lp:where(:not(:has(.nojs))) .hero h1 .hl, .lp:where(:not(:has(.nojs))) .hero-sub, .lp:where(:not(:has(.nojs))) .hero-copy .hero-ctas { animation: lp-rise 1s var(--ease) both; }
+  .lp:where(:not(:has(.nojs))) .hl-2 { animation-delay: 0.1s; }
+  .lp:where(:not(:has(.nojs))) .hl-3 { animation-delay: 0.2s; }
+  .lp:where(:not(:has(.nojs))) .hero-sub { animation-delay: 0.32s; }
+  .lp:where(:not(:has(.nojs))) .hero-copy .hero-ctas { animation-delay: 0.42s; }
 }
 /* translate, so it does not fight the scroll-driven transform */
 @keyframes lp-dawn { from { translate: 0 46%; } to { translate: 0 0; } }

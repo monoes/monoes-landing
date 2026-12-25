@@ -53,6 +53,8 @@ test.describe("homepage", () => {
     // layout only: without the model there is no 3D to render, and the text sits in the same place
     await page.route("**/models/*.glb", (route) => route.abort());
     await page.goto("/");
+    // measure where the text ends up, not where it is while it rises into place
+    await page.locator(".hero-copy").evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
     for (const [width, height] of [[1290, 670], [1920, 1080], [820, 1180], [390, 844], [320, 568], [844, 390]]) {
       await page.setViewportSize({ width, height });
       const header = (await page.locator("header").first().boundingBox())!;
@@ -118,6 +120,46 @@ test.describe("homepage", () => {
     await expect(page.locator(".trace-poster")).toBeVisible();
     for (const step of await page.locator(".trace-track .step").all()) await expect(step).toBeVisible();
   });
+});
+
+test.describe("the 3D plan on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const open = async (page: import("@playwright/test").Page) => {
+    await page.goto("/");
+    await page.evaluate(() => {
+      const t = document.querySelector<HTMLElement>(".trace")!;
+      window.scrollTo({ top: t.offsetTop + (t.offsetHeight - innerHeight) * 0.5, behavior: "instant" });
+    });
+  };
+
+  test("comes back after the phone takes its graphics memory", async ({ page }) => {
+    await open(page);
+    const trace = page.locator(".trace");
+    await expect(trace).toHaveAttribute("data-ready", "");
+    await page.locator(".trace-canvas").evaluate((c: HTMLCanvasElement) => {
+      c.dataset.old = "";
+      c.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext();
+    });
+    await expect(page.locator(".trace-canvas:not([data-old])")).toBeVisible();
+    await expect(trace).toHaveAttribute("data-ready", "");
+    await expect(trace).toHaveAttribute("data-phase", "steps");
+  });
+
+  test("shows the readable version when the model cannot load", async ({ page }) => {
+    await page.route("**/paper-plan.glb", (r) => r.abort());
+    await open(page);
+    await expect(page.locator(".trace")).toHaveAttribute("data-static", "");
+    await expect(page.locator(".trace-poster")).toBeVisible();
+    await expect(page.locator(".trace-canvas")).toHaveCount(0);
+  });
+});
+
+test("without JavaScript every step is readable", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto("/");
+  for (const step of await page.locator(".trace-track .step").all()) await expect(step).toBeVisible();
+  await context.close();
 });
 
 for (const [name, width, height] of [["upright", 390, 844], ["small", 320, 568], ["sideways", 844, 390]] as const) {
