@@ -74,7 +74,7 @@ export function OutputPreviewModal({ file, onClose }: { file: RunFile; onClose: 
             <button
               type="button"
               onClick={handleCopyLink}
-              className="flex items-center gap-1.5 rounded px-2 py-1.5 text-xs font-medium text-espresso/70 hover:bg-ivory-linen hover:text-espresso"
+              className="flex items-center gap-1.5 rounded px-2 py-1.5 text-xs font-medium text-espresso/75 hover:bg-ivory-linen hover:text-espresso"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" className="h-4 w-4">
                 <path
@@ -91,7 +91,7 @@ export function OutputPreviewModal({ file, onClose }: { file: RunFile; onClose: 
               href={newTabHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 rounded px-2 py-1.5 text-xs font-medium text-espresso/70 hover:bg-ivory-linen hover:text-espresso"
+              className="flex items-center gap-1.5 rounded px-2 py-1.5 text-xs font-medium text-espresso/75 hover:bg-ivory-linen hover:text-espresso"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" className="h-4 w-4">
                 <path
@@ -109,7 +109,7 @@ export function OutputPreviewModal({ file, onClose }: { file: RunFile; onClose: 
               type="button"
               onClick={onClose}
               aria-label="Close preview"
-              className="rounded p-1.5 text-espresso/55 hover:bg-ivory-linen hover:text-espresso"
+              className="rounded p-1.5 text-espresso/75 hover:bg-ivory-linen hover:text-espresso"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5">
                 <path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />

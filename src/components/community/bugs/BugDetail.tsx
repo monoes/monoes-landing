@@ -184,8 +184,8 @@ export function BugDetail({
   return (
     <div>
       <p className="font-medium text-espresso text-lg">{bug.title}</p>
-      <p className="mt-2 text-sm text-espresso/70 whitespace-pre-wrap">{bug.description}</p>
-      <p className="mt-2 text-xs text-espresso/55">{bug.authorUsername ?? "unknown"}</p>
+      <p className="mt-2 text-sm text-espresso/75 whitespace-pre-wrap">{bug.description}</p>
+      <p className="mt-2 text-xs text-espresso/75">{bug.authorUsername ?? "unknown"}</p>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {labels.map((label) => (
@@ -279,7 +279,7 @@ export function BugDetail({
           )}
         </div>
       ) : (
-        <p className="mt-4 text-xs text-espresso/55">
+        <p className="mt-4 text-xs text-espresso/75">
           Status: {STATUS_LABEL[status]} · Severity: {SEVERITY_LABEL[severity]}
         </p>
       )}
@@ -304,16 +304,16 @@ export function BugDetail({
       )}
 
       <div className="mt-8">
-        <p className="mb-3 text-xs uppercase tracking-label text-gold-dark font-medium">
+        <p className="mb-3 text-xs text-gold-dark font-medium">
           {comments.length} comment{comments.length === 1 ? "" : "s"}
         </p>
         <div className="space-y-3">
           {comments.map((c) => (
             <div key={c.id} className="rounded-lg border border-ivory-linen bg-ivory p-4">
-              <p className="text-xs text-espresso/55">
+              <p className="text-xs text-espresso/75">
                 {c.authorUsername ?? "unknown"} · {formatDate(c.createdAt)}
               </p>
-              <p className="mt-1 text-sm text-espresso/70 whitespace-pre-wrap">{c.body}</p>
+              <p className="mt-1 text-sm text-espresso/75 whitespace-pre-wrap">{c.body}</p>
               {(canModerate || c.authorId === currentUserId) && (
                 <button
                   type="button"

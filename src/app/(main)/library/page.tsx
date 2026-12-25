@@ -58,7 +58,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Sear
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl font-semibold tracking-tight text-espresso">Library</h1>
-            <p className="mt-2 max-w-2xl text-sm text-espresso/70">{DESCRIPTION}</p>
+            <p className="mt-2 max-w-2xl text-sm text-espresso/75">{DESCRIPTION}</p>
           </div>
           <Link
             href={viewer ? "/library/upload" : "/community/login"}
@@ -77,7 +77,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Sear
               className={`-mb-px border-b-2 px-3 py-2 text-sm transition-colors ${
                 t.key === tab
                   ? "border-gold-dark font-medium text-espresso"
-                  : "border-transparent text-espresso/60 hover:text-espresso"
+                  : "border-transparent text-espresso/75 hover:text-espresso"
               }`}
             >
               {t.label}
@@ -95,7 +95,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Sear
             name="q"
             defaultValue={q}
             placeholder="Search by name or description"
-            className="min-w-0 flex-1 rounded-md border border-ivory-linen bg-ivory px-3 py-2 text-sm text-espresso placeholder:text-espresso/40 focus:border-gold-dark focus:outline-none"
+            className="min-w-0 flex-1 rounded-md border border-ivory-linen bg-ivory px-3 py-2 text-sm text-espresso placeholder:text-espresso/70 focus:border-gold-dark focus:outline-none"
           />
           <button
             type="submit"
@@ -106,7 +106,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Sear
         </form>
 
         {tab === "orgs" && (
-          <p className="mt-4 text-sm text-espresso/65">
+          <p className="mt-4 text-sm text-espresso/75">
             Orgs from the{" "}
             <Link href="/community/orgs" className="text-gold-dark underline-offset-2 hover:underline">
               community org gallery
@@ -116,14 +116,14 @@ export default async function LibraryPage({ searchParams }: { searchParams: Sear
         )}
 
         {mine && !viewer ? (
-          <p className="mt-10 text-sm text-espresso/70">
+          <p className="mt-10 text-sm text-espresso/75">
             <Link href="/community/login" className="text-gold-dark underline-offset-2 hover:underline">
               Log in
             </Link>{" "}
             to see your private and published items.
           </p>
         ) : items.length === 0 ? (
-          <p className="mt-10 text-sm text-espresso/70">
+          <p className="mt-10 text-sm text-espresso/75">
             {q ? `Nothing matches “${q}”.` : mine ? "You haven't uploaded anything yet." : "Nothing here yet."}
           </p>
         ) : (
@@ -145,7 +145,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Sear
             ) : (
               <span />
             )}
-            <span className="text-espresso/55">
+            <span className="text-espresso/75">
               Page {page} of {pages}
             </span>
             {page < pages ? (

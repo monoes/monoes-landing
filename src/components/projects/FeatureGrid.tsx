@@ -35,7 +35,7 @@ export function FeatureGrid({ project }: { project: Project }) {
         <div className="mb-14 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <p
-              className="mb-3 text-xs uppercase tracking-label font-semibold"
+              className="mb-3 text-xs font-semibold"
               style={{ color: project.accent }}
             >
               Key Features
@@ -46,7 +46,7 @@ export function FeatureGrid({ project }: { project: Project }) {
               Nothing you don&apos;t.
             </h2>
           </div>
-          <p className="font-mono text-sm text-gold/40">
+          <p className="font-mono text-sm text-gold/80">
             {project.features.length} capabilities
           </p>
         </div>
@@ -63,7 +63,7 @@ export function FeatureGrid({ project }: { project: Project }) {
               style={{ opacity: 0 }}
             >
               {/* Index */}
-              <span className="absolute top-5 right-6 font-mono text-xs text-gold/40">
+              <span className="absolute top-5 right-6 font-mono text-xs text-gold/80">
                 {String(i + 1).padStart(2, "0")}
               </span>
 
@@ -78,7 +78,7 @@ export function FeatureGrid({ project }: { project: Project }) {
               <h3 className="mb-2 text-base font-semibold text-ivory leading-snug">
                 {feat.title}
               </h3>
-              <p className="text-sm leading-relaxed text-ivory/65">
+              <p className="text-sm leading-relaxed text-ivory/75">
                 {feat.description}
               </p>
 

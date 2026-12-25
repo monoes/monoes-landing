@@ -61,16 +61,16 @@ export function CommentSection({
 
   return (
     <div className="mt-8">
-      <p className="mb-3 text-xs uppercase tracking-label text-gold-dark font-medium">
+      <p className="mb-3 text-xs text-gold-dark font-medium">
         {comments.length} comment{comments.length === 1 ? "" : "s"}
       </p>
       <div className="space-y-3">
         {comments.map((c) => (
           <div key={c.id} className="rounded-lg border border-ivory-linen bg-ivory p-4">
-            <p className="text-xs text-espresso/55">
+            <p className="text-xs text-espresso/75">
               {c.authorUsername ?? "unknown"} · {formatDate(c.createdAt)}
             </p>
-            <p className="mt-1 text-sm text-espresso/70 whitespace-pre-wrap">{c.body}</p>
+            <p className="mt-1 text-sm text-espresso/75 whitespace-pre-wrap">{c.body}</p>
             {(canModerate || c.authorId === currentUserId) && (
               <button
                 type="button"
@@ -82,7 +82,7 @@ export function CommentSection({
             )}
           </div>
         ))}
-        {comments.length === 0 && <p className="text-sm text-espresso/55">No comments yet.</p>}
+        {comments.length === 0 && <p className="text-sm text-espresso/75">No comments yet.</p>}
       </div>
 
       {currentUserId ? (

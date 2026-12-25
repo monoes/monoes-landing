@@ -24,7 +24,7 @@ const STATUS_LABEL: Record<Feature["status"], string> = {
 };
 
 const STATUS_COLOR: Record<Feature["status"], string> = {
-  open: "text-espresso/70",
+  open: "text-espresso/75",
   planned: "text-gold-dark",
   shipped: "text-green-700",
   declined: "text-red-700",
@@ -50,7 +50,7 @@ export function FeatureCard({
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="font-medium text-espresso">{feature.title}</p>
-          <p className="mt-1 text-sm text-espresso/70">
+          <p className="mt-1 text-sm text-espresso/75">
             {displayedDescription}
             {isLong && (
               <button
@@ -62,7 +62,7 @@ export function FeatureCard({
               </button>
             )}
           </p>
-          <p className="mt-2 text-xs text-espresso/55">
+          <p className="mt-2 text-xs text-espresso/75">
             {feature.authorUsername ?? "unknown"} · <span className={STATUS_COLOR[feature.status]}>{STATUS_LABEL[feature.status]}</span>
           </p>
         </div>

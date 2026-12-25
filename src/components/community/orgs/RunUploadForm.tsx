@@ -18,7 +18,7 @@ export function RunUploadForm({
   const [submitting, setSubmitting] = useState(false);
 
   if (!currentUsername) {
-    return <p className="mb-4 text-sm text-espresso/55">Log in to upload a run.</p>;
+    return <p className="mb-4 text-sm text-espresso/75">Log in to upload a run.</p>;
   }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {

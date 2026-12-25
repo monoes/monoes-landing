@@ -86,7 +86,7 @@ function BeatCard({
       }}
     >
       <span className="block text-lg mb-2 leading-none">{beat.icon}</span>
-      <span className="block font-mono text-[10px] tracking-[0.15em] uppercase mb-1" style={{ color: "rgba(200,169,126,0.45)" }}>
+      <span className="block font-mono text-xs uppercase mb-1" style={{ color: "rgba(200,169,126,0.45)" }}>
         {beat.label}
       </span>
       <div className="text-[13px] font-semibold text-ivory mb-2.5">{beat.title}</div>
@@ -96,11 +96,11 @@ function BeatCard({
           <div className="font-mono text-lg font-bold" style={{ color: GOLD, letterSpacing: "0.06em" }}>
             {beat.clock.time}
           </div>
-          <div className="font-mono text-[10px]" style={{ color: "rgba(200,169,126,0.4)" }}>
+          <div className="font-mono text-xs" style={{ color: "rgba(200,169,126,0.4)" }}>
             {beat.clock.sub}
           </div>
           <span
-            className="inline-block mt-1.5 font-mono text-[10px] rounded px-1.5 py-0.5"
+            className="inline-block mt-1.5 font-mono text-xs rounded px-1.5 py-0.5"
             style={{ color: "rgba(190,220,190,0.7)", background: "rgba(190,220,190,0.07)", border: "1px solid rgba(190,220,190,0.15)" }}
           >
             {beat.clock.cycleTag}
@@ -113,7 +113,7 @@ function BeatCard({
           {beat.issues.map((issue, i) => (
             <div
               key={issue.num}
-              className="font-mono text-[10px] flex items-start gap-1.5 transition-all duration-300"
+              className="font-mono text-xs flex items-start gap-1.5 transition-all duration-300"
               style={{
                 color: "rgba(250,247,240,0.65)",
                 opacity: i < linesRevealed ? 1 : 0,
@@ -122,7 +122,7 @@ function BeatCard({
             >
               <span style={{ color: GOLD }} className="shrink-0">{issue.num}</span>
               <span
-                className="text-[10px] px-1 rounded shrink-0"
+                className="text-xs px-1 rounded shrink-0"
                 style={
                   issue.type === "feat"
                     ? { background: "rgba(100,180,255,0.12)", color: "rgba(100,180,255,0.8)" }
@@ -138,7 +138,7 @@ function BeatCard({
       )}
 
       {beat.kind === "worklines" && beat.workLines && (
-        <div className="flex flex-col gap-1 font-mono text-[10px]">
+        <div className="flex flex-col gap-1 font-mono text-xs">
           {beat.workLines.map((line, i) => (
             <div
               key={i}
@@ -163,26 +163,26 @@ function BeatCard({
         >
           <div className="flex items-center gap-1.5 mb-1.5 pb-1.5" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
             <span
-              className="w-5 h-5 rounded-full flex items-center justify-center text-[10px] shrink-0"
+              className="w-5 h-5 rounded-full flex items-center justify-center text-xs shrink-0"
               style={{ background: "#2d9dd6" }}
             >
               🤖
             </span>
-            <span className="text-[10px] font-semibold" style={{ color: "#2d9dd6" }}>{beat.telegram.botName}</span>
+            <span className="text-xs font-semibold" style={{ color: "#2d9dd6" }}>{beat.telegram.botName}</span>
           </div>
           {beat.telegram.lines.map((line, i) => (
-            <div key={i} className="flex gap-1.5 items-baseline my-0.5 text-[10px]" style={{ color: "rgba(232,232,232,0.8)" }}>
+            <div key={i} className="flex gap-1.5 items-baseline my-0.5 text-xs" style={{ color: "rgba(232,232,232,0.8)" }}>
               <span style={{ color: line.ok ? "#4caf7d" : "#f0a830" }}>{line.ok ? "✅" : "⏳"}</span>
               {line.text}
             </div>
           ))}
           <hr className="my-1.5" style={{ border: "none", borderTop: "1px solid rgba(255,255,255,0.07)" }} />
-          <div className="text-[10px] mb-1.5" style={{ color: "rgba(232,232,232,0.6)" }}>{beat.telegram.question}</div>
+          <div className="text-xs mb-1.5" style={{ color: "rgba(232,232,232,0.6)" }}>{beat.telegram.question}</div>
           <div className="flex flex-col gap-0.5">
             {beat.telegram.buttons.map((btn, i) => (
               <div
                 key={i}
-                className="text-[10px] text-center px-2 py-1 rounded"
+                className="text-xs text-center px-2 py-1 rounded"
                 style={
                   btn.approve
                     ? { background: "rgba(76,175,125,0.15)", border: "1px solid rgba(76,175,125,0.25)", color: "#4caf7d" }
@@ -285,14 +285,14 @@ export function ScheduledOrgDemo({ config }: { config: ScheduledOrgConfig }) {
   return (
     <div className="flex flex-col gap-4 w-full rounded-2xl bg-espresso-deep/90 border border-gold/20 p-5 shadow-soft">
       <div className="flex items-center justify-between">
-        <p className="text-xs tracking-label text-gold uppercase font-semibold">{config.eyebrow}</p>
-        <span className="text-[10px] font-mono text-ivory/30 lowercase">simulated</span>
+        <p className="text-xs text-gold uppercase font-semibold">{config.eyebrow}</p>
+        <span className="text-xs font-mono text-ivory/65 lowercase">simulated</span>
       </div>
 
-      <p className="text-[11px] font-mono text-ivory/55 leading-snug">{config.description}</p>
+      <p className="text-xs font-mono text-ivory/75 leading-snug">{config.description}</p>
 
       <div
-        className="rounded-lg border border-gold/15 bg-black/40 px-3.5 py-2.5 font-mono text-[11px] leading-relaxed flex flex-col gap-1"
+        className="rounded-lg border border-gold/15 bg-black/40 px-3.5 py-2.5 font-mono text-xs leading-relaxed flex flex-col gap-1"
         style={{ color: "rgba(250,247,240,0.8)" }}
       >
         {config.createCmd.map((line, i) => (
@@ -318,10 +318,10 @@ export function ScheduledOrgDemo({ config }: { config: ScheduledOrgConfig }) {
         style={{ borderTop: "1px solid rgba(200,169,126,0.1)", opacity: footerVisible ? 1 : 0 }}
       >
         <div>
-          <div className="font-mono text-[10px]" style={{ color: "rgba(200,169,126,0.4)" }}>{config.timerLabel}</div>
+          <div className="font-mono text-xs" style={{ color: "rgba(200,169,126,0.4)" }}>{config.timerLabel}</div>
           <div className="font-mono text-xl font-bold" style={{ color: GOLD, letterSpacing: "0.04em" }}>{timerValue}</div>
         </div>
-        <div className="font-mono text-[10px]" style={{ color: "rgba(190,220,190,0.6)" }}>{config.statusLine}</div>
+        <div className="font-mono text-xs" style={{ color: "rgba(190,220,190,0.6)" }}>{config.statusLine}</div>
       </div>
 
       <div className="flex items-center gap-3">
@@ -344,7 +344,7 @@ export function ScheduledOrgDemo({ config }: { config: ScheduledOrgConfig }) {
             ↺ Run again
           </button>
         )}
-        <span className="text-xs font-mono text-gold/70">
+        <span className="text-xs font-mono text-gold/80">
           {!playing && !done && "● idle"}
           {playing && "◌ running"}
           {done && "✓ complete"}

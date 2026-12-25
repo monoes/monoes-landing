@@ -8,9 +8,9 @@ export function VisibilityBadge({ visibility }: { visibility: LibraryItem["visib
   const style =
     visibility === "official"
       ? "border-gold-dark/30 bg-gold/10 text-gold-dark"
-      : "border-espresso/15 bg-ivory-parchment text-espresso/65";
+      : "border-espresso/15 bg-ivory-parchment text-espresso/75";
   return (
-    <span className={`rounded border px-1.5 py-0.5 text-[11px] font-medium uppercase tracking-wide ${style}`}>
+    <span className={`rounded border px-1.5 py-0.5 text-xs font-medium ${style}`}>
       {visibility}
     </span>
   );
@@ -47,8 +47,8 @@ export function LibraryCard({ item }: { item: LibraryItem }) {
         <p className="font-medium text-espresso">{item.name}</p>
         <VisibilityBadge visibility={item.visibility} />
       </div>
-      {description && <p className="mt-1 text-sm text-espresso/70">{description}</p>}
-      <p className="mt-2 text-xs text-espresso/55">
+      {description && <p className="mt-1 text-sm text-espresso/75">{description}</p>}
+      <p className="mt-2 text-xs text-espresso/75">
         {KIND_LABEL[item.kind]} · v{item.version} · {summary(item)} · {item.owner.username ?? item.owner.name}
       </p>
     </Link>

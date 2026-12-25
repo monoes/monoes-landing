@@ -104,7 +104,7 @@ export function UploadForm({
           onChange={(e) => pick(e.target.files?.[0])}
         />
         <span className="font-medium text-espresso">{file ? file.name : "Drop a file here, or click to choose"}</span>
-        <span className="mt-1 text-sm text-espresso/60">
+        <span className="mt-1 text-sm text-espresso/75">
           {file
             ? `${(file.size / 1024).toFixed(1)} KB${kind ? ` · ${KIND_LABEL[kind]}` : ""}`
             : "A web automation (.mpkg), a MonoAgent workflow export (.json) or an org (.json)"}
@@ -134,21 +134,21 @@ export function UploadForm({
         </label>
       </div>
       <label className="grid gap-1 text-sm text-espresso/75">
-        Name <span className="text-espresso/50">(optional; taken from the file)</span>
+        Name <span className="text-espresso/75">(optional; taken from the file)</span>
         <input value={name} onChange={(e) => setName(e.target.value)} maxLength={100} className={fieldClass} />
       </label>
       <label className="grid gap-1 text-sm text-espresso/75">
-        Description <span className="text-espresso/50">(optional)</span>
+        Description <span className="text-espresso/75">(optional)</span>
         <textarea value={description} onChange={(e) => setDescription(e.target.value)} maxLength={2000} rows={3} className={fieldClass} />
       </label>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1 text-sm text-espresso/75">
-          Tags <span className="text-espresso/50">(comma-separated)</span>
+          Tags <span className="text-espresso/75">(comma-separated)</span>
           <input value={tags} onChange={(e) => setTags(e.target.value)} className={fieldClass} />
         </label>
         {kind !== "automation" && (
           <label className="grid gap-1 text-sm text-espresso/75">
-            Version <span className="text-espresso/50">(default 1.0.0)</span>
+            Version <span className="text-espresso/75">(default 1.0.0)</span>
             <input value={version} onChange={(e) => setVersion(e.target.value)} placeholder="1.0.0" className={fieldClass} />
           </label>
         )}

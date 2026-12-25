@@ -25,8 +25,8 @@ const GALLERY = {
     href: "/community/automations",
     noun: ["web automation", "web automations"],
     blurb: "Packages that drive real sites from your own browser: Instagram, LinkedIn, X, Hacker News and more.",
-    image: "/images/community/gallery-automations.webp",
-    alt: "The Monoes monkey mascot typing on a laptop at a sunny desk",
+    image: "/images/community/robot-automations.webp",
+    alt: "A small robot working on a laptop at a sunny desk",
   },
 } as const;
 

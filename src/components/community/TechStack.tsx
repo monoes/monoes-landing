@@ -11,14 +11,14 @@ export function TechStack() {
   return (
     <section className="bg-ivory-warm px-8 py-16">
       <div className="mx-auto max-w-4xl">
-        <p className="mb-8 text-center text-xs uppercase tracking-label text-gold">The Stack</p>
+        <p className="mb-8 text-center text-xs text-gold">The Stack</p>
         <div className="flex flex-wrap items-center justify-center gap-6">
           {techs.map((tech) => (
             <div key={tech.name} className="group text-center">
               <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-xl border border-ivory-linen bg-white text-sm font-semibold shadow-soft transition-shadow group-hover:shadow-soft-lg" style={{ color: tech.color }}>
                 {tech.name}
               </div>
-              <p className="text-[10px] text-gold-bronze">{tech.projects}</p>
+              <p className="text-xs text-gold-bronze">{tech.projects}</p>
             </div>
           ))}
         </div>

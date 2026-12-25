@@ -60,9 +60,9 @@ export default async function OrgsPage() {
   return (
     <main className="bg-ivory-warm px-8 pt-24 pb-16">
       <div className="mx-auto max-w-3xl">
-        <p className="mb-2 text-xs uppercase tracking-label text-gold-dark font-medium">Community</p>
+        <p className="mb-2 text-xs text-gold-dark font-medium">Community</p>
         <h1 className="mb-2 text-3xl font-semibold text-espresso tracking-tight">Org gallery</h1>
-        <p className="mb-6 text-sm text-espresso/70">
+        <p className="mb-6 text-sm text-espresso/75">
           To add an org to MonoAgent, find it in the{" "}
           <Link href="/library?tab=orgs" className="text-gold-dark underline-offset-2 hover:underline">
             library&apos;s Orgs tab

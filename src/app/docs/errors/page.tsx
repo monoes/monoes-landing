@@ -15,7 +15,7 @@ const STATUS_CODES = [
 export default function ErrorsPage() {
   return (
     <div className="max-w-[70ch]">
-      <p className="mb-2 font-mono text-xs uppercase tracking-wide text-gold-dark">Errors &amp; conventions</p>
+      <p className="mb-2 font-mono text-xs text-gold-dark">Errors &amp; conventions</p>
       <h1 className="mb-4 text-3xl font-semibold tracking-tight text-espresso">Status codes and shared behavior</h1>
       <p className="text-[15px] leading-relaxed text-espresso/75">
         Conventions that apply across most of the{" "}
@@ -36,12 +36,12 @@ export default function ErrorsPage() {
             </span>
             <div>
               <p className="font-medium text-espresso">{s.label}</p>
-              <p className="mt-0.5 text-sm text-espresso/70">{s.desc}</p>
+              <p className="mt-0.5 text-sm text-espresso/75">{s.desc}</p>
             </div>
           </div>
         ))}
       </div>
-      <p className="mt-3 text-[13px] text-espresso/55">
+      <p className="mt-3 text-[13px] text-espresso/75">
         The 400-vs-409 line isn&apos;t drawn consistently yet:{" "}
         <code className="rounded bg-ivory-parchment px-1.5 py-0.5 font-mono text-[12.5px]">POST /api/community/labels</code>{" "}
         returns 409 on a duplicate name, but{" "}
@@ -105,7 +105,7 @@ export default function ErrorsPage() {
         <li>404 <code>not_found</code> (also for private items you can&apos;t see)</li>
         <li>409 <code>version_conflict</code>, <code>gallery_org</code>; 413 <code>too_large</code>; 429 <code>rate_limited</code></li>
       </ul>
-      <p className="mt-3 text-[13px] text-espresso/55">
+      <p className="mt-3 text-[13px] text-espresso/75">
         Unlike the community endpoints, a library token without the needed scope gets 403{" "}
         <code>insufficient_scope</code> rather than being treated as anonymous, and library lists use a{" "}
         <strong>1-indexed</strong> <code>page</code>.

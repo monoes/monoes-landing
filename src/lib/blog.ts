@@ -63,7 +63,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/reputation-panel-cover.jpg",
@@ -209,7 +209,7 @@ monomind org run reputation-panel --task "Profile <public figure>, as of today"`
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/helix-cover.jpg",
@@ -404,7 +404,7 @@ npx monomind browse screenshot "$RUN/checkpoints/03/screens/build-mobile.png" --
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/gemini_1788597011_0.png",
@@ -546,7 +546,7 @@ type ProtocolError struct {
     author: {
       name: "Monoes Team",
       role: "mono-agent Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/gemini_1788597021_0.png",
@@ -713,7 +713,7 @@ monoagentcli httpapi  # starts HTTP API server for external agents`,
     author: {
       name: "Monoes Team",
       role: "mono-clip Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/gemini_1788597031_0.png",
@@ -830,7 +830,7 @@ mclip folder create "AI Prompts"`,
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/gemini_1786531382_0.png",
@@ -1082,7 +1082,7 @@ npx monomind@latest org run my-planner --goal "<your objective>"`,
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/agent-network-architecture.jpg",
@@ -1204,7 +1204,7 @@ npx monomind@latest org run my-planner --goal "<your objective>"`,
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     tags: ["Release", "v2.3", "Memory", "Local-First"],
     featured: false,
@@ -1305,7 +1305,7 @@ npx monomind@latest memory stats`,
     readTime: "6 min read",
     featured: false,
     tags: ["Release", "v2.5", "Second Brain", "RAG"],
-    author: { name: "Monoes Team", role: "Monomind Core", avatar: "/images/monkey/welcoming-arms.png" },
+    author: { name: "Monoes Team", role: "Monomind Core", avatar: "/images/community/robot-avatar.webp" },
     coverImage: {
       src: "/images/blog/gemini_1786353879_0.png",
       alt: "Abstract visualization of documents flowing into a searchable knowledge index",
@@ -1426,7 +1426,7 @@ monomind doc list`,
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/gemini_1786354047_0.png",
@@ -1522,7 +1522,7 @@ monomind init --kimicode`,
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     tags: ["Release", "v2.9", "Security", "Reliability"],
     featured: false,
@@ -1631,7 +1631,7 @@ monomind init --kimicode`,
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/autonomous-network-harmony.jpg",
@@ -1755,7 +1755,7 @@ monomind init --kimicode`,
     author: {
       name: "Monoes Team",
       role: "Monomind Core",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     tags: ["Open Source", "Monomind", "Privacy"],
     featured: false,
@@ -1862,7 +1862,7 @@ npx monomind@latest memory list --namespace patterns --limit 10`,
     author: {
       name: "Monoes Team",
       role: "Monoes Workforce",
-      avatar: "/images/monkey/welcoming-arms.png",
+      avatar: "/images/community/robot-avatar.webp",
     },
     coverImage: {
       src: "/images/blog/gemini_1786440191_0.png",

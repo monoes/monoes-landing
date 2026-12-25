@@ -203,15 +203,15 @@ export default async function MonoClipArchitecturePage() {
       <div className="border-b border-ivory-linen bg-white/60 backdrop-blur-sm sticky top-0 z-20">
         <div className="mx-auto max-w-6xl px-8 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Link href="/projects/mono-clip" className="text-xs uppercase tracking-label font-medium text-espresso/40 hover:text-espresso transition-colors">
+            <Link href="/projects/mono-clip" className="text-xs font-medium text-espresso/70 hover:text-espresso transition-colors">
               ← MonoClip
             </Link>
-            <span className="text-espresso/20">/</span>
-            <span className="text-xs uppercase tracking-label font-medium text-espresso/60">Architecture</span>
+            <span className="text-espresso/70">/</span>
+            <span className="text-xs font-medium text-espresso/75">Architecture</span>
           </div>
           <nav className="hidden md:flex items-center gap-6">
             {["Backend", "Frontend", "Flow", "Database", "MCP", "Performance"].map((s) => (
-              <a key={s} href={`#${s.toLowerCase()}`} className="text-xs uppercase tracking-label font-medium text-espresso/40 hover:text-espresso transition-colors">{s}</a>
+              <a key={s} href={`#${s.toLowerCase()}`} className="text-xs font-medium text-espresso/70 hover:text-espresso transition-colors">{s}</a>
             ))}
           </nav>
         </div>
@@ -220,7 +220,7 @@ export default async function MonoClipArchitecturePage() {
       {/* Hero */}
       <section className="px-8 py-24 md:py-32 bg-ivory-warm border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <div className="inline-block mb-6 text-xs font-semibold uppercase tracking-label px-3 py-1 rounded-full border"
+          <div className="inline-block mb-6 text-xs font-semibold px-3 py-1 rounded-full border"
             style={{ color: accent, borderColor: `${accent}40`, background: `${accent}10` }}>
             {version && `v${version} · `}Technical Architecture
           </div>
@@ -228,14 +228,14 @@ export default async function MonoClipArchitecturePage() {
             How <span style={{ color: accent }}>MonoClip</span>
             <br />Watches Everything
           </h1>
-          <p className="text-lg md:text-xl text-espresso/55 font-light leading-relaxed max-w-2xl mb-16">
+          <p className="text-lg md:text-xl text-espresso/75 leading-relaxed max-w-2xl mb-16">
             Tauri 2 + Rust backend, Svelte 5 frontend. A native macOS clipboard manager that runs silently at 8 MB, polls at 300 ms, and exposes your history to AI via MCP.
           </p>
           <div className="inline-flex flex-wrap gap-px overflow-hidden rounded-xl border border-espresso/10 bg-espresso/5">
             {heroStats.map(({ value, label }) => (
               <div key={label} className="flex flex-col items-start gap-1 px-6 py-4 bg-white/80">
                 <span className="text-2xl font-semibold leading-none tracking-tight" style={{ color: accent }}>{value}</span>
-                <span className="text-[10px] uppercase tracking-label font-medium text-espresso/45">{label}</span>
+                <span className="text-xs font-medium text-espresso/70">{label}</span>
               </div>
             ))}
           </div>
@@ -245,9 +245,9 @@ export default async function MonoClipArchitecturePage() {
       {/* Architecture SVG */}
       <section className="px-8 py-20 bg-ivory-parchment border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Architecture</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Architecture</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">System Overview</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             Tauri bridges a Rust backend (clipboard, DB, shortcuts) with a Svelte 5 frontend via typed commands and event emission.
           </p>
           <div className="rounded-2xl border border-espresso/10 bg-white shadow-soft overflow-hidden p-6">
@@ -351,9 +351,9 @@ export default async function MonoClipArchitecturePage() {
       {/* Backend Modules */}
       <section id="backend" className="px-8 py-20 bg-ivory-warm border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Rust Backend</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Rust Backend</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">8 Backend Modules</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             Pure Rust: no npm deps. Each module owns a single responsibility.
           </p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -361,12 +361,12 @@ export default async function MonoClipArchitecturePage() {
               <div key={m.name} className="rounded-2xl border border-espresso/10 bg-white p-5 shadow-soft hover:shadow-soft-lg hover:border-espresso/20 transition-all duration-200"
                 style={{ borderTop: `3px solid ${m.color}` }}>
                 <div className="text-2xl mb-3">{m.icon}</div>
-                <p className="text-[10px] uppercase tracking-label font-semibold mb-1" style={{ color: m.color }}>{m.subtitle}</p>
+                <p className="text-xs font-semibold mb-1" style={{ color: m.color }}>{m.subtitle}</p>
                 <h3 className="text-xs font-semibold text-espresso mb-2 font-mono">{m.name}</h3>
-                <p className="text-xs text-espresso/60 leading-relaxed mb-4">{m.description}</p>
+                <p className="text-xs text-espresso/75 leading-relaxed mb-4">{m.description}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {m.tags.map((t) => (
-                    <span key={t} className="text-[10px] font-medium px-2 py-0.5 rounded-full border"
+                    <span key={t} className="text-xs font-medium px-2 py-0.5 rounded-full border"
                       style={{ color: m.color, borderColor: `${m.color}40`, background: `${m.color}08` }}>{t}</span>
                   ))}
                 </div>
@@ -379,9 +379,9 @@ export default async function MonoClipArchitecturePage() {
       {/* Frontend Modules */}
       <section id="frontend" className="px-8 py-20 bg-ivory-parchment border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Svelte 5 Frontend</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Svelte 5 Frontend</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">Frontend Architecture</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             Svelte 5 runes for zero-runtime reactivity. Class-based stores with $state. Typed invoke() wrappers eliminate runtime errors.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -390,7 +390,7 @@ export default async function MonoClipArchitecturePage() {
                 <div className="flex-shrink-0 w-1 rounded-full self-stretch" style={{ background: accent }} />
                 <div>
                   <p className="text-xs font-bold font-mono mb-1.5" style={{ color: accent }}>{m.name}</p>
-                  <p className="text-xs text-espresso/60 leading-relaxed">{m.desc}</p>
+                  <p className="text-xs text-espresso/75 leading-relaxed">{m.desc}</p>
                 </div>
               </div>
             ))}
@@ -401,9 +401,9 @@ export default async function MonoClipArchitecturePage() {
       {/* Data Flow */}
       <section id="flow" className="px-8 py-20 bg-ivory-warm border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Data Flow</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Data Flow</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">End-to-End System Flow</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             From startup to clipboard copy: every step in sequence.
           </p>
           <div className="flex flex-col gap-4">
@@ -413,9 +413,9 @@ export default async function MonoClipArchitecturePage() {
                   style={{ background: step.color }}>{step.num}</div>
                 <div className="flex-1 min-w-0">
                   <h4 className="text-sm font-semibold text-espresso mb-2">{step.title}</h4>
-                  <p className="text-sm text-espresso/60 leading-relaxed mb-3">{step.body}</p>
+                  <p className="text-sm text-espresso/75 leading-relaxed mb-3">{step.body}</p>
                   {step.code && (
-                    <code className="block text-xs bg-ivory-warm border border-espresso/8 rounded-lg px-4 py-2 text-espresso/70 font-mono overflow-x-auto">{step.code}</code>
+                    <code className="block text-xs bg-ivory-warm border border-espresso/8 rounded-lg px-4 py-2 text-espresso/75 font-mono overflow-x-auto">{step.code}</code>
                   )}
                 </div>
               </div>
@@ -427,19 +427,19 @@ export default async function MonoClipArchitecturePage() {
       {/* Database Schema */}
       <section id="database" className="px-8 py-20 bg-ivory-parchment border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Storage</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Storage</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">SQLite Schema</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-8">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-8">
             Single file at <code className="text-xs font-mono bg-ivory-warm px-1.5 py-0.5 rounded border border-espresso/8">~/.monoclip/monoclip.db</code> with 4 tables. WAL mode + mmap for concurrent read/write.
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             {schema.map((s) => (
               <div key={s.table} className="rounded-2xl border border-espresso/10 bg-white p-6 shadow-soft"
                 style={{ borderLeft: `4px solid ${s.color}` }}>
-                <p className="text-xs uppercase tracking-label font-bold mb-3 font-mono" style={{ color: s.color }}>{s.table}</p>
+                <p className="text-xs font-bold mb-3 font-mono" style={{ color: s.color }}>{s.table}</p>
                 <ul className="flex flex-col gap-1.5">
                   {s.fields.map((f) => (
-                    <li key={f} className="text-xs text-espresso/60 font-mono flex items-start gap-2">
+                    <li key={f} className="text-xs text-espresso/75 font-mono flex items-start gap-2">
                       <span style={{ color: s.color }} className="mt-0.5">-</span> {f}
                     </li>
                   ))}
@@ -448,7 +448,7 @@ export default async function MonoClipArchitecturePage() {
             ))}
           </div>
           <div className="mt-6 rounded-2xl border border-espresso/10 bg-white p-5 shadow-soft">
-            <p className="text-[10px] uppercase tracking-label font-semibold text-espresso/40 mb-3">SQLite Performance Pragmas</p>
+            <p className="text-xs font-semibold text-espresso/70 mb-3">SQLite Performance Pragmas</p>
             <div className="grid sm:grid-cols-4 gap-3">
               {[
                 { pragma: "journal_mode=WAL", desc: "Concurrent read/write" },
@@ -457,8 +457,8 @@ export default async function MonoClipArchitecturePage() {
                 { pragma: "mmap_size=256MB", desc: "Memory-mapped I/O" },
               ].map((p) => (
                 <div key={p.pragma} className="rounded-xl bg-ivory-warm border border-espresso/8 p-3">
-                  <code className="block text-[10px] font-mono font-bold mb-1" style={{ color: accent }}>{p.pragma}</code>
-                  <p className="text-[11px] text-espresso/50">{p.desc}</p>
+                  <code className="block text-xs font-mono font-bold mb-1" style={{ color: accent }}>{p.pragma}</code>
+                  <p className="text-xs text-espresso/75">{p.desc}</p>
                 </div>
               ))}
             </div>
@@ -469,22 +469,22 @@ export default async function MonoClipArchitecturePage() {
       {/* MCP Server */}
       <section id="mcp" className="px-8 py-20 bg-ivory-warm border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>AI Integration</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>AI Integration</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">MCP Server</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             <code className="text-sm font-mono">mclip mcp</code> starts a JSON-RPC 2.0 stdio server exposing 9 clipboard tools to Claude Desktop, Cursor, and Windsurf.
           </p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 mb-8">
             {mcpTools.map((t) => (
               <div key={t.name} className="rounded-xl border border-espresso/10 bg-white p-4 shadow-soft hover:translate-y-[-2px] hover:border-espresso/20 transition-all duration-200">
                 <p className="text-xs font-bold font-mono mb-2" style={{ color: accent }}>{t.name}</p>
-                <p className="text-xs text-espresso/60 leading-relaxed">{t.desc}</p>
+                <p className="text-xs text-espresso/75 leading-relaxed">{t.desc}</p>
               </div>
             ))}
           </div>
           <div className="rounded-2xl border border-espresso/10 bg-white p-6 shadow-soft">
-            <p className="text-[10px] uppercase tracking-label font-semibold text-espresso/40 mb-4">Configuration</p>
-            <pre className="text-xs font-mono bg-ivory-warm border border-espresso/8 rounded-xl px-5 py-4 text-espresso/70 overflow-x-auto leading-loose">{`// ~/.config/claude/claude_desktop_config.json
+            <p className="text-xs font-semibold text-espresso/70 mb-4">Configuration</p>
+            <pre className="text-xs font-mono bg-ivory-warm border border-espresso/8 rounded-xl px-5 py-4 text-espresso/75 overflow-x-auto leading-loose">{`// ~/.config/claude/claude_desktop_config.json
 {
   "mcpServers": {
     "mclip": {
@@ -500,18 +500,18 @@ export default async function MonoClipArchitecturePage() {
       {/* Performance */}
       <section id="performance" className="px-8 py-20 bg-ivory-parchment">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Performance</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Performance</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">Speed Benchmarks</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             Tauri + Rust deliver native performance. Every metric is measured on macOS with SSD storage.
           </p>
           <div className="rounded-2xl border border-espresso/10 bg-white shadow-soft overflow-x-auto mb-8">
             <table className="w-full border-collapse">
               <thead>
                 <tr className="border-b border-espresso/8 bg-ivory-warm/50">
-                  <th className="py-3 px-5 text-left text-[11px] uppercase tracking-label font-semibold text-espresso/40">Operation</th>
-                  <th className="py-3 px-5 text-left text-[11px] uppercase tracking-label font-semibold text-espresso/40 w-52">Speed</th>
-                  <th className="py-3 px-5 text-left text-[11px] uppercase tracking-label font-semibold text-espresso/40">Notes</th>
+                  <th className="py-3 px-5 text-left text-xs font-semibold text-espresso/70">Operation</th>
+                  <th className="py-3 px-5 text-left text-xs font-semibold text-espresso/70 w-52">Speed</th>
+                  <th className="py-3 px-5 text-left text-xs font-semibold text-espresso/70">Notes</th>
                 </tr>
               </thead>
               <tbody>
@@ -526,7 +526,7 @@ export default async function MonoClipArchitecturePage() {
                         <span className="text-xs font-semibold whitespace-nowrap" style={{ color: accent }}>{row.val}</span>
                       </div>
                     </td>
-                    <td className="py-3 px-5 text-xs text-espresso/45">{row.note}</td>
+                    <td className="py-3 px-5 text-xs text-espresso/70">{row.note}</td>
                   </tr>
                 ))}
               </tbody>
@@ -535,7 +535,7 @@ export default async function MonoClipArchitecturePage() {
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="rounded-2xl border border-espresso/10 bg-white p-6 shadow-soft">
-              <p className="text-[10px] uppercase tracking-label font-semibold text-espresso/40 mb-4">vs Electron Alternatives</p>
+              <p className="text-xs font-semibold text-espresso/70 mb-4">vs Electron Alternatives</p>
               <div className="flex flex-col gap-3">
                 {[
                   { metric: "Binary size", tauri: "~8 MB", electron: "~150 MB" },
@@ -543,15 +543,15 @@ export default async function MonoClipArchitecturePage() {
                   { metric: "Startup", tauri: "<200 ms", electron: "1–3 s" },
                 ].map((r) => (
                   <div key={r.metric} className="grid grid-cols-3 text-xs gap-2">
-                    <span className="text-espresso/45">{r.metric}</span>
+                    <span className="text-espresso/70">{r.metric}</span>
                     <span className="font-semibold" style={{ color: accent }}>{r.tauri}</span>
-                    <span className="text-espresso/30 line-through">{r.electron}</span>
+                    <span className="text-espresso/70 line-through">{r.electron}</span>
                   </div>
                 ))}
               </div>
             </div>
             <div className="rounded-2xl border border-espresso/10 bg-white p-6 shadow-soft">
-              <p className="text-[10px] uppercase tracking-label font-semibold text-espresso/40 mb-4">Storage Limits</p>
+              <p className="text-xs font-semibold text-espresso/70 mb-4">Storage Limits</p>
               <div className="flex flex-col gap-3">
                 {[
                   { k: "Max clipboard content", v: "50,000 chars" },
@@ -561,7 +561,7 @@ export default async function MonoClipArchitecturePage() {
                   { k: "DB size soft warn", v: "100 MB" },
                 ].map((r) => (
                   <div key={r.k} className="flex justify-between text-xs">
-                    <span className="text-espresso/50">{r.k}</span>
+                    <span className="text-espresso/75">{r.k}</span>
                     <span className="font-semibold" style={{ color: accent }}>{r.v}</span>
                   </div>
                 ))}
@@ -573,9 +573,9 @@ export default async function MonoClipArchitecturePage() {
 
       {/* Footer */}
       <footer className="border-t border-ivory-linen bg-ivory-warm px-8 py-10 text-center">
-        <p className="text-xs text-espresso/35">
+        <p className="text-xs text-espresso/70">
           MonoClip{version && ` v${version}`} · Architecture · 2026-09-04 ·{" "}
-          <Link href="/projects/mono-clip" className="hover:text-espresso/60 transition-colors">← Back to MonoClip</Link>
+          <Link href="/projects/mono-clip" className="hover:text-espresso/75 transition-colors">← Back to MonoClip</Link>
         </p>
       </footer>
     </div>

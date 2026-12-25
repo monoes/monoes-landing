@@ -76,8 +76,8 @@ function FileTypeBadge({ fileType }: { fileType: RunFile["fileType"] }) {
   const isHtml = fileType === "html";
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
-        isHtml ? "bg-gold/15 text-gold-dark" : "bg-ivory-linen text-espresso/70"
+      className={`inline-flex shrink-0 items-center justify-center rounded px-1.5 py-0.5 text-xs font-bold ${
+        isHtml ? "bg-gold/15 text-gold-dark" : "bg-ivory-linen text-espresso/75"
       }`}
     >
       {isHtml ? "HTML" : "MD"}
@@ -217,7 +217,7 @@ export function OrgDetail({
       <p className="font-medium text-espresso text-lg">{org.name}</p>
       {org.tagline && <p className="mt-1 text-sm font-medium text-gold-dark">{org.tagline}</p>}
       {(org.description || org.goal) && (
-        <p className="mt-2 text-sm text-espresso/70">{org.description || org.goal}</p>
+        <p className="mt-2 text-sm text-espresso/75">{org.description || org.goal}</p>
       )}
 
       <div className="mt-4 flex items-center justify-between gap-3">
@@ -227,7 +227,7 @@ export function OrgDetail({
               key={t}
               onClick={() => setTab(t)}
               className={`px-3 py-2 text-sm font-medium ${
-                tab === t ? "border-b-2 border-espresso text-espresso" : "text-espresso/55"
+                tab === t ? "border-b-2 border-espresso text-espresso" : "text-espresso/75"
               }`}
             >
               {t === "chart" ? "Chart" : t === "roles" ? "Roles" : "Outputs"}
@@ -294,17 +294,17 @@ export function OrgDetail({
                 className="block w-full rounded-lg border border-ivory-linen bg-ivory p-4 text-left transition-colors hover:border-espresso/30"
               >
                 <p className="font-medium text-espresso">{role.title || role.id}</p>
-                <p className="mt-1 text-xs text-espresso/55">
+                <p className="mt-1 text-xs text-espresso/75">
                   id: {role.id}
                   {role.reports_to ? ` · reports to: ${role.reports_to}` : ""}
                   {role.type ? ` · ${role.type}` : ""}
                 </p>
                 {role.responsibilities && role.responsibilities.length > 0 && (
-                  <p className="mt-1 text-xs text-espresso/70">{role.responsibilities.slice(0, 2).join(" · ")}</p>
+                  <p className="mt-1 text-xs text-espresso/75">{role.responsibilities.slice(0, 2).join(" · ")}</p>
                 )}
               </button>
             ))}
-            {org.roles.length === 0 && <p className="text-sm text-espresso/55">No roles defined.</p>}
+            {org.roles.length === 0 && <p className="text-sm text-espresso/75">No roles defined.</p>}
           </div>
         )}
         {tab === "outputs" && (
@@ -358,13 +358,13 @@ export function OrgDetail({
                         </li>
                       ))}
                       {run.files.length === 0 && (
-                        <li className="px-2 text-xs text-espresso/55">No files in this run.</li>
+                        <li className="px-2 text-xs text-espresso/75">No files in this run.</li>
                       )}
                     </ul>
                   )}
                 </div>
               ))}
-              {runs.length === 0 && <p className="text-sm text-espresso/55">No outputs uploaded yet.</p>}
+              {runs.length === 0 && <p className="text-sm text-espresso/75">No outputs uploaded yet.</p>}
             </div>
           </div>
         )}

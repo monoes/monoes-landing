@@ -152,13 +152,13 @@ export default function MonoChatArchitecturePage() {
       <div className="border-b border-ivory-linen bg-white/60 backdrop-blur-sm sticky top-0 z-20">
         <div className="mx-auto max-w-6xl px-8 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Link href="/" className="text-xs uppercase tracking-label font-medium text-espresso/40 hover:text-espresso transition-colors">← Monoes</Link>
-            <span className="text-espresso/20">/</span>
-            <span className="text-xs uppercase tracking-label font-medium text-espresso/60">MonoChat Architecture</span>
+            <Link href="/" className="text-xs font-medium text-espresso/70 hover:text-espresso transition-colors">← Monoes</Link>
+            <span className="text-espresso/70">/</span>
+            <span className="text-xs font-medium text-espresso/75">MonoChat Architecture</span>
           </div>
           <nav className="hidden md:flex items-center gap-6">
             {["Packages", "Flow", "Crypto", "Protocol", "Storage"].map((s) => (
-              <a key={s} href={`#${s.toLowerCase()}`} className="text-xs uppercase tracking-label font-medium text-espresso/40 hover:text-espresso transition-colors">{s}</a>
+              <a key={s} href={`#${s.toLowerCase()}`} className="text-xs font-medium text-espresso/70 hover:text-espresso transition-colors">{s}</a>
             ))}
           </nav>
         </div>
@@ -167,7 +167,7 @@ export default function MonoChatArchitecturePage() {
       {/* Hero */}
       <section className="px-8 py-24 md:py-32 bg-ivory-warm border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <div className="inline-block mb-6 text-xs font-semibold uppercase tracking-label px-3 py-1 rounded-full border"
+          <div className="inline-block mb-6 text-xs font-semibold px-3 py-1 rounded-full border"
             style={{ color: accent, borderColor: `${accent}40`, background: `${accent}10` }}>
             TypeScript Monorepo · React Native · Noise XX · Double Ratchet
           </div>
@@ -175,14 +175,14 @@ export default function MonoChatArchitecturePage() {
             How <span style={{ color: accent }}>MonoChat</span>
             <br />Encrypts Everything
           </h1>
-          <p className="text-lg md:text-xl text-espresso/55 font-light leading-relaxed max-w-2xl mb-16">
+          <p className="text-lg md:text-xl text-espresso/75 leading-relaxed max-w-2xl mb-16">
             P2P encrypted messaging for iOS and Android. Noise XX handshake, Double Ratchet per-message keys, WebRTC transport, Yjs CRDT ordering. No server ever sees your messages.
           </p>
           <div className="inline-flex flex-wrap gap-px overflow-hidden rounded-xl border border-espresso/10 bg-espresso/5">
             {heroStats.map(({ value, label }) => (
               <div key={label} className="flex flex-col items-start gap-1 px-6 py-4 bg-white/80">
                 <span className="text-xl font-semibold leading-none tracking-tight" style={{ color: accent }}>{value}</span>
-                <span className="text-[10px] uppercase tracking-label font-medium text-espresso/45">{label}</span>
+                <span className="text-xs font-medium text-espresso/70">{label}</span>
               </div>
             ))}
           </div>
@@ -192,9 +192,9 @@ export default function MonoChatArchitecturePage() {
       {/* Architecture SVG */}
       <section className="px-8 py-20 bg-ivory-parchment border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Architecture</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Architecture</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">System Overview</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             5-package Turbo monorepo. Crypto, networking, and storage are pure TypeScript packages shared across platforms. The mobile app wires them together with Zustand state management.
           </p>
           <div className="rounded-2xl border border-espresso/10 bg-white shadow-soft overflow-hidden p-6">
@@ -285,9 +285,9 @@ export default function MonoChatArchitecturePage() {
       {/* Packages */}
       <section id="packages" className="px-8 py-20 bg-ivory-warm border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Monorepo</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Monorepo</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">5 Packages</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             Turbo monorepo with clean separation: crypto, p2p, storage, and UI are fully independent packages. The mobile app is the only consumer.
           </p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -295,12 +295,12 @@ export default function MonoChatArchitecturePage() {
               <div key={p.name} className="rounded-2xl border border-espresso/10 bg-white p-5 shadow-soft hover:shadow-soft-lg hover:border-espresso/20 transition-all duration-200"
                 style={{ borderTop: `3px solid ${p.color}` }}>
                 <div className="text-2xl mb-3">{p.icon}</div>
-                <p className="text-[10px] uppercase tracking-label font-semibold mb-1" style={{ color: p.color }}>{p.subtitle}</p>
+                <p className="text-xs font-semibold mb-1" style={{ color: p.color }}>{p.subtitle}</p>
                 <h3 className="text-xs font-semibold text-espresso mb-2 font-mono">{p.name}</h3>
-                <p className="text-xs text-espresso/60 leading-relaxed mb-4">{p.description}</p>
+                <p className="text-xs text-espresso/75 leading-relaxed mb-4">{p.description}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {p.tags.map((t) => (
-                    <span key={t} className="text-[10px] font-medium px-2 py-0.5 rounded-full border"
+                    <span key={t} className="text-xs font-medium px-2 py-0.5 rounded-full border"
                       style={{ color: p.color, borderColor: `${p.color}40`, background: `${p.color}08` }}>{t}</span>
                   ))}
                 </div>
@@ -313,9 +313,9 @@ export default function MonoChatArchitecturePage() {
       {/* Message Flow */}
       <section id="flow" className="px-8 py-20 bg-ivory-parchment border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Data Flow</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Data Flow</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">End-to-End Message Flow</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             From identity exchange to encrypted delivery (every step, from QR code scan to decrypted message on screen).
           </p>
           <div className="flex flex-col gap-4">
@@ -325,9 +325,9 @@ export default function MonoChatArchitecturePage() {
                   style={{ background: step.color }}>{step.num}</div>
                 <div className="flex-1 min-w-0">
                   <h4 className="text-sm font-semibold text-espresso mb-2">{step.title}</h4>
-                  <p className="text-sm text-espresso/60 leading-relaxed mb-3">{step.body}</p>
+                  <p className="text-sm text-espresso/75 leading-relaxed mb-3">{step.body}</p>
                   {step.code && (
-                    <pre className="text-xs bg-ivory-warm border border-espresso/8 rounded-lg px-4 py-3 text-espresso/70 font-mono leading-relaxed overflow-x-auto">{step.code}</pre>
+                    <pre className="text-xs bg-ivory-warm border border-espresso/8 rounded-lg px-4 py-3 text-espresso/75 font-mono leading-relaxed overflow-x-auto">{step.code}</pre>
                   )}
                 </div>
               </div>
@@ -339,23 +339,23 @@ export default function MonoChatArchitecturePage() {
       {/* Noise XX Handshake detail */}
       <section id="crypto" className="px-8 py-20 bg-ivory-warm border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Cryptography</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Cryptography</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">Noise XX + Double Ratchet</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-8">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-8">
             Two-layer encryption: Noise XX for mutual authentication and session key derivation, then Double Ratchet for forward-secret per-message keys.
           </p>
 
           <div className="grid sm:grid-cols-2 gap-6 mb-8">
             {/* Noise XX */}
             <div className="rounded-2xl border border-espresso/10 bg-white p-6 shadow-soft">
-              <p className="text-[10px] uppercase tracking-label font-semibold text-espresso/40 mb-5">Noise XX Handshake (3 Messages)</p>
+              <p className="text-xs font-semibold text-espresso/70 mb-5">Noise XX Handshake (3 Messages)</p>
               <div className="flex flex-col gap-3">
                 {handshake.map((h) => (
                   <div key={h.step} className="flex items-start gap-3">
                     <span className="flex-shrink-0 text-xs font-bold font-mono px-2 py-1 rounded border" style={{ color: accent, borderColor: `${accent}40`, background: `${accent}0d` }}>{h.step}</span>
                     <div>
                       <p className="text-xs font-semibold text-espresso">{h.label}</p>
-                      <p className="text-xs text-espresso/55 mt-0.5">{h.detail}</p>
+                      <p className="text-xs text-espresso/75 mt-0.5">{h.detail}</p>
                     </div>
                   </div>
                 ))}
@@ -364,7 +364,7 @@ export default function MonoChatArchitecturePage() {
 
             {/* Double Ratchet */}
             <div className="rounded-2xl border border-espresso/10 bg-white p-6 shadow-soft">
-              <p className="text-[10px] uppercase tracking-label font-semibold text-espresso/40 mb-5">Double Ratchet (Per-Message Keys)</p>
+              <p className="text-xs font-semibold text-espresso/70 mb-5">Double Ratchet (Per-Message Keys)</p>
               <div className="flex flex-col gap-3">
                 {[
                   { k: "DH Ratchet", v: "X25519, new ephemeral keypair each send/receive direction flip" },
@@ -376,7 +376,7 @@ export default function MonoChatArchitecturePage() {
                 ].map((r) => (
                   <div key={r.k} className="flex gap-3 text-xs">
                     <span className="flex-shrink-0 font-semibold w-32" style={{ color: accent }}>{r.k}</span>
-                    <span className="text-espresso/60 leading-relaxed">{r.v}</span>
+                    <span className="text-espresso/75 leading-relaxed">{r.v}</span>
                   </div>
                 ))}
               </div>
@@ -386,7 +386,7 @@ export default function MonoChatArchitecturePage() {
           {/* Crypto stack table */}
           <div className="rounded-2xl border border-espresso/10 bg-white shadow-soft overflow-x-auto">
             <div className="px-5 py-3 border-b border-espresso/8 bg-ivory-warm/50">
-              <p className="text-[10px] uppercase tracking-label font-semibold text-espresso/40">Full Cryptography Stack</p>
+              <p className="text-xs font-semibold text-espresso/70">Full Cryptography Stack</p>
             </div>
             <table className="w-full border-collapse">
               <tbody>
@@ -394,8 +394,8 @@ export default function MonoChatArchitecturePage() {
                   <tr key={row.layer} className={i < cryptoStack.length - 1 ? "border-b border-espresso/6" : ""}>
                     <td className="py-3 px-5 text-xs font-semibold text-espresso w-32">{row.layer}</td>
                     <td className="py-3 px-5 text-xs font-mono font-bold w-36" style={{ color: accent }}>{row.algo}</td>
-                    <td className="py-3 px-5 text-xs text-espresso/45 w-40">{row.lib}</td>
-                    <td className="py-3 px-5 text-xs text-espresso/60">{row.purpose}</td>
+                    <td className="py-3 px-5 text-xs text-espresso/70 w-40">{row.lib}</td>
+                    <td className="py-3 px-5 text-xs text-espresso/75">{row.purpose}</td>
                   </tr>
                 ))}
               </tbody>
@@ -407,30 +407,30 @@ export default function MonoChatArchitecturePage() {
       {/* WireMessage Protocol */}
       <section id="protocol" className="px-8 py-20 bg-ivory-parchment border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Protocol</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Protocol</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">WireMessage Format</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             CBOR-encoded binary protocol. Prefixed with 0x01 (handshake) or 0x02 (application data) before transmission over the WebRTC DataChannel.
           </p>
           <div className="rounded-2xl border border-espresso/10 bg-white shadow-soft overflow-x-auto mb-6">
             <div className="px-5 py-3 border-b border-espresso/8 bg-ivory-warm/50">
-              <p className="text-[10px] uppercase tracking-label font-semibold text-espresso/40">WireMessage Fields</p>
+              <p className="text-xs font-semibold text-espresso/70">WireMessage Fields</p>
             </div>
             <table className="w-full border-collapse">
               <tbody>
                 {wireMessageFields.map((row, i) => (
                   <tr key={row.field} className={i < wireMessageFields.length - 1 ? "border-b border-espresso/6" : ""}>
                     <td className="py-3 px-5 text-xs font-mono font-bold w-36" style={{ color: accent }}>{row.field}</td>
-                    <td className="py-3 px-5 text-xs font-mono text-espresso/45 w-28">{row.type}</td>
-                    <td className="py-3 px-5 text-xs text-espresso/60">{row.desc}</td>
+                    <td className="py-3 px-5 text-xs font-mono text-espresso/70 w-28">{row.type}</td>
+                    <td className="py-3 px-5 text-xs text-espresso/75">{row.desc}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <div className="rounded-2xl border border-espresso/10 bg-white p-6 shadow-soft">
-            <p className="text-[10px] uppercase tracking-label font-semibold text-espresso/40 mb-3">Wire Encoding</p>
-            <pre className="text-xs font-mono bg-ivory-warm border border-espresso/8 rounded-xl px-5 py-4 text-espresso/65 overflow-x-auto leading-loose">{`// DataChannel receives:
+            <p className="text-xs font-semibold text-espresso/70 mb-3">Wire Encoding</p>
+            <pre className="text-xs font-mono bg-ivory-warm border border-espresso/8 rounded-xl px-5 py-4 text-espresso/75 overflow-x-auto leading-loose">{`// DataChannel receives:
 [0x02] [CBOR-encoded WireMessage]
   │
   ├─ type check → 0x01 = noiseHandshakeService
@@ -447,9 +447,9 @@ export default function MonoChatArchitecturePage() {
       {/* Storage */}
       <section id="storage" className="px-8 py-20 bg-ivory-warm">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Storage</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Storage</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">Local-First SQLite</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             op-sqlite with optional SQLCipher encryption. Every message persisted locally first. The app works fully offline.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -460,10 +460,10 @@ export default function MonoChatArchitecturePage() {
               { table: "outbox", color: "#C8A97E", fields: ["id, recipient_pubkey", "wire_message (BLOB)", "attempts, next_retry", "created_at", "status (pending/sent)"] },
             ].map((s) => (
               <div key={s.table} className="rounded-2xl border border-espresso/10 bg-white p-5 shadow-soft" style={{ borderLeft: `4px solid ${s.color}` }}>
-                <p className="text-xs uppercase tracking-label font-bold mb-3 font-mono" style={{ color: s.color }}>{s.table}</p>
+                <p className="text-xs font-bold mb-3 font-mono" style={{ color: s.color }}>{s.table}</p>
                 <ul className="flex flex-col gap-1.5">
                   {s.fields.map((f) => (
-                    <li key={f} className="text-xs text-espresso/60 font-mono flex items-start gap-2">
+                    <li key={f} className="text-xs text-espresso/75 font-mono flex items-start gap-2">
                       <span style={{ color: s.color }} className="mt-0.5">-</span> {f}
                     </li>
                   ))}
@@ -479,7 +479,7 @@ export default function MonoChatArchitecturePage() {
             ].map((c) => (
               <div key={c.title} className="rounded-2xl border border-espresso/10 bg-white p-5 shadow-soft">
                 <h4 className="text-sm font-semibold text-espresso mb-2">{c.title}</h4>
-                <p className="text-xs text-espresso/60 leading-relaxed">{c.body}</p>
+                <p className="text-xs text-espresso/75 leading-relaxed">{c.body}</p>
               </div>
             ))}
           </div>
@@ -487,9 +487,9 @@ export default function MonoChatArchitecturePage() {
       </section>
 
       <footer className="border-t border-ivory-linen bg-ivory-parchment px-8 py-10 text-center">
-        <p className="text-xs text-espresso/35">
+        <p className="text-xs text-espresso/70">
           MonoChat · TypeScript · React Native · Noise XX · Architecture 2026-04-15 ·{" "}
-          <Link href="/" className="hover:text-espresso/60 transition-colors">← Monoes</Link>
+          <Link href="/" className="hover:text-espresso/75 transition-colors">← Monoes</Link>
         </p>
       </footer>
     </div>

@@ -32,7 +32,7 @@ export function ForgotPasswordForm() {
 
   if (sent) {
     return (
-      <p className="text-sm text-espresso/70">
+      <p className="text-sm text-espresso/75">
         If an account exists for that email, a password reset link has been sent.
       </p>
     );

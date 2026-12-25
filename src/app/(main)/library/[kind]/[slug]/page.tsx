@@ -46,7 +46,7 @@ function formatSize(bytes: number): string {
 }
 
 function Chips({ values }: { values: string[] }) {
-  if (values.length === 0) return <span className="text-espresso/50">none</span>;
+  if (values.length === 0) return <span className="text-espresso/75">none</span>;
   return (
     <span className="flex flex-wrap gap-1.5">
       {values.map((v) => (
@@ -94,7 +94,7 @@ function MetaRows({ item }: { item: LibraryItem }) {
     <dl className="mt-8 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[10rem_1fr]">
       {rows.map(([label, value]) => (
         <div key={label} className="contents">
-          <dt className="text-espresso/55">{label}</dt>
+          <dt className="text-espresso/75">{label}</dt>
           <dd className="text-espresso">{value}</dd>
         </div>
       ))}
@@ -114,7 +114,7 @@ export default async function LibraryItemPage({ params }: { params: Params }) {
   return (
     <main className="bg-ivory-warm px-4 pt-24 pb-16 sm:px-8">
       <div className="mx-auto max-w-3xl">
-        <p className="text-sm text-espresso/60">
+        <p className="text-sm text-espresso/75">
           <Link href="/library" className="hover:text-espresso">
             Library
           </Link>{" "}
@@ -129,7 +129,7 @@ export default async function LibraryItemPage({ params }: { params: Params }) {
               <h1 className="text-3xl font-semibold tracking-tight text-espresso">{item.name}</h1>
               <VisibilityBadge visibility={item.visibility} />
             </div>
-            <p className="mt-2 text-sm text-espresso/60">
+            <p className="mt-2 text-sm text-espresso/75">
               v{item.version} · by {item.owner.username ?? item.owner.name} · updated{" "}
               {formatDate(item.updated_at)}
               {item.tags.length > 0 && <> · {item.tags.map((t) => `#${t}`).join(" ")}</>}
@@ -172,7 +172,7 @@ export default async function LibraryItemPage({ params }: { params: Params }) {
                   v{v.version}
                   {v.version === item.version && <span className="ml-2 text-xs font-normal text-gold-dark">current</span>}
                 </span>
-                <span className="text-espresso/55">
+                <span className="text-espresso/75">
                   {formatDate(v.created_at)} · {formatSize(v.size)} ·{" "}
                   <code className="font-mono text-[12px]" title={v.sha256}>
                     {v.sha256.slice(0, 12)}

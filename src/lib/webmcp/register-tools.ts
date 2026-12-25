@@ -27,14 +27,14 @@ export function registerWebMcpTools(): void {
 
   modelContext.registerTool({
     name: "list_projects",
-    description: "List monoes' AI agent projects (Monomind, Mono Agent, MonoClip, MonoTask, and others) with their tagline, description, and GitHub repository.",
+    description: "List monoes' AI agent projects (Monomind and Mono Agent) with their tagline, description, and GitHub repository.",
     inputSchema: { type: "object", properties: {}, required: [] },
     execute: () => ({
       content: [
         {
           type: "text",
           text: JSON.stringify(
-            projects.map((project) => ({
+            projects.filter((project) => !project.unlisted).map((project) => ({
               name: project.name,
               slug: project.slug,
               tagline: project.tagline,

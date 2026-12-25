@@ -63,7 +63,7 @@ export function AdminDashboard({
             key={t}
             onClick={() => setTab(t)}
             className={`px-3 py-2 text-sm font-medium ${
-              tab === t ? "border-b-2 border-espresso text-espresso" : "text-espresso/55"
+              tab === t ? "border-b-2 border-espresso text-espresso" : "text-espresso/75"
             }`}
           >
             {t}

@@ -153,13 +153,13 @@ export default function MonoTaskArchitecturePage() {
       <div className="border-b border-ivory-linen bg-white/60 backdrop-blur-sm sticky top-0 z-20">
         <div className="mx-auto max-w-6xl px-8 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Link href="/projects/monotask" className="text-xs uppercase tracking-label font-medium text-espresso/40 hover:text-espresso transition-colors">← MonoTask</Link>
-            <span className="text-espresso/20">/</span>
-            <span className="text-xs uppercase tracking-label font-medium text-espresso/60">Architecture</span>
+            <Link href="/projects/monotask" className="text-xs font-medium text-espresso/70 hover:text-espresso transition-colors">← MonoTask</Link>
+            <span className="text-espresso/70">/</span>
+            <span className="text-xs font-medium text-espresso/75">Architecture</span>
           </div>
           <nav className="hidden md:flex items-center gap-6">
             {["Crates", "Flow", "CRDT", "Crypto", "Performance"].map((s) => (
-              <a key={s} href={`#${s.toLowerCase()}`} className="text-xs uppercase tracking-label font-medium text-espresso/40 hover:text-espresso transition-colors">{s}</a>
+              <a key={s} href={`#${s.toLowerCase()}`} className="text-xs font-medium text-espresso/70 hover:text-espresso transition-colors">{s}</a>
             ))}
           </nav>
         </div>
@@ -168,7 +168,7 @@ export default function MonoTaskArchitecturePage() {
       {/* Hero */}
       <section className="px-8 py-24 md:py-32 bg-ivory-warm border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <div className="inline-block mb-6 text-xs font-semibold uppercase tracking-label px-3 py-1 rounded-full border"
+          <div className="inline-block mb-6 text-xs font-semibold px-3 py-1 rounded-full border"
             style={{ color: accent, borderColor: `${accent}40`, background: `${accent}10` }}>
             Rust · Automerge · libp2p
           </div>
@@ -176,14 +176,14 @@ export default function MonoTaskArchitecturePage() {
             How <span style={{ color: accent }}>MonoTask</span>
             <br />Syncs Without Servers
           </h1>
-          <p className="text-lg md:text-xl text-espresso/55 font-light leading-relaxed max-w-2xl mb-16">
+          <p className="text-lg md:text-xl text-espresso/75 leading-relaxed max-w-2xl mb-16">
             6 Rust crates, Automerge CRDTs, Ed25519 cryptographic identities, and libp2p networking. Boards merge automatically. Nothing ever phones home.
           </p>
           <div className="inline-flex flex-wrap gap-px overflow-hidden rounded-xl border border-espresso/10 bg-espresso/5">
             {heroStats.map(({ value, label }) => (
               <div key={label} className="flex flex-col items-start gap-1 px-6 py-4 bg-white/80">
                 <span className="text-2xl font-semibold leading-none tracking-tight" style={{ color: accent }}>{value}</span>
-                <span className="text-[10px] uppercase tracking-label font-medium text-espresso/45">{label}</span>
+                <span className="text-xs font-medium text-espresso/70">{label}</span>
               </div>
             ))}
           </div>
@@ -193,9 +193,9 @@ export default function MonoTaskArchitecturePage() {
       {/* Architecture SVG */}
       <section className="px-8 py-20 bg-ivory-parchment border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Architecture</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Architecture</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">System Overview</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             6-crate Rust workspace. Core CRDT logic is UI-agnostic, shared by CLI and Tauri desktop. Sync is purely peer-to-peer via libp2p.
           </p>
           <div className="rounded-2xl border border-espresso/10 bg-white shadow-soft overflow-hidden p-6">
@@ -300,9 +300,9 @@ export default function MonoTaskArchitecturePage() {
       {/* Crates */}
       <section id="crates" className="px-8 py-20 bg-ivory-warm border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Workspace</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Workspace</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">6 Rust Crates</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             Each crate owns a single layer. Core CRDT logic is independent of UI. The CLI and desktop app share identical behavior.
           </p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -310,12 +310,12 @@ export default function MonoTaskArchitecturePage() {
               <div key={c.name} className="rounded-2xl border border-espresso/10 bg-white p-5 shadow-soft hover:shadow-soft-lg hover:border-espresso/20 transition-all duration-200"
                 style={{ borderTop: `3px solid ${c.color}` }}>
                 <div className="text-2xl mb-3">{c.icon}</div>
-                <p className="text-[10px] uppercase tracking-label font-semibold mb-1" style={{ color: c.color }}>{c.subtitle}</p>
+                <p className="text-xs font-semibold mb-1" style={{ color: c.color }}>{c.subtitle}</p>
                 <h3 className="text-xs font-semibold text-espresso mb-2 font-mono">{c.name}</h3>
-                <p className="text-xs text-espresso/60 leading-relaxed mb-4">{c.description}</p>
+                <p className="text-xs text-espresso/75 leading-relaxed mb-4">{c.description}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {c.tags.map((t) => (
-                    <span key={t} className="text-[10px] font-medium px-2 py-0.5 rounded-full border"
+                    <span key={t} className="text-xs font-medium px-2 py-0.5 rounded-full border"
                       style={{ color: c.color, borderColor: `${c.color}40`, background: `${c.color}08` }}>{t}</span>
                   ))}
                 </div>
@@ -328,9 +328,9 @@ export default function MonoTaskArchitecturePage() {
       {/* Data Flow */}
       <section id="flow" className="px-8 py-20 bg-ivory-parchment border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Data Flow</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Data Flow</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">End-to-End System Flow</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             From key generation to peer sync: every step, from identity creation to CRDT convergence.
           </p>
           <div className="flex flex-col gap-4">
@@ -340,9 +340,9 @@ export default function MonoTaskArchitecturePage() {
                   style={{ background: step.color }}>{step.num}</div>
                 <div className="flex-1 min-w-0">
                   <h4 className="text-sm font-semibold text-espresso mb-2">{step.title}</h4>
-                  <p className="text-sm text-espresso/60 leading-relaxed mb-3">{step.body}</p>
+                  <p className="text-sm text-espresso/75 leading-relaxed mb-3">{step.body}</p>
                   {step.code && (
-                    <code className="block text-xs bg-ivory-warm border border-espresso/8 rounded-lg px-4 py-2 text-espresso/70 font-mono overflow-x-auto">{step.code}</code>
+                    <code className="block text-xs bg-ivory-warm border border-espresso/8 rounded-lg px-4 py-2 text-espresso/75 font-mono overflow-x-auto">{step.code}</code>
                   )}
                 </div>
               </div>
@@ -354,9 +354,9 @@ export default function MonoTaskArchitecturePage() {
       {/* CRDT Details */}
       <section id="crdt" className="px-8 py-20 bg-ivory-warm border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>CRDT</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>CRDT</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">Automerge Document Model</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             Every board is one Automerge AutoCommit document. Concurrent mutations from any peer merge deterministically: no conflict resolution logic required.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -365,14 +365,14 @@ export default function MonoTaskArchitecturePage() {
                 <div className="flex-shrink-0 w-1 rounded-full self-stretch" style={{ background: accent }} />
                 <div>
                   <p className="text-xs font-semibold text-espresso mb-1.5">{d.title}</p>
-                  <p className="text-xs text-espresso/60 leading-relaxed">{d.detail}</p>
+                  <p className="text-xs text-espresso/75 leading-relaxed">{d.detail}</p>
                 </div>
               </div>
             ))}
           </div>
           <div className="mt-6 rounded-2xl border border-espresso/10 bg-white p-6 shadow-soft">
-            <p className="text-[10px] uppercase tracking-label font-semibold text-espresso/40 mb-4">Root Document Structure</p>
-            <pre className="text-xs font-mono bg-ivory-warm border border-espresso/8 rounded-xl px-5 py-4 text-espresso/65 overflow-x-auto leading-loose">{`ROOT (AutoCommit)
+            <p className="text-xs font-semibold text-espresso/70 mb-4">Root Document Structure</p>
+            <pre className="text-xs font-mono bg-ivory-warm border border-espresso/8 rounded-xl px-5 py-4 text-espresso/75 overflow-x-auto leading-loose">{`ROOT (AutoCommit)
 ├── columns: List         // ordered column IDs
 ├── cards: Map            // card_id → Card object
 │   └── <uuid-v7>: Map
@@ -391,26 +391,26 @@ export default function MonoTaskArchitecturePage() {
       {/* Crypto */}
       <section id="crypto" className="px-8 py-20 bg-ivory-parchment border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Cryptography</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Cryptography</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">Ed25519 Identity System</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             No accounts. No servers. Identity is an Ed25519 keypair. Invite tokens are signed payloads, verifiable offline by any peer.
           </p>
           <div className="grid gap-4 sm:grid-cols-2 mb-8">
             <div className="rounded-2xl border border-espresso/10 bg-white p-6 shadow-soft">
-              <p className="text-[10px] uppercase tracking-label font-semibold text-espresso/40 mb-4">Key Properties</p>
+              <p className="text-xs font-semibold text-espresso/70 mb-4">Key Properties</p>
               <div className="flex flex-col gap-3">
                 {cryptoDetails.map((r) => (
                   <div key={r.key} className="flex justify-between gap-4 text-xs">
-                    <span className="text-espresso/50">{r.key}</span>
+                    <span className="text-espresso/75">{r.key}</span>
                     <span className="font-mono font-semibold text-right" style={{ color: accent }}>{r.value}</span>
                   </div>
                 ))}
               </div>
             </div>
             <div className="rounded-2xl border border-espresso/10 bg-white p-6 shadow-soft min-w-0">
-              <p className="text-[10px] uppercase tracking-label font-semibold text-espresso/40 mb-4">Invite Token Flow</p>
-              <pre className="text-xs font-mono text-espresso/65 leading-loose overflow-x-auto">{`// Creator
+              <p className="text-xs font-semibold text-espresso/70 mb-4">Invite Token Flow</p>
+              <pre className="text-xs font-mono text-espresso/75 leading-loose overflow-x-auto">{`// Creator
 let meta = InviteMetadata {
   space_id, pubkey,
   expiry, permissions,
@@ -431,18 +431,18 @@ Identity::verify(meta.pubkey, &meta, &sig)?;
       {/* Performance */}
       <section id="performance" className="px-8 py-20 bg-ivory-warm">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-label font-semibold mb-3" style={{ color: accent }}>Performance</p>
+          <p className="text-xs font-semibold mb-3" style={{ color: accent }}>Performance</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-espresso mb-4">Speed Benchmarks</h2>
-          <p className="text-espresso/55 font-light leading-relaxed max-w-2xl mb-12">
+          <p className="text-espresso/75 leading-relaxed max-w-2xl mb-12">
             Rust + bundled SQLite ensures consistent performance across all platforms.
           </p>
           <div className="rounded-2xl border border-espresso/10 bg-white shadow-soft overflow-x-auto">
             <table className="w-full border-collapse">
               <thead>
                 <tr className="border-b border-espresso/8 bg-ivory-warm/50">
-                  <th className="py-3 px-5 text-left text-[11px] uppercase tracking-label font-semibold text-espresso/40">Operation</th>
-                  <th className="py-3 px-5 text-left text-[11px] uppercase tracking-label font-semibold text-espresso/40 w-52">Speed</th>
-                  <th className="py-3 px-5 text-left text-[11px] uppercase tracking-label font-semibold text-espresso/40">Notes</th>
+                  <th className="py-3 px-5 text-left text-xs font-semibold text-espresso/70">Operation</th>
+                  <th className="py-3 px-5 text-left text-xs font-semibold text-espresso/70 w-52">Speed</th>
+                  <th className="py-3 px-5 text-left text-xs font-semibold text-espresso/70">Notes</th>
                 </tr>
               </thead>
               <tbody>
@@ -457,7 +457,7 @@ Identity::verify(meta.pubkey, &meta, &sig)?;
                         <span className="text-xs font-semibold whitespace-nowrap" style={{ color: accent }}>{row.val}</span>
                       </div>
                     </td>
-                    <td className="py-3 px-5 text-xs text-espresso/45">{row.note}</td>
+                    <td className="py-3 px-5 text-xs text-espresso/70">{row.note}</td>
                   </tr>
                 ))}
               </tbody>
@@ -467,9 +467,9 @@ Identity::verify(meta.pubkey, &meta, &sig)?;
       </section>
 
       <footer className="border-t border-ivory-linen bg-ivory-parchment px-8 py-10 text-center">
-        <p className="text-xs text-espresso/35">
+        <p className="text-xs text-espresso/70">
           MonoTask · Rust · Automerge · libp2p · Architecture 2026-04-15 ·{" "}
-          <Link href="/projects/monotask" className="hover:text-espresso/60 transition-colors">← Back to MonoTask</Link>
+          <Link href="/projects/monotask" className="hover:text-espresso/75 transition-colors">← Back to MonoTask</Link>
         </p>
       </footer>
     </div>

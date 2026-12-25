@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageTop } from "@/components/site/PageTop";
 import type { Guide } from "@/lib/guides/types";
 
 interface GuideArticleProps {
@@ -44,98 +45,69 @@ export function GuideArticle({ guide, section }: GuideArticleProps) {
   ];
 
   return (
-    <article className="min-h-screen bg-ivory pt-24 pb-24">
-      <div className="max-w-3xl mx-auto px-6 sm:px-8 space-y-12">
-        <header className="space-y-4">
-          <div className="flex items-center gap-2 text-xs font-mono text-gold-bronze uppercase">
-            <Link href={section.href} className="hover:text-gold-dark transition-colors">
-              {section.label}
-            </Link>
-            <span>/</span>
-            <span>Updated {guide.updated}</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso tracking-tight leading-tight">
-            {guide.title}
-          </h1>
-          <p className="text-lg sm:text-xl text-espresso/90 leading-relaxed p-6 rounded-xl bg-ivory-parchment border border-gold/30">
-            {guide.summary}
-          </p>
-        </header>
+    <article>
+      <PageTop
+        crumb={
+          <>
+            <Link href={section.href}>{section.label}</Link>, updated {guide.updated}
+          </>
+        }
+        title={guide.title}
+      />
+      <div className="wrap st-article">
+        <p className="wp-lead">{guide.summary}</p>
 
         {guide.table && (
-          <div className="overflow-x-auto rounded-xl border border-gold/30">
-            <table className="w-full text-sm text-left text-espresso">
-              <thead className="bg-espresso-deep text-ivory">
-                <tr>
-                  {guide.table.columns.map((col) => (
-                    <th key={col} scope="col" className="px-4 py-3 font-semibold">
-                      {col}
-                    </th>
-                  ))}
+          <table className="st-table">
+            <thead>
+              <tr>
+                {guide.table.columns.map((col, i) => (col ? <th key={col} scope="col">{col}</th> : <td key={i} />))}
+              </tr>
+            </thead>
+            <tbody>
+              {guide.table.rows.map((row) => (
+                <tr key={row[0]}>
+                  {row.map((cell, i) =>
+                    i === 0 ? (
+                      <th key={i} scope="row">{cell}</th>
+                    ) : (
+                      <td key={i} data-label={guide.table!.columns[i]}>{cell}</td>
+                    ),
+                  )}
                 </tr>
-              </thead>
-              <tbody>
-                {guide.table.rows.map((row) => (
-                  <tr key={row[0]} className="border-t border-ivory-linen even:bg-ivory-warm">
-                    {row.map((cell, idx) =>
-                      idx === 0 ? (
-                        <th key={idx} scope="row" className="px-4 py-3 font-semibold align-top">
-                          {cell}
-                        </th>
-                      ) : (
-                        <td key={idx} className="px-4 py-3 align-top">
-                          {cell}
-                        </td>
-                      ),
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </table>
         )}
 
         {guide.sections.map((s) => (
-          <section key={s.heading} className="space-y-4">
-            <h2 className="text-2xl sm:text-3xl font-bold text-espresso tracking-tight">{s.heading}</h2>
-            {s.paragraphs?.map((p, idx) => (
-              <p key={idx} className="text-base sm:text-lg text-espresso/90 leading-relaxed">
-                {p}
-              </p>
-            ))}
+          <section key={s.heading}>
+            <h2>{s.heading}</h2>
+            {s.paragraphs?.map((p, i) => <p key={i}>{p}</p>)}
             {s.bullets && (
-              <ul className="space-y-2 text-base text-espresso/90 list-disc pl-6">
-                {s.bullets.map((b, idx) => (
-                  <li key={idx}>{b}</li>
-                ))}
+              <ul className="st-bullets">
+                {s.bullets.map((b, i) => <li key={i}>{b}</li>)}
               </ul>
             )}
           </section>
         ))}
 
-        <section className="space-y-6 pt-8 border-t border-ivory-linen">
-          <h2 className="text-2xl sm:text-3xl font-bold text-espresso tracking-tight">
-            Frequently asked questions
-          </h2>
+        <section>
+          <h2>Frequently asked questions</h2>
           {guide.faqs.map((faq) => (
-            <div key={faq.question} className="space-y-2">
-              <h3 className="text-lg font-bold text-espresso">{faq.question}</h3>
-              <p className="text-base text-espresso/90 leading-relaxed">{faq.answer}</p>
+            <div key={faq.question}>
+              <h3>{faq.question}</h3>
+              <p>{faq.answer}</p>
             </div>
           ))}
         </section>
 
-        <nav className="pt-8 border-t border-ivory-linen space-y-3" aria-label="Related pages">
-          <div className="text-xs font-mono text-gold-bronze uppercase">Related</div>
-          <ul className="flex flex-wrap gap-3">
+        <nav aria-label="Related pages">
+          <h2>Read next</h2>
+          <ul>
             {guide.related.map((link) => (
               <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="inline-block px-4 py-2 rounded-full border border-gold/30 text-sm text-gold-dark hover:bg-gold-pale transition-colors"
-                >
-                  {link.label}
-                </Link>
+                <Link className="st-link" href={link.href}>{link.label} →</Link>
               </li>
             ))}
           </ul>

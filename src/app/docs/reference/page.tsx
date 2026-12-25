@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "API reference" };
 export default function ApiReferencePage() {
   return (
     <div className="max-w-[80ch]">
-      <p className="mb-2 font-mono text-xs uppercase tracking-wide text-gold-dark">API reference</p>
+      <p className="mb-2 font-mono text-xs text-gold-dark">API reference</p>
       <h1 className="mb-4 text-3xl font-semibold tracking-tight text-espresso">All endpoints</h1>
       <p className="text-[15px] leading-relaxed text-espresso/75">
         Every endpoint is under <code className="rounded bg-ivory-parchment px-1.5 py-0.5 font-mono text-[13px]">https://monoes.me</code>.
@@ -24,7 +24,7 @@ export default function ApiReferencePage() {
               {group.name}
             </Link>
           </h2>
-          <p className="mb-3 text-sm text-espresso/55">{group.description}</p>
+          <p className="mb-3 text-sm text-espresso/75">{group.description}</p>
           <EndpointList endpoints={group.endpoints} />
         </section>
       ))}

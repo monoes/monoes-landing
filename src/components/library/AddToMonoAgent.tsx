@@ -48,7 +48,7 @@ export function AddToMonoAgent({ kind, installRef }: { kind: Kind; installRef: s
               {copied ? "Copied" : "Copy"}
             </button>
           </div>
-          <p className="mt-3 text-xs text-espresso/55">
+          <p className="mt-3 text-xs text-espresso/75">
             Or{" "}
             <a href={`monoagent://library/install?kind=${kind}&id=${encodeURIComponent(installRef)}`} className="text-gold-dark hover:underline">
               open it in MonoAgent

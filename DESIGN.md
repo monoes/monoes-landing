@@ -2,11 +2,23 @@
 
 Source of truth: `src/styles/globals.css` (Tailwind v4 `@theme inline`). Values below are extracted, not invented.
 
+Two layers: the public pages (home, products, white paper, Workforce, workers, blog index, guides, compare, changelog, about, security) use the **homepage look** in `src/styles/home-base.css`, `workers.css` and `site.css`. Community, library, docs, build-first and legal pages use the Tailwind tokens below. New public pages belong in `src/app/(site)`.
+
+## Homepage look
+
+- Pictures: small robots on a walnut desk in sunrise light (`public/images/site`, `public/images/workers`). No monkeys on new pages.
+- Buttons: ember `#C2410C`, white text. One filled button per group.
+- Headings: Satoshi 200, with the point of the sentence in `<b>` at 700. No small all-caps labels above sections.
+- Lists are ruled rows (`st-rows`), not card grids. Dark (`st-night`) and peach (`st-peach`) bands mark the one or two moments that matter.
+- `PageHero` opens a page with a picture, `PageTop` a page that is mostly text, `Terminal` shows commands, `HireUs` closes with the paid offer.
+- Text is 15px or larger; body contrast at least 4.5:1.
+- Every study cited in the white paper needs an entry in `src/content/whitepaper.ts`; a `Ref` to an unknown source fails the build.
+
 ## Color
 
 | Token | Hex | Use |
 |---|---|---|
-| `--color-ivory` | `#FFFFF0` | base background |
+| `--color-ivory` | `#FFFDF9` | base background |
 | `--color-ivory-warm` | `#FAF7F0` | surface / section bg |
 | `--color-ivory-parchment` | `#F5F0E8` | recessed surface |
 | `--color-ivory-linen` | `#EDE5D8` | borders / dividers |
@@ -16,7 +28,9 @@ Source of truth: `src/styles/globals.css` (Tailwind v4 `@theme inline`). Values 
 | `--color-gold-dark` | `#8B6914` | accent-strong, CTA hover, primary brand accent |
 | `--color-gold-bronze` | `#8B7355` | secondary text on nav/links |
 | `--color-gold-warm` | `#B8956A` | secondary accent |
-| `--color-gold-muted` | `#A07840` | tertiary accent |
+| `--color-gold-muted` | `#8A6533` | tertiary accent |
+| `--color-ember` | `#C2410C` | buttons |
+| `--color-ember-deep` | `#9A330A` | button hover |
 
 Strategy: **restrained**: ivory/espresso neutrals carry the page, gold is the single accent family (~10% of surface), used for links, CTAs, borders, and the closing-CTA dark-espresso section as the one committed moment per page.
 
@@ -31,16 +45,13 @@ Existing per-project accent hexes (from `src/lib/projects.ts`) are also gold-fam
 ## Motion
 
 - `fadeInUp` keyframe (12px translate + opacity) for standard reveals.
-- `whitepaper-blink` / `pulse-dot` for attention-getting live-status accents: used sparingly, not on every element.
+- `pulse-dot` for attention-getting live-status accents: used sparingly, not on every element.
 - `html { scroll-behavior: smooth }` site-wide.
 - Homepage gates its slide animations for reduced motion; new sections must do the same via `@media (prefers-reduced-motion: reduce)`.
 
 ## Existing component patterns to reuse
 
-- **`close-option` / `close-split`** (`src/app/page.tsx`): two-column comparison card pattern with a mission tag, label, title, body, and CTA link: used for the homepage's "self-hosted vs. managed" choice. Directly reusable shape for Workforce's two Discovery packages.
-- **`org-role`** grid cards (`src/app/page.tsx`): icon + department + title + sub + badge: reusable shape for a capabilities grid without inventing a new card system.
-- **`ProjectPageLayout` / `ProjectHero`** (`src/components/projects/`): hero + feature grid + install steps pattern for product pages.
-- **Research-style page composition** (`src/components/research/*`, used by `/whitepaper`): a page built from named section components (`ResearchHero`, `OperatingModel`, etc.) composed in the route file: this is the pattern for `/workforce` and `/workforce/how-it-works`.
+- **`ProjectPageLayout` / `ProjectHero`** (`src/components/projects/`): used only by the MonoClip and MonoTask pages.
 
 ## Shadows
 

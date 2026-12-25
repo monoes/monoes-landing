@@ -6,7 +6,7 @@ export function EcosystemGrid({ stats }: { stats: Record<string, { stars: number
   return (
     <section className="bg-ivory-warm px-8 py-20">
       <div className="mx-auto max-w-6xl">
-        <p className="mb-8 text-xs uppercase tracking-label text-gold">The Ecosystem</p>
+        <p className="mb-8 text-xs text-gold">The Ecosystem</p>
         <div className="grid gap-4 sm:grid-cols-2">
           {projects.map((project) => {
             const repoStats = stats[project.repo];

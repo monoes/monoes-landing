@@ -15,7 +15,7 @@ export const monoAgentGuides: Guide[] = [
     description:
       "n8n 3.0 ends npm installs and makes Docker the only self-hosted option. Who that hurts, the three ways forward, and an honest look at Mono Agent as a single-binary alternative.",
     summary:
-      "From n8n 3.0 (scheduled for October 2026) self-hosted n8n runs only in Docker: npm and npx installs end, and the Function, Function Item and Item Lists nodes are removed. If Docker is a problem on your machine, you can run n8n with Docker Compose anyway, move to n8n Cloud, or switch to a tool that needs no container. Mono Agent is one: a single Go binary with embedded SQLite for macOS, Linux (amd64 and arm64) and Windows. It needs a monoes.me sign-in and has far fewer integrations than n8n.",
+      "From n8n 3.0 (stable since 26 November 2026, as version 3.4.1) self-hosted n8n runs only in Docker: npm and npx installs are no longer supported, and the Function, Function Item and Item Lists nodes are removed. If Docker is a problem on your machine, you can run n8n with Docker Compose anyway, move to n8n Cloud, or switch to a tool that needs no container. Mono Agent is one: a single Go binary with embedded SQLite for macOS, Linux (amd64 and arm64) and Windows. It needs a monoes.me sign-in and has far fewer integrations than n8n.",
     updated: UPDATED,
     table: {
       columns: ["", "n8n 3.0 self-hosted", "Mono Agent"],
@@ -25,7 +25,7 @@ export const monoAgentGuides: Guide[] = [
         ["Install command", "docker volume create n8n_data, then docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n", "curl -fsSL https://raw.githubusercontent.com/monoes/mono-agent/HEAD/install.sh | bash, then monoagentcli account login"],
         ["Licence", "Sustainable Use License (fair-code)", "Monoes Proprietary Software License; free of charge for now, source not public"],
         ["Account", "Self-hosting runs without an n8n account", "A monoes.me sign-in is required; a signed token allows up to 24 hours offline"],
-        ["Integrations", "1,500+", "370+ node types, about 240 of them app integrations"],
+        ["Integrations", "1,500+", "400+ node types, about 240 of them app integrations"],
       ],
     },
     sections: [
@@ -101,7 +101,7 @@ export const monoAgentGuides: Guide[] = [
       {
         heading: "When to stay on n8n",
         bullets: [
-          "Integration breadth: n8n has 1,500+ integrations and many app-event triggers. Mono Agent has 370+ node types, about 240 of them app integrations; run the importer on your workflows to see what carries over before moving.",
+          "Integration breadth: n8n has 1,500+ integrations and many app-event triggers. Mono Agent has 400+ node types, about 240 of them app integrations; run the importer on your workflows to see what carries over before moving.",
           "Source and account: n8n's fair-code source is public and self-hosting works without an n8n account. Mono Agent's source is not public and it needs a monoes.me sign-in.",
           "Community and templates: n8n has a large forum and thousands of community templates.",
           "Teams: n8n offers users, roles and SSO. Mono Agent is a single-user tool today.",
@@ -111,7 +111,7 @@ export const monoAgentGuides: Guide[] = [
       {
         heading: "Moving workflows across",
         paragraphs: [
-          "Mono Agent imports n8n workflow exports (the JSON from n8n's Download menu or n8n export:workflow). monoagentcli workflow import --from n8n my-flow.json converts and saves the workflow in one step. monoagentcli workflow convert --from n8n my-flow.json only converts and prints the result, so you can review it first; nothing is saved.",
+          "Mono Agent imports n8n workflow exports (the JSON from n8n's Download menu or n8n export:workflow). monoagentcli --profile work workflow import --from n8n my-flow.json converts and saves the workflow in one step. Replace work with your own profile name; monoagentcli profile list shows them. monoagentcli workflow convert --from n8n my-flow.json only converts and prints the result, so you can review it first; nothing is saved.",
           "Every import prints a report: which nodes mapped fully, partially or not at all, the connections to set up (n8n exports name credentials but never contain their secrets, so you reconnect each app once, and the report gives the command), and where behaviour differs from n8n. If a node has no equivalent it becomes a placeholder that fails until you replace it, and the command exits with code 3 so scripts notice.",
         ],
         bullets: [
@@ -133,7 +133,7 @@ export const monoAgentGuides: Guide[] = [
       {
         question: "Does Mono Agent need Docker?",
         answer:
-          "No. The engine is one static Go binary with SQLite built in. A Docker image exists if you prefer containers, but it is optional. AI steps additionally use the monomind runner, which runs on Node.js.",
+          "No. The engine is one static Go binary with SQLite built in. There is no published Docker image today. If you prefer containers, install the CLI in your own image. AI steps additionally use the monomind runner, which runs on Node.js.",
       },
       {
         question: "Do I need an account to use Mono Agent?",
@@ -148,7 +148,7 @@ export const monoAgentGuides: Guide[] = [
       {
         question: "Can I import my n8n workflows?",
         answer:
-          "Yes. Run monoagentcli workflow import --from n8n my-flow.json on an n8n export. It converts and saves the workflow, prints a report of what mapped and which apps to reconnect, and exits with code 3 if any node still needs replacing. Use workflow convert --from n8n to preview without saving.",
+          "Yes. Run monoagentcli --profile work workflow import --from n8n my-flow.json on an n8n export. It converts and saves the workflow, prints a report of what mapped and which apps to reconnect, and exits with code 3 if any node still needs replacing. Use workflow convert --from n8n to preview without saving.",
       },
     ],
     related: [
@@ -159,11 +159,11 @@ export const monoAgentGuides: Guide[] = [
   },
   {
     slug: "leaving-openai-agent-builder",
-    title: "OpenAI Agent Builder is shutting down: timeline and migration options",
+    title: "OpenAI Agent Builder has shut down: timeline and migration options",
     description:
-      "Agent Builder shuts down on 2026-11-30. The dates, OpenAI's recommended path, and how Agent Builder concepts map onto Mono Agent workflows, including what has no equivalent.",
+      "Agent Builder shut down on 2026-11-30. The dates, OpenAI's recommended path, and how Agent Builder concepts map onto Mono Agent workflows, including what has no equivalent.",
     summary:
-      "OpenAI announced Agent Builder's deprecation on 2026-06-03. Evals become read-only on 2026-10-31, and Agent Builder, Evals and reusable prompts shut down on 2026-11-30. OpenAI's own path is the Agents SDK (code) or ChatGPT Workspace Agents (no code). If you want a visual workflow that runs on your machine instead, Mono Agent covers agent steps, approvals, branching, MCP and multi-agent runs, but has no hosted chat widget, no file search and no evals.",
+      "OpenAI announced Agent Builder's deprecation on 2026-06-03. Evals were set to become read-only on 2026-10-31, and Agent Builder, Evals and reusable prompts to shut down on 2026-11-30. OpenAI's own path is the Agents SDK (code) or ChatGPT Workspace Agents (no code). If you want a visual workflow that runs on your machine instead, Mono Agent covers agent steps, approvals, branching, MCP and multi-agent runs, but has no hosted chat widget and no managed file search.",
     updated: UPDATED,
     table: {
       columns: ["Agent Builder", "Mono Agent", "Notes"],
@@ -174,9 +174,9 @@ export const monoAgentGuides: Guide[] = [
         ["MCP tools", "Mono Agent MCP server; the agent runtime's own MCP servers", "monoagentcli mcp exposes workflows to agents; agent.ask runtimes keep their configured MCP servers"],
         ["Multi-agent", "org.run, org.ask", "Hand a task to an organization of agents"],
         ["State / variables", "core.set plus expressions", "Values pass between steps as data"],
-        ["File search", "No direct equivalent", "There is no built-in vector store over uploaded files"],
-        ["ChatKit (hosted chat widget)", "No equivalent", "Workflows start from a webhook, schedule, the CLI or the desktop app"],
-        ["Evals", "Not provided", "Use the run history to review outputs; there is no grading tool"],
+        ["File search", "vector.store, vector.embed", "Connect your own vector database, such as Qdrant, Pinecone or pgvector; there is no managed store for uploaded files"],
+        ["ChatKit (hosted chat widget)", "trigger.chat", "Serves a chat page on your own machine; there is no hosted widget to embed"],
+        ["Evals", "trigger.evaluation, core.evaluation", "workflow evaluate runs a workflow once per dataset row and scores it; OpenAI evals are not imported"],
       ],
     },
     sections: [
@@ -215,8 +215,8 @@ export const monoAgentGuides: Guide[] = [
         heading: "What you lose",
         bullets: [
           "Hosted chat UI: there is no ChatKit-style widget to embed on a website.",
-          "File search: no managed vector store; you would call your own search service over HTTP.",
-          "Evals: no datasets or graders.",
+          "File search: no managed vector store; you connect and run your own vector database.",
+          "Evals: your existing OpenAI evals do not carry over; you rebuild them as datasets for workflow evaluate.",
           "Hosting: Mono Agent runs on your machine, so that machine has to be on for schedules and webhooks to fire.",
           "Account: Mono Agent needs a monoes.me sign-in.",
         ],
@@ -245,7 +245,7 @@ export const monoAgentGuides: Guide[] = [
       },
       {
         question: "Is there a replacement for Agent Builder's evals?",
-        answer: "Not in Mono Agent. It keeps a run history you can review, but it has no evaluation datasets or graders.",
+        answer: "Partly. monoagentcli --profile work workflow evaluate runs a workflow once per dataset row and records its metrics. You rebuild your datasets by hand, because OpenAI evals are not imported.",
       },
     ],
     related: [
@@ -349,7 +349,7 @@ export const monoAgentGuides: Guide[] = [
       columns: ["", "Claude Code Routines", "Claude in Chrome", "Mono Agent"],
       rows: [
         ["Where it runs", "Anthropic cloud", "Your browser", "Your machine"],
-        ["Triggers", "Cron (minimum 1 hour), API call, GitHub events", "Scheduled shortcuts", "Manual, cron schedule (down to seconds), webhook, agent org"],
+        ["Triggers", "Cron (minimum 1 hour), API call, GitHub events", "Scheduled shortcuts", "17 types, including cron schedule (down to seconds), webhook, form, chat and message queues"],
         ["Each step", "Model-driven", "Model-driven", "Deterministic, with agent.ask where you want AI"],
         ["Human approval", "Not a built-in queue", "Not a built-in queue", "core.human_in_loop: durable queue, edit before approve, timeout"],
         ["Run history", "In Claude Code", "In the browser", "Local SQLite"],
@@ -378,7 +378,7 @@ export const monoAgentGuides: Guide[] = [
       {
         heading: "How to connect them",
         paragraphs: [
-          "Register Mono Agent's MCP server with Claude Code: claude mcp add monoagent -- monoagentcli mcp --allow-mutations. Claude Code can then list workflows, run them and approve or reject items waiting in the human-approval queue. Without --allow-mutations the server is read-only: Claude Code can list and inspect, but not run or approve. monoagentcli setup can also register the server for you; check with claude mcp list which flags it was registered with.",
+          "Register Mono Agent's MCP server with Claude Code: claude mcp add monoagent -- monoagentcli mcp --allow-mutations. Claude Code can then list workflows and run them. Items waiting in the human-approval queue stay with you. Without --allow-mutations the server is read-only: Claude Code can list and inspect, but not run. monoagentcli setup offers to register the server for you; check with claude mcp list which flags it was registered with.",
           "This works for Claude Code running on the same machine as Mono Agent. A Routine running in Anthropic's cloud cannot reach a local stdio MCP server; to start a Mono Agent workflow from a cloud Routine, have it call a webhook you expose. In the other direction, a Mono Agent workflow can start a Routine through its API trigger with an HTTP step.",
         ],
       },

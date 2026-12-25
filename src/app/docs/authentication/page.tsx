@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Authentication & OAuth" };
 export default function AuthenticationPage() {
   return (
     <div className="max-w-[70ch]">
-      <p className="mb-2 font-mono text-xs uppercase tracking-wide text-gold-dark">Authentication</p>
+      <p className="mb-2 font-mono text-xs text-gold-dark">Authentication</p>
       <h1 className="mb-4 text-3xl font-semibold tracking-tight text-espresso">OAuth 2.0 & agent access</h1>
       <p className="text-[15px] leading-relaxed text-espresso/75">
         monoes.me runs a real OAuth 2.0 authorization server, separate from the cookie-based session its own
@@ -26,13 +26,13 @@ export default function AuthenticationPage() {
           <code className="rounded bg-ivory-parchment px-1.5 py-0.5 font-mono text-[13px]">
             GET /.well-known/oauth-protected-resource
           </code>{" "}
-          <span className="text-espresso/60">RFC 9728 Protected Resource Metadata.</span>
+          <span className="text-espresso/75">RFC 9728 Protected Resource Metadata.</span>
         </li>
         <li>
           <code className="rounded bg-ivory-parchment px-1.5 py-0.5 font-mono text-[13px]">
             GET /api/auth/.well-known/oauth-authorization-server
           </code>{" "}
-          <span className="text-espresso/60">
+          <span className="text-espresso/75">
             RFC 8414 Authorization Server Metadata (issuer: <code>https://monoes.me/api/auth</code>).
           </span>
         </li>
@@ -151,7 +151,7 @@ export default function AuthenticationPage() {
           the refresh token even if you requested the <code>refresh_token</code> grant type at registration.
         </li>
       </ul>
-      <p className="mt-3 text-[13px] text-espresso/55">
+      <p className="mt-3 text-[13px] text-espresso/75">
         Scopes don&apos;t compose — <code>community:write</code> does not imply <code>community:read</code>, and
         requesting <code>refresh_token</code> as a grant type doesn&apos;t imply <code>offline_access</code> as a
         scope. See{" "}
@@ -349,7 +349,7 @@ curl -X POST https://monoes.me/api/auth/agent/claim/verify \\
           only — same response for every failure mode, so don&apos;t branch client-side logic on the distinction.)
         </li>
       </ul>
-      <p className="mt-3 text-[13px] text-espresso/55">
+      <p className="mt-3 text-[13px] text-espresso/75">
         The resulting token behaves identically to an OAuth-issued one everywhere else in the API — it&apos;s not a
         second-class credential.
       </p>

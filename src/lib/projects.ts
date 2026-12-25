@@ -24,6 +24,8 @@ export interface Project {
   features: { icon: string; title: string; description: string }[];
   install: { command: string; output?: string }[];
   cli?: CLISectionData;
+  /** Still published and documented, but no longer shown among the products. */
+  unlisted?: true;
 }
 
 export const projects: Project[] = [
@@ -31,122 +33,59 @@ export const projects: Project[] = [
     id: "monomind",
     name: "Monomind",
     slug: "monomind",
-    tagline: "Local memory, a code graph and agent teams for your AI coding assistant.",
+    tagline: "Gives your AI coding assistant a memory, a map of your code and a team.",
     description:
-      "An open-source (Apache-2.0) CLI and MCP server for Claude Code, Codex, OpenCode, Kimi Code and Antigravity. It adds persistent memory stored locally in SQLite with on-device embeddings, a tree-sitter knowledge graph of your codebase, semantic search over your own documents, and autonomous agent orgs that run as a policy-gated background daemon. Monomind itself runs locally and keeps its state on your machine; the AI runtimes you connect (Claude Code, Codex and others) send prompts and code to their model providers.",
+      "An open-source (Apache-2.0) CLI and MCP server for Claude Code, Codex, OpenCode, Kimi Code and Antigravity. It adds persistent memory in local SQLite, a knowledge graph of your codebase, search over your own documents, and teams of agents that work within tool rules and budgets you set. Monomind keeps its state on your machine; the AI tools you connect send prompts and code to their model providers.",
     repo: "monoes/monomind",
     language: "TypeScript",
     accent: "#8B6914",
     number: "01",
-    features: [
-      {
-        icon: "🏢",
-        title: "Autonomous Orgs",
-        description:
-          "Define roles, reporting lines and per-role tool, file and budget policy in one JSON file, then run it as a background daemon with human approval gates, cross-run memory and a live dashboard. more than a dozen runtimes, including the Claude Agent SDK, Codex, OpenCode, Kimi Code and Copilot.",
-      },
-      {
-        icon: "🧠",
-        title: "Local Memory",
-        description:
-          "Local SQLite with on-device embeddings (gte-modernbert-base) and an HNSW index that switches on automatically past 100,000 entries. No cloud vector database, no API key. Context survives across sessions, agents and orgs.",
-      },
-      {
-        icon: "🗺️",
-        title: "Codebase Knowledge Graph",
-        description:
-          "Monograph parses your code with tree-sitter (TypeScript, Python, Go, Rust, Java, C/C++, C#, Ruby, Swift, PHP, Kotlin, Dart and more) into a SQLite graph, so your assistant sees callers, impact and blast radius before it edits.",
-      },
-      {
-        icon: "📚",
-        title: "Second Brain",
-        description:
-          "Drop in Markdown, PDF or DOCX and the relevant excerpts are injected into every prompt by meaning, not keywords. Indexing and search run locally, with a personal global brain shared across projects; the excerpts added to a prompt go to your AI provider with it.",
-      },
-      {
-        icon: "⚡",
-        title: "Mastermind Workflows",
-        description:
-          "40 /mastermind slash commands (plan, execute, review, debug, release, research, worktree and more), plus {agents} and ready-made skills installed into your project. Add --tillend to repeat until nothing is left to do.",
-      },
-      {
-        icon: "🛡️",
-        title: "Guardrails & Hooks",
-        description:
-          "MonoFence blocks prompt injection before shell commands and file writes, and gates catch destructive commands and secrets. Backed by 28 hook subcommands and 9 background workers that refresh at session start.",
-      },
-    ],
-    install: [
-      { command: "npm install -g monomind" },
-      { command: "monomind init", output: "Monomind initialized successfully!" },
-      { command: "claude mcp add monomind -- npx -y monomind@latest mcp start" },
-      { command: "monomind mcp verify" },
-    ],
+    features: [],
+    install: [],
     cli: {
       binary: "monomind",
-      intro:
-        "Everything is also available from the terminal. The commands you'll use most, grouped by job.",
-      aiNote:
-        "Inside Claude Code and the other supported assistants, the same features are exposed through the MCP server (20 core tools by default, 198 in full mode) and /mastermind:* slash commands, so you rarely need to type these yourself.",
+      intro: "",
+      aiNote: "",
       groups: [
         {
-          title: "Setup & health",
+          title: "Setup and health",
           description: "Install into a project and check it.",
-          commands: [
-            "monomind init",
-            "monomind init --target codex",
-            "monomind mcp start",
-            "monomind mcp verify",
-            "monomind doctor --fix",
-          ],
+          commands: ["monomind init", "monomind init --target codex", "monomind mcp verify", "monomind doctor --fix"],
         },
         {
-          title: "Autonomous orgs",
-          description: "Run agent organizations as a background daemon.",
+          title: "Agent teams",
+          description: "Create a team, preview its briefing, then run it.",
           commands: [
             "monomind org create blog --template content-team --goal \"3 posts/week\"",
             "monomind org validate blog",
+            "monomind org run blog --dry-run",
             "monomind org run blog --task \"weekly report\"",
-            "monomind org status",
             "monomind org questions blog",
             "monomind org stop blog",
           ],
         },
         {
           title: "Memory",
-          description: "Local SQLite memory with semantic search.",
+          description: "Store and find what was decided.",
           commands: [
             "monomind memory store --key \"auth\" --value \"JWT with refresh\" --namespace patterns",
             "monomind memory search -q \"authentication patterns\"",
-            "monomind memory stats",
           ],
         },
         {
-          title: "Second Brain",
-          description: "Index and search your own documents locally.",
-          commands: [
-            "monomind doc ingest ./notes",
-            "monomind doc search -q \"pricing notes\"",
-            "monomind doc list",
-          ],
+          title: "Your documents",
+          description: "Index and search them on your machine.",
+          commands: ["monomind doc ingest ./notes", "monomind doc search -q \"pricing notes\"", "monomind doc list"],
         },
         {
           title: "Code graph",
-          description: "Build and query the Monograph knowledge graph.",
-          commands: [
-            "monomind monograph build",
-            "monomind monograph stats",
-            "monomind monograph watch",
-          ],
+          description: "Build the map and keep it fresh.",
+          commands: ["monomind monograph build", "monomind monograph stats", "monomind monograph watch"],
         },
         {
-          title: "Picking, health & security",
-          description: "Pick the best-fit agent and skill, check your setup, and scan.",
-          commands: [
-            "monomind pick -t \"fix the login bug\"",
-            "monomind doctor",
-            "monomind security scan",
-          ],
+          title: "Picking and security",
+          description: "Find the right agent for a task, and scan the project.",
+          commands: ["monomind pick -t \"fix the login bug\"", "monomind security scan"],
         },
       ],
     },
@@ -155,133 +94,66 @@ export const projects: Project[] = [
     id: "mono-agent",
     name: "Mono Agent",
     slug: "mono-agent",
-    tagline: "No AI credits: your AI subscription, your machine. Workflow automation in a single Go binary.",
+    tagline: "Runs your repeating work on your own machine, and waits for you before anything goes out.",
     description:
-      "Workflow automation that runs on your own machine and does its AI on the agent CLI you already pay for (Claude Code, Codex and others), so there are no AI credits to buy and no AI keys stored. One static Go binary with embedded SQLite: no Docker, no database server, no analytics or usage counters. Build DAG workflows from 370+ node types in a visual desktop editor, a 180+ command CLI, or through its MCP server, and put a human approval step in front of anything that leaves your machine. Free of charge for now under a proprietary license; a monoes.me sign-in is required.",
+      "Workflow automation on your own machine, with no AI credits to buy: AI steps run on the agent CLI you already pay for (Claude Code, Codex and others). Build workflows from 400+ node types in a visual desktop editor, from the command line or through its MCP server, and put a human approval step in front of anything that leaves your machine. Free of charge for now under a proprietary license; a monoes.me sign-in is required.",
     repo: "monoes/mono-agent",
     language: "Go",
     accent: "#C8A97E",
     number: "02",
-    features: [
-      {
-        icon: "🤖",
-        title: "No AI Credits",
-        description:
-          "AI steps run through the agent CLI you already pay for (Claude Code, Codex, OpenCode, Qwen and more), on its own login and plan. Mono Agent stores no AI keys and sells no credits. Gemini text and image nodes use your own browser session.",
-      },
-      {
-        icon: "🤝",
-        title: "Human-in-the-Loop",
-        description:
-          "Drop a human review node anywhere. Reviewers edit the draft, then approve or reject. The queue survives restarts and can auto-reject on timeout.",
-      },
-      {
-        icon: "📦",
-        title: "One Binary, Local-First",
-        description:
-          "A single static Go executable with SQLite built in. Workflows, run history and credentials stay under ~/.monoagent on your machine. No Docker, no analytics or usage counters; it contacts monoes.me to sign you in and to check for updates.",
-      },
-      {
-        icon: "🔌",
-        title: "MCP & CLI for AI Agents",
-        description:
-          "A built-in MCP server that setup registers with --allow-mutations, so Claude Code, Codex and other agents can build and run workflows and approve human-review items. --json output everywhere, documented exit codes and an offline reference manual.",
-      },
-      {
-        icon: "⚡",
-        title: "370+ Node Types",
-        description:
-          "Google Sheets, Gmail, Outlook, Slack, GitHub, Linear, Jira, Notion, Airtable, Stripe, Shopify, Salesforce, HubSpot, Postgres, MySQL, MongoDB, Redis, HTTP, SSH, JavaScript code and more.",
-      },
-      {
-        icon: "🔐",
-        title: "Encrypted Vault & Profiles",
-        description:
-          "Secrets are encrypted with AES-256-GCM and the key lives in your OS keyring. Named profiles keep workflows, connections and contacts apart, each with its own vault.",
-      },
-    ],
-    install: [
-      {
-        command: "curl -fsSL https://raw.githubusercontent.com/monoes/mono-agent/HEAD/install.sh | bash",
-        output: "✓ Installed monoagentcli (SHA256 verified)",
-      },
-      { command: "monoagentcli account login" },
-      { command: "monoagentcli setup", output: "✓ Guided setup complete" },
-      { command: "monoagentcli workflow templates list" },
-    ],
+    features: [],
+    install: [],
     cli: {
       binary: "monoagentcli",
-      intro:
-        "180+ commands, all with --json output and documented exit codes. Every command accepts --profile <name> to scope it to one workspace.",
-      aiNote:
-        "Built for AI agents: register monoagentcli mcp as an MCP server, or drive the CLI directly. Workflows are plain JSON, so an agent can write one, validate it, run it and read per-node outputs, then approve human-review items from the same interface.",
+      intro: "",
+      aiNote: "",
       groups: [
         {
           title: "Workflows",
-          description: "Import, validate, run and activate DAG workflows.",
+          description: "Import, check, run and switch on.",
           commands: [
-            "monoagentcli workflow list",
-            "monoagentcli workflow import --file flow.json",
-            "monoagentcli workflow validate <id>",
-            "monoagentcli workflow run <id> --json",
-            "monoagentcli workflow executions <id>",
-            "monoagentcli workflow activate <id>",
+            "monoagentcli workflow templates list",
+            "monoagentcli --profile work workflow import --file flow.json",
+            "monoagentcli --profile work workflow validate <id>",
+            "monoagentcli --profile work workflow run <id> --json",
+            "monoagentcli --profile work workflow activate <id>",
           ],
         },
         {
-          title: "Human-in-the-Loop",
-          description: "Review, edit and approve paused runs.",
+          title: "Approvals",
+          description: "See what is waiting for you, and decide.",
           commands: [
-            "monoagentcli hil list",
-            "monoagentcli hil approve <id>",
-            "monoagentcli hil reject <id>",
+            "monoagentcli --profile work hil list",
+            "monoagentcli --profile work hil approve <id>",
+            "monoagentcli --profile work hil reject <id>",
           ],
         },
         {
-          title: "AI Agents & MCP",
-          description: "Let agents operate mono-agent, and hand AI steps to the agents on your machine.",
-          commands: [
-            "monoagentcli mcp",
-            "monoagentcli mcp --allow-mutations",
-            "monoagentcli agent scan --installed",
-            "monoagentcli ref node core.human_in_loop",
-          ],
+          title: "AI agents",
+          description: "Find the agents on your machine, or let them use Mono Agent.",
+          commands: ["monoagentcli agent scan --installed", "monoagentcli mcp"],
         },
         {
-          title: "Nodes",
-          description: "Inspect or run any node type directly.",
-          commands: [
-            "monoagentcli node list",
-            "monoagentcli node schema core.if",
-            "monoagentcli node run http.request \\",
-            "  --config '{\"method\":\"GET\",\"url\":\"https://httpbin.org/get\"}'",
-          ],
+          title: "Node types",
+          description: "Look up any building block, offline.",
+          commands: ["monoagentcli node list", "monoagentcli node schema core.if", "monoagentcli ref node core.human_in_loop"],
         },
         {
-          title: "Secrets & Connections",
-          description: "Encrypted vault, API keys and OAuth.",
-          commands: [
-            "monoagentcli secret add --kind secret --name openai-key",
-            "monoagentcli secret list",
-            "monoagentcli connect list",
-            "monoagentcli connect test <id>",
-          ],
+          title: "Secrets and connections",
+          description: "Encrypted, one vault per profile.",
+          commands: ["monoagentcli --profile work secret add --kind secret --name smtp", "monoagentcli --profile work connect list"],
         },
         {
-          title: "Profiles & Scheduling",
-          description: "Scope data per workspace, and keep cron and webhook triggers running.",
-          commands: [
-            "monoagentcli profile create work",
-            "monoagentcli --profile work workflow list",
-            "monoagentcli daemon",
-            "monoagentcli daemon install",
-          ],
+          title: "Profiles and schedules",
+          description: "Keep clients apart, and keep timers running.",
+          commands: ["monoagentcli profile create work", "monoagentcli daemon", "monoagentcli daemon install"],
         },
       ],
     },
   },
   {
     id: "mono-clip",
+    unlisted: true,
     name: "MonoClip",
     slug: "mono-clip",
     tagline: "Your clipboard, with a memory",
@@ -387,6 +259,7 @@ export const projects: Project[] = [
   },
   {
     id: "monotask",
+    unlisted: true,
     name: "MonoTask",
     slug: "monotask",
     tagline: "P2P kanban. No server. No account. No nonsense.",
@@ -521,6 +394,9 @@ export const projects: Project[] = [
     },
   },
 ];
+
+/** The products we show: Monomind and Mono Agent. */
+export const listedProjects = projects.filter((p) => !p.unlisted);
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

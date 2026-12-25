@@ -15,7 +15,7 @@ import { DISCLOSURE, TERMS_PATH } from "@/lib/build-first-content";
 type Phase = "idle" | "sending" | "received" | "waitlisted";
 
 const inputClass =
-  "w-full rounded-lg border border-espresso/30 bg-white px-3 py-2.5 text-espresso placeholder:text-espresso/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-dark aria-[invalid=true]:border-red-700";
+  "w-full rounded-lg border border-espresso/30 bg-white px-3 py-2.5 text-espresso placeholder:text-espresso/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-dark aria-[invalid=true]:border-red-700";
 
 interface FieldProps {
   id: string;
@@ -32,7 +32,7 @@ function Field({ id, label, hint, error, children }: FieldProps) {
         {label}
       </label>
       {hint ? (
-        <p id={`${id}-hint`} className="mb-1.5 text-sm text-espresso/70">
+        <p id={`${id}-hint`} className="mb-1.5 text-sm text-espresso/75">
           {hint}
         </p>
       ) : null}

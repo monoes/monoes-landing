@@ -17,7 +17,7 @@ export function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
       <p className="mt-2.5 text-sm text-espresso/80">{endpoint.summary}</p>
       {endpoint.request && (
         <div className="mt-2.5">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-espresso/45">Request</p>
+          <p className="text-xs font-semibold text-espresso/70">Request</p>
           <code className="mt-1 block whitespace-pre-wrap rounded bg-ivory-parchment px-2.5 py-1.5 font-mono text-[12.5px] text-espresso/85">
             {endpoint.request}
           </code>
@@ -25,13 +25,13 @@ export function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
       )}
       {endpoint.response && (
         <div className="mt-2.5">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-espresso/45">Response</p>
+          <p className="text-xs font-semibold text-espresso/70">Response</p>
           <code className="mt-1 block whitespace-pre-wrap rounded bg-ivory-parchment px-2.5 py-1.5 font-mono text-[12.5px] text-espresso/85">
             {endpoint.response}
           </code>
         </div>
       )}
-      {endpoint.notes && <p className="mt-2.5 text-[12.5px] text-espresso/55">{endpoint.notes}</p>}
+      {endpoint.notes && <p className="mt-2.5 text-[12.5px] text-espresso/75">{endpoint.notes}</p>}
     </div>
   );
 }

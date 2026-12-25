@@ -77,7 +77,7 @@ export function OrgChart({
   if (roles.length === 0) {
     return (
       <svg viewBox="0 0 720 320" className="w-full rounded-lg border border-ivory-linen bg-[oklch(12%_0.008_55)]">
-        <text x={360} y={160} textAnchor="middle" className="fill-ivory/40 text-[11px] font-medium tracking-wide">
+        <text x={360} y={160} textAnchor="middle" className="fill-ivory/40 text-xs font-medium tracking-wide">
           NO ROLES DEFINED
         </text>
       </svg>
@@ -238,7 +238,7 @@ export function OrgChart({
         })}
       </svg>
       {presentTypes.length > 0 && (
-        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-espresso/55">
+        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-espresso/75">
           {presentTypes.map((type) => (
             <span key={type} className="flex items-center gap-1.5">
               <svg width="24" height="8">

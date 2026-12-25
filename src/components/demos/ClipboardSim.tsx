@@ -164,10 +164,10 @@ export function ClipboardSim() {
                   {clip.text}
                 </p>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className={`text-[10px] font-medium ${TYPE_COLORS[clip.type]}`}>
+                  <span className={`text-xs font-medium ${TYPE_COLORS[clip.type]}`}>
                     {TYPE_LABELS[clip.type]}
                   </span>
-                  <span className="text-[10px] text-gold-bronze/60">{clip.time}</span>
+                  <span className="text-xs text-gold-bronze/60">{clip.time}</span>
                 </div>
               </div>
               <button

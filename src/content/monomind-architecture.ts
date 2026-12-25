@@ -1,20 +1,20 @@
-export const ARCH_VERSION = "2.24.3";
-export const ARCH_DATE = "2026-10-09";
+export const ARCH_VERSION = "2.35.0";
+export const ARCH_DATE = "2026-12-25";
 
 export const meta = {
   title: "Monomind Architecture",
   description:
-    "Technical architecture of Monomind v2.24: 9 packages, 38 CLI commands, 19 agent runners, an SDK-backed org runtime and a local code knowledge graph. Every number checked against the source.",
-  ogTitle: "Monomind Architecture: 9 packages, 19 agent runners",
+    "Technical architecture of Monomind v2.35: 9 packages, 41 CLI commands, 18+ agent runtimes, an SDK-backed org runtime and a local code knowledge graph. Every number checked against the source.",
+  ogTitle: "Monomind Architecture: 9 packages, 18+ agent runtimes",
   ogDescription: "How Monomind is actually built: packages, memory, picking, hooks, runtimes, org runtime and security.",
 };
 
 export const stats = [
   { value: "9", label: "Packages" },
-  { value: "38", label: "CLI Commands" },
-  { value: "39", label: "Org Subcommands" },
-  { value: "19", label: "Agent Runners" },
-  { value: "198", label: "MCP Tools (full)" },
+  { value: "41", label: "CLI Commands" },
+  { value: "40", label: "Org Subcommands" },
+  { value: "18+", label: "Agent Runtimes" },
+  { value: "232", label: "MCP Tools (full)" },
 ];
 
 export interface Component {
@@ -34,8 +34,8 @@ export const components: Component[] = [
     name: "@monoes/monomindcli",
     path: "packages/@monomind/cli/",
     description:
-      "The published CLI engine, installed through the `monomind` umbrella. 38 top-level commands, the MCP server, `init`, `doctor`, the org runtime and the local dashboard. Its stdio JSON-RPC loop is hand-rolled, so the default transport needs no separate MCP process.",
-    tags: ["38 commands", "stdio JSON-RPC", "org runtime"],
+      "The published CLI engine, installed through the `monomind` umbrella. 41 top-level commands, the MCP server, `init`, `doctor`, the org runtime and the local dashboard. Its stdio JSON-RPC loop is hand-rolled, so the default transport needs no separate MCP process.",
+    tags: ["41 commands", "stdio JSON-RPC", "org runtime"],
     color: "#8B6914",
   },
   {
@@ -74,8 +74,8 @@ export const components: Component[] = [
     name: "@monoes/monograph",
     path: "packages/@monomind/monograph/",
     description:
-      "Tree-sitter and SQLite code graph in `.monomind/monograph.db`. 14 grammar modules cover 25 file extensions, 5 regex extractors cover Scala, Lua, Zig, PowerShell and Elixir. FTS5 search, Louvain communities and incremental builds. 19 default tools, 27 more behind MONOGRAPH_MCP_ADVANCED=1.",
-    tags: ["14 grammars", "46 tools", "graph-neighbour rerank"],
+      "Tree-sitter and SQLite code graph in `.monomind/monograph.db`. 14 grammar modules cover 25 file extensions, 5 regex extractors cover Scala, Lua, Zig, PowerShell and Elixir. FTS5 search, Louvain communities and incremental builds. 47 MCP tools: 4 are listed by default, and `MONOGRAPH_MCP_ADVANCED=1` opens the rest.",
+    tags: ["14 grammars", "47 tools", "graph-neighbour rerank"],
     color: "#C8A97E",
   },
   {
@@ -114,7 +114,7 @@ export const components: Component[] = [
     name: "monofence-ai",
     path: "packages/monofence-ai/",
     description:
-      "Local defense against prompt manipulation: an input cap, an evasion normaliser, 50+ patterns across 9 threat categories, multi-turn escalation tracking and an output scanner. Loads on first use from ~/.monomind/deps, pinned and hash-checked.",
+      "Local defense against prompt manipulation: an input cap, an evasion normaliser, 28 threat patterns and 7 personal-data patterns in 9 categories, multi-turn escalation tracking and an output scanner. Loads on first use from ~/.monomind/deps, pinned and hash-checked.",
     tags: ["local", "pinned + hash-checked", "output scanner"],
     color: "#A07840",
   },
@@ -132,13 +132,13 @@ export const memoryFacts: Fact[] = [
     badge: "01",
     color: "#8B6914",
     title: "A local SQLite store, not a cloud vector DB",
-    body: "better-sqlite3 is primary, sql.js WASM is the fallback. The file is `memory.db` under ~/.monomind/projects/<name>-<hash>/ (the folder keeps its old lancedb name for path compatibility). Embeddings run locally with gte-modernbert-base (768 dimensions, about 90 MB, downloaded once). LanceDB was removed in v2.3.1.",
+    body: "better-sqlite3 is primary, sql.js WASM is the fallback. The file is `memory.db` under ~/.monomind/projects/<name>-<hash>/ (the folder keeps its old lancedb name for path compatibility). Embeddings run locally with gte-modernbert-base (768 dimensions, about 154 MB, downloaded once). LanceDB was removed in v2.3.1.",
   },
   {
     badge: "02",
     color: "#8B7355",
     title: "The Second Brain lives in the same store",
-    body: "Document chunks are rows in `knowledge:<scope>` namespaces: 22 file types, chunked at 3,200 characters with 400 overlap, deduplicated by SHA-256. `knowledge_search` fuses chunks, the knowledge graph, rules and memory with reciprocal-rank fusion over dense and BM25 retrieval. A personal global brain at ~/.monomind/global-brain is merged into every search.",
+    body: "Document chunks are rows in `knowledge:<scope>` namespaces: 19 file types plus saved web pages, chunked at 3,200 characters with 400 overlap, deduplicated by SHA-256. `knowledge_search` fuses chunks, the knowledge graph, rules and memory with reciprocal-rank fusion over dense and BM25 retrieval. A personal global brain at ~/.monomind/global-brain is merged into every search.",
   },
   {
     badge: "03",
@@ -165,7 +165,7 @@ export const routingSteps = [
     num: "1",
     color: "#8B6914",
     title: "`monomind pick` ranks agents and skills",
-    body: "One index of 83 agents, 82 skills and 560 Org skills, scored with BM25 keyword ranking and an optional Jev decision model. History can re-rank near-ties by at most 15 percent; nothing is learned by reinforcement.",
+    body: "One index of 83 agents, 75 skills and 560 Org skills, scored with BM25 keyword ranking and an optional Jev decision model. History can re-rank near-ties by at most 15 percent; nothing is learned by reinforcement.",
   },
   {
     num: "2",
@@ -210,7 +210,7 @@ export const hookGroups = [
     title: "9 on-demand workers",
     items: [
       "health · ddd · security · cache · progress · map · audit · consolidate · reflexion",
-      "They run at session start and refresh when their output is missing or older than 6 hours.",
+      "At session start `ddd` always runs. `map`, `audit` and `consolidate` run when their output is missing or older than 6 hours. `reflexion` is off by default. There is no separate background daemon.",
     ],
   },
   {
@@ -225,7 +225,7 @@ export const hookGroups = [
 
 export const platforms = [
   { name: "Claude Code", writes: ".claude/ (helpers, settings, skills), .mcp.json, CLAUDE.md" },
-  { name: "Antigravity (agy)", writes: "GEMINI.md, .gemini/rules/monomind.md, .gemini/settings.json, a .gemini/helpers mirror and a statusline" },
+  { name: "Antigravity (agy)", writes: "GEMINI.md, .gemini/rules/monomind.md, .gemini/settings.json, a .gemini/helpers mirror and a statusline. No MCP config or commands" },
   { name: "OpenCode", writes: "opencode.json, .opencode/{agent,command,skills,plugins}, a /monomind-status command, AGENTS.md" },
   { name: "Kimi Code", writes: ".kimi-code/{mcp.json,agents,skills}, a plugin with commands and the gate hook, AGENTS.md" },
   { name: "Codex", writes: ".codex/config.toml (loaded for trusted projects only), AGENTS.md, .agents/skills/" },
@@ -239,8 +239,8 @@ export const runtimeFacts = [
   },
   {
     label: "Org role runners",
-    value: "19 runners",
-    desc: "Claude and the Vercel AI SDK run in-process. The other 17 are subprocess CLIs: Codex, agy, Kimi Code, OpenCode, Grok, Qwen, Crush, Copilot, Pi, Hermes, Cline, Aider, DSH, Kilo and Freebuff.",
+    value: "18+ runtimes",
+    desc: "Claude and the Vercel AI SDK run in-process. The others are subprocess CLIs: Codex, agy, Kimi Code, OpenCode, Grok, Qwen, Crush, Copilot, Pi, Hermes, Cline, Aider, DSH, Kilo and any Agent Client Protocol CLI you configure.",
   },
   {
     label: "Mixed teams",
@@ -249,20 +249,20 @@ export const runtimeFacts = [
   },
   {
     label: "Agent exec protocol",
-    value: "v1, rev 29",
+    value: "v1, rev 37",
     desc: "Capability handshake, NDJSON events, `--access scoped|read|full`, `--sandbox` modes, `--effort off..max`, `--resume`, `--budget-usd`. Unknown cost is null, not 0.",
   },
 ];
 
 export const runtimeCaveats = [
-  "Kilo is full-access only and Freebuff is a discovery stub with no headless transport. Both are refused in sections orgs.",
+  "Kilo is full-access only, so it is refused in sections orgs.",
   "Runtimes other than Claude and Vercel receive org tools as text and are capped at 10 tool rounds per message by default.",
-  "Codex, agy, Kimi Code, Vercel, Hermes, Qwen and DSH do not report cost, so `budget_usd` cannot close those roles.",
+  "Codex, agy, Kimi Code, Hermes, Qwen, Crush, Copilot and DSH do not report cost, so `budget_usd` cannot close those roles. Vercel reports cost only for models with an exact known price on the vendor's own API.",
 ];
 
 export const orgFacts = [
-  { label: "Runtime", value: "SDK-backed daemon", desc: "monomind org run/serve. Claude roles are live in-process Agent SDK sessions; other runtimes run as subprocess CLIs." },
-  { label: "Subcommands", value: "39", desc: "run, stop, pause, resume, reload, status, serve, logs, events, costs, inbox, approvals, gates, replay, branch, decisions, create, validate, sign, role and more." },
+  { label: "Runtime", value: "SDK-backed daemon", desc: "`org run` runs one org in the foreground. `org serve` hosts scheduled orgs. Claude roles are live in-process Agent SDK sessions; other runtimes run as subprocess CLIs." },
+  { label: "Subcommands", value: "40", desc: "run, stop, pause, resume, reload, status, serve, logs, events, costs, inbox, approvals, gates, replay, branch, decisions, create, validate, sign, role and more." },
   { label: "Inter-agent channel", value: "org_send / mailbox", desc: "Roles message each other with `org:role` addresses. `ask_human` queues a question, and org_recall, org_remember and org_learn keep cross-run memory." },
   { label: "Tasks", value: "Dependency DAG", desc: "org_task, org_plan_graph and org_task_done. Ready tasks dispatch on their own, summaries are capped, and typed briefs and context packets are opt-in." },
   { label: "Config", value: ".monomind/orgs/<name>.json", desc: "A zod schema: goal, schedule, run_config (1M token budget, 4 concurrent agents, verify_writes and lead_watch on by default) and per-role policy. Sections and documents are generally available." },
@@ -294,7 +294,7 @@ export const securityFacts: Fact[] = [
     badge: "04",
     color: "#A07840",
     title: "What stays local, and what does not",
-    body: "Memory, the code graph, the document index and org state stay on your machine. The AI tools Monomind drives send prompts and code, including recalled memory, to their model providers. Monomind's own calls are the embedding download, first-use installs of the Claude SDK and Chrome, update checks and dashboard CDNs. `MONOMIND_NO_AUTO_INSTALL=1` stops the installs.",
+    body: "Memory, the code graph, the document index and org state stay on your machine. The AI tools Monomind drives send prompts and code, including recalled memory, to their model providers. Monomind's own calls are the embedding download, first-use installs of the Claude SDK and Chrome, update checks and dashboard CDNs. `MONOMIND_NO_AUTO_INSTALL=1` stops the installs, and `MONOMIND_OFFLINE=1` turns on offline mode.",
   },
   {
     badge: "05",
@@ -311,5 +311,5 @@ export const honestNotes = [
   "The former @monomind/security package was deleted. Input validation lives in packages/@monomind/cli/src/utils/input-guards.ts, and manipulation scanning lives in monofence-ai.",
   "The monofence layer of the pre-bash and pre-write gates fails open on purpose. The deterministic gates are the ones that fail closed.",
   "Full access (`--access full`) is not a sandbox, and a signing key can be read by a role that has no sandbox and no bubblewrap mask.",
-  "We cite the pattern count (50+ across 9 categories) as the docs state it. We have not independently counted individual rules.",
+  "The scanner has 28 threat patterns and 7 personal-data patterns. In the pre-bash gate it blocks only a flagged command that pipes network content into a shell. Its other findings are warnings.",
 ];

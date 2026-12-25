@@ -50,15 +50,15 @@ export function FeatureRequestsPanel({ initialFeatures }: { initialFeatures: Fea
         ].map((s) => (
           <div key={s.label} className="rounded-lg border border-ivory-linen bg-ivory-warm p-4 text-center">
             <p className="text-2xl font-semibold text-espresso">{s.value}</p>
-            <p className="mt-1 text-xs text-espresso/55">{s.label}</p>
+            <p className="mt-1 text-xs text-espresso/75">{s.label}</p>
           </div>
         ))}
       </div>
 
-      <p className="mb-2 text-xs uppercase tracking-label text-gold-dark font-medium">Top 5 by score</p>
+      <p className="mb-2 text-xs text-gold-dark font-medium">Top 5 by score</p>
       <div className="mb-6 overflow-x-auto rounded-lg border border-ivory-linen">
         <table className="w-full text-left text-sm">
-          <thead className="bg-ivory-parchment text-espresso/55">
+          <thead className="bg-ivory-parchment text-espresso/75">
             <tr>
               <th className="px-4 py-2">Title</th>
               <th className="px-4 py-2">Author</th>
@@ -71,7 +71,7 @@ export function FeatureRequestsPanel({ initialFeatures }: { initialFeatures: Fea
             {topFive.map((f) => (
               <tr key={f.id} className="border-t border-ivory-linen">
                 <td className="px-4 py-2 text-espresso">{f.title}</td>
-                <td className="px-4 py-2 text-espresso/70">{f.authorUsername ?? "—"}</td>
+                <td className="px-4 py-2 text-espresso/75">{f.authorUsername ?? "—"}</td>
                 <td className="px-4 py-2 text-espresso">{f.score}</td>
                 <td className="px-4 py-2">
                   <select
@@ -100,10 +100,10 @@ export function FeatureRequestsPanel({ initialFeatures }: { initialFeatures: Fea
         </table>
       </div>
 
-      <p className="mb-2 text-xs uppercase tracking-label text-gold-dark font-medium">All submissions</p>
+      <p className="mb-2 text-xs text-gold-dark font-medium">All submissions</p>
       <div className="overflow-x-auto rounded-lg border border-ivory-linen">
         <table className="w-full text-left text-sm">
-          <thead className="bg-ivory-parchment text-espresso/55">
+          <thead className="bg-ivory-parchment text-espresso/75">
             <tr>
               <th className="px-4 py-2">Title</th>
               <th className="px-4 py-2">Author</th>
@@ -117,7 +117,7 @@ export function FeatureRequestsPanel({ initialFeatures }: { initialFeatures: Fea
             {features.map((f) => (
               <tr key={f.id} className="border-t border-ivory-linen">
                 <td className="px-4 py-2 text-espresso">{f.title}</td>
-                <td className="px-4 py-2 text-espresso/70">{f.authorUsername ?? "—"}</td>
+                <td className="px-4 py-2 text-espresso/75">{f.authorUsername ?? "—"}</td>
                 <td className="px-4 py-2 text-espresso">{f.score}</td>
                 <td className="px-4 py-2">
                   <select
@@ -132,7 +132,7 @@ export function FeatureRequestsPanel({ initialFeatures }: { initialFeatures: Fea
                     ))}
                   </select>
                 </td>
-                <td className="px-4 py-2 text-espresso/55">{formatDate(f.createdAt)}</td>
+                <td className="px-4 py-2 text-espresso/75">{formatDate(f.createdAt)}</td>
                 <td className="px-4 py-2">
                   <button
                     onClick={() => deleteFeature(f.id)}

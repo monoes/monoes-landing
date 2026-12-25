@@ -29,15 +29,15 @@ export function OrgGalleryPanel({ orgs }: { orgs: Org[] }) {
         ].map((s) => (
           <div key={s.label} className="rounded-lg border border-ivory-linen bg-ivory-warm p-4 text-center">
             <p className="text-2xl font-semibold text-espresso">{s.value}</p>
-            <p className="mt-1 text-xs text-espresso/55">{s.label}</p>
+            <p className="mt-1 text-xs text-espresso/75">{s.label}</p>
           </div>
         ))}
       </div>
 
-      <p className="mb-2 text-xs uppercase tracking-label text-gold-dark font-medium">All org uploads</p>
+      <p className="mb-2 text-xs text-gold-dark font-medium">All org uploads</p>
       <div className="overflow-x-auto rounded-lg border border-ivory-linen">
         <table className="w-full text-left text-sm">
-          <thead className="bg-ivory-parchment text-espresso/55">
+          <thead className="bg-ivory-parchment text-espresso/75">
             <tr>
               <th className="px-4 py-2">Name</th>
               <th className="px-4 py-2">Uploader</th>
@@ -54,10 +54,10 @@ export function OrgGalleryPanel({ orgs }: { orgs: Org[] }) {
                     {o.name}
                   </a>
                 </td>
-                <td className="px-4 py-2 text-espresso/70">{o.uploaderUsername ?? "—"}</td>
-                <td className="px-4 py-2 text-espresso/70">{o.roleCount}</td>
-                <td className="px-4 py-2 text-espresso/70">{o.topology ?? "—"}</td>
-                <td className="px-4 py-2 text-espresso/55">{formatDate(o.createdAt)}</td>
+                <td className="px-4 py-2 text-espresso/75">{o.uploaderUsername ?? "—"}</td>
+                <td className="px-4 py-2 text-espresso/75">{o.roleCount}</td>
+                <td className="px-4 py-2 text-espresso/75">{o.topology ?? "—"}</td>
+                <td className="px-4 py-2 text-espresso/75">{formatDate(o.createdAt)}</td>
               </tr>
             ))}
           </tbody>

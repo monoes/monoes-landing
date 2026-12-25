@@ -17,7 +17,7 @@ export default function DocsOverviewPage() {
           aria-hidden
           className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full opacity-25 blur-3xl gold-gradient"
         />
-        <p className="mb-2 font-mono text-xs uppercase tracking-wide text-gold-dark">Monoes API</p>
+        <p className="mb-2 font-mono text-xs text-gold-dark">Monoes API</p>
         <h1 className="mb-4 max-w-[24ch] text-4xl font-semibold tracking-tight text-espresso">Build on monoes.me</h1>
         <p className="max-w-[60ch] text-[15px] leading-relaxed text-espresso/75">
           The monoes.me community (bug reports, feature requests, org uploads, posts, and voting) is a real
@@ -33,21 +33,21 @@ export default function DocsOverviewPage() {
           className="rounded-lg border border-ivory-linen p-4 transition-colors hover:border-gold/40 hover:bg-ivory-parchment/40"
         >
           <p className="font-medium text-espresso">Authentication</p>
-          <p className="mt-1 text-sm text-espresso/60">OAuth 2.0 + PKCE, scopes, and the headless agent flow.</p>
+          <p className="mt-1 text-sm text-espresso/75">OAuth 2.0 + PKCE, scopes, and the headless agent flow.</p>
         </Link>
         <Link
           href="/docs/quickstart"
           className="rounded-lg border border-ivory-linen p-4 transition-colors hover:border-gold/40 hover:bg-ivory-parchment/40"
         >
           <p className="font-medium text-espresso">Quickstart</p>
-          <p className="mt-1 text-sm text-espresso/60">Register a client and make your first authenticated call.</p>
+          <p className="mt-1 text-sm text-espresso/75">Register a client and make your first authenticated call.</p>
         </Link>
         <Link
           href="/docs/reference"
           className="rounded-lg border border-ivory-linen p-4 transition-colors hover:border-gold/40 hover:bg-ivory-parchment/40"
         >
           <p className="font-medium text-espresso">API reference</p>
-          <p className="mt-1 text-sm text-espresso/60">All {total} endpoints, grouped by resource.</p>
+          <p className="mt-1 text-sm text-espresso/75">All {total} endpoints, grouped by resource.</p>
         </Link>
       </div>
 
@@ -59,7 +59,7 @@ export default function DocsOverviewPage() {
             className="rounded-lg border border-ivory-linen p-4 transition-colors hover:border-gold/40 hover:bg-ivory-parchment/40"
           >
             <p className="font-medium text-espresso">{c.title}</p>
-            <p className="mt-1 text-sm text-espresso/60">{c.desc}</p>
+            <p className="mt-1 text-sm text-espresso/75">{c.desc}</p>
           </Link>
         ))}
       </div>
@@ -73,7 +73,7 @@ export default function DocsOverviewPage() {
             <Link href={`/docs/reference/${g.slug}`} className="font-medium text-gold-dark hover:underline">
               {g.name}
             </Link>
-            <span className="text-espresso/50">: {g.description}</span>
+            <span className="text-espresso/75">: {g.description}</span>
           </li>
         ))}
       </ul>
@@ -98,7 +98,7 @@ export default function DocsOverviewPage() {
         for the fine print on how scopes are actually checked.
       </p>
 
-      <p className="mt-6 text-sm text-espresso/55">
+      <p className="mt-6 text-sm text-espresso/75">
         Prefer machine-readable? The full spec is at{" "}
         <a href="/api/openapi.json" className="text-gold-dark hover:underline">
           /api/openapi.json

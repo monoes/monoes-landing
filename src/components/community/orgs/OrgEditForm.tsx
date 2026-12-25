@@ -104,7 +104,7 @@ export function OrgEditForm({ orgId, initial }: { orgId: string; initial: FormVa
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
         <p className="mb-1 block text-sm font-medium text-espresso">Banner</p>
-        <p className="mb-2 text-xs text-espresso/55">
+        <p className="mb-2 text-xs text-espresso/75">
           Shown at the top of the org page. Uploading an image below sets this too.
         </p>
         {values.bannerUrl ? (
@@ -115,7 +115,7 @@ export function OrgEditForm({ orgId, initial }: { orgId: string; initial: FormVa
             className="h-32 w-full rounded-lg border border-ivory-linen object-cover"
           />
         ) : (
-          <div className="flex h-32 w-full items-center justify-center rounded-lg border border-dashed border-ivory-linen text-xs text-espresso/55">
+          <div className="flex h-32 w-full items-center justify-center rounded-lg border border-dashed border-ivory-linen text-xs text-espresso/75">
             No banner yet
           </div>
         )}
@@ -177,7 +177,7 @@ export function OrgEditForm({ orgId, initial }: { orgId: string; initial: FormVa
           <button
             type="button"
             onClick={togglePreview}
-            className="text-xs font-medium text-espresso/70 hover:text-espresso"
+            className="text-xs font-medium text-espresso/75 hover:text-espresso"
           >
             {preview ? "Edit" : "Preview"}
           </button>

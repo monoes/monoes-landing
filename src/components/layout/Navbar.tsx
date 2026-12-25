@@ -13,7 +13,16 @@ interface NavLink {
 }
 
 const navLinks: NavLink[] = [
-  { label: "Projects", href: "/product#projects" },
+  {
+    label: "Products",
+    href: "/product",
+    children: [
+      { label: "Both products", href: "/product" },
+      { label: "Monomind", href: "/projects/monomind" },
+      { label: "Mono Agent", href: "/projects/mono-agent" },
+      { label: "Changelog", href: "/changelog" },
+    ],
+  },
   {
     label: "Workforce",
     href: "/workforce",
@@ -27,14 +36,14 @@ const navLinks: NavLink[] = [
       { label: "Build First terms", href: "/build-first/terms" },
     ],
   },
-  { label: "Whitepaper", href: "/whitepaper" },
+  { label: "White paper", href: "/whitepaper" },
   { label: "Blog", href: "/blog" },
   { label: "Library", href: "/library" },
   { label: "Community", href: "/community" },
 ];
 
 const getStarted =
-  "whitespace-nowrap rounded-full bg-gold px-4 py-2.5 text-sm font-bold md:px-5 text-espresso transition-colors hover:bg-gold-warm";
+  "whitespace-nowrap rounded-full bg-ember px-4 py-2.5 text-sm font-bold md:px-5 text-white transition-colors hover:bg-ember-deep";
 
 export function Navbar() {
   const me = useCurrentUser();
@@ -129,7 +138,7 @@ export function Navbar() {
                         <Link
                           href={child.href}
                           onClick={() => setOpen(false)}
-                          className="flex min-h-11 items-center rounded-2xl px-4 text-sm text-ivory/70 hover:text-gold"
+                          className="flex min-h-11 items-center rounded-2xl px-4 text-sm text-ivory/75 hover:text-gold"
                         >
                           {child.label}
                         </Link>

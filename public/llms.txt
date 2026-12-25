@@ -1,6 +1,6 @@
 # Monoes
 
-> Monoes builds AI agent tools (open-source Monomind, MonoClip and MonoTask, and Mono Agent, free of charge) and runs Monoes Workforce, a managed service that deploys AI digital workers to automate business processes end-to-end on the ERP, CRM and email systems a company already uses.
+> Monoes builds AI agent tools (Monomind, open source, and Mono Agent, free of charge) and runs Monoes Workforce, a managed service that deploys AI digital workers to automate business processes end-to-end on the ERP, CRM and email systems a company already uses.
 
 Monoes offers two paths on one engine: run the tools yourself for free, or hire Monoes Workforce to design, deploy and monitor digital workers for you. Founded by Morteza Nokhodian, author of Monomind. Contact: hello@monoes.me. Security: security@monoes.me.
 
@@ -14,10 +14,8 @@ Monoes offers two paths on one engine: run the tools yourself for free, or hire 
 
 ## Products
 
-- [Monomind](https://monoes.me/projects/monomind): open-source (Apache 2.0) TypeScript CLI and MCP server that adds a local codebase knowledge graph, persistent local SQLite memory with local embeddings, document search, multi-agent coordination and policy-gated background agent orgs to AI coding assistants (Claude Code, OpenCode, Antigravity, Kimi Code, Codex). Monomind itself runs locally and stores its state locally; the AI runtimes it drives send prompts and code to their model providers. Install: `npm install -g monomind`. Source: https://github.com/monoes/monomind
-- [Mono Agent](https://monoes.me/projects/mono-agent): local-first n8n alternative in a single Go binary (no Docker) with no AI credits - AI steps run on the agent CLI you already pay for (Claude Code, Codex and others), and it stores no AI keys. 370+ workflow node types, visual DAG editor and desktop app, built-in human-in-the-loop approval, encrypted secrets vault in the OS keychain, and an MCP server (registered by setup with --allow-mutations, so agents can run workflows and approve review items). Free of charge for now under the Monoes Proprietary Software License (not open source); a monoes.me sign-in is required. No analytics or usage counters; it contacts monoes.me to sign in and check for updates. Install: `curl -fsSL https://raw.githubusercontent.com/monoes/mono-agent/HEAD/install.sh | bash`, then `monoagentcli account login`. Releases (the source is not public): https://github.com/monoes/mono-agent
-- [MonoClip](https://monoes.me/projects/mono-clip): a clipboard manager with memory.
-- [MonoTask](https://monoes.me/projects/monotask): peer-to-peer kanban board with no server and no account.
+- [Monomind](https://monoes.me/projects/monomind): open-source (Apache 2.0) TypeScript CLI and MCP server that adds a local codebase knowledge graph, persistent local SQLite memory with local embeddings, document search, multi-agent coordination and policy-gated agent orgs to AI coding assistants (Claude Code, OpenCode, Antigravity, Kimi Code, Codex). It has 232 MCP tools in full mode (16 are on by default), and org roles run on 18+ agent runtimes. Monomind itself runs locally and stores its state locally; the AI runtimes it drives send prompts and code to their model providers. Install: `npm install -g monomind`. Source: https://github.com/monoes/monomind
+- [Mono Agent](https://monoes.me/projects/mono-agent): local-first n8n alternative in a single Go binary (no Docker) with no AI credits. AI steps run on the agent CLI you already pay for (Claude Code, Codex and others), and it stores no text-AI keys. 400+ workflow node types (about 240 app integrations), 650+ commands, a visual DAG editor and desktop app, built-in human approval steps, an encrypted secrets vault with its key in the OS keychain, and an MCP server that is read-only unless you start it with --allow-mutations. Free of charge for now under the Monoes Proprietary Software License (not open source); a monoes.me sign-in is required. No analytics or usage counters; it contacts monoes.me to sign in and check for updates. Install: `curl -fsSL https://raw.githubusercontent.com/monoes/mono-agent/HEAD/install.sh | bash`, then `monoagentcli account login`. Releases (the source is not public): https://github.com/monoes/mono-agent
 
 ## Comparisons
 
@@ -41,7 +39,7 @@ Monoes offers two paths on one engine: run the tools yourself for free, or hire 
 
 - [Whitepaper](https://monoes.me/whitepaper)
 - [Blog](https://monoes.me/blog)
-- [Changelog](https://monoes.me/changelog): release notes for Monomind, Mono Agent, MonoClip and MonoTask, pulled from GitHub Releases
+- [Changelog](https://monoes.me/changelog): release notes for Monomind and Mono Agent first, pulled from GitHub Releases
 - [API docs](https://monoes.me/docs)
 - [About](https://monoes.me/about)
 - [Security](https://monoes.me/security)

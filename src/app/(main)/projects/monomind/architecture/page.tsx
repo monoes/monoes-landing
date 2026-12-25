@@ -37,19 +37,19 @@ export default function MonomindArchitecturePage() {
           <div className="flex items-center gap-3 whitespace-nowrap">
             <Link
               href="/projects/monomind"
-              className="text-xs uppercase tracking-label font-medium text-espresso/40 hover:text-espresso transition-colors"
+              className="text-xs font-medium text-espresso/70 hover:text-espresso transition-colors"
             >
               ← Monomind
             </Link>
-            <span className="text-espresso/20">/</span>
-            <span className="text-xs uppercase tracking-label font-medium text-espresso/60">Architecture</span>
+            <span className="text-espresso/70">/</span>
+            <span className="text-xs font-medium text-espresso/75">Architecture</span>
           </div>
           <nav className="hidden xl:flex items-center gap-4">
             {sectionNav.map((item) => (
               <a
                 key={item}
                 href={`#${item.toLowerCase().replace(/\s+/g, "-")}`}
-                className="text-xs whitespace-nowrap uppercase tracking-label font-medium text-espresso/40 hover:text-espresso transition-colors"
+                className="text-xs whitespace-nowrap font-medium text-espresso/70 hover:text-espresso transition-colors"
               >
                 {item}
               </a>
@@ -61,7 +61,7 @@ export default function MonomindArchitecturePage() {
       <section className="px-8 py-24 md:py-28 bg-ivory-warm border-b border-ivory-linen">
         <div className="mx-auto max-w-6xl">
           <div
-            className="inline-block mb-6 text-xs font-semibold uppercase tracking-label px-3 py-1 rounded-full border"
+            className="inline-block mb-6 text-xs font-semibold px-3 py-1 rounded-full border"
             style={{ color: accent, borderColor: `${accent}40`, background: `${accent}10` }}
           >
             v{ARCH_VERSION} · Technical Architecture
@@ -71,7 +71,7 @@ export default function MonomindArchitecturePage() {
             <br />
             Is Actually Built
           </h1>
-          <p className="text-lg md:text-xl text-espresso/55 font-light leading-relaxed max-w-2xl mb-16">
+          <p className="text-lg md:text-xl text-espresso/75 leading-relaxed max-w-2xl mb-16">
             A 9-package monorepo that adds a code knowledge graph, persistent memory, a picker and standing agent
             teams to the AI coding tools you already use. Every number below was checked against the v{ARCH_VERSION}{" "}
             source and its generated doc counts, not carried over from an old design.
@@ -82,7 +82,7 @@ export default function MonomindArchitecturePage() {
                 <span className="text-2xl font-semibold leading-none tracking-tight" style={{ color: accent }}>
                   {value}
                 </span>
-                <span className="text-[10px] uppercase tracking-label font-medium text-espresso/45">{label}</span>
+                <span className="text-xs font-medium text-espresso/70">{label}</span>
               </div>
             ))}
           </div>
@@ -120,7 +120,7 @@ export default function MonomindArchitecturePage() {
               <line x1="450" y1="80" x2="450" y2="115" stroke="#8B6914" strokeWidth="1.5" markerEnd="url(#arrow-gold)" strokeOpacity="0.7" />
               <rect x="290" y="120" width="320" height="55" rx="12" fill="rgba(139,105,20,0.08)" stroke="#8B6914" strokeWidth="2" />
               <text x="450" y="145" textAnchor="middle" fill="#2A2318" fontSize="13" fontWeight="700">@monoes/monomindcli</text>
-              <text x="450" y="163" textAnchor="middle" fill="#8B6914" fontSize="10" fontWeight="600">38 commands · org runtime · loads the packages below</text>
+              <text x="450" y="163" textAnchor="middle" fill="#8B6914" fontSize="10" fontWeight="600">41 commands · org runtime · loads the packages below</text>
               <path d="M 360 175 L 130 210" stroke="rgba(139,115,85,0.5)" strokeWidth="1.5" strokeDasharray="5,3" markerEnd="url(#arrow)" />
               <path d="M 420 175 L 330 210" stroke="rgba(184,149,106,0.5)" strokeWidth="1.5" strokeDasharray="5,3" markerEnd="url(#arrow)" />
               <path d="M 480 175 L 570 210" stroke="rgba(160,120,64,0.5)" strokeWidth="1.5" strokeDasharray="5,3" markerEnd="url(#arrow)" />
@@ -151,7 +151,7 @@ export default function MonomindArchitecturePage() {
               <text x="530" y="362" textAnchor="middle" fill="rgba(42,35,24,0.3)" fontSize="9">nodes · edges · communities</text>
               <rect x="60" y="400" width="780" height="45" rx="10" fill="rgba(42,35,24,0.02)" stroke="rgba(42,35,24,0.06)" strokeWidth="1" />
               <text x="450" y="420" textAnchor="middle" fill="rgba(42,35,24,0.35)" fontSize="11" fontWeight="600">Also: @monoes/mcp (http/ws) · @monoes/routing (legacy) · @monoes/monobrowse (CDP) · @monoes/monodesign</text>
-              <text x="450" y="436" textAnchor="middle" fill="rgba(42,35,24,0.25)" fontSize="9">org roles run on up to 19 agent runners, from Claude in-process to subprocess CLIs</text>
+              <text x="450" y="436" textAnchor="middle" fill="rgba(42,35,24,0.25)" fontSize="9">org roles run on 18+ agent runtimes, from Claude in-process to subprocess CLIs</text>
             </svg>
           </div>
         </div>
@@ -170,22 +170,21 @@ export default function MonomindArchitecturePage() {
               <div
                 key={c.name}
                 className="rounded-2xl border border-espresso/10 bg-white p-6 shadow-soft hover:shadow-soft-lg hover:border-espresso/20 transition-all duration-200"
-                style={{ borderTop: `3px solid ${c.color}` }}
               >
                 <div className="text-2xl mb-3">{c.icon}</div>
-                <p className="text-[10px] uppercase tracking-label font-semibold mb-1" style={{ color: c.color }}>
+                <p className="text-xs font-semibold mb-1" style={{ color: c.color }}>
                   {c.subtitle}
                 </p>
                 <h3 className="text-sm font-semibold text-espresso mb-1 font-mono">{c.name}</h3>
-                <p className="text-[10px] text-espresso/40 font-mono mb-2">{c.path}</p>
-                <p className="text-xs text-espresso/60 leading-relaxed mb-4">
+                <p className="text-xs text-espresso/70 font-mono mb-2">{c.path}</p>
+                <p className="text-xs text-espresso/75 leading-relaxed mb-4">
                   <Rich text={c.description} />
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {c.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-[10px] font-medium px-2 py-0.5 rounded-full border"
+                      className="text-xs font-medium px-2 py-0.5 rounded-full border"
                       style={{ color: c.color, borderColor: `${c.color}40`, background: `${c.color}08` }}
                     >
                       {tag}
@@ -232,12 +231,12 @@ export default function MonomindArchitecturePage() {
                     <h5 className="text-sm font-semibold text-espresso mb-1">
                       <Rich text={step.title} />
                     </h5>
-                    <p className="text-xs text-espresso/55 leading-relaxed">
+                    <p className="text-xs text-espresso/75 leading-relaxed">
                       <Rich text={step.body} />
                     </p>
                   </div>
                 </div>
-                {i < routingSteps.length - 1 && <div className="text-center text-espresso/25 text-lg py-1">↓</div>}
+                {i < routingSteps.length - 1 && <div className="text-center text-espresso/70 text-lg py-1">↓</div>}
               </div>
             ))}
           </div>
@@ -260,7 +259,7 @@ export default function MonomindArchitecturePage() {
                 </h4>
                 <ul className="flex flex-col gap-2">
                   {g.items.map((item) => (
-                    <li key={item} className="text-xs text-espresso/60 leading-relaxed">
+                    <li key={item} className="text-xs text-espresso/75 leading-relaxed">
                       <Rich text={item} />
                     </li>
                   ))}
@@ -276,26 +275,26 @@ export default function MonomindArchitecturePage() {
           <SectionHead
             accent={accent}
             eyebrow="Runtimes"
-            title="Five Tools In, Nineteen Runners Out"
+            title="Five Tools In, 18+ Runtimes Out"
             intro="Monomind plugs into the coding tool you already use, and its org roles can run on a different set of agent runtimes through one protocol."
           />
           <FactCards items={runtimeFacts} accent={accent} />
           <div className="mt-8 rounded-2xl border border-espresso/10 bg-white shadow-soft overflow-hidden">
-            <div className="px-6 py-4 border-b border-espresso/10 text-[10px] uppercase tracking-label font-bold" style={{ color: accent }}>
+            <div className="px-6 py-4 border-b border-espresso/10 text-xs font-bold" style={{ color: accent }}>
               What `monomind init` writes for each tool
             </div>
             <dl>
               {platforms.map((p) => (
                 <div key={p.name} className="grid gap-1 md:grid-cols-[200px_1fr] px-6 py-4 border-b last:border-b-0 border-espresso/5">
                   <dt className="text-sm font-semibold text-espresso">{p.name}</dt>
-                  <dd className="text-xs text-espresso/60 font-mono leading-relaxed">{p.writes}</dd>
+                  <dd className="text-xs text-espresso/75 font-mono leading-relaxed">{p.writes}</dd>
                 </div>
               ))}
             </dl>
           </div>
           <ul className="mt-6 flex flex-col gap-2">
             {runtimeCaveats.map((c) => (
-              <li key={c} className="text-xs text-espresso/55 leading-relaxed flex gap-3">
+              <li key={c} className="text-xs text-espresso/75 leading-relaxed flex gap-3">
                 <span style={{ color: accent }}>-</span>
                 <span>
                   <Rich text={c} />
@@ -341,7 +340,7 @@ export default function MonomindArchitecturePage() {
           <div className="rounded-2xl border border-espresso/10 bg-white p-6 shadow-soft">
             <ul className="flex flex-col gap-4">
               {honestNotes.map((note) => (
-                <li key={note} className="text-sm text-espresso/65 leading-relaxed flex gap-3">
+                <li key={note} className="text-sm text-espresso/75 leading-relaxed flex gap-3">
                   <span style={{ color: accent }}>-</span>
                   <span>
                     <Rich text={note} />
@@ -354,9 +353,9 @@ export default function MonomindArchitecturePage() {
       </section>
 
       <footer className="border-t border-ivory-linen bg-ivory-parchment px-8 py-10 text-center">
-        <p className="text-xs text-espresso/35">
+        <p className="text-xs text-espresso/70">
           Monomind v{ARCH_VERSION} · Architecture · {ARCH_DATE} ·{" "}
-          <Link href="/projects/monomind" className="hover:text-espresso/60 transition-colors">
+          <Link href="/projects/monomind" className="hover:text-espresso/75 transition-colors">
             ← Back to Monomind
           </Link>
         </p>

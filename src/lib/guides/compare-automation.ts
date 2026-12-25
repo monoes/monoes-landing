@@ -22,9 +22,9 @@ export const automationComparisons: Guide[] = [
       rows: [
         ["License", "Monoes Proprietary Software License: free of charge for now, personal or internal business use; source not public", "Sustainable Use License (fair-code, source available, not OSI-approved)"],
         ["Account", "monoes.me sign-in required; keeps working up to 24 hours offline", "None for a self-hosted instance; account for n8n Cloud"],
-        ["Install", "One static Go binary, embedded SQLite; no Docker needed", "Self-hosting requires Docker from n8n 3.0 (scheduled October 2026; npm installs end); hosted cloud available"],
-        ["Integrations", "370+ node types, about 240 of them app integrations", "1,500+ integrations and thousands of community templates"],
-        ["Triggers", "Manual, cron schedule, webhook, agent-org", "Hundreds of app-event and polling triggers"],
+        ["Install", "One static Go binary, embedded SQLite; no Docker needed", "Self-hosting requires Docker from n8n 3.0 (stable since November 2026; npm installs ended); hosted cloud available"],
+        ["Integrations", "400+ node types, about 240 of them app integrations", "1,500+ integrations and thousands of community templates"],
+        ["Triggers", "17 types, including schedule, webhook, form, chat, message queues, databases and local files", "Hundreds of app-event and polling triggers"],
         ["Human approval", "Built-in node: reviewer can edit fields, then approve or reject; queue survives restarts", "Available through wait/form nodes"],
         ["AI agents", "stdio MCP server, JSON CLI; AI steps run on agent CLIs you already have (Claude Code, Codex and others) under their own login and plan, so no AI keys or credits", "AI agent nodes calling LLM APIs"],
         ["Team features", "None yet (no RBAC, SSO or multi-user)", "Users, RBAC, SSO and audit logs on paid plans"],
@@ -37,17 +37,17 @@ export const automationComparisons: Guide[] = [
         bullets: [
           "Nothing else to install: a single CGO-free binary (monoagentcli) with SQLite built in. No Node.js, Docker or external database is needed for the core engine. n8n 3.0 makes Docker a requirement for self-hosting (n8n 3.0 breaking-changes notes, docs.n8n.io).",
           "No AI credits and no AI keys: AI steps run through the agent CLI you already use (Claude Code, Codex, OpenCode and others), on that CLI's own login and plan.",
-          "Human-in-the-loop is part of the engine: a run pauses, a reviewer edits the configured fields, then approves or rejects. The queue is durable across restarts and reachable from the CLI, desktop app, MCP and HTTP API.",
+          "Human-in-the-loop is part of the engine: a run pauses, a reviewer edits the configured fields, then approves or rejects. The queue survives restarts, and you work through it in the CLI or the desktop app.",
           "Built for AI agents to operate: --json output, documented exit codes, an offline manual (monoagentcli ref) and a stdio MCP server so Claude Code or Codex can create, validate and run workflows.",
           "Secrets are encrypted with AES-256-GCM and the key lives in your OS keychain, with separate vaults per profile.",
-          "Can drive your real, logged-in Chrome through a paired extension instead of a separate automation profile.",
+          "Can drive your real, logged-in Chromium browser through a paired extension instead of a separate automation profile.",
         ],
       },
       {
         heading: "Where n8n is stronger",
         bullets: [
-          "Integration breadth: roughly 15x more integrations, plus app-event triggers Mono Agent does not have.",
-          "Sub-workflows, workflow versioning and a step debugger - all on Mono Agent's roadmap, not shipped.",
+          "Integration breadth: 1,500+ integrations against about 240 in Mono Agent, plus many more app-event triggers.",
+          "A step debugger, which Mono Agent does not have yet.",
           "Team and enterprise features, and a hosted cloud so no machine needs to stay on.",
           "A large community, forum and template library.",
           "Source you can read and modify under its fair-code license, and no sign-in for a self-hosted instance. Mono Agent's source is not public and it needs a monoes.me sign-in.",
@@ -75,12 +75,12 @@ export const automationComparisons: Guide[] = [
       {
         question: "Can I bring my n8n workflows to Mono Agent?",
         answer:
-          "Yes. monoagentcli workflow import --from n8n my-flow.json converts an n8n workflow export and saves it, and prints a report: which nodes mapped, which apps to reconnect (n8n exports never contain credential secrets), and any node that still needs replacing, in which case it exits with code 3. workflow convert --from n8n previews the result without saving. Python Code nodes and the Git node are not carried over yet.",
+          "Yes. monoagentcli --profile work workflow import --from n8n my-flow.json (use your own profile name) converts an n8n workflow export and saves it, and prints a report: which nodes mapped, which apps to reconnect (n8n exports never contain credential secrets), and any node that still needs replacing, in which case it exits with code 3. workflow convert --from n8n previews the result without saving. Python Code nodes and the Git node are not carried over yet.",
       },
       {
         question: "Can AI agents build and run Mono Agent workflows?",
         answer:
-          "Yes. monoagentcli mcp exposes workflow list, run, validate and human-approval actions over MCP, and every CLI command supports JSON output for scripting. monoagentcli setup registers the MCP server with --allow-mutations, so a connected agent can run workflows and approve human-review items; register it without that flag to keep it read-only.",
+          "Yes. monoagentcli mcp gives an agent 50 read-only tools, for example to list and inspect workflows. Start it with --allow-mutations and the agent can also create and run workflows. Human-review items stay with you. Setup offers to register the server, but does not do it unless you agree.",
       },
     ],
     related: [{ label: "Mono Agent vs Make", href: "/compare/mono-agent-vs-make" }, ...MONO_AGENT_RELATED],
@@ -99,7 +99,7 @@ export const automationComparisons: Guide[] = [
         ["Hosting", "Your laptop, desktop or server", "Vendor cloud (SaaS)"],
         ["Pricing", "Free of charge for now (proprietary license); AI steps run on your existing agent CLI plan, no credits", "Subscription plus usage-based credits; AI modules use a variable number of credits"],
         ["Data location", "Your machine, plus the APIs a workflow calls", "Processed in Make's cloud"],
-        ["App catalog", "370+ node types", "Thousands of apps"],
+        ["App catalog", "400+ node types", "Thousands of apps"],
         ["Always-on triggers", "Requires monoagentcli daemon running", "Runs 24/7 in the cloud"],
         ["Human approval", "Built-in, reviewer can edit before approving", "Via third-party or custom steps"],
         ["Scripting / AI agents", "CLI with JSON output, MCP server", "Web builder and API"],
@@ -128,7 +128,7 @@ export const automationComparisons: Guide[] = [
       {
         question: "Is there an open-source alternative to Make.com?",
         answer:
-          "n8n is the best-known self-hosted option, with source available under a fair-code license. Mono Agent is a self-hosted alternative but not open source: it is free of charge under a proprietary license and needs a monoes.me sign-in, with a visual canvas editor, a CLI and 370+ node types.",
+          "n8n is the best-known self-hosted option, with source available under a fair-code license. Mono Agent is a self-hosted alternative but not open source: it is free of charge under a proprietary license and needs a monoes.me sign-in, with a visual canvas editor, a CLI and 400+ node types.",
       },
       {
         question: "Can Mono Agent receive webhooks from the internet?",
@@ -151,7 +151,7 @@ export const automationComparisons: Guide[] = [
       rows: [
         ["Pricing", "Free of charge for now; AI runs on your agent CLI plan, no credits", "Per-task subscription tiers; AI steps draw from the task pool"],
         ["Setup", "Install a binary; some JSON and cron", "Browser only, no-code"],
-        ["App catalog", "370+ node types", "Thousands of apps"],
+        ["App catalog", "400+ node types", "Thousands of apps"],
         ["Logic", "DAG with if/switch/merge, JS code, shell, SSH, DB nodes", "Linear Zaps with paths and filters"],
         ["Data location", "Your machine", "Zapier cloud"],
       ],

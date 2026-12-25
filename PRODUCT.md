@@ -7,7 +7,7 @@ brand: marketing/landing site. The homepage is a scroll-driven slide deck (manif
 web (Next.js App Router, responsive; no native targets)
 
 ## Users
-- **Primary:** developers evaluating or using Monoes' open-source tools (Monomind, Mono Agent, MonoClip, MonoTask), technical, self-serve, drawn to the "$0, self-hosted, MIT" story.
+- **Primary:** developers evaluating or using Monoes' tools (Monomind, open source, and Mono Agent, free of charge), technical, self-serve, drawn to the "$0, self-hosted" story. MonoClip and MonoTask keep their pages but are no longer shown among the products.
 - **Secondary (Monoes Workforce feature):** business/ops/finance leaders at companies evaluating AI-driven business-process automation, non-technical buyers who want an audited, priced, human-guided path in (not a GitHub link).
 
 ## Purpose

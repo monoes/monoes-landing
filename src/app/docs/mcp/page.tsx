@@ -29,7 +29,7 @@ const TOOLS = [
 export default function McpPage() {
   return (
     <div className="max-w-[70ch]">
-      <p className="mb-2 font-mono text-xs uppercase tracking-wide text-gold-dark">MCP server</p>
+      <p className="mb-2 font-mono text-xs text-gold-dark">MCP server</p>
       <h1 className="mb-4 text-3xl font-semibold tracking-tight text-espresso">The same API as MCP tools</h1>
       <p className="text-[15px] leading-relaxed text-espresso/75">
         Every action documented in the{" "}
@@ -54,11 +54,11 @@ export default function McpPage() {
       <ul className="mt-3 space-y-2 text-sm">
         <li>
           <code className="rounded bg-ivory-parchment px-1.5 py-0.5 font-mono text-[13px]">POST /api/mcp</code>{" "}
-          <span className="text-espresso/60">JSON-RPC request/response body per the MCP spec.</span>
+          <span className="text-espresso/75">JSON-RPC request/response body per the MCP spec.</span>
         </li>
         <li>
           <code className="rounded bg-ivory-parchment px-1.5 py-0.5 font-mono text-[13px]">GET /.well-known/mcp.json</code>{" "}
-          <span className="text-espresso/60">
+          <span className="text-espresso/75">
             Server card — see{" "}
             <Link href="/docs/discovery" className="text-gold-dark hover:underline">
               Discovery
@@ -102,7 +102,7 @@ export default function McpPage() {
         {TOOLS.map((t) => (
           <div key={t.name} className="rounded-lg border border-ivory-linen p-4">
             <code className="font-mono text-[13px] text-espresso">{t.name}</code>
-            <p className="mt-1.5 text-sm text-espresso/70">{t.desc}</p>
+            <p className="mt-1.5 text-sm text-espresso/75">{t.desc}</p>
           </div>
         ))}
       </div>

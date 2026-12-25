@@ -29,7 +29,7 @@ export const STATUS_LABEL: Record<Bug["status"], string> = {
 };
 
 export const STATUS_COLOR: Record<Bug["status"], string> = {
-  open: "text-espresso/70",
+  open: "text-espresso/75",
   in_progress: "text-gold-dark",
   resolved: "text-green-700",
   wontfix: "text-red-700",
@@ -43,7 +43,7 @@ export const SEVERITY_LABEL: Record<Bug["severity"], string> = {
 };
 
 export const SEVERITY_COLOR: Record<Bug["severity"], string> = {
-  low: "text-espresso/55",
+  low: "text-espresso/75",
   medium: "text-gold-dark",
   high: "text-orange-600",
   critical: "text-red-700",
@@ -68,7 +68,7 @@ export function BugCard({
       <div className="flex items-start justify-between gap-4">
         <Link href={`/community/bugs/${bug.id}`} className="min-w-0 flex-1">
           <p className="font-medium text-espresso">{bug.title}</p>
-          <p className="mt-1 text-sm text-espresso/70">{displayedDescription}</p>
+          <p className="mt-1 text-sm text-espresso/75">{displayedDescription}</p>
           {bug.labels.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1">
               {bug.labels.map((label) => (
@@ -82,7 +82,7 @@ export function BugCard({
               ))}
             </div>
           )}
-          <p className="mt-2 text-xs text-espresso/55">
+          <p className="mt-2 text-xs text-espresso/75">
             {bug.authorUsername ?? "unknown"} ·{" "}
             <span className={SEVERITY_COLOR[bug.severity]}>{SEVERITY_LABEL[bug.severity]}</span> ·{" "}
             <span className={STATUS_COLOR[bug.status]}>{STATUS_LABEL[bug.status]}</span> ·{" "}

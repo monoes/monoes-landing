@@ -16,14 +16,14 @@ export function CodeBlock({ code, label, lang }: { code: string; label?: string;
   return (
     <div className="group relative my-4 overflow-hidden rounded-lg border border-gold/10 bg-espresso-deep shadow-soft">
       {label && (
-        <div className="border-b border-gold/10 px-4 py-1.5 font-mono text-[11px] uppercase tracking-wide text-gold/60">
+        <div className="border-b border-gold/10 px-4 py-1.5 font-mono text-xs text-gold/80">
           {label}
         </div>
       )}
       <button
         type="button"
         onClick={handleCopy}
-        className="absolute right-2 top-2 rounded border border-gold/20 bg-espresso-deep px-2 py-1 font-mono text-[11px] text-ivory/60 opacity-0 transition-opacity duration-200 ease-out hover:text-ivory focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-dark group-hover:opacity-100"
+        className="absolute right-2 top-2 rounded border border-gold/20 bg-espresso-deep px-2 py-1 font-mono text-xs text-ivory/75 opacity-0 transition-opacity duration-200 ease-out hover:text-ivory focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-dark group-hover:opacity-100"
       >
         {copied ? "Copied" : "Copy"}
       </button>

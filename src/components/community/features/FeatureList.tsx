@@ -213,7 +213,7 @@ export function FeatureList({
         {sorted.map((f) => (
           <FeatureCard key={f.id} feature={f} onVote={handleVote} voting={votingIds.has(f.id)} />
         ))}
-        {sorted.length === 0 && <p className="text-sm text-espresso/55">No feature requests yet. Be the first!</p>}
+        {sorted.length === 0 && <p className="text-sm text-espresso/75">No feature requests yet. Be the first!</p>}
       </div>
     </div>
   );
