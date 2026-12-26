@@ -35,15 +35,15 @@
     },
     {
       "q": "Can a worker put a truck out of service or approve a shop repair on its own?",
-      "a": "Only within fixed rules you write. A repair above your dollar limit, a disputed warranty claim or a card suspension waits for a named manager, and every check is logged on your side."
+      "a": "Yes, within the fixed rules you write, such as holding a unit with a safety defect or approving repairs under a dollar limit. A repair above the limit, a disputed warranty claim or a card suspension goes to a named manager, and every check is logged on your side."
     },
     {
       "q": "Our drivers will not adopt another phone app. Does this change what they use?",
       "a": "No. Drivers keep the ELD, inspection app and fuel card they use today. The workers read the records those systems already produce and deal with the back-office handoffs."
     },
     {
-      "q": "We run thirty trucks with one maintenance coordinator. Are we too small for this?",
-      "a": "Possibly, if shop bills and fuel checks take a few hours a week. A 1-Day Discovery on one process, paid after delivery, gives you ranked bottlenecks with a suggested solution and automation for each, so you can judge before implementation is quoted."
+      "q": "We run thirty trucks with one maintenance coordinator. Is this for us?",
+      "a": "Yes. With one coordinator, shop bills, DVIRs and fuel checks all compete for the same hours, and the workers take on that checking. A 1-Day Discovery on one process, paid after delivery, gives you ranked bottlenecks with a suggested solution and automation for each. Implementation is quoted afterwards."
     }
   ],
   "evidence": [
@@ -144,7 +144,7 @@
         "Approving ELD edit requests and signing the quarterly IFTA return",
         "Setting geofence boundaries, idle thresholds and off-hours use rules"
       ],
-      "notFor": "Fewer than fifteen local vehicles that fuel at one depot and stay in one state can live with the exception report in the telematics portal. The work starts when fuel cards, ELD logs and multi-stop routes disagree.",
+      "bestFit": "Trucks that cross state lines, fuel at many stations and log hours in an ELD. Hundreds of alerts a month shrink to the few your supervisor should see, well before the next audit or IFTA return.",
       "systems": [
         "Telematics and ELD, such as Samsara, Geotab or Motive",
         "Fuel card feeds, such as WEX or Comdata",
@@ -178,12 +178,12 @@
       ],
       "faqs": [
         {
-          "q": "Will it edit our drivers' ELD logs on its own?",
-          "a": "No. Under the U.S. ELD rules a carrier can request an edit, and the driver has to confirm or reject it and recertify the log. The worker prepares the request with the dispatch and gate records behind it; your supervisor decides whether to send it."
+          "q": "How does it handle edits to our drivers' ELD logs?",
+          "a": "It prepares each edit request with the dispatch and gate records behind it, and your supervisor decides whether to send it. Under the U.S. ELD rules the driver then confirms or rejects the edit and recertifies the log."
         },
         {
           "q": "What if GPS drifts in an urban area or an underground garage?",
-          "a": "You set a tolerance for places like that. When accuracy drops or a truck enters a known dead zone, the worker looks at the pings on either side, ignition events and receipts before it calls anything a mismatch, and says so when the location is uncertain."
+          "a": "It looks at the pings on either side, ignition events and receipts before it calls anything a mismatch. You set a tolerance for places with a weak signal, and an uncertain location is marked and shown to you as uncertain."
         },
         {
           "q": "Where do our vehicle locations and driver records live?",
@@ -280,7 +280,7 @@
         "Approving major component overhauls, out-of-policy estimates and scrap-vs-repair calls",
         "Signing the repair certification on a DVIR defect"
       ],
-      "notFor": "Under a full-service lease, the lessor already handles PMs, tires and breakdowns for a fixed monthly rate. There is little shop paperwork left for this worker to do.",
+      "bestFit": "Fleets that own their trucks and use a mix of in-house bays and outside shops. Every PDF estimate gets compared with agreed rates and part warranties while the truck is still on the lift.",
       "systems": [
         "Fleet CMMS, such as Fleetio, RTA, TMT or AssetWorks",
         "Telematics and eDVIR feed",
@@ -318,8 +318,8 @@
           "a": "Yes. Internal jobs go to your bays with parts checked and any PM that is nearly due added to the visit. For outside shops the work is reading estimates and PDF invoices against your agreed labor rates and PO limits."
         },
         {
-          "q": "Will a truck sit stuck in a shop waiting on the worker to approve a repair?",
-          "a": "It can wait on a person, as it does now. Routine work inside your dollar limit goes ahead under your rule. Anything above it reaches the named manager with the history and the marked-up quote attached, so the decision can be made from one message. You also name a backup for nights."
+          "q": "How does a repair get approved while the truck is in the shop?",
+          "a": "Routine work inside your dollar limit goes ahead under your rule. Anything above it reaches the named manager with the history and the marked-up quote attached, so the decision can be made from one message. You also name a backup for nights."
         },
         {
           "q": "What if our historical maintenance records are messy and lack VMRS codes?",

@@ -5,9 +5,9 @@ export function HowItWorks() {
     <section className="st-sec wrap" aria-labelledby="phases">
       <div className="st-head">
         <h2 id="phases">
-          Land small. Prove it. <b>Expand worker by worker.</b>
+          Start with one. <b>Expand worker by worker.</b>
         </h2>
-        <p>We don&apos;t ask you to commit to a platform rollout. We start on your single most painful process and let the ROI make the case for the next one.</p>
+        <p>We start with the process that hurts most and get it running. Then the next one, until the whole digital side of your business runs itself.</p>
       </div>
       <ol className="st-steps">
         {engagementPhases.map((phase) => (
@@ -20,7 +20,7 @@ export function HowItWorks() {
         ))}
       </ol>
       <p className="wk-notfor">
-        High-risk decisions always go to a person. The worker executes the process; a human still owns the exceptions and approvals that matter.
+        You choose which decisions come to you. The workers run everything else, from start to finish, and keep a record of every step.
       </p>
     </section>
   );

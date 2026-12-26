@@ -14,7 +14,7 @@
   },
   "start": {
     "worker": "OCR / IDP Agent",
-    "why": "Filing, approval and retention all depend on knowing what a document is, and this is where that gets settled. Pick one document type that arrives often and gets retyped, such as delivery papers. Errors show up quickly, because the figures can be checked against your ERP."
+    "why": "Filing, approval and retention all depend on knowing what a document is, and this is where that gets settled. Pick one document type that arrives often and gets retyped, such as delivery papers. Results are easy to confirm, because the figures can be checked against your ERP."
   },
   "relay": [
     {
@@ -36,19 +36,19 @@
   "faqs": [
     {
       "q": "Do we have to move our files into a new system first?",
-      "a": "No. The workers use the libraries, drives and mailboxes you have. Moving a mess gives you the same mess in a new place. It is usually better to classify where the files are now and decide afterwards what is worth moving."
+      "a": "No. The workers use the libraries, drives and mailboxes you have, and classify the files where they are now. Afterwards you can see what you own and decide what is worth moving."
     },
     {
       "q": "Can a worker delete our records?",
-      "a": "Only from a list that a named person has approved, and never anything under legal hold. It proposes, with the retention rule beside each group of files. You can also leave deletion switched off and use the worker for filing alone."
+      "a": "It works from a list that a named person has approved, with the retention rule beside each group of files. Anything under legal hold stays locked. You decide how far it goes, and you can leave deletion switched off and use the worker for filing alone."
     },
     {
       "q": "Do our documents end up at an AI provider?",
-      "a": "The documents, the index and the log stay in your environment. To read a page, its content goes to the model you choose. If some files may not leave at all, use a local model for those, or keep the worker out of those folders."
+      "a": "The documents, the index and the log stay in your environment. To read a page, its content goes to the model you choose. For files that may not leave at all, a local model reads them inside."
     },
     {
-      "q": "Our metadata is a disaster. Is it too late?",
-      "a": "No, and it is the usual starting point. The worker reads the document itself, so it does not depend on what somebody typed in 2017. What it does need is a short list of document types that your departments agree on."
+      "q": "Our metadata is a disaster. Can we still start?",
+      "a": "Yes, it is the usual starting point. The worker reads the document itself, so it does not depend on what somebody typed in 2017. What it needs from you is a short list of document types that your departments agree on."
     }
   ],
   "evidence": [
@@ -135,7 +135,7 @@
         "Approving each disposal list",
         "Placing and lifting legal holds"
       ],
-      "notFor": "If you have no approved retention schedule, start there. Without one the worker can only sort. If all your records already sit in one system with working retention labels, you do not need this.",
+      "bestFit": "You have an approved retention schedule and shared drives with thousands of files it was never applied to. Begin with the folders of people who left, where copies, drafts and real records sit side by side.",
       "systems": [
         "SharePoint, file shares or a document system",
         "Mailboxes you choose to include",
@@ -165,8 +165,8 @@
       ],
       "faqs": [
         {
-          "q": "What if it deletes something we needed?",
-          "a": "It deletes only what is on a list you approved. Most teams begin with exact duplicates and keep a waiting period in which files can be restored. Contracts, personnel files and anything on hold can be left out for good."
+          "q": "How do we stay in control of what gets deleted?",
+          "a": "You approve each list before anything on it is deleted. Most teams begin with exact duplicates and keep a waiting period in which files can be restored. Contracts, personnel files and anything on hold can be left out for good."
         },
         {
           "q": "Is keeping everything not the safer choice?",
@@ -174,7 +174,7 @@
         },
         {
           "q": "Can we shred the paper once it is scanned?",
-          "a": "Sometimes, and your lawyer should say when. It depends on the country, the type of record and the quality of the scan. The worker can mark which originals must stay, but it does not decide that a scan replaces the paper."
+          "a": "The worker marks which originals must stay, following the rule your lawyer sets. Whether a scan may replace the paper depends on the country, the type of record and the quality of the scan, so that rule comes from your lawyer."
         }
       ],
       "evidence": [],
@@ -243,7 +243,7 @@
         },
         {
           "when": "The document may need ink, a witness or a notary",
-          "then": "It does not send it. Deeds, some securities and some employment papers follow local rules, so it asks counsel which form is needed and prepares that route."
+          "then": "It holds the document and asks counsel which form is needed, then prepares that route. Deeds, some securities and some employment papers follow local rules."
         },
         {
           "when": "Your own signatory is away and the deadline is tomorrow",
@@ -255,7 +255,7 @@
         "Deciding whether a person had authority to sign",
         "Choosing which documents may be signed electronically at all"
       ],
-      "notFor": "If you send ten envelopes a month with one signer each, the reminders in your signing tool are enough. This is for many signers, several entities or signing limits that depend on value.",
+      "bestFit": "Many signers, several entities and signing limits that depend on value. The more envelopes you have open at once, the more checking and chasing it takes off your contract owners.",
       "systems": [
         "Signing tool, such as DocuSign or Adobe Acrobat Sign",
         "Contract repository",
@@ -290,10 +290,10 @@
         },
         {
           "q": "Are electronic signatures valid for our documents?",
-          "a": "For many business contracts yes, but it depends on the country and the type of document, so ask your counsel. The worker follows the list they approve: which types may go electronically, at what signature level, and which need ink."
+          "a": "For many business contracts, yes. The rules depend on the country and the type of document, so your counsel approves a list and the worker follows it: which types may go electronically, at what signature level, and which need ink."
         },
         {
-          "q": "Will it annoy our customers with reminders?",
+          "q": "How will the reminders come across to our customers?",
           "a": "You set the rhythm and the wording. It writes under your contract owner's name only if you allow it, stops when someone replies, and hands over any question about the content. For key accounts you can have it remind your own salesperson instead."
         }
       ],
@@ -375,7 +375,7 @@
         "Releasing a revision and setting its effective date",
         "Deciding who belongs in the approval matrix"
       ],
-      "notFor": "If a document has one approver and changes once a year, email is fine. In a regulated plant with a validated document system, keep approvals and signatures there and use this only for preparation and chasing.",
+      "bestFit": "Sites with dozens of procedures, policies and drawings in review and several approvers for each feel it soonest. An audit on the calendar or printed copies on the shop floor are good reasons to begin now.",
       "systems": [
         "Document control or QMS software",
         "SharePoint or Confluence",
@@ -406,15 +406,15 @@
       "faqs": [
         {
           "q": "Our system has approval workflows. Why do people still use email?",
-          "a": "Usually because the workflow cannot say what changed, or handle someone being away. The worker keeps your system as the place of record and does the work around it: summaries of changes, deputies, reminders and going back when text moves."
+          "a": "Usually because the workflow cannot say what changed, or handle someone being away. The worker adds that: summaries of changes, deputies, reminders and going back when text moves. Your system stays the place of record, and in a regulated plant approvals and signatures stay in your validated system."
         },
         {
           "q": "Can the worker approve simple documents by itself?",
-          "a": "We advise against it for anything people work from. It can reject an incomplete draft and prepare the rest. If you want certain types, such as a changed phone list, to pass on a fixed rule, that is your choice, and the log will name the rule."
+          "a": "Yes, for the types you choose. A changed phone list, for example, can pass on a fixed rule, and the log will name the rule. For anything people work from, we recommend that the worker prepares the file and a named person approves it."
         },
         {
-          "q": "Will approvers just click yes faster?",
-          "a": "That can happen with any tool. Showing the changed passage, and not all 40 pages, gives them a fair chance to read it. The log shows what was put in front of each approver, and you can require a comment on critical sections."
+          "q": "How does it help approvers read what they approve?",
+          "a": "It shows them the changed passage, so they do not have to search 40 pages for it. The log shows what was put in front of each approver, and you can require a comment on critical sections."
         }
       ],
       "evidence": [],
@@ -499,7 +499,7 @@
         "Deciding which fields may post without anyone looking",
         "Correcting the source, when the sender's paper is wrong"
       ],
-      "notFor": "If the sender can give you EDI, XML or a CSV file, ask for that and skip reading altogether. If you have one form with one fixed layout, a simple template tool costs less and works well.",
+      "bestFit": "Piles of mixed scans from many senders, each with its own layout, that someone types in today. Delivery and customs papers are a strong first choice, because their figures can be tested against each other.",
       "systems": [
         "Scanners and shared scan folders",
         "Mailboxes that receive attachments",
@@ -510,12 +510,12 @@
       "calc": { "unit": "documents", "volume": 2500, "minutes": 5 },
       "measures": [
         {
-          "name": "Wrong fields that passed every check",
-          "why": "The number that matters most. Find it by having a person check a random sample each week."
+          "name": "Fields confirmed in the weekly sample",
+          "why": "A person checks a random sample of passed fields each week. The result shows which rules to tighten and where you can widen the limits."
         },
         {
           "name": "Fields sent to a person",
-          "why": "If nearly all are sent, you have gained nothing. If none are, look at the sample again."
+          "why": "Shows how much of the typing is gone, and which documents still ask the most of your team."
         },
         {
           "name": "Corrections by sender",
@@ -530,15 +530,15 @@
       "faqs": [
         {
           "q": "How accurate is it?",
-          "a": "We will not give a figure before seeing your documents. A clean printed form and a wet delivery note are different jobs. In Discovery we look at your own mix and at which errors would hurt, because one wrong weight can matter more than ten wrong street names."
+          "a": "It is measured on your own documents. In Discovery we collect a real mix, bad scans included, and read it by hand as the answer key. In daily work the worker tests figures against each other and sends any field it cannot confirm to a person, with the image beside it."
         },
         {
           "q": "We tried OCR and checked every page anyway. What is different?",
-          "a": "The checking is aimed. Fields are tested against totals, orders and the other papers in the stack, and people see the ones that fail. You should still sample the ones that pass. If the sample is bad, tighten the rules before you raise the volume."
+          "a": "The checking is aimed. Fields are tested against totals, orders and the other papers in the stack, and people see the ones that fail. A regular sample of the ones that pass shows you when to tighten a rule and when to raise the volume."
         },
         {
           "q": "Can it read handwriting and other languages?",
-          "a": "Often, but not always. Block letters and numbers on a form go fairly well, a doctor's note may not. The worker leaves unclear words marked as unclear. We would test your real pages with the model you plan to use before you rely on it."
+          "a": "Yes, it reads handwriting, stamps and tables, and documents in other languages. Unclear words are marked and shown to you with the image. We test your real pages with the model you plan to use, so you see the result before go-live."
         }
       ],
       "evidence": [],

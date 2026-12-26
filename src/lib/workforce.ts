@@ -75,14 +75,14 @@ export const engagementPhases: EngagementPhase[] = [
     outcome: "Receive the research: process documentation, org charts, bottlenecks, a suggested solution and an automation for each. You pay after delivery.",
   },
   {
-    phase: "Expand & build trust",
+    phase: "Expand",
     timeline: "1–3 months",
     outcome: "Take the automations live on your systems, raise the automation rate, add more workers.",
   },
   {
     phase: "Scale",
     timeline: "Ongoing",
-    outcome: "New processes become configuration, not new projects.",
+    outcome: "Department after department, until AI runs the digital side of your business. Each new process is configuration, not a new project.",
   },
 ];
 
@@ -135,7 +135,7 @@ export const discoveryPackages: DiscoveryPackage[] = [
     name: "SME Discovery",
     duration: "Scoped to your business",
     description:
-      "For small and mid-sized businesses. We discover how your business really runs and chart all of it. The scope follows the number of processes. Research only: no bottleneck analysis, solutions or automations.",
+      "For small and mid-sized businesses. We discover how your business really runs and chart all of it. The scope follows the number of processes. You get the complete map; solutions and automations come with the 1-Day and 5-Day Discovery.",
     deliverables: [
       "Discovery of your processes: every process in scope identified and described",
       "A chart of every process, end to end",
@@ -280,7 +280,7 @@ export const humanInLoopLevels: HumanInLoopLevel[] = [
   {
     level: 4,
     name: "Autonomous Exception Handling",
-    description: "The AI handles selected exceptions on its own.",
+    description: "The AI handles the exceptions you select on its own, too.",
   },
 ];
 
@@ -328,12 +328,12 @@ export const processDefinitionExample = `{
 
 export const evaluationMetricsExample = `AP Agent
 
-Extraction Accuracy: [measured per engagement]
-Vendor Matching:     [measured per engagement]
-PO Matching:         [measured per engagement]
-Auto-processing:     [measured per engagement]
-Exception Rate:      [measured per engagement]
-Human Override:      [measured per engagement]`;
+Extraction Accuracy: [your own cases]
+Vendor Matching:     [your own cases]
+PO Matching:         [your own cases]
+Auto-processing:     [your own cases]
+Exception Rate:      [your own cases]
+Human Override:      [your own cases]`;
 
 export const connectors = ["ERP", "CRM", "Email", "Excel / CSV", "Accounting", "Ticketing"];
 export interface CapabilityCategory {

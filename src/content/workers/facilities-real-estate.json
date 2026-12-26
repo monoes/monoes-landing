@@ -40,15 +40,15 @@
     },
     {
       "q": "Will a worker send a legal notice or dispute letter to a landlord on its own?",
-      "a": "No. Fixed rules decide what waits for a person. Lease notices, CAM dispute letters, seat moves and short payments to vendors all stop for a named manager to approve."
+      "a": "It drafts them with the clause and the figures attached, and a named manager approves before they go out. Fixed rules decide what waits: lease notices, CAM dispute letters, seat moves and short payments to vendors. You own those rules."
     },
     {
       "q": "What if our lease files are scanned PDFs with four amendments each?",
       "a": "That is standard in multi-site portfolios. The worker reads executed leases and amendments together, flags conflicting clauses or missing pages and asks your lease administrator to verify anything ambiguous."
     },
     {
-      "q": "Will my team spend as long checking the worker's output as auditing bills ourselves?",
-      "a": "At first, yes: you check everything until you trust the rules. After that, items inside your limits clear and your team sees the variances with the clause or rate card attached. Start with a 1-Day Discovery on one process, or 5 days across departments. Both are paid after delivery. Implementation is quoted afterwards."
+      "q": "How much time will my team spend checking the work?",
+      "a": "Items inside your limits clear, and your team sees the variances with the clause or rate card attached. At the start you check everything, until you are happy with the rules. Begin with a 1-Day Discovery on one process, or 5 days across departments. Both are paid after delivery. Implementation is quoted afterwards."
     }
   ],
   "evidence": [
@@ -149,7 +149,7 @@
         "Negotiating lease modifications, subleases and landlord dispute settlements",
         "Making ASC 842 judgments and posting the journal entries"
       ],
-      "notFor": "Fewer than ten offices on gross rent, with no CAM pass-throughs, can be run from a shared calendar and a spreadsheet. The reading only gets heavy with amendments, caps and yearly true-ups.",
+      "bestFit": "Portfolios with many sites, stacked amendments, caps and yearly CAM true-ups. Spring is the best season to begin, when landlord packets arrive together and each one has a deadline to object.",
       "systems": [
         "Lease admin, such as CoStar, Visual Lease, Yardi or MRI",
         "Document repository for executed leases and amendments",
@@ -183,8 +183,8 @@
       ],
       "faqs": [
         {
-          "q": "Can it calculate ASC 842 right-of-use asset remeasurements on its own?",
-          "a": "No. Accounting owns that judgment. The worker spots modifications, option exercises and rent changes, gathers the signed documents and dates, and hands them to your accounting team, who decide whether a remeasurement is needed."
+          "q": "How does it help with ASC 842 remeasurements?",
+          "a": "It spots modifications, option exercises and rent changes, gathers the signed documents and dates, and hands them to your accounting team. Accounting owns the judgment and decides whether a remeasurement is needed."
         },
         {
           "q": "What if a landlord bills us in a format that changes every year?",
@@ -285,7 +285,7 @@
         "Approving neighborhood restacks, floor consolidations and employee move notices",
         "Handling ADA, ergonomic and executive seating exceptions"
       ],
-      "notFor": "One small office where everybody has a desk and headcount barely moves does not need this. Neither does a company without badge or booking data, because there would be nothing to compare with the floor plan.",
+      "bestFit": "Offices with assigned desks, hybrid attendance and frequent joiners, movers and leavers. A floor that is full on Tuesdays, or a renewal decision coming up, is the best place to start.",
       "systems": [
         "CAFM or IWMS, such as Archibus, Planon or Serraview",
         "Access control badge logs, such as Lenel or Brivo",
@@ -319,12 +319,12 @@
       ],
       "faqs": [
         {
-          "q": "Does this track individual employees to police return-to-office mandates?",
-          "a": "It does not have to, and you set the rule. Many teams group badge and booking data by team or neighborhood for planning, and look at a single seat only to see whether its owner has left or moved. Agree the rule with HR and, where you have one, the works council."
+          "q": "How does it treat the badge data of individual employees?",
+          "a": "You set the rule. It can group badge and booking data by team or neighborhood for planning, and look at a single seat only to see whether its owner has left or moved. Agree the rule with HR and, where you have one, the works council."
         },
         {
           "q": "Our CAD floor plans are months out of date. Can it still work?",
-          "a": "It starts by flagging every mismatch between your current CAFM export and HRIS so you see exactly which floors need cleanup. It does not redraw architectural CAD files on its own."
+          "a": "Yes. It starts by flagging every mismatch between your current CAFM export and HRIS, so you see exactly which floors to update first. Approved seat changes are written to the CAFM floor plan, and the architectural CAD files stay with your drafting team."
         },
         {
           "q": "Who gets to see badge records once the worker uses them?",
@@ -428,7 +428,7 @@
         "Deciding CapEx vs OpEx treatment on borderline capital replacements",
         "Negotiating annual master service agreements and utility supply contracts"
       ],
-      "notFor": "A single leased office where gross rent covers HVAC, cleaning and utilities produces too few bills to bother. This is for several sites, many contractors and rate cards that somebody has to look up.",
+      "bestFit": "Several sites, many contractors and rate cards that somebody has to look up. HVAC and other repair bills with overtime, trip fees and NTE caps give the first findings.",
       "systems": [
         "CMMS, such as ServiceChannel, Corrigo, UpKeep or Maximo",
         "Utility billing portals and PDF statements",
@@ -461,8 +461,8 @@
       ],
       "faqs": [
         {
-          "q": "Will holding a disputed bill cause a critical HVAC contractor to stop answering emergency calls?",
-          "a": "It is a fair worry, so you set the rule per vendor. You can pay the undisputed part on time and hold only the overtime or markup in question, and a full hold can always wait for your regional manager."
+          "q": "Can we dispute a bill and keep a critical HVAC contractor on side?",
+          "a": "Yes, because you set the rule per vendor. The undisputed part can be paid on time while only the overtime or markup in question is held, and a full hold can always wait for your regional manager."
         },
         {
           "q": "Does this replace our CMMS or AP automation tool?",
@@ -470,7 +470,7 @@
         },
         {
           "q": "Can it handle multi-site budgets across dozens of properties and cost centers?",
-          "a": "Yes, if the mapping exists. Fixed rules tie each meter, asset and work order to its building, cost center and GL code. Where a site has no clean mapping, Discovery lists what is missing and who has to decide it."
+          "a": "Yes. Fixed rules tie each meter, asset and work order to its building, cost center and GL code. Where a site has no clean mapping yet, Discovery lists what is missing and who has to decide it."
         }
       ],
       "evidence": [],

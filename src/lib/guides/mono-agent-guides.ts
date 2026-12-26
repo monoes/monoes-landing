@@ -13,7 +13,7 @@ export const monoAgentGuides: Guide[] = [
     slug: "n8n-without-docker",
     title: "n8n 3.0 requires Docker: what changes, and how to run automation without it",
     description:
-      "n8n 3.0 ends npm installs and makes Docker the only self-hosted option. Who that hurts, the three ways forward, and an honest look at Mono Agent as a single-binary alternative.",
+      "n8n 3.0 ends npm installs and makes Docker the only self-hosted option. Who that hurts, the three ways forward, and a close look at Mono Agent as a single-binary alternative.",
     summary:
       "From n8n 3.0 (stable since 26 November 2026, as version 3.4.1) self-hosted n8n runs only in Docker: npm and npx installs are no longer supported, and the Function, Function Item and Item Lists nodes are removed. If Docker is a problem on your machine, you can run n8n with Docker Compose anyway, move to n8n Cloud, or switch to a tool that needs no container. Mono Agent is one: a single Go binary with embedded SQLite for macOS, Linux (amd64 and arm64) and Windows. It needs a monoes.me sign-in and has far fewer integrations than n8n.",
     updated: UPDATED,

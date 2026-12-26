@@ -28,7 +28,7 @@ export default function CapabilitiesPage() {
           <h1 id="title">
             {total} workers. <b>Which job first?</b>
           </h1>
-          <p className="wk-sub">Open any of them to watch it work a case, see where it stops to ask, and read when you should not hire it.</p>
+          <p className="wk-sub">Open any of them to watch it work a case, see which decisions come to you, and find out where it pays off first.</p>
           <CatalogSearch items={departments.flatMap((d) => d.workers.map((w) => ({ name: w.name, headline: w.headline, department: d.department, href: w.href })))} />
         </div>
       </section>

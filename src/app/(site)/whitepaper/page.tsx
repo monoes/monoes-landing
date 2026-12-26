@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Figure } from "@/components/site/Figure";
 import { HireUs } from "@/components/site/HireUs";
 import { PageHero } from "@/components/site/PageHero";
 import { PrintButton } from "@/components/site/PrintButton";
-import { CostCalculator } from "@/components/workers/CostCalculator";
 import { JsonLd } from "@/components/workers/parts";
-import { contents, evidence, firstProcess, gateRules, invoice, plan, sources } from "@/content/whitepaper";
+import { contents, departments, loopJobs, message, PER_DAY, plan, queues, roles, sources } from "@/content/whitepaper";
 import { humanInLoopLevels } from "@/lib/workforce";
 
-const title = "The One-Person Company: a white paper on AI workers";
+const title = "The One-Person Company: how AI runs the digital side of a business";
 const description =
-  "What routine work costs, what the studies say about AI for and against, why approval alone is not enough, and a 90-day plan for your first process. Every figure links to its source.";
-const UPDATED = "2026-12-25";
+  "Every digital job follows the same loop, and AI can now run all of it. Five simple ideas from science, shown in motion, and a 90-day plan for your first process.";
+const UPDATED = "2026-12-26";
 
 export const metadata: Metadata = {
   title,
@@ -43,13 +43,22 @@ function Part({ id, title, className = "", children }: { id: string; title: Reac
   );
 }
 
+const nth = (i: number) => ({ "--i": i }) as React.CSSProperties;
+
 const invoiceCosts = [
-  { label: "Best fifth", cost: 3.12 },
-  { label: "Average", cost: 10.18 },
-  { label: "Everyone but the best fifth", cost: 13.11 },
+  { label: "The best fifth of companies", cost: 3.12 },
+  { label: "Everyone else", cost: 13.11 },
+];
+
+const STATIONS = [
+  { name: "Read", x: 210, y: 40 },
+  { name: "Decide", x: 380, y: 210 },
+  { name: "Act", x: 210, y: 380 },
+  { name: "Learn", x: 40, y: 210 },
 ];
 
 export default function WhitepaperPage() {
+  const found = message.filter((m) => m.field);
   return (
     <>
       <PageHero
@@ -61,11 +70,11 @@ export default function WhitepaperPage() {
             The one&#8209;person <b>company.</b>
           </>
         }
-        sub="How to hand routine work to AI workers, keep the decisions that matter, and prove it paid off. Ten minutes to read."
+        sub="AI can run the whole digital side of a business, from the first email to the last report. Here is why, in five simple ideas from science."
       >
         <div className="wk-ctas">
           <a className="btn btn-primary" href="#summary">
-            Read it <span aria-hidden="true">↓</span>
+            See how <span aria-hidden="true">↓</span>
           </a>
           <PrintButton />
         </div>
@@ -85,42 +94,198 @@ export default function WhitepaperPage() {
         id="summary"
         title={
           <>
-            In <b>one minute.</b>
+            One person. <b>A whole company.</b>
           </>
         }
       >
-        <p className="wp-lead">Most companies buy AI tools. Few change the work. We think that is why so much money goes in and so little comes out.</p>
-        <p>
-          In a 2025 survey of 1,250 companies, 60% said they were getting no material value from AI, and 5% said they were getting it at scale.
-          <Ref id="bcg" /> We think the difference lies less in the tools than in what people do with them.
+        <p className="wp-lead">
+          Think of everything your business does on a screen: orders, invoices, replies, reports, campaigns, contracts, payroll. All of it is information that comes in, gets
+          understood, and turns into an action.
         </p>
-        <p>This paper makes one argument, in three parts:</p>
-        <ol className="wp-claims">
-          <li>
-            <b>Hand over a whole process, not a task.</b> Minutes saved here and there disappear into the day. A process that no longer needs you gives back something you can
-            count.
-          </li>
-          <li>
-            <b>Keep the decisions, and design them well.</b> A person in the loop helps only if they see few cases, with the reason in front of them.
-          </li>
-          <li>
-            <b>Measure before and after.</b> People misjudge what AI does for them. A stopwatch does not.
-          </li>
-        </ol>
-        <p>One person can then run work that used to fill several calendars. How much depends on your process, which is why the plan below starts with measuring it.</p>
+        <p>
+          Machines have carried information for decades. Now they understand it too. That was the missing piece, and it changes what one person can run. Every digital part of a
+          business can be done by AI, from end to end, while you decide where it goes.
+        </p>
       </Part>
 
       <Part
-        id="cost"
+        id="loop"
         className="st-raised"
         title={
           <>
-            Routine work has <b>a price tag.</b>
+            Every digital job is <b>the same loop.</b>
           </>
         }
       >
-        <p className="wp-lead">Nobody sends you a bill for it, so it is easy to miss. Take one invoice.</p>
-        <figure className="wp-bars">
+        <p className="wp-lead">Read, decide, act, learn. An invoice goes around it. So does a customer email, and so does a job application.</p>
+        <Figure className="wp-loop" label="A loop with four stops: read, decide, act and learn. Different kinds of work travel around the same loop.">
+          <svg viewBox="-16 -8 452 436" aria-hidden="true">
+            <circle className="track" cx="210" cy="210" r="170" />
+            <g className="orbit">
+              <path d="M 210 40 A 170 170 0 0 0 89.8 89.8" />
+              <circle cx="210" cy="40" r="13" />
+            </g>
+            {STATIONS.map((s, i) => (
+              <g key={s.name} className="stop" style={nth(i)}>
+                <rect x={s.x - 56} y={s.y - 25} width="112" height="50" rx="25" />
+                <text x={s.x} y={s.y + 8}>
+                  {s.name}
+                </text>
+              </g>
+            ))}
+            {loopJobs.map((j, i) => (
+              <text key={j} className="job" x="210" y="219" style={nth(i)}>
+                {j}
+              </text>
+            ))}
+          </svg>
+        </Figure>
+        <p>
+          In 1936 Alan Turing described what every step-by-step method has in common, and why a machine can carry out any of them.
+          <Ref id="turing" /> Office work is full of such methods: check the order, apply the rule, book the entry. Whatever you can explain to a new colleague, you can hand to a
+          machine.
+        </p>
+      </Part>
+
+      <Part
+        id="understand"
+        title={
+          <>
+            AI added the part that was missing: <b>it understands.</b>
+          </>
+        }
+      >
+        <p className="wp-lead">Software used to need forms, because it could not read a sentence. AI reads the way people write.</p>
+        <Figure className="wp-read" label="AI reads a customer's email, finds the product, order, problem, wish and deadline, then books the replacement and answers.">
+          <blockquote>
+            {message.map((m) => {
+              const i = found.indexOf(m);
+              return i < 0 ? m.text : (
+                <mark key={m.field} style={nth(i)}>
+                  {m.text}
+                </mark>
+              );
+            })}
+          </blockquote>
+          <dl>
+            {found.map((m, i) => (
+              <div key={m.field} style={nth(i)}>
+                <dt>{m.field}</dt>
+                <dd>{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="done">Replacement booked for Thursday. Customer answered.</p>
+        </Figure>
+        <p>
+          The same skill reads a contract, a scanned receipt, a CV or a spreadsheet nobody has cleaned up. Once the meaning is clear, the rest is steps, and steps are what machines
+          do best.
+        </p>
+      </Part>
+
+      <Part
+        id="waiting"
+        className="st-peach"
+        title={
+          <>
+            Most work isn&apos;t being done. <b>It is waiting.</b>
+          </>
+        }
+      >
+        <p className="wp-lead">In an inbox. For an approval. For Monday. AI workers start the moment something arrives, so the pile never forms.</p>
+        <Figure className="wp-queue" label={`With ${PER_DAY} requests a day, ${queues[0].open} are open at any moment at three days each, and about ${queues[1].open} at one hour each.`}>
+          <figcaption>Open requests at any moment, when {PER_DAY} arrive every day</figcaption>
+          {queues.map((q) => (
+            <div key={q.who}>
+              <p>
+                <b>{q.who}</b> <span>{q.time}</span>
+              </p>
+              <div className="dots" aria-hidden="true">
+                {Array.from({ length: q.open }, (_, i) => (
+                  <i key={i} style={nth(i)} />
+                ))}
+              </div>
+              <strong>{q.open}</strong>
+            </div>
+          ))}
+        </Figure>
+        <p>
+          This is Little&apos;s law, proved in 1961: the work lying open equals how fast it arrives, multiplied by how long each piece takes.
+          <Ref id="little" /> Shorten the time from days to an hour and the pile disappears by itself. Nobody has to work harder.
+        </p>
+      </Part>
+
+      <Part
+        id="whole"
+        className="st-night"
+        title={
+          <>
+            Join the loops, and <b>the company runs.</b>
+          </>
+        }
+      >
+        <p className="wp-lead">
+          The result of one job is the start of the next. A won deal becomes an order, the order an invoice, the invoice a line in the report. Connect them all and the digital side
+          of the business moves on its own.
+        </p>
+        <Figure className="wp-depts" label={`The ${departments.length} departments our AI workers cover, switching on one after another.`}>
+          <ul>
+            {departments.map((d, i) => (
+              <li key={d.href} style={nth(i)}>
+                <Link href={d.href}>{d.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </Figure>
+        <p>
+          We have mapped 136 AI workers across {departments.length} departments. Choose any department above to see its workers handle a case, step by step.
+        </p>
+      </Part>
+
+      <Part
+        id="growth"
+        title={
+          <>
+            And it <b>keeps growing.</b>
+          </>
+        }
+      >
+        <p className="wp-lead">From 2019 to 2025, the length of task AI can complete doubled about every seven months.</p>
+        <Figure className="wp-grow" label="Eleven bars, each twice as tall as the one before: what doubling every seven months looks like over six years.">
+          <div aria-hidden="true">
+            {Array.from({ length: 11 }, (_, i) => (
+              <i key={i} style={{ ...nth(i), height: `${100 / 2 ** (10 - i)}%` }} />
+            ))}
+          </div>
+          <figcaption>
+            <span>2019</span>
+            <span>One bar for every seven months</span>
+            <span>2025</span>
+          </figcaption>
+        </Figure>
+        <p>
+          METR measured this on software tasks.
+          <Ref id="metr" /> Doubling is easy to underestimate: ten doublings make a thousand times. A process you hand over today gets better with every new model, without you
+          rebuilding it.
+        </p>
+        <h3>You can already see it at work</h3>
+        <dl className="wp-facts">
+          <div>
+            <dt>84.9%</dt>
+            <dd>
+              of the time, GPT-5.5 matched or beat the work of professionals, across 44 occupations, OpenAI reports.
+              <Ref id="gdpval" />
+            </dd>
+          </div>
+          <div>
+            <dt>15%</dt>
+            <dd>
+              more customer issues solved per hour, on average, once 5,172 support agents had an AI assistant.
+              <Ref id="support" />
+            </dd>
+          </div>
+        </dl>
+        <Figure className="wp-bars" label="Cost to process one invoice: 3.12 dollars at the best fifth of companies, 13.11 dollars at everyone else.">
           <figcaption>
             Cost to process one invoice
             <Ref id="ardent" />
@@ -136,202 +301,65 @@ export default function WhitepaperPage() {
               </div>
             ))}
           </dl>
-        </figure>
-        <p>
-          The same piece of paper costs four times as much in one company as in another, and takes 10.9 days on average. Paperwork adds up elsewhere too. Small and mid-size
-          firms in Germany put the time they spend on legal requirements alone at 32 hours a month.
-          <Ref id="kfw" />
-        </p>
-        <div className="wp-screen">
-          <h3>What does yours cost?</h3>
-          <p>Pick something your team does every week, and move the sliders. Nothing you enter leaves this page.</p>
-          <CostCalculator unit="cases" volume={300} minutes={12} />
-        </div>
+        </Figure>
+        <p>That gap is your opportunity: the same invoice, at a quarter of the cost, in the best-run companies.</p>
       </Part>
 
       <Part
-        id="evidence"
+        id="you"
+        className="st-raised"
         title={
           <>
-            Does AI help? <b>Often. Not always.</b>
+            AI runs the business. <b>You lead it.</b>
           </>
         }
       >
-        <p className="wp-lead">Anyone selling you AI will show you the first two rows. Here are all four.</p>
-        <table className="st-table wp-evidence">
-          <thead>
-            <tr>
-              <th scope="col">Where</th>
-              <th scope="col">What was found</th>
-              <th scope="col">Result</th>
-            </tr>
-          </thead>
-          <tbody>
-            {evidence.map((e) => (
-              <tr key={e.where}>
-                <th scope="row">{e.where}</th>
-                <td data-label="What was found">
-                  {e.result}
-                  <Ref id={e.source} />
-                </td>
-                <td data-label="Result">
-                  <b data-verdict={e.verdict}>{e.verdict}</b>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p>
-          The developers are the warning. They were experts, they were slower, and they were sure they had been faster. Later data suggests newer tools help more, but the lesson
-          about judging by feel stands.
-        </p>
-        <p>
-          The government department is the other half of the story. People did save time. It just did not show up as more work done. Our reading: when you speed up one step and
-          leave the rest alone, the time leaks away. When the whole process moves, there is nowhere for it to leak to.
-        </p>
-      </Part>
-
-      <Part
-        id="approval"
-        className="st-night"
-        title={
-          <>
-            &ldquo;A human approves it&rdquo; <b>is not a safety plan.</b>
-          </>
-        }
-      >
-        <p className="wp-lead">We put a person in front of every risky step. We also think most approval steps are badly built, and the research agrees.</p>
-        <p>
-          Across more than 100 experiments, people working with AI did worse on average than the better of the two alone, mostly when making decisions.
-          <Ref id="vaccaro" /> In one trial, doctors who were shown wrong AI advice became 14 points less accurate, even though they had been trained in AI.
-          <Ref id="doctors" /> And in a public contest, attackers got AI agents to break their own rules more than 60,000 times.
-          <Ref id="redteam" />
-        </p>
-        <p>So an approval step has to be designed. These are the four rules we build by.</p>
-        <dl className="wp-rules">
-          {gateRules.map((r) => (
+        <p className="wp-lead">Your day changes from doing the work to deciding what is worth doing.</p>
+        <dl className="wp-roles">
+          {roles.map((r) => (
             <div key={r.title}>
               <dt>{r.title}</dt>
               <dd>{r.body}</dd>
             </div>
           ))}
         </dl>
-        <p>
-          European law points the same way. For high-risk systems, the AI Act requires that people can oversee the system, override it, stop it, and stay aware of the pull to
-          over-trust it.
-          <Ref id="act" />
-        </p>
-      </Part>
-
-      <Part
-        id="model"
-        title={
-          <>
-            Workers do. Rules limit. <b>You decide.</b>
-          </>
-        }
-      >
-        <p className="wp-lead">Three roles, kept apart on purpose. The model that reads the document never decides what it is allowed to do.</p>
-        <p>Here is one invoice on its way through. The example is illustrative.</p>
-        <ol className="wp-flow">
-          {invoice.map((s) => (
-            <li key={s.step} data-who={s.who}>
-              <span>{s.who}</span>
-              <div>
-                <h3>{s.step}</h3>
-                <p>{s.detail}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <h3>How much it does alone is your choice</h3>
-        <p>There are five levels. We start every client at level 2, and move up only when the record shows it is safe.</p>
-        <ol className="wp-levels" start={0}>
-          {humanInLoopLevels.map((l) => (
-            <li key={l.level} data-start={l.level === 2 || undefined}>
-              <b>{l.level}</b>
-              <div>
-                <h4>{l.name}</h4>
-                <p>{l.description}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Part>
-
-      <Part
-        id="first"
-        className="st-peach"
-        title={
-          <>
-            Start with the work <b>nobody would miss.</b>
-          </>
-        }
-      >
-        <p className="wp-lead">The right first process is boring, frequent and easy to check. Tick what is true for yours.</p>
-        <ul className="wp-check">
-          {firstProcess.map((q) => (
-            <li key={q}>
-              <label>
-                <input type="checkbox" /> {q}
-              </label>
-            </li>
-          ))}
-        </ul>
-        <p>
-          <b>Five or six ticks:</b> start here. <b>Three or four:</b> fix what is missing first, usually the rules that live in someone&apos;s head. <b>Two or fewer:</b> pick
-          another process. This is our own rule of thumb, not a scientific scale.
-        </p>
-      </Part>
-
-      <Part
-        id="plan"
-        title={
-          <>
-            Ninety days, <b>one process.</b>
-          </>
-        }
-      >
-        <p className="wp-lead">You can follow this plan with us, with someone else, or on your own.</p>
-        <ol className="st-steps">
-          {plan.map((p) => (
-            <li key={p.title}>
-              <h3>
-                {p.title} <small>{p.when}</small>
-              </h3>
-              <p>{p.body}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="wp-stop">
-          <b>Know when to stop.</b> If the worker still needs correcting on most cases after week 8, the process is not ready. Stop, keep the written rules, and choose another. You
-          have lost two months on one process, not a year on a platform.
-        </p>
+        <h3>Five levels, up to full autonomy</h3>
+        <Figure className="wp-climb" label="Five levels of autonomy, from doing everything by hand to AI that handles the exceptions too.">
+          <ol>
+            {humanInLoopLevels.map((l) => (
+              <li key={l.level} style={nth(l.level)}>
+                <span>{l.name}</span>
+              </li>
+            ))}
+          </ol>
+        </Figure>
       </Part>
 
       <Part
         id="start"
-        className="st-raised"
         title={
           <>
-            Two ways <b>to begin.</b>
+            Your first process, <b>running in ninety days.</b>
           </>
         }
       >
-        <h3>Do it yourself, free</h3>
+        <p className="wp-lead">Start with one. The second is faster, because the rules, the systems and the trust are already there.</p>
+        <Figure className="wp-plan" label="A 90-day plan in four steps.">
+          <ol className="st-steps">
+            {plan.map((p, i) => (
+              <li key={p.title} style={nth(i)}>
+                <h3>
+                  {p.title} <small>{p.when}</small>
+                </h3>
+                <p>{p.body}</p>
+              </li>
+            ))}
+          </ol>
+        </Figure>
+        <h3>Start today, free</h3>
         <p>
-          <Link href="/projects/mono-agent">Mono Agent</Link> runs repeating office work on your own machine and stops at every gate you place.{" "}
-          <Link href="/projects/monomind">Monomind</Link> does the same for software: it gives your coding assistant a memory, a map of the code and a team with limits. Both use the
-          AI subscription you already have.
-        </p>
-        <h3>Have us do it</h3>
-        <p>
-          The hard part is rarely the software. It is sitting with the people who do the work and writing down the rules they carry in their heads. That is what a Discovery is. We
-          study the process, find what slows it down, and hand you the documents and the automations. You pay after we deliver.
-        </p>
-        <p>
-          We are new, and we have no published client results yet. So we don&apos;t quote you any. The first three clients get 20% off implementation in return for a named
-          reference.
+          <Link href="/projects/mono-agent">Mono Agent</Link> runs your repeating office work on your own machine.{" "}
+          <Link href="/projects/monomind">Monomind</Link> gives your coding assistant a memory and a team. Both use the AI subscription you already have.
         </p>
       </Part>
 
@@ -339,21 +367,20 @@ export default function WhitepaperPage() {
         cta="whitepaper"
         title={
           <>
-            Show us the process <b>you would hand over first.</b>
+            Or let us <b>build it with you.</b>
           </>
         }
-        body="We tell you honestly whether it is worth automating. If your volume is too low, we will say so on the free call."
+        body="Tell us which work fills your week. We study it, build the workers and hand them over, and you pay after we deliver. The first three clients get 20% off implementation in return for a named reference."
       />
 
       <Part
         id="sources"
         title={
           <>
-            Check <b>our work.</b>
+            The science <b>behind it.</b>
           </>
         }
       >
-        <p className="wp-lead">Every figure above comes from one of these. Under each is the reason to be careful with it.</p>
         <ol className="wp-sources">
           {sources.map((s) => (
             <li key={s.id} id={`source-${s.id}`}>
@@ -363,15 +390,12 @@ export default function WhitepaperPage() {
               <p>
                 {s.who}. {s.method}
               </p>
-              <p>
-                <b>Be careful:</b> {s.caution}
-              </p>
             </li>
           ))}
         </ol>
         <p className="wk-fine">
-          This edition replaces the June 2026 paper. We checked its references again, found several that did not support what they were cited for, and removed them. Found another
-          mistake? Write to <a href="mailto:hello@monoes.me">hello@monoes.me</a>.
+          The email and the {PER_DAY} requests a day are examples. That AI can run every digital part of a business is our own conclusion from these ideas, and what we build
+          Monoes on. Questions? Write to <a href="mailto:hello@monoes.me">hello@monoes.me</a>.
         </p>
       </Part>
 

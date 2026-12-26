@@ -35,12 +35,12 @@
   ],
   "faqs": [
     {
-      "q": "Will a worker email our list, change ad spend or post publicly without sign-off?",
-      "a": "Only if you write a rule that allows it. Most teams begin with every send, post and spend change waiting for a named person, then let routine cases through one type at a time. Each action is logged with the rule or the person that allowed it."
+      "q": "How much can the workers send, spend or post alone?",
+      "a": "As much as your rules allow. Most teams begin with every send, post and spend change waiting for a named person, then let routine cases through one type at a time. Each action is logged with the rule or the person that allowed it."
     },
     {
       "q": "Our CRM fields and UTM history are a mess. Do we have to clean up first?",
-      "a": "No, but be realistic: spend that was never tagged cannot be traced back with certainty. The usual route is to apply the naming rules to new campaigns, mark the old gaps as unknown in reports, and clean only the lists you still send to."
+      "a": "You can start as you are. The workers apply your naming rules to every new campaign from day one, label the old gaps in reports as unknown, and clean the lists you still send to. Your history gets clearer with each campaign."
     },
     {
       "q": "Where do our contact lists and campaign data live?",
@@ -145,7 +145,7 @@
         "Approving creative, copy and budget caps",
         "Allowing an exception to the UTM or suppression rules"
       ],
-      "notFor": "If you send two newsletters a month from one tool, with no paid media or regional pages, a five-minute checklist does the job. This is for teams that launch across several channels most weeks.",
+      "bestFit": "Teams that launch across several channels, countries or agencies most weeks. Every extra link, form and language is one more thing it tests before the send, so busy launch calendars gain the most.",
       "systems": [
         "Marketing automation, such as HubSpot or Marketo",
         "CRM, such as Salesforce",
@@ -180,15 +180,15 @@
       "faqs": [
         {
           "q": "Can it launch without our marketing ops lead?",
-          "a": "Not unless you allow it. You can set a rule that lets an approved template go out once all checks pass, and keep the final release with a person for everything else."
+          "a": "Yes, if you set that rule. An approved template can go out once all checks pass, and you choose which launches still wait for a named person. Many teams would start with one template and add more as the logs build up."
         },
         {
           "q": "Our agency builds the ads in its own account. Does that still work?",
-          "a": "It can check any ad it is allowed to see, so the agency has to give read access or send the final links. Without either, it can only test the landing pages."
+          "a": "Yes. With read access, or the final links from the agency, it checks each ad against your naming table and follows it to the landing page. The agency gets a clear list of what to correct before the launch."
         },
         {
-          "q": "Does this replace our marketing automation platform?",
-          "a": "No. HubSpot, Marketo or whatever you use still sends the email and holds the templates. The worker does the checking around it that a person does by hand today."
+          "q": "How does it work with our marketing automation platform?",
+          "a": "It works on top of it. HubSpot, Marketo or whatever you use sends the email and holds the templates. The worker builds the links, tests the forms and cleans the audience around it, which a person does by hand today."
         }
       ],
       "evidence": [],
@@ -281,7 +281,7 @@
         "Setting the bounce and complaint limits, and the deal stages that stop a nurture",
         "Approving any send to a cold or bought list"
       ],
-      "notFor": "If you have one short welcome series and a few hundred sign-ups a month, the enrollment rules in your email tool are enough. Come back when several programs compete for the same contacts.",
+      "bestFit": "Several nurture programs that compete for the same contacts, with reps opening deals every day. It also earns its place quickly when event lists and older sources feed into your sending.",
       "systems": [
         "Email or marketing automation tool",
         "CRM, for deal stages and opt-outs",
@@ -314,16 +314,16 @@
       ],
       "faqs": [
         {
-          "q": "Will it write or change our emails?",
-          "a": "No. It sends the templates your team approved. If a sequence performs badly it can show you where people leave, and what to write instead is up to you."
+          "q": "Whose emails does it send?",
+          "a": "Yours. It sends the templates your team approved, at the pace and to the people your rules allow. It also shows where contacts leave each sequence, so your writers know which email to work on next."
         },
         {
           "q": "Our CRM sync runs hours behind. Will it catch a deal opened this morning?",
-          "a": "It can look the contact up in the CRM just before each send, so it does not depend on the sync. A deal the rep has not entered yet stays invisible to everybody."
+          "a": "Yes. It looks the contact up in the CRM just before each send, so it does not depend on the sync. As soon as the rep has entered the deal, the nurture stops for that buyer."
         },
         {
-          "q": "Can it get us out of the spam folder?",
-          "a": "It cannot promise that, since mailbox providers decide. It can hold stale lists, apply opt-outs and check that SPF, DKIM and DMARC are in place, which are the parts you control."
+          "q": "Can it help us stay out of the spam folder?",
+          "a": "Yes, it works on the parts you control. It holds stale lists, applies opt-outs, paces new groups and checks that SPF, DKIM and DMARC are in place. Mailbox providers make the final call, and it watches the spam rate they report for your domain."
         }
       ],
       "evidence": [
@@ -419,7 +419,7 @@
         "Clearing customer references, product claims and crisis statements",
         "Answering comments and direct messages"
       ],
-      "notFor": "If one person posts three times a week straight into LinkedIn and nobody has to approve it, keep doing that. The approval routing is what this worker is for.",
+      "bestFit": "Busy calendars where hiring posts, product claims and customer logos share one approval queue. With several channels and executive profiles, routine posts stop waiting behind the sensitive ones.",
       "systems": [
         "Social scheduler, such as Hootsuite or Buffer",
         "Content tracker, such as Notion or Airtable",
@@ -453,15 +453,15 @@
       ],
       "faqs": [
         {
-          "q": "Will it argue with angry commenters?",
-          "a": "No. It has no reason to post in a comment thread. It tells Support or Comms that something needs an answer, with the link and the earlier messages."
+          "q": "What does it do with angry comments?",
+          "a": "It spots them and tells Support or Comms at once, with the link and the earlier messages attached. Your people answer in public with the full story in front of them, and the worker keeps the rest of the queue moving."
         },
         {
           "q": "Can it handle our executives' LinkedIn profiles too?",
           "a": "Yes, if your scheduler is connected to them. The executive stays the last approver for their own profile, whatever risk level the post has."
         },
         {
-          "q": "How does Legal keep control if it no longer sees every post?",
+          "q": "How does Legal stay in control with fewer posts to read?",
           "a": "Legal writes the list of things it wants to see: prices, customer names, benchmarks, comparisons. A post that contains one of them waits. Legal can also review a sample of the routine posts each month."
         }
       ],
@@ -551,7 +551,7 @@
         "Setting the permission rules for each country with your privacy lead",
         "Writing to the key accounts you met in person"
       ],
-      "notFor": "If you go to one conference a year and come home with twenty business cards, type them in. This helps when shows, dinners and webinars follow each other all year.",
+      "bestFit": "A calendar where shows, dinners and webinars follow each other all year, with hundreds of scans at a time. Reps get names and booth notes while the visitor still remembers the conversation.",
       "systems": [
         "Event tool, such as Cvent, Swoogo or Zoom Webinars",
         "CRM with campaign members",
@@ -584,16 +584,16 @@
       ],
       "faqs": [
         {
-          "q": "Will it fill our CRM with duplicates?",
-          "a": "It checks email, name and company before creating a record, and unclear matches wait for a person. Some duplicates still get through when a visitor gives a new name and a private address."
+          "q": "How does it keep duplicates out of our CRM?",
+          "a": "It checks email, name and company before creating a record, and merges repeat scans from the same show. When a visitor gives a new name or a private address, it proposes the likely match and a person confirms it."
         },
         {
-          "q": "Our booth staff never fill in notes. Can it fix that?",
-          "a": "It can remind them, but it cannot invent the conversation. Discovery looks at the scanner form too: when it asks for eight fields, people fill in none."
+          "q": "Our booth staff never fill in notes. Can it help?",
+          "a": "Yes. It reminds them during the show and asks for two lines on the visitors that matter most. Discovery looks at the scanner form too: when it asks for eight fields people fill in none, so a shorter form is often the first win."
         },
         {
           "q": "Do webinar lists work the same way?",
-          "a": "Mostly. There is no badge to misread, and you know how long somebody stayed. The CRM lookup and the permission check are the same."
+          "a": "Yes, with the same CRM lookup and the same permission check. Webinars even add a useful detail: how long each person stayed, which helps your reps decide whom to call first."
         }
       ],
       "evidence": [],
@@ -682,7 +682,7 @@
         "Moving budget between channels and regions",
         "Deciding where untagged spend belongs"
       ],
-      "notFor": "If you advertise in one channel and all leads arrive in one CRM view, the built-in reports will do. This is for teams that rebuild the same workbook every month.",
+      "bestFit": "Teams that rebuild the same workbook every month from several ad accounts, a CRM and a ledger. More channels, currencies and agencies mean more hours back, starting with the first month end.",
       "systems": [
         "Ad accounts, such as Google Ads, LinkedIn or Meta",
         "Web analytics, such as GA4 or Matomo",
@@ -717,7 +717,7 @@
       "faqs": [
         {
           "q": "Will our CFO be able to follow the numbers?",
-          "a": "That is the reason to use fixed rules. The joins follow the attribution model you and finance agreed, and each figure keeps a list of the source rows behind it. The model does not decide which campaign gets the credit."
+          "a": "Yes, line by line. Fixed rules join spend to pipeline with the attribution model you and finance agreed, and each figure keeps a list of the source rows behind it. Anything assigned by hand carries the name of the person who approved it."
         },
         {
           "q": "Our agency ignores our UTM names. What then?",
@@ -814,7 +814,7 @@
         "Confirming that the technical content is right",
         "Pressing publish"
       ],
-      "notFor": "If you publish one essay a month and the voice of its author is the point, write it yourself. This suits guides, release articles and product pages that have to be correct and keep coming.",
+      "bestFit": "Teams that publish guides, release articles and product pages every week and wait on busy experts. One recorded walkthrough gives it the material, and each draft arrives with its sources attached.",
       "systems": [
         "Document store, such as Confluence or SharePoint",
         "Call or walkthrough transcripts",
@@ -830,7 +830,7 @@
       "measures": [
         {
           "name": "Editing rounds per piece",
-          "why": "If this does not fall, the drafts are not good enough and you should say so."
+          "why": "Shows how quickly the drafts settle into your house style, and which kinds of piece are ready first."
         },
         {
           "name": "Minutes of expert time per article",
@@ -848,8 +848,8 @@
       ],
       "faqs": [
         {
-          "q": "Our buyers spot AI copy at once. Why would this read differently?",
-          "a": "It starts from your people explaining something, so the draft has their examples in it. It will still need an editor. If a recording contains nothing interesting, neither will the draft."
+          "q": "Our buyers know generic copy at once. How does this sound like us?",
+          "a": "It starts from your own people explaining something, so their examples and their words are in the draft. It then follows your style guide, glossary and banned phrases. Your editor adds the final touch and decides when it is ready."
         },
         {
           "q": "Are our roadmap and product specs sent anywhere?",
@@ -953,7 +953,7 @@
         "Shipping, repeating or dropping the variant",
         "Stopping a test early for a commercial reason"
       ],
-      "notFor": "If your site has a few thousand visitors a month, most tests would need the better part of a year. Talk to customers instead. This is for teams with enough traffic to run tests all the time.",
+      "bestFit": "Sites with enough traffic to keep several tests running, and more than one team that wants the same page. It sizes each test, watches the split daily and leaves you a record you can build on.",
       "systems": [
         "Testing tool, such as Optimizely, VWO or GrowthBook",
         "Web analytics",
@@ -968,7 +968,7 @@
       "measures": [
         {
           "name": "Tests that end with a usable result",
-          "why": "The others cost traffic and taught you nothing."
+          "why": "Each one teaches you something about your buyers that you can act on."
         },
         {
           "name": "Hours a broken variant stays live",
@@ -987,15 +987,15 @@
       "faqs": [
         {
           "q": "Can it roll out the winner by itself?",
-          "a": "You can set a rule for small copy changes. For anything that touches price, checkout or layout, let it prepare the result and have the test owner release it."
+          "a": "Yes, where you set a rule for it, for example for small copy changes. For anything that touches price, checkout or layout, it prepares the result and the test owner releases it. You decide how far that rule reaches."
         },
         {
-          "q": "Optimizely already runs our tests. What is left to do?",
-          "a": "The part around the tool: working out the sample, noticing that two tests overlap, reading the error log next to the results and keeping an honest archive. If your team already does this well, you do not need it."
+          "q": "Optimizely already runs our tests. What does this add?",
+          "a": "The work around the tool. It calculates the sample, notices when two tests overlap, reads the error log next to the results and keeps an archive of each verdict with its checks. Your testing tool goes on serving the variants."
         },
         {
-          "q": "We have to stop a test early for a seasonal launch. Is that a problem?",
-          "a": "No, it is a business decision. The log records that the test ended early and who decided, so nobody quotes it next year as proven."
+          "q": "Can we stop a test early for a seasonal launch?",
+          "a": "Yes, that is your business decision. The log records that the test ended early and who decided, so the result is read correctly next year and you know which test to run again."
         }
       ],
       "evidence": [
@@ -1091,7 +1091,7 @@
         "Deciding which tickets and disputes pause marketing",
         "Making an exception for a strategic account"
       ],
-      "notFor": "If all customer email leaves from one tool and has one owner, use the frequency cap in that tool. The trouble this worker deals with starts when a third team begins sending.",
+      "bestFit": "Companies where three or more teams write to the same customers from different tools. The more contacts and sites per account, the more it helps to have one limit and one view of open tickets.",
       "systems": [
         "CRM, with parent and child accounts",
         "Email or messaging tool, such as Braze or HubSpot",
@@ -1126,11 +1126,11 @@
       "faqs": [
         {
           "q": "Do we need a customer data platform first?",
-          "a": "No. It needs a way to recognize the same customer in your CRM, helpdesk and email tool, and an email address or account number is often enough. Where IDs do not line up, Discovery shows you how large the gap is."
+          "a": "No. It works with the CRM, helpdesk and email tool you have, and recognizes a customer by email address or account number. Where IDs do not line up, Discovery shows you how large the gap is and how to close it."
         },
         {
-          "q": "Could a hold stop an invoice or a security notice?",
-          "a": "It should never see them. Transactional, security and billing messages are left out of the rules, and only promotions, surveys and expansion emails can be held."
+          "q": "How do invoices and security notices get through?",
+          "a": "They always go out, because transactional, security and billing messages are left outside the rules. Only promotions, surveys and expansion emails can be held, and you decide which of those the limit covers."
         },
         {
           "q": "How does the account executive know that something was held?",

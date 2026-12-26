@@ -45,9 +45,9 @@ export default function AboutPage() {
           <div>
             <dt>What we believe</dt>
             <dd>
-              Most AI tools sell you a model and call it a worker. That isn&apos;t enough. A worker for accounts payable reads the invoice, matches it to the purchase
-              order, decides whether it needs approval, posts it to your ERP and tells you what it did, with an audit trail behind every step. That takes a separate layer
-              of rules, budgets and file limits, and a person on the decisions that matter. Monomind is the engine underneath it.
+              AI can run every digital part of a business, from end to end, so one person can lead a whole company. A Monoes worker reads the invoice, matches it to the
+              order, posts it to your ERP and tells you what it did, with an audit trail behind every step. Your rules guide it, and Monomind is the engine underneath.{" "}
+              <Link href="/whitepaper">Read why we believe it</Link>.
             </dd>
           </div>
         </dl>

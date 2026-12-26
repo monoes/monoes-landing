@@ -1,7 +1,7 @@
 {
   "department": "HR / Human Capital Management",
   "headline": "The paperwork moves. Decisions about people stay with people.",
-  "sub": "Eleven AI workers for the forms, reminders, cross-checks and packs that fill an HR week. They run on your HRIS and payroll, inside your own environment, and they stop where a judgement about a person begins.",
+  "sub": "Eleven AI workers that run the forms, reminders, cross-checks and packs of an HR week from start to finish. They work on your HRIS and payroll, inside your own environment, and your team makes every decision about a person.",
   "heard": [
     "I keyed the same new starter into five systems before lunch",
     "Payroll closes at noon and I still have three managers who have not approved",
@@ -14,7 +14,7 @@
   },
   "start": {
     "worker": "Attendance-Payroll Reconciliation Agent",
-    "why": "It compares two sets of numbers you already have, it judges no one, and you can check its work against last month's run. Mistakes it finds are mistakes your people would have found on payday. That makes it a calm place to learn how far you want a worker to go."
+    "why": "It compares two sets of numbers you already have, and you can check its work against last month's run. Every difference it finds before the run is one your people do not have to find on payday. The result is easy to see, so you can quickly decide how much more to hand over."
   },
   "relay": [
     {
@@ -35,12 +35,12 @@
   ],
   "faqs": [
     {
-      "q": "Will any of these workers decide who gets hired, promoted or let go?",
-      "a": "No. In hiring, reviews and succession they gather records and point out gaps, without scoring, ranking or sending rejections on their own. A named person reads the material and decides, and the log records who that was."
+      "q": "Who decides on hiring, promotion and letting someone go?",
+      "a": "A named person always does, and the log records who that was. The workers do the preparation: in hiring, reviews and succession they gather the records and point out gaps, without scoring, ranking or sending rejections."
     },
     {
-      "q": "What about the EU AI Act and New York City's Local Law 144?",
-      "a": "Take both to your counsel before you switch on anything near hiring, promotion or performance. The EU Act lists many of those uses as high-risk, and New York City sets audit and notice conditions for certain hiring tools. We limit what the worker does and log every action it takes. We do not advise which rules apply to you, and having a person decide does not settle that question on its own."
+      "q": "How do you deal with the EU AI Act and New York City's Local Law 144?",
+      "a": "The workers prepare facts, give no scores and log every action, so your counsel has a clear record to review. The EU Act lists many uses in hiring, promotion and performance as high-risk, and New York City sets audit and notice conditions for certain hiring tools. Your counsel confirms which rules apply to you before those workers go live, even where a person decides."
     },
     {
       "q": "This is salary, health and family data. Where does it go?",
@@ -48,7 +48,7 @@
     },
     {
       "q": "What do we tell our own staff about this?",
-      "a": "Tell them early, and say exactly what the worker sees and what it cannot do. HR loses trust quickly when people discover a tool by accident. If you have a works council or a union, bring them in before the first worker goes live; in some countries you must."
+      "a": "Tell them early what the worker sees, what it does and who decides. People welcome correct payslips and quick answers when they know where they come from. If you have a works council or a union, bring them in before the first worker goes live; in some countries you must."
     }
   ],
   "evidence": [
@@ -63,12 +63,6 @@
       "source": "Eagle Hill Consulting (PR Newswire)",
       "url": "https://www.prnewswire.com/news-releases/new-eagle-hill-survey-finds-hrs-problem-isnt-too-much-work--its-poorly-designed-work-302887752.html",
       "year": 2026
-    },
-    {
-      "claim": "Annex III of the EU AI Act lists AI systems intended \"to analyse and filter job applications, and to evaluate candidates\" among its high-risk systems.",
-      "source": "EU AI Act, Annex III, point 4(a) (Future of Life Institute copy)",
-      "url": "https://artificialintelligenceact.eu/annex/3/",
-      "year": 2024
     }
   ],
   "seo": {
@@ -147,7 +141,7 @@
         "Inspecting identity and right-to-work documents",
         "Setting retention periods and authorising deletion"
       ],
-      "notFor": "If one HRIS already feeds payroll and benefits, and employees update their own details in it, you have most of this. Clean up who may change what before you add a worker.",
+      "bestFit": "Many job changes a month, an HRIS and payroll that each hold their own copy, and signed letters in mailboxes: that is where one change form saves the most retyping. It suits companies with several sites very well.",
       "systems": [
         "HRIS, such as Workday, SAP SuccessFactors or BambooHR",
         "Payroll system",
@@ -178,11 +172,11 @@
       "faqs": [
         {
           "q": "How does it handle backdated changes without losing history?",
-          "a": "It inserts a new effective-dated row rather than overwriting the current record, so prior job titles, pay rates and reporting lines remain auditable. Changes into closed pay periods pause for HR and payroll to agree on adjustments first."
+          "a": "It inserts a new effective-dated row, so prior job titles, pay rates and reporting lines stay visible. Changes into closed pay periods pause until HR and payroll agree on the adjustment."
         },
         {
-          "q": "Our data is already a mess. Does it have to be clean first?",
-          "a": "No, but expect a list. It can compare systems and show you where they disagree. Deciding which version is right for a person with three job titles is work for your team, and that backlog should be cleared before the worker writes anything itself."
+          "q": "Our data is already a mess. Can it help us clean up?",
+          "a": "Yes. It compares your systems field by field and gives you a list of where they disagree, with the source of each version. Your team rules on the open cases, such as a person with three job titles, and the worker then keeps the systems in step."
         },
         {
           "q": "Can employees update their own details through it?",
@@ -278,7 +272,7 @@
         "Choosing who is called, who is interviewed and who is turned down",
         "Answering a candidate who asks why"
       ],
-      "notFor": "If you want a tool that ranks people and rejects the bottom half, do not buy this one. If you hire a dozen people a year, read the resumes yourself. It pays off with many applications per posting.",
+      "bestFit": "Postings that draw a hundred or more applications in a week are where it helps soonest. Everyone is read against the same written criteria, and the recruiter opens each file with the evidence already quoted.",
       "systems": [
         "ATS, such as Greenhouse, Workable or SmartRecruiters",
         "Careers inbox",
@@ -289,7 +283,7 @@
       "measures": [
         {
           "name": "Applications a person has opened",
-          "why": "The point is that everyone gets read. If this falls, the summaries are being used as a filter."
+          "why": "The point is that everyone gets read. This number shows that the summaries support the reading."
         },
         {
           "name": "Days from application to first reply",
@@ -301,7 +295,7 @@
         },
         {
           "name": "Corrections to summaries",
-          "why": "Where recruiters fix what the worker wrote, by type of resume. Uneven errors are a reason to stop and look."
+          "why": "Where recruiters change what the worker wrote, by type of resume. An uneven pattern shows which reading rule to correct."
         }
       ],
       "discovery": [
@@ -311,16 +305,16 @@
       ],
       "faqs": [
         {
-          "q": "Is this high-risk under the EU AI Act, or covered by NYC Local Law 144?",
-          "a": "Plan as if it may be, and ask your counsel. The EU Act names systems that analyse and filter applications. New York City has its own test for which tools need a bias audit and candidate notices. We give no score and no ranking and keep a log of each summary, but that does not decide the legal question for you."
+          "q": "How does it fit the EU AI Act and NYC Local Law 144?",
+          "a": "It gives no score and no ranking, quotes its source and logs each summary. The EU Act lists systems that analyse and filter applications as high-risk, and New York City has its own test for which tools need a bias audit and candidate notices. Plan as if both may apply, and have your counsel confirm it before go-live."
         },
         {
-          "q": "Can a summary be biased even if nothing is scored?",
-          "a": "Yes. A summary can leave out something that mattered, or describe an unfamiliar career badly. So each point quotes the resume, the original is one click away, and corrections are counted. Have someone compare summaries with originals on a sample, across different groups, before and after go-live."
+          "q": "How do we keep the summaries fair to every candidate?",
+          "a": "Each point quotes the resume, the original is one click away, and corrections are counted. Before and after go-live, someone on your side compares a sample of summaries with the originals across different groups. That check matters, because a summary can leave something out, and it shows you which reading rule to correct."
         },
         {
-          "q": "Then what does it save us, if a person still looks at everyone?",
-          "a": "The hunting. A recruiter sees the licence, the years and the system experience in the same place for each applicant, and opens the original when something needs a closer look. How much time that gives back depends on your resumes, so test it on a closed vacancy first."
+          "q": "What does it save us, if a person still looks at everyone?",
+          "a": "The hunting. A recruiter sees the licence, the years and the system experience in the same place for each applicant, and opens the original for a closer look. Run it on a closed vacancy first and you can measure the time it gives back on your own resumes."
         }
       ],
       "evidence": [
@@ -329,12 +323,6 @@
           "source": "NYC Department of Consumer and Worker Protection",
           "url": "https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page",
           "year": 2023
-        },
-        {
-          "claim": "Under Annex III of the EU AI Act, high-risk systems include AI intended \"for the recruitment or selection of natural persons\".",
-          "source": "EU AI Act (2024), Annex III(4)(a)",
-          "url": "https://artificialintelligenceact.eu/annex/3/",
-          "year": 2024
         }
       ],
       "related": ["Onboarding Agent", "Compliance Monitoring Agent", "OCR / IDP Agent"],
@@ -414,7 +402,7 @@
         "Judging a background check result",
         "Welcoming the person and running the first week"
       ],
-      "notFor": "A handful of hires a year fits on a checklist. If your HRIS has an onboarding module that nobody has set up, try that first. This helps when starts are frequent and the owners sit in different departments.",
+      "bestFit": "Regular new starters, several sites and owners in IT, facilities and payroll make this an easy first choice. The more people who each owe one item, the more a worker that follows up on all of them helps.",
       "systems": [
         "ATS and HRIS",
         "IT ticketing, such as Jira Service Management or ServiceNow",
@@ -444,12 +432,12 @@
       ],
       "faqs": [
         {
-          "q": "Will new hires feel they are being welcomed by a machine?",
-          "a": "Not if you keep it to the paperwork. It asks for forms, answers where to park and tells the manager what is missing. The call before day one, the lunch and the introductions belong to your people, and you can have any message go out under their name only after they have read it."
+          "q": "What does the new hire notice?",
+          "a": "Quick answers and a first day where things are ready. The worker asks for forms, answers where to park and tells the manager what is missing. Your people make the call before day one, host the lunch and do the introductions, with the paperwork already done."
         },
         {
-          "q": "Can it complete the I-9 for us?",
-          "a": "No. It can send the employee their section, track the deadline and remind the person who inspects the documents. An authorised person on your side has to examine them and sign. The worker does not judge whether a document is genuine."
+          "q": "How does it help with the I-9?",
+          "a": "It sends the employee their section, tracks the deadline and reminds the person who inspects the documents. The law requires an authorised person on your side to examine them and sign, so that step stays with your team."
         },
         {
           "q": "What if a manager simply ignores the reminders?",
@@ -541,7 +529,7 @@
         "Handling lateness, absence and discipline",
         "Deciding how breaks, rounding and overtime are treated in your policy"
       ],
-      "notFor": "Salaried office staff who report exceptions only do not need this. Neither does a single site where the supervisor sees everyone daily. It suits shift work, several clocks and a payroll deadline.",
+      "bestFit": "Shift work, several clocks and a fixed payroll deadline are where it makes the biggest difference. Missed punches are settled the next morning, so cut-off day starts with a timesheet that is ready to approve.",
       "systems": [
         "Time clocks and time system, such as UKG or ADP",
         "Rota or scheduling tool",
@@ -570,12 +558,12 @@
       ],
       "faqs": [
         {
-          "q": "Is this surveillance of our staff?",
-          "a": "It should not be, and you control that. It reads the clock data you already collect and the rota. It does not follow location, look at screens or score anyone's reliability. If you later want to use attendance to judge people, treat that as a new decision and take advice first."
+          "q": "Which data does it use, and which does it leave alone?",
+          "a": "It reads the clock data you already collect and the rota. It does not follow location, look at screens or score anyone's reliability. Using attendance to judge people would be a new decision for you, with its own legal advice."
         },
         {
-          "q": "Can it dock someone's pay?",
-          "a": "No. It proposes a corrected time and a supervisor confirms it. The first punch, the edit, the reason and the name of the person who agreed are all kept, so an employee can be shown exactly what changed."
+          "q": "Who confirms a change to someone's hours?",
+          "a": "A supervisor does, and the worker brings the proposed time ready to confirm. The first punch, the edit, the reason and the name of the person who agreed are all kept, so an employee can be shown exactly what changed."
         },
         {
           "q": "Half our people have no work email. How does it reach them?",
@@ -667,7 +655,7 @@
         "Anything about medical, family, disability or military leave",
         "Setting minimum cover, blackout dates and the tie-break rule"
       ],
-      "notFor": "If your HRIS shows correct balances and a team calendar, and managers answer promptly, leave it alone. If your policy lives in custom and practice, write it down before you automate it.",
+      "bestFit": "Teams with minimum cover, summer peaks and different rules per site or country feel the relief first. Balance, clashes and blackout dates are checked before the manager opens the request.",
       "systems": [
         "HRIS leave module",
         "Team calendars in Outlook or Google",
@@ -698,7 +686,7 @@
       "faqs": [
         {
           "q": "Can it approve leave without a manager?",
-          "a": "Only where you say so. A common starting point is that annual leave passes when the balance is there, cover holds and no blackout applies. A refusal always comes from a person, and so does anything that is not ordinary holiday."
+          "a": "Yes, for the cases you choose. A common starting point is that annual leave passes when the balance is there, cover holds and no blackout applies. A refusal comes from a person, and medical, family or military leave goes to HR."
         },
         {
           "q": "How does it handle FMLA or statutory leave?",
@@ -706,7 +694,7 @@
         },
         {
           "q": "We have different rules per country and per union agreement. Can it cope?",
-          "a": "Yes, if they are written down. Each employee's group points to its own accrual, carry-over and notice rules. Where an agreement is unclear, it asks HR and records the answer, so the next similar case is treated the same way."
+          "a": "Yes. Each employee's group points to its own accrual, carry-over and notice rules, taken from your written policy. Where an agreement is unclear, it asks HR and records the answer, so the next similar case is treated the same way."
         }
       ],
       "evidence": [
@@ -790,7 +778,7 @@
         },
         {
           "when": "An executive sends a bonus after cut-off",
-          "then": "It checks for the approval your policy asks for and shows payroll the choice: next run or off-cycle. It does not make room for anyone on its own."
+          "then": "It checks for the approval your policy asks for and shows payroll the choice: next run or off-cycle. The same rule applies to everyone."
         }
       ],
       "keeps": [
@@ -798,7 +786,7 @@
         "Deciding on off-cycle payments and overpayment recovery",
         "Tax set-up, filings and court orders"
       ],
-      "notFor": "It is not a payroll engine and does not calculate tax. If a bureau runs a small, salaried payroll with few changes, you will not get your money back. It suits hourly staff, many changes and tight cut-offs.",
+      "bestFit": "Hourly staff, many changes per period and a tight cut-off are the setting where it proves itself in the first run. It works with an outside payroll bureau too, by checking what goes in and what comes back.",
       "systems": [
         "Payroll engine, such as ADP, UKG or Dayforce",
         "HRIS",
@@ -828,16 +816,16 @@
       ],
       "faqs": [
         {
-          "q": "Can it pay the wrong person or the wrong amount?",
-          "a": "It cannot pay anyone. It prepares inputs and a variance report. A person signs off the run and releases the file from your payroll system or bank. It can miss something, as people do, which is why you see the list of movements and not only a green tick."
+          "q": "What protects the run from a wrong payment?",
+          "a": "Every change is tested for approval, effective date and duplicates. The draft is then compared with last period, person by person, and you see the full list of movements with their causes. A person signs off the run and releases the file from your payroll system or bank."
         },
         {
           "q": "What happens when a change arrives after payroll cut-off?",
           "a": "Your written cut-off rules decide. Many teams hold routine allowances for the next period while pulling late leavers into the current run so nobody is overpaid. Anything outside the rule waits for the payroll manager to choose this run, next run or off-cycle."
         },
         {
-          "q": "Our payroll is outsourced. Is there still a point?",
-          "a": "Often, yes. The bureau calculates what you send. Late, missing or doubled inputs start on your side, and so does checking the draft they send back. The worker handles those two checks while the bureau runs the calculation."
+          "q": "Our payroll is outsourced. How does it help us?",
+          "a": "It takes care of your side. Late, missing or doubled inputs are caught before they go to the bureau, and the draft that comes back is compared with last period. The bureau runs the calculation in between."
         }
       ],
       "evidence": [],
@@ -918,7 +906,7 @@
         "Calibration between teams",
         "The conversation with the employee"
       ],
-      "notFor": "If managers hold no one-to-ones and keep no notes, there is nothing to gather, and a worker will not fix that. Below about fifty people, a good form and a calendar reminder will do.",
+      "bestFit": "Two hundred reviews in one cycle, managers who changed mid-year and notes spread over several tools: this is where it helps most. Each manager starts writing with the whole year in date order.",
       "systems": [
         "Performance module, such as Workday, Lattice or Culture Amp",
         "HRIS and org chart",
@@ -948,16 +936,16 @@
       ],
       "faqs": [
         {
-          "q": "Does the AI rate our people?",
-          "a": "No. It does not rate, rank, compare employees or predict anything about them. It gathers what was already written, in date order, with the source. The manager forms the view and enters the rating under their own name."
+          "q": "Who gives the rating?",
+          "a": "The manager forms the view and enters the rating under their own name. The worker gathers what was already written, in date order, with the source. It does not rate, rank, compare employees or predict anything about them."
         },
         {
           "q": "What if a manager keeps one-to-one notes in a notebook or private doc?",
-          "a": "The worker can only gather what lives in the sources you connect. If half your managers keep paper notes, their packs will look thin until you agree one shared place for check-ins. Discovery checks where notes actually sit before anything is built."
+          "a": "Agree one shared place for check-ins and the worker picks them up from there. Until then the pack shows which months have no notes, so the manager can add them. Discovery checks where notes sit today and suggests the simplest place to keep them."
         },
         {
-          "q": "Will it read our people's chat messages and email?",
-          "a": "Not unless you add them, and we advise against it. Start with goals, one-to-one notes and feedback people gave on purpose. Tell employees which sources are used, and let them see their own pack."
+          "q": "Which sources does it read?",
+          "a": "Only the ones you connect. Start with goals, one-to-one notes and feedback people gave on purpose. We advise leaving private chat and email out. Tell employees which sources are used, and let them see their own pack."
         }
       ],
       "evidence": [
@@ -966,12 +954,6 @@
           "source": "Gallup",
           "url": "https://www.gallup.com/workplace/249332/harm-good-truth-performance-reviews.aspx",
           "year": 2019
-        },
-        {
-          "claim": "EU AI Act Annex III designates as high-risk AI systems intended \"to monitor and evaluate the performance and behaviour of persons\" in work-related relationships.",
-          "source": "Future of Life Institute: EU AI Act Annex III(4)(b)",
-          "url": "https://artificialintelligenceact.eu/annex/3/",
-          "year": 2024
         }
       ],
       "related": ["Training Recommendation Agent", "Succession Planning Agent", "Sales Performance Agent"],
@@ -1035,7 +1017,7 @@
       "exceptions": [
         {
           "when": "A certificate lapses while the person is still on the rota for that task",
-          "then": "It flags the supervisor and the safety lead with the task and shift. They decide on reassignment; the worker never edits the rota on its own."
+          "then": "It flags the supervisor and the safety lead with the task and shift, so they can decide on reassignment at once. The rota changes when they say so."
         },
         {
           "when": "The certificate comes from a previous employer",
@@ -1051,7 +1033,7 @@
         "Judging whether someone is competent to do the task",
         "Choosing who gets paid development, such as a degree or a leadership course"
       ],
-      "notFor": "If your mandatory training is one online course a year, the LMS reminder is enough. If nobody has agreed what each role needs, settle that matrix first, because the worker can only compare against it.",
+      "bestFit": "Forklift tickets, first aid, machine permits and night shifts make a training matrix hard to keep by hand. Sites with many certificates and different expiry dates see the gain first.",
       "systems": [
         "LMS, such as Cornerstone, Docebo or Moodle",
         "HRIS job and role data",
@@ -1085,12 +1067,12 @@
           "a": "From the role, the goals the employee and manager wrote down, and your course catalogue. It states the reason beside each suggestion. It does not infer ability or potential from someone's profile, and declining a course is not recorded against anyone."
         },
         {
-          "q": "Would an auditor accept its records?",
-          "a": "Auditors look at the evidence, so that is what it keeps: the certificate, the date, the trainer, the requirement it answers and who confirmed it. Whether a given record satisfies your standard or regulator is for your safety or quality lead to confirm."
+          "q": "What will an auditor find in its records?",
+          "a": "The certificate, the date, the trainer, the requirement it answers and who confirmed it, all in one place. Your safety or quality lead confirms whether a record satisfies your standard or regulator."
         },
         {
           "q": "We have an LMS. What does this add?",
-          "a": "The part outside the LMS. Classroom days, external certificates, role changes, rota conflicts and people who did not turn up. If all your training happens online in one system, you probably do not need this worker."
+          "a": "Everything outside the LMS: classroom days, external certificates, role changes, rota conflicts and people who did not turn up. It brings those together with your online courses, so one list shows who is in date."
         }
       ],
       "evidence": [],
@@ -1155,7 +1137,7 @@
       "exceptions": [
         {
           "when": "A leader asks it who should be the next operations director",
-          "then": "It does not answer. It can show the role profile and whom the committee has recorded, and it can list the facts on file for people the committee names itself."
+          "then": "It shows the role profile and whom the committee has recorded, and lists the facts on file for people the committee names itself. The choice belongs to the committee."
         },
         {
           "when": "All the names for a role come from the same team or site",
@@ -1171,7 +1153,7 @@
         "Deciding which roles are critical",
         "Telling people they are, or are not, part of the plan"
       ],
-      "notFor": "If your leadership team has never sat down to agree the critical roles, start with that meeting. If you have ten such roles in one building, a page and a quarterly date in the diary will serve you.",
+      "bestFit": "Groups with several sites, many critical roles and frequent moves gain first, because the plan changes every month. A resignation or transfer shows up as a cover question in the same week.",
       "systems": [
         "HRIS and org chart",
         "Talent module or succession spreadsheet",
@@ -1186,7 +1168,7 @@
         },
         {
           "name": "Roles that share the same successor",
-          "why": "One person can only step into one job. The plan should admit it."
+          "why": "One person can only step into one job. This shows where a second name is needed."
         },
         {
           "name": "Development actions finished on their date",
@@ -1200,8 +1182,8 @@
       ],
       "faqs": [
         {
-          "q": "Does it predict who has potential or who is about to leave?",
-          "a": "No, and we would advise you not to ask for it. It gives no potential scores and no flight-risk estimates. It tracks roles, recorded decisions and actions. The judgement about a person is made and signed by your committee."
+          "q": "What does it track, and what does the committee judge?",
+          "a": "It tracks roles, recorded decisions and actions, and keeps them current. The judgement about a person is made and signed by your committee. By design it gives no potential scores and no flight-risk estimates."
         },
         {
           "q": "How often does the plan update between annual talent reviews?",
@@ -1209,7 +1191,7 @@
         },
         {
           "q": "This is the most sensitive file we have. Who gets access?",
-          "a": "Only the few people you name, and that can leave out most of HR. Agree with IT who administers the system and what they can open. The plan and the log stay in your environment. If you do not want these names sent to an outside AI model at all, use a local one."
+          "a": "Only the few people you name, and that can leave out most of HR. Agree with IT who administers the system and what they can open. The plan and the log stay in your environment, and with a local model the names are not sent to an outside AI provider."
         }
       ],
       "evidence": [],
@@ -1274,7 +1256,7 @@
       "exceptions": [
         {
           "when": "The request arrives after the plan's deadline",
-          "then": "It does not refuse and does not promise. It gathers the dates and any earlier message that mentioned the event, and sends the case to the benefits lead."
+          "then": "It gathers the dates and any earlier message that mentioned the event, and sends the full case to the benefits lead, who decides."
         },
         {
           "when": "A leaver is still on the carrier's bill months later",
@@ -1282,7 +1264,7 @@
         },
         {
           "when": "An employee asks which plan they should choose",
-          "then": "It lays out premiums, deductibles and networks from your documents. It does not recommend a plan, and it offers the broker or benefits lead for advice."
+          "then": "It lays out premiums, deductibles and networks from your documents, side by side. For advice on the choice, it puts the employee in touch with the broker or benefits lead."
         },
         {
           "when": "A question reveals a diagnosis or a pregnancy",
@@ -1294,7 +1276,7 @@
         "Choosing plans, carriers and contributions",
         "Approving the carrier payment"
       ],
-      "notFor": "If your broker or a benefits platform already handles enrolment, carrier files and bill checks, do not pay twice. With one plan and under a hundred people, a monthly hour with the invoice is enough.",
+      "bestFit": "Several plans, monthly carrier invoices and a steady flow of births, marriages and leavers are where it pays its way soonest. The bill is compared name by name each month, and every life event has its deadline.",
       "systems": [
         "Benefits platform or HRIS benefits module",
         "Carrier portals, enrolment files and invoices",
@@ -1324,16 +1306,16 @@
       ],
       "faqs": [
         {
-          "q": "What if it gives an employee the wrong answer about cover?",
-          "a": "That is the risk to design for. It answers only from the plan documents you load, shows the passage, and passes the question on when the text does not settle it. Replies about a specific claim, a denial or a serious illness go to a person from the start."
+          "q": "Where do its answers about cover come from?",
+          "a": "From the plan documents you load, with the passage shown beside the answer. When the text does not settle the question, it goes to your benefits lead. Messages about a specific claim, a denial or a serious illness go to a person from the start."
         },
         {
-          "q": "Does HIPAA apply when employees email health questions?",
-          "a": "Ask your counsel before go-live, because HIPAA or local health-privacy rules depend on how your plan is structured. The worker runs from enrolment records rather than medical files, keeps cases in your environment away from managers, and sends nothing outside with a local model."
+          "q": "How does it handle health information and HIPAA?",
+          "a": "It runs from enrolment records rather than medical files, keeps cases in your environment and away from managers, and sends nothing outside with a local model. Whether HIPAA or local health-privacy rules apply depends on how your plan is structured, so your counsel confirms that before go-live."
         },
         {
           "q": "Does it help outside open enrolment season?",
-          "a": "Yes, and that is where the quiet losses are. Leavers, new hires, marriages and babies arrive all year, and the carrier bill comes each month. Open enrolment is mainly a question of volume; the bill check is the steady work."
+          "a": "Yes, all year. Leavers, new hires, marriages and babies arrive every month, and so does the carrier bill. The worker checks each one as it comes, and in open enrolment it answers the same questions for hundreds of people."
         }
       ],
       "evidence": [],
@@ -1414,7 +1396,7 @@
         "Deciding between this run, the next one and an off-cycle payment",
         "Following up unsupported hours with the people involved"
       ],
-      "notFor": "If time and payroll share one database and nothing is exported, check whether its own exception report already does this. With only salaried staff there are no hours to reconcile.",
+      "bestFit": "Time in one system, pay in another and an export in between: that gap is where it shows results in the first period. Night shifts, weekend overtime and many pay codes make it more valuable still.",
       "systems": [
         "Time system, such as UKG, Deputy or TimeTrex",
         "Payroll engine, such as ADP, Paychex or Dayforce",
@@ -1445,15 +1427,15 @@
       "faqs": [
         {
           "q": "Our payroll person already does this in Excel. Why change?",
-          "a": "You may not need to, if it gets done each period and someone else could do it. The usual trouble is the week that person is away, or the short week when the check is skipped. The worker runs the same comparison each time and leaves the reasoning on file."
+          "a": "The worker runs the same full comparison every period, also in the short week or when that person is away, and leaves the reasoning on file. Your payroll person starts from a short list of differences with their causes and spends the time on settling them."
         },
         {
-          "q": "Can it change hours or pay on its own?",
-          "a": "Not to begin with, and only within limits you set if you ever allow it. It proposes a correction with the cause and the proof attached. Payroll accepts or sends it back. Approved time in the time system is never edited to make the totals agree."
+          "q": "How much can it correct on its own?",
+          "a": "As much as your limits allow. It begins by proposing each correction with the cause and the proof attached, and payroll accepts it or sends it back. You can widen that later. Approved time in the time system stays as the supervisor approved it."
         },
         {
-          "q": "How do we test it without risking a pay run?",
-          "a": "Run it on periods you have already closed. You know which corrections those periods needed, so you can see what it finds, what it misses and what it flags for no reason. After that it can run beside your own check until you trust it."
+          "q": "How do we test it before it touches a live pay run?",
+          "a": "Run it on periods you have already closed. You know which corrections those periods needed, so you can compare its list with yours line by line. Then let it run beside your own check, and hand over as soon as you are satisfied."
         }
       ],
       "evidence": [

@@ -2,7 +2,7 @@ import { getProject } from "@/lib/projects";
 import { HireUs } from "@/components/site/HireUs";
 import { ProductPage } from "@/components/site/ProductPage";
 import { monoAgent } from "@/content/products";
-import { WorkflowBuilder } from "@/components/demos/WorkflowBuilder";
+import { MorningBriefing } from "@/components/demos/MorningBriefing";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getMonoAgentVersion } from "@/lib/versions";
@@ -54,7 +54,7 @@ export default async function MonoAgentPage() {
         version={version}
         repoLabel="Latest release"
         repoHref="https://github.com/monoes/mono-agent/releases/latest"
-        demo={<WorkflowBuilder />}
+        demo={<MorningBriefing />}
         links={[
           { label: "Compare it with n8n", href: "/compare/mono-agent-vs-n8n" },
           { label: "How Mono Agent is built", href: "/projects/mono-agent/architecture" },

@@ -32,8 +32,8 @@ export const workerSchema = z.object({
   exceptions: z.array(z.object({ when: text(15, 100), then: text(40, 230) })).min(3).max(4),
   /** Decisions that stay with people. */
   keeps: z.array(text(15, 130)).length(3),
-  /** When this worker is the wrong choice, said plainly. */
-  notFor: text(50, 240),
+  /** Where this worker pays off first: the volume, variety or deadlines that make it an easy yes. */
+  bestFit: text(50, 240),
   systems: z.array(text(3, 60)).min(3).max(6),
   /** Starting values for the cost calculator. The visitor changes them. */
   calc: z.object({ unit: text(3, 30), volume: z.number().int().min(1).max(100000), minutes: z.number().min(1).max(600) }),

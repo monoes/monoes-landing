@@ -100,7 +100,7 @@ export const agentComparisons: Guide[] = [
     description:
       "What Monomind adds on top of Claude Code's built-in subagents, skills and hooks, what it costs, and when plain Claude Code is enough.",
     summary:
-      "Claude Code already has subagents, custom agents, skills, slash commands, hooks and MCP support. Monomind adds what it lacks: memory that persists across sessions in local SQLite, a codebase knowledge graph for impact analysis, document retrieval injected into prompts, ready-made agents and 40 workflow commands, agent orgs that run as their own process outside the session, and a prompt-injection gate. Small projects often don't need it.",
+      "Claude Code already has subagents, custom agents, skills, slash commands, hooks and MCP support. Monomind adds what it lacks: memory that persists across sessions in local SQLite, a codebase knowledge graph for impact analysis, document retrieval injected into prompts, ready-made agents and 40 workflow commands, agent orgs that run as their own process outside the session, and a prompt-injection gate.",
     updated: UPDATED,
     sections: [
       {

@@ -17,7 +17,7 @@ function Slider({ label, value, onChange, min, max, step, show }: { label: strin
   );
 }
 
-/** What the work costs today, from the visitor's own numbers. It makes no claim about savings. */
+/** What the work costs today, from the visitor's own numbers. It never states a saving: we have none measured. */
 export function CostCalculator({ unit, volume: v0, minutes: m0 }: { unit: string; volume: number; minutes: number }) {
   const [volume, setVolume] = useState(v0);
   const [minutes, setMinutes] = useState(m0);
@@ -38,7 +38,7 @@ export function CostCalculator({ unit, volume: v0, minutes: m0 }: { unit: string
           Today this takes <b>{hours.format(perMonth)} hours</b> a month, or about <b className="accent">{money.format(cost * 12)}</b> a year.
         </p>
         <p className="wk-fine">
-          {cost < 500 && "At this volume, ask us first whether it is worth it. "}These are your numbers, multiplied. How much of it a worker can take over is what Discovery finds out.
+          These are your own numbers, multiplied. It is time a worker can start giving back, and Discovery shows you how.
         </p>
       </div>
     </div>

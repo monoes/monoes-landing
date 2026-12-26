@@ -12,7 +12,7 @@ export function WorkforceHero() {
           Digital workers that <b>finish the job.</b>
         </>
       }
-      sub="A worker that reads the invoice, checks it, gets approval and posts it, in the ERP, CRM and email you already run. It works around the clock, and a person decides anything high-risk."
+      sub="A worker that reads the invoice, checks it, gets approval and posts it, in the ERP, CRM and email you already run. It works around the clock, and you choose which decisions reach you."
     >
       <div className="wk-ctas">
         <a className="btn btn-primary" href="#discovery" data-cta="workforce-hero-discovery">

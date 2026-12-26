@@ -14,7 +14,7 @@
   },
   "start": {
     "worker": "Technician Scheduling Agent",
-    "why": "A bad dispatch costs you twice, once in driving and again in the repeat visit. Scheduling is where skills, site access and stock can be checked together, in the FSM tool your dispatchers already have open. If your van counts are badly wrong, fix parts first, because every assignment depends on them."
+    "why": "A bad dispatch costs you twice, once in driving and again in the repeat visit. Scheduling is where skills, site access and stock can be checked together, in the FSM tool your dispatchers already have open. Add the Spare Parts Agent next, so each assignment also rests on checked van counts."
   },
   "relay": [
     {
@@ -40,7 +40,7 @@
     },
     {
       "q": "Can a worker move an emergency call or bump a VIP customer without asking dispatch?",
-      "a": "Only where you have written a rule that allows it. Taking a tech off a contracted visit, authorizing overtime or changing a customer's window would normally go to a named dispatcher, with the options laid out."
+      "a": "Yes, wherever you write a rule that allows it. Taking a tech off a contracted visit, authorizing overtime or changing a customer's window would normally go to a named dispatcher, with the options laid out. You decide how wide the rule gets."
     },
     {
       "q": "Where do customer site records, asset histories and GPS logs live?",
@@ -145,7 +145,7 @@
         "Approving overtime, subcontractors and out-of-hours callouts",
         "Agreeing an SLA extension with a client"
       ],
-      "notFor": "With five vans, residential calls, similar skills and no contract SLAs, the calendar view in your FSM tool will do.",
+      "bestFit": "Contract work with response clocks, OEM certifications and site passes, where the closest van is often the wrong one. Teams that take P1 calls on top of a full routine board gain soonest.",
       "systems": [
         "FSM platform (ServiceTitan, Dynamics 365, Salesforce or IFS)",
         "ERP van inventory and asset register",
@@ -178,8 +178,8 @@
       ],
       "faqs": [
         {
-          "q": "Will it send an uncertified technician to stop the response clock?",
-          "a": "Certifications and site passes are set up as filters, so someone without them is not on the list to choose from. If nobody qualified is free, dispatch hears about it straight away, with the time left and the nearest alternatives."
+          "q": "How does it make sure the technician is allowed to do the job?",
+          "a": "Certifications and site passes are set up as filters, so only people who hold them are on the list to choose from. If nobody qualified is free, dispatch hears about it straight away, with the time left and the nearest alternatives."
         },
         {
           "q": "Our dispatchers know things about sites that are not in the FSM. What happens to that?",
@@ -187,7 +187,7 @@
         },
         {
           "q": "Does this replace our FSM software?",
-          "a": "No. The FSM stays the system of record and the place dispatchers work. The worker reads from it and writes approved assignments back, as far as your version allows. Discovery checks that."
+          "a": "It works with the FSM you have, which stays the system of record and the place dispatchers work. The worker reads from it and writes approved assignments back. Discovery settles how that connection is made for your version."
         }
       ],
       "evidence": [
@@ -283,7 +283,7 @@
         "Putting off a preventive visit until tomorrow",
         "Calling a key account when their window will slip"
       ],
-      "notFor": "If technicians spend the whole day at one site, there is no route to improve. This fits vans with several stops a day and customers who were promised a time.",
+      "bestFit": "Vans with several stops a day and customers who were promised a time. Neighboring territories and jobs that often run long give it the most swaps to find.",
       "systems": [
         "FSM dispatch and mobile app",
         "Fleet GPS and telematics (Samsara, Geotab or Verizon)",
@@ -321,11 +321,11 @@
         },
         {
           "q": "Does it check that the other van can do the job?",
-          "a": "It compares skills, site access and the recorded van stock before it proposes a handover. If your stock records are unreliable, add a rule that the receiving tech confirms the part first."
+          "a": "Yes. It compares skills, site access and the recorded van stock before it proposes a handover. You can add a rule that the receiving tech confirms the part first, which is useful while your stock records are being cleaned up."
         },
         {
           "q": "Can it work with our GPS trackers?",
-          "a": "In most cases, if the tracking service lets you export positions or read them through an API. Discovery checks how often yours updates. A position every ten minutes is fine for planning and too coarse for a live ETA."
+          "a": "Yes, when the tracking service lets you export positions or read them through an API. Discovery checks how often yours updates. A position every ten minutes is fine for planning, and a faster feed gives you live ETAs as well."
         }
       ],
       "evidence": [],
@@ -414,7 +414,7 @@
         "Approving rush freight or a buy from a new supplier",
         "Counting the vans and writing off what is missing"
       ],
-      "notFor": "If your vans carry cheap consumables and no serialized parts or warranty returns, reorder points at the depot are enough.",
+      "bestFit": "Fleets of vans that carry serialized boards, valves and compressors, with warranty returns on a deadline. The first evening check already shows which of tomorrow's jobs lacks a part.",
       "systems": [
         "ERP inventory and warehouse module",
         "FSM work orders and mobile parts log",
@@ -447,16 +447,16 @@
       ],
       "faqs": [
         {
-          "q": "Our van counts are already wrong. Is that a problem?",
-          "a": "It is the first problem to deal with. Start with a physical count of each van, or the worker will plan from fiction. After that it compares job notes with logged parts and asks about differences while the technician still remembers the job."
+          "q": "Our van counts are wrong. Can we still start?",
+          "a": "Yes, and a physical count of each van is the first step. From then on the worker compares job notes with logged parts and asks about differences while the technician still remembers the job, so the count keeps up with the van."
         },
         {
           "q": "Can it order from suppliers on its own?",
-          "a": "We would not start there. Let it draft depot picks, transfers and purchase requests, with purchasing approving anything that leaves the company. You can later allow small repeat orders from agreed suppliers, up to a limit you set."
+          "a": "Yes, for repeat orders from agreed suppliers, up to a limit you set and can raise. It also drafts depot picks, transfers and purchase requests. A common start is that purchasing approves anything that leaves the company."
         },
         {
-          "q": "Do technicians get more paperwork for warranty returns?",
-          "a": "They still have to record the serial number and bring the old part back. The worker can prepare the return form from the work order and remind them which parts on the van are close to the deadline."
+          "q": "What do technicians have to do for warranty returns?",
+          "a": "They record the serial number and bring the old part back. The worker prepares the return form from the work order and reminds them which parts on the van are close to the deadline."
         }
       ],
       "evidence": [],

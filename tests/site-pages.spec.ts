@@ -28,10 +28,25 @@ test("every figure in the white paper links to a listed source, and every source
   expect(new Set(refs)).toEqual(new Set(sources));
 });
 
-test("the white paper calculator responds", async ({ page }) => {
+test("the white paper is all show: no controls that do nothing", async ({ page }) => {
   await page.goto("/whitepaper");
-  const box = page.locator("#cost");
-  const before = await box.innerText();
-  await box.locator("input[type=range]").first().press("ArrowRight");
-  await expect(box).not.toHaveText(before);
+  await expect(page.locator("main input, main select")).toHaveCount(0);
+  await expect(page.locator(".wp-depts a")).toHaveCount(23);
+  const loop = page.locator(".wp-loop");
+  await loop.scrollIntoViewIfNeeded();
+  await expect(loop).toHaveAttribute("data-play", "run");
+});
+
+test("the product demos play by themselves", async ({ page }) => {
+  await page.goto("/projects/monomind");
+  await page.locator(".st-demo").scrollIntoViewIfNeeded();
+  await expect(page.locator(".st-demo button")).toHaveCount(0);
+  await expect(page.locator(".st-demo")).toContainText("Sprint complete", { timeout: 15_000 });
+});
+
+test("no page talks AI down", async ({ request }) => {
+  const doubts = /not always|when not to hire|no published client|the honest part|because we would be guessing|worth automating/i;
+  for (const path of [...PAGES, "/", "/workforce/capabilities", "/workforce/capabilities/finance-accounting", "/workforce/capabilities/finance-accounting/ap-automation"]) {
+    expect(await (await request.get(path)).text(), path).not.toMatch(doubts);
+  }
 });

@@ -35,12 +35,12 @@
   ],
   "faqs": [
     {
-      "q": "We are a small engineering team. Do we have enough volume for R&D / PLM workers?",
-      "a": "Possibly not. If you ship one product line with a handful of ECOs a quarter and one engineer owns the BOM, good PDM templates usually cover it. These workers make sense when several disciplines, contract manufacturers or frequent revisions keep causing rework at release."
+      "q": "We are a small engineering team. Is this for us too?",
+      "a": "Yes. In a small team the same engineers design, release and chase votes, so the clerical work weighs more. The workers trace where-used, count stock and collect approvals while your engineers design. Teams with several disciplines, a contract manufacturer or frequent revisions notice it first."
     },
     {
-      "q": "Will a worker modify our CAD models, drawings or released BOMs on its own?",
-      "a": "No. It checks drawings, BOMs, AVL records and ERP stock, then prepares redline summaries, impact packs and draft change notices. Releasing a drawing, approving an ECO or locking a prototype gate always waits for your named engineers and Change Control Board."
+      "q": "How far does a worker go with CAD models, drawings and released BOMs?",
+      "a": "It checks drawings, BOMs, AVL records and ERP stock, then prepares redline summaries, impact packs and draft change notices. Your named engineers and Change Control Board release the drawing, approve the ECO and lock the prototype gate."
     },
     {
       "q": "Our CAD files and IP cannot leave our network. Where do these workers run?",
@@ -48,7 +48,7 @@
     },
     {
       "q": "What does starting look like if our PLM and ERP barely talk to each other today?",
-      "a": "Start with a 1-Day Discovery on one process or a 5-Day Discovery across departments. Both are paid after delivery. You get the mapped workflow, org chart, ranked bottlenecks, a suggested fix and an automation for each, and we say plainly if an older system cannot be connected cleanly."
+      "a": "Start with a 1-Day Discovery on one process or a 5-Day Discovery across departments. Both are paid after delivery. You get the mapped workflow, org chart, ranked bottlenecks, a suggested fix and an automation for each. Discovery also records how each system can be connected, older ones included."
     }
   ],
   "evidence": [
@@ -149,7 +149,7 @@
         "Approving design-freeze gates and component waivers",
         "Authoring and signing off CAD models and schematics"
       ],
-      "notFor": "A team that releases a few simple assemblies a year from standard parts can work from a PDM checklist. This is worth a look when multi-discipline BOMs and outside suppliers keep holding up gate reviews.",
+      "bestFit": "Assemblies that mix mechanical and electrical parts, outside suppliers and regular gate reviews gain the most. Every drawing, BOM line and certificate is compared before the reviewers sit down.",
       "systems": [
         "PDM or PLM, such as Windchill, Teamcenter or Arena",
         "MCAD and ECAD BOM exports",
@@ -182,16 +182,16 @@
       ],
       "faqs": [
         {
-          "q": "Does it inspect 3D CAD geometry or replace finite-element analysis?",
-          "a": "No. Engineering analysis and geometry judgment stay with your designers. The worker checks package completeness: revision alignment across drawings and EBOMs, title-block fields, AVL and lifecycle status, compliance certificates and whether prior review markups were addressed."
+          "q": "What does it check, and what do our designers judge?",
+          "a": "It checks that the package is complete: revision alignment across drawings and EBOMs, title-block fields, AVL and lifecycle status, compliance certificates and whether earlier markups were addressed. Engineering analysis and geometry judgment stay with your designers."
         },
         {
           "q": "Our mechanical and electrical teams use different CAD tools and BOM formats. Can it reconcile them?",
-          "a": "That comparison is a large part of the job: MCAD and ECAD exports against the PLM item master, looking for duplicate reference designators and part numbers that disagree. Discovery settles which export formats your tools can give it."
+          "a": "Yes, that comparison is a large part of the job. It sets MCAD and ECAD exports against the PLM item master and looks for duplicate reference designators and part numbers that disagree. Discovery settles which export formats your tools can give it."
         },
         {
-          "q": "Can it release a drawing or override a failed compliance check?",
-          "a": "No. It flags gaps, asks for missing certificates and prepares the review pack. A release stamp or a waiver needs a named engineer."
+          "q": "Who releases the drawing or grants a waiver?",
+          "a": "A named engineer does. The worker gets everything ready for that moment: it flags the gaps, asks for missing certificates and prepares the review pack with each open item listed."
         }
       ],
       "evidence": [],
@@ -284,7 +284,7 @@
         "Casting Change Control Board votes and safety or regulatory sign-off",
         "Approving supplier requalification after a fit-form-function change"
       ],
-      "notFor": "With fewer than five minor ECOs a month, one building and no contract manufacturers or regulated assemblies, the notifications in your PLM will do. Look here when nobody can say what a change does to stock.",
+      "bestFit": "Shared sub-assemblies, stock in several places and a contract manufacturer make every ECO a search. That is where this worker helps soonest, because the board votes with the quantities and costs in front of it.",
       "systems": [
         "PLM change module, such as Arena, Windchill or Propel",
         "ERP BOM, inventory, WIP and open PO tables",
@@ -318,7 +318,7 @@
       "faqs": [
         {
           "q": "Can it auto-approve minor documentation changes without the Change Control Board?",
-          "a": "Only if your written procedure defines a documentation-only class and who approves it. Fixed rules then check that no part number, material, tolerance or supplier changed. Anything touching form, fit or function goes to the full board."
+          "a": "Yes, if your written procedure defines a documentation-only class and who approves it. Fixed rules then check that no part number, material, tolerance or supplier changed. Anything touching form, fit or function goes to the full board."
         },
         {
           "q": "How does it prevent the ERP MBOM from drifting out of sync with PLM?",
@@ -326,7 +326,7 @@
         },
         {
           "q": "Will it email our contract manufacturers directly?",
-          "a": "You set that gate. Most teams have the worker draft the ECN package with affected PO numbers and effectivity serials, then wait for the buyer or document control lead to approve sending it outside the company."
+          "a": "It can, and you set that gate. Most teams have the worker draft the ECN package with affected PO numbers and effectivity serials, then the buyer or document control lead approves sending it outside the company."
         }
       ],
       "evidence": [],
@@ -419,7 +419,7 @@
         "Signing off EVT, DVT and PVT stage-gate exits and compliance readiness",
         "Approving temporary material deviations and field-trial unit releases"
       ],
-      "notFor": "Two breadboard mockups a year on one engineer's desk belong in a notebook. This is for multi-unit builds that travel between benches, outside labs and quick-turn manufacturers.",
+      "bestFit": "Multi-unit EVT, DVT and PVT builds that travel between benches, outside labs and quick-turn manufacturers are the place to start. Each serial keeps its own record of parts, firmware and rework.",
       "systems": [
         "PLM / PDM and baseline EBOM",
         "Prototype build matrix and lab test logs",
@@ -452,16 +452,16 @@
       ],
       "faqs": [
         {
-          "q": "Will this slow down our engineers with heavy ECO bureaucracy during early prototyping?",
-          "a": "It should not. Early builds need quick bench changes, so the worker only collects short rework notes, photos and firmware versions against each serial. The formal comparison comes before qualification tests and gate exit, where you decide how strict to be."
+          "q": "How does it fit the fast pace of early prototyping?",
+          "a": "It keeps up with the bench. In early builds it only collects short rework notes, photos and firmware versions against each serial. The formal comparison comes before qualification tests and gate exit, and you decide how strict it is."
         },
         {
           "q": "Our contract manufacturer sends as-built redlines as messy Excel sheets and emails. Can it read those?",
-          "a": "Usually. It reads CM build reports, receiving logs and emailed substitution lists, compares them with your baseline BOM serial by serial and asks your NPI engineer about any swap that was not listed."
+          "a": "Yes. It reads CM build reports, receiving logs and emailed substitution lists, compares them with your baseline BOM serial by serial and asks your NPI engineer about any swap that was not listed."
         },
         {
-          "q": "Can it pass or fail a unit for compliance or stage-gate sign-off?",
-          "a": "No. It checks whether the tested unit matches its documented configuration and whether each open deviation has a decision. Pass, fail and gate exit belong to your engineering and quality leads."
+          "q": "What does it bring to compliance and stage-gate sign-off?",
+          "a": "It shows whether the tested unit matches its documented configuration and whether each open deviation has a decision. Your engineering and quality leads then decide on pass, fail and gate exit with the full record in hand."
         }
       ],
       "evidence": [],
