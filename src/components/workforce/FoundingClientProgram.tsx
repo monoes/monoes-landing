@@ -13,8 +13,7 @@ export function FoundingClientProgram() {
             We&apos;re taking on <b>{foundingClientProgram.slotsTotal} founding clients.</b>
           </h2>
           <p>
-            We don&apos;t have case studies to show you yet, because we haven&apos;t built them. Instead of pretending otherwise, here&apos;s the trade we&apos;re offering
-            the first {foundingClientProgram.slotsTotal} companies who work with us.
+            Be among the first {foundingClientProgram.slotsTotal} companies to run on Monoes workers. You get our full attention, and a better price for telling your story.
           </p>
         </div>
         <div className="st-cols">

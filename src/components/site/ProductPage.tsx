@@ -136,7 +136,7 @@ export function ProductPage({
         <div className="wrap">
           <div className="st-head">
             <h2 id="limits">
-              Before you install, <b>the honest part.</b>
+              Good to know <b>before you start.</b>
             </h2>
           </div>
           <dl className="st-rows">

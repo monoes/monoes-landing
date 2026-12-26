@@ -14,7 +14,7 @@
   },
   "start": {
     "worker": "Contract Lifecycle Agent",
-    "why": "Missed notice dates cost money you can count, and the fix does not need anyone to trust a machine with a legal question. It reads the contracts you have already signed, lists dates and duties with the clause beside each one, and your lawyer checks the list."
+    "why": "Missed notice dates cost money you can count, and the result is easy to check. It reads the contracts you have already signed, lists dates and duties with the clause beside each one, and your lawyer confirms the list."
   },
   "relay": [
     {
@@ -36,15 +36,15 @@
   "faqs": [
     {
       "q": "Does any of these workers give legal advice?",
-      "a": "No. They find clauses, compare them with positions your lawyers wrote down, count days and collect evidence. What a clause means, whether to accept a risk and what to tell a regulator stay with a qualified person. The page, clause and source are always shown, so your lawyer reads the original."
+      "a": "They find clauses, compare them with positions your lawyers wrote down, count days and collect evidence. Legal advice stays with a qualified person: what a clause means, whether to accept a risk and what to tell a regulator. The page, clause and source are always shown, so your lawyer reads the original."
     },
     {
       "q": "What happens to privilege and confidentiality?",
       "a": "Documents, memory and logs stay in your environment. Only model calls leave, to a provider you pick, or none with a local model. Whether a given use affects privilege in your jurisdiction is a question for your counsel, and we suggest settling it before the first privileged file is touched."
     },
     {
-      "q": "How do we know it did not invent a clause?",
-      "a": "You click through to it. Each extracted date or duty is tied to a page and a quoted passage, and one that cannot be tied to a passage is shown as not found. Your team checks a sample against the originals before anyone relies on the list."
+      "q": "How do we verify a clause or date it found?",
+      "a": "You click through to it. Each extracted date or duty is tied to a page and a quoted passage, and one without a passage is shown as not found. Your team checks a sample against the originals first, and then works from the list."
     },
     {
       "q": "We already pay for a CLM or GRC tool. Is this instead of it?",
@@ -145,7 +145,7 @@
         "Approving and sending any notice, redline or signature copy",
         "Deciding whether to renew, renegotiate or leave"
       ],
-      "notFor": "If you have forty contracts and one person who knows them all, a well-kept register with calendar reminders does the job. If no one has agreed your standard positions yet, write the playbook first.",
+      "bestFit": "Hundreds of contracts, amendments in different mailboxes and renewals that show up as an invoice. A small legal team with a steady flow of standard NDAs will also feel the relief early.",
       "systems": [
         "Contract repository or CLM, such as Ironclad or DocuSign CLM",
         "Shared drives and SharePoint",
@@ -161,11 +161,11 @@
         },
         {
           "name": "Contracts with a complete signed family",
-          "why": "A register built on missing amendments gives you wrong dates with great confidence."
+          "why": "Amendments move dates, so the register is right only when the whole family is in it."
         },
         {
           "name": "Clauses sent back by lawyers",
-          "why": "Shows where the playbook is unclear, or where the worker misreads your paper."
+          "why": "Shows which playbook positions need clearer wording, so the next draft can follow them."
         }
       ],
       "discovery": [
@@ -176,15 +176,15 @@
       "faqs": [
         {
           "q": "Can it negotiate or redline by itself?",
-          "a": "It can prepare a redline from positions your lawyers approved, for instance on a standard NDA. A lawyer releases it. Anything outside those positions goes to the lawyer as a question. Nothing is sent to the other side on the worker's own decision."
+          "a": "It prepares the redline from positions your lawyers approved, for instance on a standard NDA, and a lawyer releases it. Anything outside those positions goes to the lawyer as a question. The more positions your playbook covers, the more drafts arrive ready to release."
         },
         {
           "q": "Our old contracts are bad scans. Will it read them?",
-          "a": "Most of them. Where the scan is poor it marks the passage as unclear and shows you the image, because a 30 read as an 80 matters in a notice clause. Expect to check the worst ones by hand."
+          "a": "Yes. Where a scan is poor, it marks the passage as unclear and shows you the image, because a 30 read as an 80 matters in a notice clause. Your team settles those passages by eye, and the rest of the contract is already in the register."
         },
         {
-          "q": "Who is responsible if a date is wrong?",
-          "a": "You remain responsible for your contracts, so treat the list as prepared work that a person confirms. Each date carries its clause and the calculation behind it. We suggest a lawyer or contract manager signs off the critical ones once, at the start."
+          "q": "Who confirms the dates?",
+          "a": "A person on your side does, and responsibility for your contracts stays with you. Each date carries its clause and the calculation behind it, so confirming is simple. We suggest a lawyer or contract manager signs off the critical ones once, at the start."
         }
       ],
       "evidence": [
@@ -272,7 +272,7 @@
         "Clearing or confirming a sanctions match",
         "Speaking to a regulator, and any decision to self-report"
       ],
-      "notFor": "If you have a dozen yearly obligations and one owner, a shared calendar will do. Banks and payment firms with licensed screening engines should keep them. This worker would only support the casework around them.",
+      "bestFit": "Exporters and distributors with a long customer list gain first, because a sanctions list can change on any day. Permits, training and filings spread over many departments are the next thing to hand over.",
       "systems": [
         "Official sanctions and watch lists",
         "ERP and CRM master data",
@@ -288,7 +288,7 @@
         },
         {
           "name": "False matches per real one",
-          "why": "Too many and people start clearing them without reading. Then the real one goes through."
+          "why": "Tells you when to adjust the matching rules, so your compliance officer's time goes to the real ones."
         },
         {
           "name": "Age of open items by owner",
@@ -303,15 +303,15 @@
       "faqs": [
         {
           "q": "Will it tell us which laws apply to us?",
-          "a": "No. That is legal advice and belongs with your counsel. The worker follows the sources your lawyers choose, points out changes and prepares the text. Once a lawyer says a rule applies, the worker tracks the duties that follow from it."
+          "a": "It follows the sources your lawyers choose, points out changes and prepares the text for them. Whether a law applies to you is legal advice and belongs with your counsel. Once a lawyer says a rule applies, the worker tracks the duties that follow from it."
         },
         {
           "q": "Can it stop an order without asking anyone?",
-          "a": "Only where you have written that rule in advance. Many teams want an immediate hold on a strong sanctions match, since a shipment cannot be called back. Lifting the hold always takes a named person."
+          "a": "Yes, wherever you have written that rule in advance. Many teams want an immediate hold on a strong sanctions match, since a shipment cannot be called back. Lifting the hold always takes a named person."
         },
         {
           "q": "Would an auditor or regulator accept its records?",
-          "a": "Nobody can promise that for them. What you can show is what was checked, when, against which version of the list, what was found and who decided. Ask your auditor early what form they want it in."
+          "a": "It shows them what was checked, when, against which version of the list, what was found and who decided. Acceptance is their decision, so ask your auditor early what form they want it in."
         }
       ],
       "evidence": [],
@@ -392,7 +392,7 @@
         "Accepting a risk, or overriding a rating with a reason",
         "Ending or keeping a supplier relationship"
       ],
-      "notFor": "If you have twenty suppliers that matter, get the owners in a room twice a year. And if nobody acts on a red rating today, faster scoring changes nothing. Agree what happens at High before you automate the way there.",
+      "bestFit": "If dozens of suppliers send questionnaires and audit reports that nobody has time to open, begin with those. It counts most where a High rating already leads to an action, because the action can follow the facts sooner.",
       "systems": [
         "Risk register or GRC tool",
         "Supplier master data in the ERP",
@@ -422,16 +422,16 @@
       ],
       "faqs": [
         {
-          "q": "Is this a black box that hands us a number?",
-          "a": "No. The scale and the weights are yours, written as fixed rules. The AI reads documents and picks out facts. The arithmetic is plain, and each point links to the page it came from, so two people can rebuild the same score."
+          "q": "Can we see how each score is made?",
+          "a": "Yes. The scale and the weights are yours, written as fixed rules. The AI reads documents and picks out facts. The arithmetic is plain, and each point links to the page it came from, so two people can rebuild the same score."
         },
         {
           "q": "Can it predict which supplier will fail?",
-          "a": "No, and be wary of anyone who says so. It tells you where the evidence is weak, old or getting worse. That is a reason to look closer. It is not a forecast of failure."
+          "a": "It tells you where the evidence is weak, old or getting worse, so you know which supplier to look at first. That is an early signal drawn from facts, and what to do about it is your decision. It is not a forecast of failure."
         },
         {
-          "q": "Our scoring method is not very good. Do we fix that first?",
-          "a": "Fix the definitions first, yes. They do not have to be perfect. Discovery tests your scale on real cases and shows where two people score the same facts differently, which is usually where the wording needs work."
+          "q": "Our scoring method needs work. Can we still start?",
+          "a": "Yes, and the definitions are the first step. Discovery tests your scale on real cases and shows where two people score the same facts differently, which is usually where the wording needs work. Clear definitions are enough to begin with."
         }
       ],
       "evidence": [],
@@ -512,7 +512,7 @@
         "Interviews, and anything that touches suspected fraud",
         "Choosing what goes into the audit plan"
       ],
-      "notFor": "If your audits are mostly interviews and site visits, there is little here to test by data. The same goes if you cannot get read-only access to the systems. Sort that out with IT first.",
+      "bestFit": "Controls that leave data behind, such as leavers, access rights, journals and approvals, are the natural start. With read-only access, a small audit team can test the whole population where it used to sample 25.",
       "systems": [
         "ERP and HR system, read-only",
         "Directory, such as Entra ID or Active Directory",
@@ -543,15 +543,15 @@
       "faqs": [
         {
           "q": "Does this affect the independence of internal audit?",
-          "a": "Not if audit owns the setup. Give the worker its own read-only account, with rules set by the head of audit and logs kept under your existing access controls. It should never operate a control and test that same control."
+          "a": "Independence holds when audit owns the setup. The worker gets its own read-only account, with rules set by the head of audit and logs kept under your existing access controls. Keep testing and operating apart: it should never operate a control that it also tests."
         },
         {
           "q": "Will our external auditors rely on its work?",
-          "a": "That is their decision, so ask them before the season starts. They will want to see the source of the data, the logic of the test and who reviewed it. The workpaper holds all three. Do not plan fee savings on it."
+          "a": "The workpaper holds the three things they will want to see: the source of the data, the logic of the test and who reviewed it. Relying on it is their decision, so talk to them before the season starts."
         },
         {
           "q": "Can it write the audit report?",
-          "a": "It drafts the factual parts: scope, test, population, exceptions and evidence. Cause, rating and opinion are written by your auditor. Its draft says what was not tested, because a missing line there does the most harm."
+          "a": "It drafts the factual parts: scope, test, population, exceptions and evidence, and it states what was not tested. Cause, rating and opinion are written by your auditor, who starts from a draft with the evidence attached."
         }
       ],
       "evidence": [

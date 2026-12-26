@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import { useOnScreen } from "@/hooks/use-on-screen";
 
 type RunStatus = "idle" | "typing" | "running" | "done";
 
@@ -292,23 +293,25 @@ export function OrgSimulation() {
     }
   }, [runStatus, schedule]);
 
-  const reset = useCallback(() => {
-    timersRef.current.forEach(clearTimeout);
-    timersRef.current = [];
-    setRunStatus("idle");
-    setCmdTyped("");
-    setBossPulse(false);
-    setSpecialists(SPECIALISTS.map((s) => ({ ...s, status: "idle" })));
-    setLog([]);
-  }, []);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const onScreen = useOnScreen(rootRef);
+
+  // Plays by itself while it is on screen, rests on the result, then plays again
+  useEffect(() => {
+    if (!onScreen || (runStatus !== "idle" && runStatus !== "done")) return;
+    const id = setTimeout(runOrg, runStatus === "idle" ? 500 : 5000);
+    return () => clearTimeout(id);
+  }, [onScreen, runStatus, runOrg]);
+
+  useEffect(() => () => timersRef.current.forEach(clearTimeout), []);
 
   return (
-    <div className="flex flex-col gap-4 w-full rounded-2xl bg-espresso-deep/90 border border-gold/20 p-5 shadow-soft">
+    <div ref={rootRef} className="flex flex-col gap-4 w-full rounded-2xl bg-espresso-deep/90 border border-gold/20 p-5 shadow-soft">
       <div className="flex items-center justify-between">
         <p className="text-xs text-gold uppercase font-semibold">
           Autonomous Org · dev-team
         </p>
-        <span className="text-xs font-mono text-ivory/65 lowercase">simulated</span>
+        <span className="text-xs font-mono text-ivory/65 lowercase">example</span>
       </div>
 
       <div className="flex flex-col gap-3">
@@ -342,7 +345,7 @@ export function OrgSimulation() {
           style={{ color: "rgba(250,247,240,0.75)" }}
         >
           {log.length === 0 ? (
-            <span className="text-ivory/65">Activity log…</span>
+            <span className="text-ivory/65">The team is getting ready…</span>
           ) : (
             log.map((line, i) => (
               <div
@@ -360,38 +363,6 @@ export function OrgSimulation() {
             ))
           )}
         </div>
-      </div>
-
-      <div className="flex items-center gap-3">
-        {runStatus !== "done" && (
-          <button
-            onClick={runOrg}
-            disabled={runStatus === "typing" || runStatus === "running"}
-            className="px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 disabled:opacity-50 hover:bg-gold-warm"
-            style={{ background: GOLD, color: ESPRESSO }}
-          >
-            {runStatus === "idle" && "Run Org →"}
-            {runStatus === "typing" && "Typing…"}
-            {runStatus === "running" && "Running…"}
-          </button>
-        )}
-
-        {runStatus === "done" && (
-          <button
-            onClick={reset}
-            className="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-gold/15"
-            style={{ background: "transparent", color: GOLD, border: `1px solid ${GOLD}60` }}
-          >
-            ↺ Run again
-          </button>
-        )}
-
-        <span className="text-xs font-mono text-gold/80">
-          {runStatus === "idle"    && "● idle"}
-          {runStatus === "typing"  && "◌ typing"}
-          {runStatus === "running" && "◌ coordinating"}
-          {runStatus === "done"    && "✓ Complete"}
-        </span>
       </div>
     </div>
   );

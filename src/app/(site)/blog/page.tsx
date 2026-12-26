@@ -5,7 +5,7 @@ import { getAllBlogPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Blog: how we build with AI agents",
-  description: "Release notes in plain words, case studies and what we learned building Monomind, Mono Agent and the digital workers we run for clients.",
+  description: "Release notes in plain words, worked examples and what we learned building Monomind, Mono Agent and our digital workers.",
   alternates: {
     canonical: "/blog",
     types: { "application/rss+xml": "/blog/rss.xml" },

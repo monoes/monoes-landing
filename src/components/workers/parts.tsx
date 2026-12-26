@@ -109,8 +109,8 @@ export function Discovery({ name, looks, title }: { name?: string; looks: string
           </Link>
         </div>
         <p className="wk-fine">
-          Going live is quoted after that day, not before, because we would be guessing. We are new and have no published client cases yet, so the first three clients
-          get 20% off implementation in return for a named reference.
+          Going live is quoted right after that day, from your real process. Founding offer: the first three clients get 20% off implementation in return for a named
+          reference.
         </p>
       </div>
     </section>

@@ -14,7 +14,7 @@
   },
   "start": {
     "worker": "Shipment Tracking Agent",
-    "why": "It mostly reads, so there is little to go wrong, and your team can check it against the portals they already open each morning. It also shows which lanes, forwarders and suppliers cause the late news, which tells you where to go next."
+    "why": "It works from the carrier messages and portals you already have, so your team can compare it with the pages they open each morning. It also shows which lanes, forwarders and suppliers cause the late news, which tells you where to go next."
   },
   "relay": [
     {
@@ -36,19 +36,19 @@
   "faqs": [
     {
       "q": "We have a TMS and a forwarder portal. What is left for this to do?",
-      "a": "The work between them. Someone still reads the emails, copies dates into the ERP, compares the freight bill with the quote and tells sales. If your TMS already does all of that for all your carriers, you do not need us for it."
+      "a": "The work between them. The workers read the emails, copy dates into the ERP, compare the freight bill with the quote and tell sales. Your TMS and the portal stay where they are, and what they know reaches the people waiting for it."
     },
     {
       "q": "Do our suppliers and carriers have to join a platform?",
       "a": "No. The workers use the channels your partners use today: email, attachments, EDI if you have it, and portals where you hold an account and the terms allow it. A supplier who replies with one line and no order number still gets handled."
     },
     {
-      "q": "What if it gives a customer the wrong date?",
-      "a": "Then you want to know who approved it, so begin with a person approving each customer message. The draft shows where the date came from and how old it is. Later you can let routine updates go out and keep changed promises for a named planner."
+      "q": "How do we know the date a customer gets is right?",
+      "a": "Each draft shows where the date came from and how old it is. You begin with a person approving each customer message. Then you let routine updates go out by themselves and keep changed promises for a named planner, for as long as you want."
     },
     {
       "q": "Can it deal with a strike, a storm or a closed canal?",
-      "a": "It can tell you quickly which orders are affected and what stock covers them. It cannot find a vessel that does not exist or judge how long a strike will last. The choice between waiting, rerouting and paying for air is yours."
+      "a": "Yes. It tells you quickly which orders are affected and what stock covers them, and it asks your forwarders for alternatives. You choose between waiting, rerouting and paying for air with the facts in front of you."
     }
   ],
   "evidence": [
@@ -139,7 +139,7 @@
         "Judging launches, listings and lost customers",
         "Deciding how much stock risk to carry"
       ],
-      "notFor": "If you build to order with firm schedules from your customers, plan from those. With less than a year of clean sales history, a planner who talks to customers will beat any model.",
+      "bestFit": "Hundreds of items with promotions, export orders and stock-outs buried in the history. Long supplier lead times make it more valuable still, because each figure is bought on months ahead.",
       "systems": [
         "ERP sales and order history",
         "CRM pipeline",
@@ -173,15 +173,15 @@
       "faqs": [
         {
           "q": "How accurate will the forecast be?",
-          "a": "Nobody honest can tell you before seeing your history. The useful test is whether it beats what you do now and a simple repeat of last year, on months you hold back. If it does not beat them for some items, keep the simple method there."
+          "a": "You see it on your own history before you plan with it. The worker tests on past months it has not seen, next to your current plan and a simple repeat of last year. Each item then gets the method that did best."
         },
         {
           "q": "We already have forecasting in our planning tool. Why add this?",
-          "a": "You may need only half of it. Many tools have a decent model and are fed poor history. The worker can clean the history, collect reasons for overrides and check them afterwards, while your tool goes on doing the statistics."
+          "a": "It gives your tool better history to work with. The worker takes out one-off orders and stock-outs, collects the reasons for overrides and checks them afterwards, while your tool goes on doing the statistics."
         },
         {
-          "q": "Is the AI making up the numbers?",
-          "a": "No. The baseline comes from ordinary statistical methods that can be run again with the same result. The language model reads emails, asks for reasons and writes explanations. Each forecast can be opened to see the history, the corrections and the overrides."
+          "q": "Where do the numbers come from?",
+          "a": "The baseline comes from ordinary statistical methods that can be run again with the same result. The language model reads emails, asks for reasons and writes explanations. Each forecast can be opened to see the history, the corrections and the overrides."
         }
       ],
       "evidence": [],
@@ -270,7 +270,7 @@
         "Negotiating with suppliers and settling disputes",
         "Deciding when to move volume to another source"
       ],
-      "notFor": "If your main suppliers already confirm by EDI and your ERP flags the changes, the gap is small. It pays off with many mid-sized suppliers who answer by email, each in their own way.",
+      "bestFit": "Many mid-sized suppliers who confirm by email, each in their own way. With over a thousand open lines a month, every line gets asked about, including the small ones buyers never reach.",
       "systems": [
         "ERP purchase orders",
         "Shared purchasing inbox",
@@ -307,12 +307,12 @@
           "a": "That is your choice, and we suggest you tell them. The messages come from your purchasing address, contain only order facts and name the buyer to call. A supplier who wants a person gets one."
         },
         {
-          "q": "Could it agree to something that binds us?",
-          "a": "Not if you keep the rule that acceptance needs a buyer. It may ask, remind and collect options without approval. Any reply that accepts a date, quantity or price waits, and the wording is approved along with the decision."
+          "q": "Who agrees to a new date or price?",
+          "a": "The worker asks, reminds and collects options by itself. Any reply that accepts a date, quantity or price waits for your buyer, who approves the wording along with the decision. You can widen that rule, for example for small date shifts."
         },
         {
           "q": "Our suppliers write in several languages. Does it cope?",
-          "a": "Generally yes, for order dates and quantities in the common business languages. It keeps the original text next to its reading, so a buyer can check. Dates such as 03/04 are asked back, since they mean different days in different countries."
+          "a": "Yes. It reads order dates and quantities in the common business languages and keeps the original text next to its reading. Dates such as 03/04 are asked back, since they mean different days in different countries."
         }
       ],
       "evidence": [],
@@ -401,7 +401,7 @@
         "Paying above contract to save a delivery date",
         "Settling claims for damage and lost goods"
       ],
-      "notFor": "If a forwarder runs all your freight for one monthly bill, or you ship parcels through a single carrier, there is little to tender. You may still want the invoice check, which is a much smaller job.",
+      "bestFit": "Shippers with hundreds of loads a month, several contract carriers and freight bills full of surcharges. Lanes where the first carrier often declines are the place to begin.",
       "systems": [
         "ERP sales orders and deliveries",
         "Transport management system, if you have one",
@@ -436,7 +436,7 @@
       "faqs": [
         {
           "q": "Is this a replacement for a TMS?",
-          "a": "No. With high volume and complex routing, a transport management system is the right tool, and this worker can operate around it. Without one, it can run tendering and invoice checks from your ERP, rate sheets and email."
+          "a": "It works with a TMS or without one. Next to a TMS it takes on the work around it, such as carrier emails and freight bills. Without one, it runs tendering and invoice checks from your ERP, rate sheets and email."
         },
         {
           "q": "Our carriers still work by phone. What then?",
@@ -444,7 +444,7 @@
         },
         {
           "q": "Can it dispute a freight bill for us?",
-          "a": "Yes, up to the point you choose. It can draft the dispute with the contract line and the gate times attached. Many teams let a person send it, because the carrier relationship is worth more than one waiting charge."
+          "a": "Yes. It drafts the dispute with the contract line and the gate times attached. You choose who sends it: a person for the carriers you know best, or the worker itself up to an amount you set."
         }
       ],
       "evidence": [
@@ -544,7 +544,7 @@
         "Approving who goes short",
         "Deciding where to open, close or move stock locations"
       ],
-      "notFor": "With a single warehouse, or two that never share an item, there is nothing to divide. And if regions will not accept a common rule, agree on the rule first. Software will not settle that argument.",
+      "bestFit": "Three or more warehouses that share items, and supply that regularly falls short of requests. The next shortage is the moment it helps most, when each region asks for extra and somebody has to decide.",
       "systems": [
         "ERP inventory and transfer orders",
         "Forecast by location",
@@ -582,7 +582,7 @@
         },
         {
           "q": "Does it need a forecast for each warehouse?",
-          "a": "It works better with one. Without it, the worker can split a national forecast by recent shipments per site, which is fair for steady items and weak for seasonal ones. It marks where it had to do so."
+          "a": "It uses one where you have it. Where you do not, the worker splits a national forecast by recent shipments per site and marks each place it did so, and your planner can adjust the seasonal items."
         },
         {
           "q": "How is this different from the Stock Transfer Agent?",
@@ -679,7 +679,7 @@
         "Appointing the broker and signing the authority",
         "Answering customs if they ask or inspect"
       ],
-      "notFor": "If you import the same few parts from one supplier each month, your broker has this in hand. It is meant for many suppliers, many parts and papers that change until the vessel leaves.",
+      "bestFit": "Importers with many suppliers, many parts and papers that change until the vessel leaves. Every mismatch settled before sailing is one question less from the broker while free time runs.",
       "systems": [
         "ERP purchase orders and item master",
         "Email from suppliers and forwarders",
@@ -713,16 +713,16 @@
       ],
       "faqs": [
         {
-          "q": "Does it replace our customs broker?",
-          "a": "No. The broker files, and advises you on classification and duty. This worker makes sure that what reaches the broker is complete and consistent. That should mean fewer questions, though the responsibility for a correct declaration does not move to a machine."
+          "q": "How does it work with our customs broker?",
+          "a": "It makes sure that what reaches the broker is complete and consistent, with mismatches settled before sailing. The broker files and advises you on classification and duty, and responsibility for the declaration stays with people."
         },
         {
           "q": "Can it choose tariff codes on its own?",
-          "a": "It can suggest, and we would not let it decide. For parts you have approved before, it applies the stored code. For anything new it shows similar parts and the reason, and your customs lead or broker makes the call."
+          "a": "For parts you have approved before, it applies the stored code by itself. For anything new it suggests a code, shows similar parts and the reason, and your customs lead or broker approves it."
         },
         {
-          "q": "Tariffs change constantly. Will it keep up?",
-          "a": "Do not rely on it as your source for duty rates. Those should come from the official tariff or your broker. The worker can list the parts and open shipments that a change touches as soon as you or the broker tell it about one."
+          "q": "Tariffs change constantly. How does it help?",
+          "a": "It lists the parts and open shipments that a change touches as soon as you or your broker pass it on. The duty rates themselves come from the official tariff or your broker."
         }
       ],
       "evidence": [],
@@ -811,7 +811,7 @@
         "Paying for air freight or a faster route",
         "Handling the call when a key account is upset"
       ],
-      "notFor": "If you send parcels, the carrier's own tracking emails do the job. And if you already pay for a visibility platform, ask why your team still copies dates by hand. The answer may be a setting.",
+      "bestFit": "Container and truck freight spread over several forwarders, with customer promises tied to arrival dates. A coordinator who opens eleven portals each morning gets that time back first.",
       "systems": [
         "Carrier and forwarder portals",
         "Forwarder emails and EDI status messages",
@@ -845,11 +845,11 @@
       "faqs": [
         {
           "q": "Where does the tracking data come from?",
-          "a": "From the carriers and forwarders you already use, through their messages, portals or a data feed if you have one. It has no source of its own. If a forwarder gives poor updates, it can chase them and show you how poor they are."
+          "a": "From the carriers and forwarders you already use, through their messages, portals or a data feed if you have one. When a forwarder sends poor updates, the worker chases them and shows you how far their dates were off."
         },
         {
           "q": "Will it message our customers directly?",
-          "a": "Only if you want it to. A sensible start is that it drafts and the account owner sends. You could then let it send routine updates, such as a confirmed arrival, and keep any broken promise for a person."
+          "a": "Yes, when you want it to. At the start it drafts and the account owner sends. Then you let it send routine updates, such as a confirmed arrival, and decide which changed promises a person should handle."
         },
         {
           "q": "We ship by sea, road and air. Is it one worker for all?",

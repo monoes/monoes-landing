@@ -14,7 +14,7 @@
   },
   "start": {
     "worker": "Cash Flow Forecasting Agent",
-    "why": "FX hedging and surplus cash placement both depend on knowing what cash is coming in and going out. It is also a low-risk place to start: a forecast moves no money, and next week's bank statements test whether the numbers held up."
+    "why": "FX hedging and surplus cash placement both depend on knowing what cash is coming in and going out. It is also an easy place to start: a forecast moves no money, and next week's bank statements show how well the numbers held up."
   },
   "relay": [
     {
@@ -36,19 +36,19 @@
   "faqs": [
     {
       "q": "Can any of these workers move money?",
-      "a": "No, not in the setup we recommend. We recommend giving them read-only access to balances and statements so they prepare proposals, tickets and letters. Dealing, signing and payment release stay with your people, in your bank portals, under your existing dual approval."
+      "a": "In the setup we recommend, they prepare everything up to that point: proposals, tickets and letters, built from read-only access to balances and statements. Dealing, signing and payment release stay with your people, in your bank portals, under your existing dual approval."
     },
     {
       "q": "We have a treasury management system. What would this add?",
-      "a": "Keep the TMS as the record of deals, balances and accounts. The workers do the gathering and checking around it, such as asking a subsidiary about a missing number or reading a bank's fee statement. If your TMS already covers a task and people use it, skip that worker."
+      "a": "The workers do the gathering and checking around it, such as asking a subsidiary about a missing number or reading a bank's fee statement. Your TMS stays the record of deals, balances and accounts. You choose workers for the tasks your team still does by hand."
     },
     {
-      "q": "We are a treasury team of two. Is this too much?",
-      "a": "A two-person team loses half its capacity whenever someone takes leave. Starting with one worker, usually the cash forecast, keeps the scope small. If you run one entity in one currency with one bank, a well-kept spreadsheet is enough and Discovery will say so."
+      "q": "We are a treasury team of two. Where do we start?",
+      "a": "Start with one worker, usually the cash forecast. It takes over the gathering and chasing, which matters most in a small team, where one holiday halves your capacity. Once it runs the way you like, add the next worker."
     },
     {
       "q": "Do our balances and bank data leave the company?",
-      "a": "The documents, the memory and the audit trail stay in your own environment. Only calls to the AI model go out, to a provider you choose. If your policy does not allow even that for bank data, a local model keeps those calls inside too."
+      "a": "The documents, the memory and the audit trail stay in your own environment. Only calls to the AI model go out, to a provider you choose. If your policy keeps all bank data inside, a local model keeps those calls inside too."
     }
   ],
   "evidence": [
@@ -73,7 +73,7 @@
     {
       "name": "Cash Flow Forecasting Agent",
       "headline": "Your 13-week forecast, with each miss explained",
-      "sub": "It builds the direct forecast from bank balances, receivables, payables and payroll, times receipts by how customers really pay, and tells you why last week was wrong.",
+      "sub": "It builds the direct forecast from bank balances, receivables, payables and payroll, times receipts by how customers really pay, and explains what moved since last week.",
       "today": {
         "title": "The forecast is finished on Wednesday. It describes Monday.",
         "body": "You collect balances from each bank, the aging from AR, the payment run from AP and a number from every subsidiary. Two are late and one sends last month's file again. Collections go in at due date because there is no time to look up who pays late. When the actuals differ, the gap is called timing and rolled into next week, where it turns into next week's gap.",
@@ -129,7 +129,7 @@
         },
         {
           "when": "A large one-off is coming, such as a tax bill or an acquisition payment",
-          "then": "It cannot know what nobody has recorded. It asks the owners you name for one-offs each week and shows the answers as separate lines."
+          "then": "It asks the owners you name for one-offs each week and shows the answers as separate lines, so a large payment stands out from the normal flow."
         },
         {
           "when": "Cash moves between two of your own accounts",
@@ -145,7 +145,7 @@
         "Overriding an assumption when you know something the data does not",
         "Drawing on the credit line, delaying a payment or calling the bank"
       ],
-      "notFor": "With one bank account, steady receipts and plenty of cash, a monthly sheet will serve you well. It also cannot rescue a forecast built on receivables that are weeks behind in posting. Get cash application current first.",
+      "bestFit": "Several banks, several entities and customers who pay at their own pace. If your analyst spends the first half of the week collecting numbers, that collecting is the first thing it takes over.",
       "systems": [
         "Bank statements, by file or portal export",
         "ERP receivables and payables",
@@ -155,7 +155,7 @@
       ],
       "calc": { "unit": "entity forecasts", "volume": 48, "minutes": 60 },
       "measures": [
-        { "name": "Forecast error at weeks 1, 4 and 13", "why": "One overall figure flatters the forecast. You need to know how far ahead it can be trusted for a decision." },
+        { "name": "Forecast error at weeks 1, 4 and 13", "why": "Shows how far ahead you can lean on the forecast for a decision. One overall figure would hide that." },
         { "name": "Variance by cause", "why": "Late receipts, wrong amounts and forgotten items have different owners and different remedies." },
         { "name": "Entities submitting on time", "why": "Shows whether the group number is current or partly assembled from last week." }
       ],
@@ -166,8 +166,8 @@
       ],
       "faqs": [
         {
-          "q": "Will it be more accurate than our analyst?",
-          "a": "We cannot know until it has run beside your analyst for some weeks, and you should insist on that comparison. It has the patience to look up the habits of all customers and explain all gaps. Your analyst knows which customer is about to dispute an invoice."
+          "q": "How does it work together with our analyst?",
+          "a": "It looks up the payment habits of all your customers and explains the gaps, week after week. Your analyst adds what the data does not show yet, such as a customer about to dispute an invoice. Run both forecasts side by side for some weeks and compare each with the bank."
         },
         {
           "q": "Can I see how a number was made?",
@@ -175,7 +175,7 @@
         },
         {
           "q": "Does it need live connections to all our banks?",
-          "a": "No. Statement files or exports are enough for a daily or weekly forecast. Live balances are useful for same-day positioning, which is another task. Discovery shows which banks already deliver a file you can use."
+          "a": "No. Statement files or exports are enough for a daily or weekly forecast, and Discovery shows which banks already deliver a file you can use. Live balances are useful for same-day positioning, which is a separate task."
         }
       ],
       "evidence": [],
@@ -256,7 +256,7 @@
         "Choosing the moment, the bank and the rate, and dealing",
         "Hedge accounting judgments, agreed with your auditor"
       ],
-      "notFor": "If you have one foreign currency and a natural offset, a monthly check is enough. It is also the wrong tool for anyone who wants a view on where the dollar is going. It measures exposure and does not predict rates.",
+      "bestFit": "The gain is largest when several entities report exposure in different formats and on different days. Intercompany loans in foreign currency make it larger still, because booking errors there distort the hedge.",
       "systems": [
         "ERP ledgers and intercompany accounts",
         "TMS or deal register",
@@ -278,15 +278,15 @@
       "faqs": [
         {
           "q": "Does it trade?",
-          "a": "No. It prepares the ticket and checks the confirmation afterwards. The deal is made by an authorized person on your platform or by phone with your bank. The person who deals and the person who confirms stay separate, as your controls require."
+          "a": "It does the work around the trade. It prepares the ticket and checks the confirmation afterwards, and an authorized person deals on your platform or by phone with your bank. The person who deals and the person who confirms stay separate, as your controls require."
         },
         {
           "q": "Can it do hedge accounting documentation?",
-          "a": "It can prepare the draft and collect the support, such as the exposure, the hedge and the date of designation. Your accountants decide on designation and test effectiveness with the auditor. Do not treat its draft as an accounting opinion."
+          "a": "It prepares the draft and collects the support, such as the exposure, the hedge and the date of designation. Your accountants decide on designation and test effectiveness with the auditor, starting from a file that is already put together."
         },
         {
-          "q": "Our subsidiaries send poor data. Will this work?",
-          "a": "It will show you how poor, which is useful in itself. Where it can read the ledger directly, it does not need a form from the subsidiary. Where it cannot, it chases, compares with last month and marks what it does not believe."
+          "q": "Our subsidiaries send patchy data. How does it handle that?",
+          "a": "Where it can read the ledger directly, it needs no form from the subsidiary. Elsewhere it chases the numbers, compares them with last month and marks what looks wrong. You also see which entity to help first."
         }
       ],
       "evidence": [],
@@ -367,7 +367,7 @@
         "Negotiating payment terms",
         "Setting targets, and naming the person who answers for each"
       ],
-      "notFor": "If cash is ample and nobody will act on the findings, you will get a tidy list and no change. It also makes little sense for a business paid in advance with no stock. Someone senior has to want the cash.",
+      "bestFit": "Look here first if you have many suppliers on negotiated terms, stock on the shelf and a DPO nobody can explain. A recent vendor migration is a very good moment, because default terms may have replaced the signed ones.",
       "systems": [
         "ERP receivables, payables and inventory",
         "Vendor and customer master data",
@@ -388,7 +388,7 @@
       "faqs": [
         {
           "q": "How much cash will it release?",
-          "a": "Nobody honest can tell you before looking at your data. Discovery can show the size of a few gaps, such as terms that differ from the contract. Turning a gap into cash depends on people changing terms, billing habits and stock levels."
+          "a": "Discovery can size the first gaps, such as terms that differ from the contract. The worker then puts a cash value and an owner on each finding and checks that the days moved. The final amount depends on which terms, billing habits and stock levels you decide to change."
         },
         {
           "q": "Is this simply a way to pay suppliers later?",
@@ -396,7 +396,7 @@
         },
         {
           "q": "Our BI dashboard already shows DSO and DPO. Why this?",
-          "a": "The dashboard tells you that the number moved. This worker opens the invoices, reads the contract and names the cause and the person who can act on it. If your analysts already do that each month, you do not need it."
+          "a": "It opens the invoices, reads the contract and names the cause and the person who can act on it. The dashboard tells you that the number moved. The worker tells you why, then checks that the correction was made."
         }
       ],
       "evidence": [],
@@ -477,7 +477,7 @@
         "Signing mandates, resolutions and account forms",
         "Talking to the relationship manager about credit, pricing and service"
       ],
-      "notFor": "If you have two or three accounts at one bank, a page in a folder is enough. It becomes worthwhile with several banks, entities and countries, where mandates and KYC renewals keep coming round.",
+      "bestFit": "Several banks, entities and countries mean that mandates, KYC renewals and fee statements never stop coming round. Any change in management is a good moment to start, since each leaver may still be a signatory somewhere.",
       "systems": [
         "Bank fee statements, paper or electronic",
         "TMS or bank account register",
@@ -499,7 +499,7 @@
       "faqs": [
         {
           "q": "Does it need access to our bank portals?",
-          "a": "Read access or downloaded statements will do. It does not need payment rights and should not be given any. Ask your bank for a user profile that can view and download only, and have audit look at it before the worker starts."
+          "a": "Read access or downloaded statements are all it needs. Ask your bank for a user profile that can view and download only, and have audit look at it before the worker starts. Payment rights stay with your people."
         },
         {
           "q": "KYC files contain passports. Where are they stored?",
@@ -507,7 +507,7 @@
         },
         {
           "q": "Are the bank fees worth checking?",
-          "a": "Sometimes they are not, and a one-off check will tell you. If a sample of statements agrees with your price list, use the worker for mandates and KYC and look at fees once a year. We would sooner say that than sell you a monthly check."
+          "a": "A sample will tell you. The worker compares the charges on your statements with the agreed price list, line by line, and lists each difference. One wrong line is small, but it repeats on every statement. From the result you decide how often to check."
         }
       ],
       "evidence": [],
@@ -588,7 +588,7 @@
         "Choosing the placement and giving the instruction to the bank or fund",
         "Judging whether a counterparty is still safe, whatever its rating says"
       ],
-      "notFor": "If your spare cash is modest, or a sweep into a money market fund already handles it, leave that in place. If you are a net borrower, paying down the credit line is likely the better use, and no ladder is needed.",
+      "bestFit": "Cash that sits idle between tax, payroll and debt dates is the place to look. With several banks, a limit for each and deposits that mature on busy days, a ready proposal is worth the most.",
       "systems": [
         "Cash forecast or TMS",
         "Bank and fund statements",
@@ -598,7 +598,7 @@
       ],
       "calc": { "unit": "placements and rollovers", "volume": 20, "minutes": 50 },
       "measures": [
-        { "name": "Cash above the buffer left idle", "why": "Shows what caution costs. Sometimes that is acceptable, but it should be a choice." },
+        { "name": "Cash above the buffer left idle", "why": "Shows how much cash is waiting for a decision, so that leaving it there is a choice." },
         { "name": "Placements inside policy limits", "why": "Checked before the deal, with the limit and the amount already held on record." },
         { "name": "Deposits broken early", "why": "Each one means the forecast or the ladder was wrong, and tells you which to correct." }
       ],
@@ -610,15 +610,15 @@
       "faqs": [
         {
           "q": "Does it give investment advice?",
-          "a": "No. It applies the policy your board approved to the cash you have and the quotes you collected. It does not predict rates or recommend products outside that policy. The treasurer makes each placement and is answerable for it."
+          "a": "It applies the policy your board approved to the cash you have and the quotes you collected, and lays out a ladder that stays inside that policy. It is not investment advice. The treasurer makes each placement and is answerable for it."
         },
         {
           "q": "What if we have no written investment policy?",
-          "a": "Then that comes first. The worker needs permitted instruments, limits per bank and a longest term, and it will not make them up. Discovery can note the rules you follow in practice, as a starting draft for your board to amend and approve."
+          "a": "Discovery can note the rules you follow in practice, as a starting draft for your board to amend and approve. Once the permitted instruments, limits per bank and longest term are agreed, the worker applies them to each proposal."
         },
         {
           "q": "Can it roll deposits over when we are busy?",
-          "a": "It can warn you ahead of the maturity and have the proposal ready. We advise against letting it instruct the bank. If you miss the decision, your standing instruction with the bank applies, just as it does today."
+          "a": "It warns you ahead of the maturity and has the proposal ready, so what remains is your decision. The instruction to the bank comes from your treasurer. If the date passes without one, your standing instruction with the bank applies, just as it does today."
         }
       ],
       "evidence": [

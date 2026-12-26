@@ -14,7 +14,7 @@
   },
   "start": {
     "worker": "AP Automation Agent",
-    "why": "It has the most volume, the rules are clear and a mistake can be caught before money moves. Invoice coding and receipt matching also feed accruals, tax and the bank reconciliation, so cleaner work here shows up downstream. If your invoices are under control and the bank is what holds up your close, start there."
+    "why": "It has the most volume, the rules are clear and each invoice is checked before money moves. Invoice coding and receipt matching also feed accruals, tax and the bank reconciliation, so cleaner work here shows up downstream. If your invoices are under control and the bank is what holds up your close, start there."
   },
   "relay": [
     {
@@ -36,19 +36,19 @@
   "faqs": [
     {
       "q": "What happens to segregation of duties?",
-      "a": "It has to survive, so treat each worker as a preparer. Give it its own ERP user, with only the rights that job needs, and keep approval and payment release with named people. A worker that prepares an entry should never be the one that approves it. Go through the setup with your auditors before go-live."
+      "a": "It stays in place. Each worker is a preparer with its own ERP user and only the rights that job needs, while approval and payment release sit with named people. The one who prepares an entry is never the one who approves it. Go through the setup with your auditors before go-live, so they know it from the start."
     },
     {
-      "q": "If we have to check everything, what do we gain?",
-      "a": "Nothing, which is why the limits matter. At the start you will review a lot, and that is how you learn where the worker is reliable. Then you raise the limit for the cases that were always right and keep reviewing the others. If reviews and corrections do not fall, stop and look at why."
+      "q": "How does the checking get smaller over time?",
+      "a": "You raise the limits as the results come in. At the start you review a lot, and each review shows you which kinds of cases are right every time. Those can then pass without a stop, and your team keeps its time for the entries that need a decision. How far you widen the limits is up to you."
     },
     {
       "q": "Our ledger and master data are messy. Should we clean up first?",
-      "a": "Usually no, but you should know which mess matters. Duplicate vendors and wrong payment terms hurt AP straight away. Old GR/IR items hurt the close. Discovery ranks these, so you clean what blocks the first process and leave the rest for later."
+      "a": "You can start with the data you have. Discovery ranks what to clean by the process it blocks. Duplicate vendors and wrong payment terms come first for AP, and old GR/IR items come first for the close. You fix what the first process needs and leave the rest for later."
     },
     {
       "q": "What do we have after one day of Discovery?",
-      "a": "Process documentation, an org chart, ranked bottlenecks and a suggested solution and automation for each. You pay after delivery. If you stop there, you still have your process written down. Implementation is quoted separately, once we have both seen the work."
+      "a": "Process documentation, an org chart, ranked bottlenecks and a suggested solution and automation for each. You pay after delivery. Your process is then written down, which helps the team from the first day. Implementation is quoted separately, once we have both seen the work."
     }
   ],
   "evidence": [
@@ -149,7 +149,7 @@
         "Opening and closing periods",
         "Changes to the chart of accounts and allocation keys"
       ],
-      "notFor": "If you post fewer than thirty manual journals a month and most of them are recurring entries your ERP already generates, use the recurring journal function and spend the money elsewhere.",
+      "bestFit": "Month ends full of payroll splits, accruals and reclasses that change every time. The more source files, cost centers and allocation keys sit behind your manual journals, the more drafting and checking it takes over.",
       "systems": [
         "Your ERP general ledger",
         "Payroll register export",
@@ -195,7 +195,7 @@
         },
         {
           "q": "Can it read allocation keys from our spreadsheets?",
-          "a": "Yes, as long as the basis is written down: headcount, square meters, revenue share or fixed percentages. It recalculates the split from the latest table each month, attaches the working to the journal and flags any cost center whose share jumped sharply."
+          "a": "Yes. It works with the basis you have written down: headcount, square meters, revenue share or fixed percentages. It recalculates the split from the latest table each month, attaches the working to the journal and flags any cost center whose share jumped sharply."
         }
       ],
       "evidence": [],
@@ -284,7 +284,7 @@
         "Verifying any change to a supplier's bank details",
         "Releasing the payment run"
       ],
-      "notFor": "If you get a few dozen invoices a month from the same handful of suppliers, the matching built into your ERP is probably enough. This earns its place when volume or variety is the problem.",
+      "bestFit": "If hundreds of invoices arrive each month from many suppliers, each with its own layout, start here. It makes the biggest difference where buyers, receipts and approvals sit in different places and discounts slip away.",
       "systems": [
         "ERP, such as SAP, NetSuite or Dynamics 365",
         "Shared AP inbox",
@@ -318,11 +318,11 @@
       "faqs": [
         {
           "q": "Our suppliers all use different invoice layouts. Is that a problem?",
-          "a": "It is the normal case. The worker reads the page the way a person does, not from a template per supplier. When it is unsure about a field it says so and asks, instead of guessing."
+          "a": "No, it is the normal case. The worker reads the page the way a person does, so you need no template per supplier. When a field is unclear, it shows you that field and asks."
         },
         {
-          "q": "Can it post something wrong to our ledger?",
-          "a": "You decide how far it may go. Most teams start with the worker preparing entries and a person posting them. Limits only rise once you have watched it work, and each entry keeps a record of what it saw and which rule it applied."
+          "q": "How do we control what it posts to our ledger?",
+          "a": "You set how far it goes. Most teams start with the worker preparing entries and a person posting them, then raise the limits as they watch it work. Each entry keeps a record of what the worker saw and which rule it applied."
         },
         {
           "q": "Do we need to change our ERP?",
@@ -419,7 +419,7 @@
         "Credits, write-offs and payment plans",
         "Calls to your key accounts, and anything that involves a lawyer"
       ],
-      "notFor": "This is for business customers with open terms. If you collect from consumers, where debt collection rules differ by country and state, or if ten customers make up your whole ledger, a good credit controller is the better answer.",
+      "bestFit": "Companies with hundreds of business customers on open terms see it first in the long tail, the smaller accounts your collector never reaches. Each one gets checked and followed up, with the documents attached.",
       "systems": [
         "ERP receivables ledger",
         "Shared collections mailbox",
@@ -457,16 +457,16 @@
       ],
       "faqs": [
         {
-          "q": "Will it annoy customers we have spent years winning?",
-          "a": "It can, if you let it send everything, so you choose who it may write to. Key accounts can be draft only, with the account manager sending. It also checks for open disputes and unapplied cash first, since chasing a customer who has paid does the most damage."
+          "q": "How does it treat customers we have spent years winning?",
+          "a": "It checks for open disputes and unapplied cash before it writes, so the message fits what really happened on the account. You choose who it may write to. Key accounts can be draft only, with the account manager sending each message."
         },
         {
           "q": "Does it make phone calls?",
-          "a": "No, plan on it working by email and through portals. It prepares the call for your collector: what is open, what was promised, what was disputed and who said so. For some customers the phone is still what gets you paid."
+          "a": "It works by email and through customer portals, and it prepares each call for your collector: what is open, what was promised, what was disputed and who said so. Your collector makes the call with the whole story at hand."
         },
         {
           "q": "Can it apply the cash as well?",
-          "a": "It can propose which invoices a receipt belongs to when the remittance is clear. Agree with your team who confirms it. Matching the bank statement itself is the job of the Bank Reconciliation Agent."
+          "a": "Yes, it proposes which invoices a receipt belongs to when the remittance is clear, and a person you name confirms it. Matching the bank statement itself is the job of the Bank Reconciliation Agent."
         }
       ],
       "evidence": [],
@@ -559,7 +559,7 @@
         "Write-offs and the limit below which they are allowed",
         "Every instruction to the bank"
       ],
-      "notFor": "If you have two accounts and a hundred lines a month, the bank rules in your accounting package will do. This is for many accounts, mixed currencies, card settlements or receipts that arrive without a remittance.",
+      "bestFit": "Many accounts, mixed currencies, card settlements net of fees, one wire for six invoices: this is where matching takes the most time. Working on statements as they arrive spreads that load across the month.",
       "systems": [
         "Bank statement files: BAI2, MT940 or CAMT.053",
         "ERP cash book and bank ledger",
@@ -574,7 +574,7 @@
       "measures": [
         {
           "name": "Lines matched without a person",
-          "why": "Read it next to the write-offs. A high match rate with rising write-offs means the rules are too loose."
+          "why": "Shows how much of the statement clears by itself. Read it next to the write-offs and you know which rules to adjust."
         },
         {
           "name": "Age of open reconciling items",
@@ -597,11 +597,11 @@
       "faqs": [
         {
           "q": "Our ERP has auto-match rules. Why would we need more?",
-          "a": "If those rules clear almost everything, you do not. They work on exact amounts and references. This worker takes the pile they leave: netted settlements, combined payments, misspelled payers and remittances sent to someone's inbox."
+          "a": "It takes the pile those rules leave behind: netted settlements, combined payments, misspelled payers and remittances sent to someone's inbox. Auto-match works on exact amounts and references. This worker also reads the evidence around them and records why it made each match."
         },
         {
           "q": "Does it have access to move money?",
-          "a": "No. It reads statements and your ledger. It needs no payment rights at the bank, and we advise against granting any. Entries it drafts go through the approval you set."
+          "a": "No. It reads statements and your ledger, which is all the job needs, and payment rights at the bank stay with your people. Entries it drafts go through the approval you set."
         },
         {
           "q": "How do we know a match is right?",
@@ -705,7 +705,7 @@
         "Impairment reviews and residual values",
         "Approving disposals and write-offs"
       ],
-      "notFor": "If you add a dozen assets a year and the register ties, keep doing what you do. If tags and locations were never recorded, count the assets first. No software can tell you what is standing in the warehouse.",
+      "bestFit": "Plants and project businesses gain first, where one machine arrives on several invoices over several months. A long list in construction in progress is the best place to begin.",
       "systems": [
         "ERP fixed asset module or a stand-alone register",
         "Purchase orders and AP invoices",
@@ -743,15 +743,15 @@
       "faqs": [
         {
           "q": "Can it handle separate book and tax depreciation?",
-          "a": "Yes, if your register keeps more than one book. It prepares the same addition for each, using the class and method you have set. Which tax method or election to take stays with your tax adviser."
+          "a": "Yes. If your register keeps more than one book, it prepares the same addition for each, using the class and method you have set. The choice of tax method or election stays with your tax adviser."
         },
         {
           "q": "Does it do the physical count?",
-          "a": "No. It prepares the count list by location, compares the results with the register and drafts the corrections. Somebody still has to walk the floor and read the tags."
+          "a": "It does the work on both sides of the count. It prepares the list by location, compares the results with the register and drafts the corrections. Your people on site walk the floor and read the tags."
         },
         {
           "q": "What about leases?",
-          "a": "Treat them separately. Leased assets follow their own measurement rules, and the contract terms drive the numbers. Discovery can check whether leases belong in the same process at your company or next to it."
+          "a": "Leased assets follow their own measurement rules, driven by the contract terms, so they get their own treatment. Discovery checks whether leases belong in the same process at your company or next to it, with the Lease Management Agent."
         }
       ],
       "evidence": [],
@@ -844,7 +844,7 @@
         "The thresholds that decide what gets explained",
         "Deciding what to cut, delay or accept"
       ],
-      "notFor": "If your budget was set once and nobody manages to it, better commentary will not help. The same goes for a company with five cost centers, where one conversation a month covers it.",
+      "bestFit": "With dozens of cost centers and owners who answer \"timing\", you will notice it in the first review meeting. Lines with many invoices behind them, such as freight, energy or payroll, are the ones to give it first.",
       "systems": [
         "ERP general ledger",
         "Planning tool or budget workbook",
@@ -881,16 +881,16 @@
       ],
       "faqs": [
         {
-          "q": "Will it make up a plausible story?",
-          "a": "That is the right thing to worry about, so each reason must point to postings that add up to the variance. What it cannot trace is reported as unexplained, with the amount. A cause outside the ledger, such as a late order, has to come from the budget owner."
+          "q": "How do we know the reasons it gives are real?",
+          "a": "Each reason points to postings that add up to the variance, so you can open them and see. Any amount without a traced cause is reported as unexplained. A cause outside the ledger, such as a late order, is confirmed by the budget owner."
         },
         {
           "q": "We budget in Excel. Is that a problem?",
-          "a": "No, as long as there is one agreed version. The worker needs a stable layout and a mapping to your accounts and cost centers. If three versions are in circulation, picking one is the first task."
+          "a": "Excel works well. The worker reads your agreed budget workbook and maps it to your accounts and cost centers, so all it needs is one version with a stable layout. If three versions are in circulation, picking one is the first task."
         },
         {
           "q": "Our department heads ignore finance emails. Why answer this one?",
-          "a": "Because it asks them to confirm a drafted answer with the invoices attached, which is less work than writing one. Some will still ignore it. Those lines go into the report as unanswered, with the owner's name."
+          "a": "Because it asks them to confirm a drafted answer with the invoices attached, which is less work than writing one. Lines that are still open when the report is due are shown as unanswered, with the owner's name."
         }
       ],
       "evidence": [],
@@ -983,7 +983,7 @@
         "Purchase accounting, goodwill and non-controlling interests",
         "Final approval of every top-side entry"
       ],
-      "notFor": "Two entities in one currency on the same ERP rarely need this. Neither does a group whose entities still close weeks apart. Fix the calendar first, because no matching can agree a balance that is not final.",
+      "bestFit": "Groups with several ledgers, currencies and charts of accounts, where the same intercompany difference returns each quarter. The more your entities trade with each other, the more emailed screenshots it replaces.",
       "systems": [
         "Entity ledgers, on the same ERP or different ones",
         "Consolidation tool or group workbook",
@@ -1020,16 +1020,16 @@
       ],
       "faqs": [
         {
-          "q": "Our subsidiaries run different ERPs. Does that rule it out?",
-          "a": "No, that is where the manual work comes from. The worker needs a trial balance and open intercompany items from each entity, by connection or by export. Discovery checks each ledger and says plainly if one cannot supply them."
+          "q": "Our subsidiaries run different ERPs. Can it work across them?",
+          "a": "Yes, and that is where most of the manual work comes from today. The worker takes a trial balance and open intercompany items from each entity, by connection or by export. Discovery checks each ledger and settles which route fits."
         },
         {
           "q": "Can it replace our consolidation software?",
-          "a": "No. If you own a consolidation tool, it keeps doing the calculation. The worker does what happens around it: chasing submissions, checking mappings, explaining differences and preparing entries with their support."
+          "a": "It works next to it. Your consolidation tool keeps doing the calculation, and the worker does what happens around it: chasing submissions, checking mappings, explaining differences and preparing entries with their support."
         },
         {
           "q": "Does it know IFRS and US GAAP?",
-          "a": "It applies the group policies you give it and does not choose an accounting treatment. Where the standards differ, your policy decides. An unusual transaction goes to the group accountant with the facts collected."
+          "a": "It applies the group policies you give it, whichever standard they follow. Where the standards differ, your policy decides. An unusual transaction goes to the group accountant with the facts already collected."
         }
       ],
       "evidence": [],
@@ -1122,7 +1122,7 @@
         "Signing and filing returns, and paying the tax",
         "All contact with the tax authority"
       ],
-      "notFor": "If you sell in one country at one rate and your adviser files from a clean ledger, you do not need this. It also cannot stand in for a tax adviser. It gives your adviser cleaner material to work from.",
+      "bestFit": "Trading across borders brings several rates, foreign suppliers and exemption certificates that expire. If your return needs manual adjustments every period, this is where checking during the month helps soonest.",
       "systems": [
         "ERP tax codes and control accounts",
         "AP and sales invoices",
@@ -1161,15 +1161,15 @@
       "faqs": [
         {
           "q": "Does it give tax advice?",
-          "a": "No. It applies rules that you and your adviser have approved, and it raises a question when a case does not fit them. If your written rules say nothing about a situation, the worker asks and a qualified person answers."
+          "a": "It applies the rules that you and your adviser have approved, line by line, and raises a question when a case does not fit them. Tax advice comes from a qualified person, who gets the question with the documents already collected."
         },
         {
-          "q": "Who is liable if the return is wrong?",
-          "a": "You are, exactly as today, which is why a person signs and files. What changes is the evidence: for each corrected line you can see the invoice, the rule applied and who approved it."
+          "q": "Who signs the return, and what evidence do they get?",
+          "a": "A person on your side signs and files, and the return remains your responsibility, exactly as today. The evidence gets better: for each corrected line that person can see the invoice, the rule applied and who approved it."
         },
         {
           "q": "What happens when rates or rules change?",
-          "a": "Someone on your side approves the new rule with its start date, and the worker applies it from then on. It does not pick up law changes from the internet and act on them. Your adviser or tax engine stays the source."
+          "a": "The worker applies the new rule from its start date, once someone on your side has approved it. Your adviser or tax engine stays the source for changes in the law, so each rule in use has a known origin."
         }
       ],
       "evidence": [],
@@ -1262,7 +1262,7 @@
         "Releasing new standards and revaluing stock",
         "Pricing decisions that follow from the new cost"
       ],
-      "notFor": "If operators do not book time and scrap, start there, because this worker can only explain what was recorded. It is also too much for a business that buys and resells without making anything.",
+      "bestFit": "Manufacturers with hundreds of production orders a month and material prices that move between cost rolls. If the shop floor already books time and scrap, it can start naming causes with the next orders you close.",
       "systems": [
         "ERP production orders and item costs",
         "BOMs and routings",
@@ -1300,15 +1300,15 @@
       "faqs": [
         {
           "q": "We use actual or average cost, so is this relevant?",
-          "a": "Partly. Without standards there is no standard variance, but you still need to know why the same part cost more this month. The worker compares orders with each other or with the quoted cost. Tell us your method and Discovery will test it on real orders."
+          "a": "Yes. It compares orders with each other or with the quoted cost, and shows why the same part cost more this month. Tell us your method and Discovery will test it on real orders."
         },
         {
-          "q": "Will it change our item costs without asking?",
-          "a": "No. A new cost changes stock value and margin, so it stays a proposal until a named person releases it. You see the units on hand, the revaluation amount and the reason first."
+          "q": "Who decides when an item cost changes?",
+          "a": "You do. A new cost changes stock value and margin, so the worker prepares it as a proposal and a named person releases it. You see the units on hand, the revaluation amount and the reason first."
         },
         {
           "q": "Our routings are years out of date. Can we still start?",
-          "a": "Yes, on a small group of products. Bad routings show up quickly as the same variance on each order, and that gives engineering a short list to correct. A full plant rollout should wait until those are fixed."
+          "a": "Yes, with a small group of products first. Old routings show up quickly as the same variance on each order, and that gives engineering a short list to correct. As those are fixed, you extend the worker to the rest of the plant."
         }
       ],
       "evidence": [],
@@ -1401,7 +1401,7 @@
         "Materiality limits, estimates and the final accrual amounts",
         "Reviewing and signing reconciliations"
       ],
-      "notFor": "A single company with twenty close tasks and a team in one room needs a whiteboard. And if you already run a close management tool that people keep up to date, the gain will be small.",
+      "bestFit": "When a close has many tasks, many owners and people waiting for each other, the reminders alone fill your day. Hand those over first, and you get early warning of the tasks that will run late.",
       "systems": [
         "ERP ledger and sub-ledgers",
         "Close checklist, in a tool or spreadsheet",
@@ -1416,7 +1416,7 @@
       "measures": [
         {
           "name": "Tasks reopened after being marked done",
-          "why": "The most honest measure of close quality you can get."
+          "why": "The most direct measure of close quality you can get."
         },
         {
           "name": "Hours waiting on another task",
@@ -1439,15 +1439,15 @@
       "faqs": [
         {
           "q": "How many days will it take off our close?",
-          "a": "We will not give you a number. Anyone who does so before seeing your close is guessing. Discovery shows where the days go now, which part is waiting and which is work. Then you can judge what is realistic."
+          "a": "Discovery shows where your days go now, which part is waiting and which is work, so you can set a realistic target for your own close. The worker then goes after the waiting: late tasks, missing support and owners who hold each other up without knowing it."
         },
         {
           "q": "How does it verify that a close task is truly finished?",
-          "a": "A checklist records that someone said a task is done. The worker opens the reconciliation, compares the balance with the ledger and looks for support. It also does the asking, which today is probably your job."
+          "a": "It opens the reconciliation, compares the balance with the ledger and looks for the support. A checklist only records that someone said the task is done. The worker also does the asking, which today is probably your job."
         },
         {
-          "q": "My team will hate being chased by a machine",
-          "a": "They might, so set the tone and timing with them. It asks once, says who is waiting and accepts a new date with a reason. Many people find that easier than a controller standing at their desk on day 3."
+          "q": "How will my team take reminders from an AI worker?",
+          "a": "It asks once, says who is waiting and accepts a new date with a reason. Set the tone and timing together with your team. Many people find that easier than a controller standing at their desk on day 3."
         }
       ],
       "evidence": [
@@ -1547,7 +1547,7 @@
         "The message to the board, the bank or the shareholders",
         "Approval and release of each version"
       ],
-      "notFor": "If your ERP's standard reports are what your board reads, you are already done. Nor will this help while journals are still being posted two weeks after month end. Look at the Period Close Agent first.",
+      "bestFit": "Think of a pack with many pages, several authors and numbers that still move in the last days. If one late journal sends you back through each chart and comment, this is the worker to begin with.",
       "systems": [
         "ERP or consolidation tool",
         "Excel and PowerPoint report templates",
@@ -1562,7 +1562,7 @@
       "measures": [
         {
           "name": "Figures corrected after release",
-          "why": "The count your board members are keeping, even if you are not."
+          "why": "Your board members notice these, so it helps to count them yourself."
         },
         {
           "name": "Versions before approval",
@@ -1585,15 +1585,15 @@
       "faqs": [
         {
           "q": "Can it write the management commentary?",
-          "a": "It writes a first draft from the movements and the explanations already collected, and you edit it. It can say that freight rose because of two air shipments. What that means for the second half of the year is yours to write."
+          "a": "It writes the first draft from the movements and the explanations already collected, for example that freight rose because of two air shipments. You add the message, such as what that means for the second half of the year."
         },
         {
           "q": "Is this meant for audited financial statements?",
-          "a": "It can prepare and tie out the statements and supporting schedules. Policies, disclosures and the final text remain with your finance lead and your auditors. For a first engagement, the monthly management pack is the more sensible place to begin."
+          "a": "It prepares and ties out the statements and supporting schedules. Policies, disclosures and the final text remain with your finance lead and your auditors. The monthly management pack is a good first project, because it comes round twelve times a year."
         },
         {
           "q": "Can it populate our existing Excel and PowerPoint templates?",
-          "a": "Yes. Once your report lines are mapped to the chart of accounts, it fills your existing workbook and slide templates. Your board sees the format they already read, though macros and hand-pasted tabs will need to be cleaned up during setup."
+          "a": "Yes. Once your report lines are mapped to the chart of accounts, it fills your existing workbook and slide templates. Your board sees the format they already read. Macros and hand-pasted tabs are cleaned up during setup."
         }
       ],
       "evidence": [],
@@ -1686,7 +1686,7 @@
         "Releasing files to auditors, and answering their questions",
         "User access rights and the design of controls"
       ],
-      "notFor": "If you are not audited and a bank or buyer is unlikely to ask, tidy filing is enough. If your ERP has its change log switched off, switch it on today. No worker can recover a history that was never recorded.",
+      "bestFit": "Audited companies with hundreds of manual journals and master data changes, posted by several people. Start early in the financial year and the evidence builds up month by month, long before the sample list arrives.",
       "systems": [
         "ERP journal and change logs",
         "Document storage or shared drive",
@@ -1724,7 +1724,7 @@
       "faqs": [
         {
           "q": "Will our auditors rely on it?",
-          "a": "That is their decision, and they will test it like any other control. They will want to see that the population is complete, who can change the rules and how exceptions were handled. Bring them in before go-live, not at year end."
+          "a": "It gives them what they will want to test: the full list of entries, who can change the rules and how exceptions were handled. How far they rely on it is their decision. Bring them in before go-live and the setup can reflect what they ask for."
         },
         {
           "q": "What is missing from a standard ERP change log?",
@@ -1812,7 +1812,7 @@
       "exceptions": [
         {
           "when": "The receipt looks edited or generated",
-          "then": "It lists what does not fit, such as a tax total that is wrong or a merchant that was closed that day. A person decides what to do, and the employee is not accused by a machine."
+          "then": "It lists what does not fit, such as a tax total that is wrong or a merchant that was closed that day. A person looks at the facts, decides what to do and talks to the employee."
         },
         {
           "when": "Fuel and mileage are claimed for the same trip",
@@ -1832,7 +1832,7 @@
         "Any conversation about suspected misuse",
         "Payment release and payroll deductions"
       ],
-      "notFor": "If your expense tool already blocks duplicates and you handle fifty claims a month, a careful reviewer is cheaper. It also needs a written policy. Without one, there is nothing to check a claim against.",
+      "bestFit": "Hundreds of claims on the last day of the month, and time to open only the big ones. Add a written travel policy, and the worker can check the small claims as closely as the large.",
       "systems": [
         "Your expense reporting tool",
         "Company card feed",
@@ -1869,12 +1869,12 @@
       ],
       "faqs": [
         {
-          "q": "Will employees feel they are being spied on?",
-          "a": "Tell them what is checked before you start: receipts, policy, card feed and duplicates. The worker looks only at what is on a claim. Clean claims move through your usual approval cycle without sitting behind queries on someone else's trip."
+          "q": "What does it look at, and what do we tell employees?",
+          "a": "It looks only at what is on a claim and checks it against receipts, policy, card feed and duplicates. Tell people that before you start, along with the benefit for them: clean claims move on without sitting behind queries on someone else's trip."
         },
         {
           "q": "How does it catch duplicates across two different employees?",
-          "a": "Built-in expense rules usually check one employee's claims against themselves. This worker reads itemized bills and compares date, merchant, total, bill number and guest list across claims from the whole company, holding the second claim for a reviewer."
+          "a": "It reads itemized bills and compares date, merchant, total, bill number and guest list across claims from the whole company, then holds the second claim for a reviewer. Built-in expense rules usually check one employee's claims against themselves."
         },
         {
           "q": "Where do the receipts and personal data go?",
@@ -1978,7 +1978,7 @@
         "Legal action on unpaid items",
         "Signing, endorsing and physically keeping the originals"
       ],
-      "notFor": "A calendar reminder covers a single shareholder loan when customers pay by wire. Save this for businesses that routinely settle receivables or payables with post-dated checks and promissory notes.",
+      "bestFit": "Businesses that settle receivables or payables with post-dated checks and promissory notes as a routine. With many due dates, several banks and originals in a safe, one register brings order from the first count.",
       "systems": [
         "ERP receivables, payables and notes accounts",
         "Bank statement feed",
@@ -2020,11 +2020,11 @@
         },
         {
           "q": "Can it stop a check being cashed too early?",
-          "a": "It can stop your own side from presenting early. It cannot control what a bank does with a check you issued. In some countries a bank may pay a post-dated check before its date, so ask your bank which notice it needs."
+          "a": "It keeps your own side from presenting early, and it warns treasury before the notes and checks you issued fall due. In some countries a bank may pay a post-dated check before its date, so ask your bank which notice it needs."
         },
         {
           "q": "Does it work out interest?",
-          "a": "Yes, from the rate, day count and dates in the agreement, and it drafts the monthly accrual for approval. If the agreement is unclear about the day count or late interest, it asks you. It does not assume one."
+          "a": "Yes, from the rate, day count and dates in the agreement, and it drafts the monthly accrual for approval. If the agreement leaves the day count or late interest open, it asks you which one applies."
         }
       ],
       "evidence": [],

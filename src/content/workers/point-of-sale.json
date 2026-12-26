@@ -36,11 +36,11 @@
   "faqs": [
     {
       "q": "Do we have to replace our POS terminals or ERP?",
-      "a": "No. The workers read the POS, payment, order and ERP data you have now, inside your own servers or cloud. What can be read depends on your versions and exports. Discovery checks that before anything is quoted."
+      "a": "No. The workers read the POS, payment, order and ERP data you have now, inside your own servers or cloud. Discovery checks what your versions and exports can deliver, so the quote is based on your real setup."
     },
     {
-      "q": "Can a worker push a bad price or wrong journal entry live on its own?",
-      "a": "Only if you give it that right. Tolerances, margin floors and posting limits are fixed rules that you set, and the model cannot change them. Above the line, a named manager has to approve, and the log keeps who did."
+      "q": "How do we control prices and journal entries?",
+      "a": "With fixed rules that you set: tolerances, margin floors and posting limits. Inside them the worker can act alone if you give it that right. Above the line a named manager approves, and the log keeps who did. You can move the line at any time."
     },
     {
       "q": "How do you handle stores that run across time zones or close past midnight?",
@@ -145,7 +145,7 @@
         "Investigating a cashier or a suspected fraud",
         "Approving manual entries to clearing and suspense accounts"
       ],
-      "notFor": "With one or two shops and a POS that already posts to your accounts and matches card batches, you have what you need. It starts to pay when many stores, tenders and web returns meet.",
+      "bestFit": "Retailers with many stores, several tender types and web orders returned at the counter. Each store closes every night, so the morning work shrinks to the few closes that need a decision.",
       "systems": [
         "POS platform, such as Lightspeed, NCR or Shopify POS",
         "Card settlement files from your processor",
@@ -182,12 +182,12 @@
           "a": "The store's missing close is flagged on the first morning, so nobody mistakes a partial week for a full one. When the sales arrive they are matched to the day they were rung, and finance decides how to book them if that day is closed."
         },
         {
-          "q": "Will it change figures in our POS?",
-          "a": "It has no need to. Give it a read-only account there and let it draft entries in the ERP. If a sale was rung wrong, the correction is made in the store, under a person's own login."
+          "q": "Does it need to change anything in our POS?",
+          "a": "No, a read-only account is enough there, and it drafts its entries in the ERP. If a sale was rung wrong, it shows the store which receipt to correct, and the correction is made under a person's own login."
         },
         {
           "q": "Can finance approve every journal at first?",
-          "a": "Yes, and we suggest it. Keep every store in draft until the differences it finds match what your own people would have found. Then let stores within tolerance post, one group at a time."
+          "a": "Yes, and we suggest it. Every store stays in draft while finance compares the differences it finds with their own. Then stores within tolerance can post by themselves, one group at a time, until only the exceptions reach a person."
         }
       ],
       "evidence": [],
@@ -268,7 +268,7 @@
         },
         {
           "when": "One person passes your limit for repeated differences in a month",
-          "then": "It gives the manager the shifts, counts and overrides, in private. What happens next is a conversation, and the worker has no part in it."
+          "then": "It gives the manager the shifts, counts and overrides, in private. What happens next is a conversation between the manager and that person."
         },
         {
           "when": "A paid-out is above the store's petty cash limit",
@@ -280,7 +280,7 @@
         "Setting tolerances and petty cash limits",
         "Talking to staff about repeated shortages"
       ],
-      "notFor": "Stores that take cards only, or a few notes a week, can use the drawer log in the POS. This is for shops, bars and convenience chains with several cash shifts and safe drops a day.",
+      "bestFit": "Shops, bars and convenience chains with several cash shifts and safe drops a day. Shared drawers and unkeyed paid-out slips give it plenty to explain from the first evening.",
       "systems": [
         "POS shift and cash drawer module",
         "Smart safe or cash recycler export",
@@ -317,12 +317,12 @@
           "a": "No. A blind count screen in the POS and a typed denomination count are enough to begin with. If some stores have smart safes, their export replaces the typed count there."
         },
         {
-          "q": "Can it tell theft from wrong change?",
-          "a": "No, and be wary of software that says it can. It takes out the paperwork errors, such as unkeyed slips and swapped bags, so that a manager looks at the shortages that remain."
+          "q": "How does it help us find real cash losses?",
+          "a": "It clears away the paperwork errors first, such as unkeyed slips and swapped bags. The shortages that remain are listed by shift, with counts and overrides, so a manager knows where to look. Any conclusion about a person is the manager's."
         },
         {
           "q": "Should cashiers see the expected total?",
-          "a": "We suggest not until they have entered their count. If your POS shows it earlier, change that setting first. Otherwise the counts will agree with the system, and comparing them tells you nothing."
+          "a": "We suggest showing it after they have entered their count. A blind count gives the worker a true figure to compare, and most of the value comes from that. If your POS shows the total earlier, we look at that setting with you first."
         }
       ],
       "evidence": [],
@@ -399,7 +399,7 @@
         },
         {
           "when": "A coupon touches alcohol, tobacco or another item with a legal minimum price",
-          "then": "It takes those items out of the batch and asks compliance. Rules differ by state and product, so the worker does not decide them."
+          "then": "It takes those items out of the batch and sends them to compliance with the offer attached. Legal minimum prices differ by state and product, so a person confirms them."
         },
         {
           "when": "Two regional offers cover the same UPC and end on different days",
@@ -411,7 +411,7 @@
         "Approving a loss leader",
         "Walking the aisles to check the paper tags"
       ],
-      "notFor": "Two storewide sales a year on a small catalog fit in your POS promotion screen. This is for weekly circulars, loyalty tiers and several price books.",
+      "bestFit": "Chains with weekly circulars, loyalty tiers and several price books. Every offer that can stack on another is a basket it prices in advance, so the buyer sees the margin before the weekend starts.",
       "systems": [
         "POS price book and promotion engine",
         "ERP item master and landed cost table",
@@ -434,7 +434,7 @@
         },
         {
           "name": "Price overrides during a promotion",
-          "why": "Cashiers override when the tag and the scanner disagree, so this shows errors the tests missed."
+          "why": "Cashiers override when the tag and the scanner disagree, so this points to the store and shelf to fix."
         }
       ],
       "discovery": [
@@ -449,11 +449,11 @@
         },
         {
           "q": "We have paper shelf tags. Does it help with those?",
-          "a": "It prints two lists for each store: tags to put up and tags to take down. Someone still has to walk the aisle, and the take-down list is the one stores tend to skip."
+          "a": "Yes. It prints two lists for each store: tags to put up and tags to take down. Your staff walk the aisle with a clear job, including the take-down list, which is the one stores tend to skip."
         },
         {
-          "q": "Will this get us through a price accuracy inspection?",
-          "a": "It cannot promise that, because inspectors scan what is on the shelf. It compares advertised prices with each store's price file and shows failed downloads, so you know where to send someone first."
+          "q": "How does it help with a price accuracy inspection?",
+          "a": "It compares advertised prices with each store's price file and shows failed downloads, so you can send someone to the right store first. The tag lists tell staff what to change. Inspectors scan the shelf itself, so a short walk with the list completes the check."
         }
       ],
       "evidence": [
@@ -549,7 +549,7 @@
         "Counting the shelves and signing off shrink",
         "Deciding what a customer gets when an order is canceled"
       ],
-      "notFor": "If you sell in stores only, with no web stock, pickup or ship-from-store, a nightly stock update is usually enough.",
+      "bestFit": "Stores that also serve web pickup or ship-from-store, with popular sizes down to the last pair. Saturdays, launches and sales are where a faster view of the count keeps the most promises.",
       "systems": [
         "POS sales and returns",
         "Order management system and pickup queue",
@@ -582,16 +582,16 @@
       ],
       "faqs": [
         {
-          "q": "Will this fix shoplifting or an untidy backroom?",
-          "a": "No. It shows you where the count and the shelf disagree, usually after the first failed pick. Someone still has to count, and if the same aisle keeps coming up, someone has to ask why."
+          "q": "Can it show us where stock goes missing?",
+          "a": "Yes. It shows where the count and the shelf disagree, item by item and store by store, and asks for a count of just those items. When the same aisle keeps coming up, your store lead knows where to look."
         },
         {
-          "q": "Does it stop a cashier from selling an item with zero stock?",
-          "a": "No, the customer is holding it, so the count is wrong. The sale goes through under your POS rules, and the worker asks the store to look for an unscanned carton or a miscount."
+          "q": "What happens when a cashier sells an item with zero stock?",
+          "a": "The sale goes through under your POS rules, because the customer is holding the item and the count is what needs fixing. The worker then asks the store to look for an unscanned carton or a miscount."
         },
         {
           "q": "Can it correct stock in the ERP by itself?",
-          "a": "Keep adjustments with a manager, because they change your books. The worker can hide a doubtful item from the website and ask for a count, both of which are easy to undo."
+          "a": "It prepares the adjustment with the sales and scans behind it, and a manager approves, because it changes your books. Meanwhile it can act at once on what is easy to undo: hiding a doubtful item from the website and asking for a count."
         }
       ],
       "evidence": [],

@@ -1,7 +1,7 @@
 {
   "department": "Business Intelligence & Reporting",
   "headline": "One revenue figure in the meeting, with its source attached.",
-  "sub": "Five workers for the load, the definitions, the pack and the questions that follow it. Your analysts decide what a number means. The workers do the refreshing, checking and tying out.",
+  "sub": "Five workers for the load, the definitions, the pack and the questions that follow it. They do the refreshing, checking and tying out from start to finish, and your analysts decide what a number means.",
   "heard": [
     "Finance says 4.5, sales says 4.9, and both of them are right",
     "Can you just pull this quickly, I need it for two o'clock",
@@ -39,12 +39,12 @@
       "a": "Keep it. Those tools draw the chart and refresh it on a timer. The workers do what your analysts do around them: check that the load was complete, tie the total to the ledger, ask what the requester meant by margin, and write down the answer."
     },
     {
-      "q": "Will the AI make up a number?",
+      "q": "How do I know that a number is real?",
       "a": "The figures come from queries against your own data, and each one keeps the query, the filters and the load it came from. The model reads requests and drafts text. A figure that does not tie to its control total is held and shown to a person."
     },
     {
       "q": "Our definitions are a mess. Do we have to fix them first?",
-      "a": "You have to settle the ones you want automated. Discovery finds where the versions of revenue, margin or active customer split, and who can rule on each. A worker can apply a definition consistently. It cannot settle an argument between finance and sales."
+      "a": "You can start as you are. Discovery finds where the versions of revenue, margin or active customer split, and who can rule on each. Settle the ones you want automated first, and the worker applies them the same way in every report."
     },
     {
       "q": "Who can see salaries, margins and customer names?",
@@ -139,7 +139,7 @@
         },
         {
           "when": "A figure moved and the data does not show why",
-          "then": "It says the cause is unknown and names the person to ask. It does not write a plausible reason for the board to read."
+          "then": "It marks the cause as open and names the person to ask, so the board reads only reasons that are backed by the data."
         }
       ],
       "keeps": [
@@ -147,7 +147,7 @@
         "Approving the commentary that goes out under your name",
         "Deciding when a prior period is restated"
       ],
-      "notFor": "If one system feeds the whole pack and it already ties to the ledger, a scheduled refresh in your BI tool will do. The same goes if leadership has not agreed which figures it wants. Settle that list first.",
+      "bestFit": "Leadership packs that draw on an ERP, a CRM and an HR system gain first, above all when several people wait for the figures. Every headline is tied to its source before the meeting.",
       "systems": [
         "BI tool, such as Power BI, Tableau or Looker",
         "ERP general ledger and trial balance",
@@ -177,8 +177,8 @@
       ],
       "faqs": [
         {
-          "q": "Will it write commentary the board takes as our opinion?",
-          "a": "Only as a draft. It states what moved, by how much and which documents or accounts caused it. The named owner edits and approves the text before it goes out. Judgment about what to do next is yours to add."
+          "q": "Who has the last word on the commentary?",
+          "a": "The named owner does. The worker drafts what moved, by how much and which documents or accounts caused it. The owner edits the text, adds the view on what to do next and approves it before it goes out."
         },
         {
           "q": "Our CEO wants a figure on her phone, not a new portal.",
@@ -271,7 +271,7 @@
         "Naming one owner for each measure",
         "Choosing the corrective action and who carries it out"
       ],
-      "notFor": "If you track a handful of measures and look at them daily, the alert feature in your BI tool is enough. It is also a poor fit where KPIs have no owner, since an alert with nobody to act on it is just more mail.",
+      "bestFit": "Several sites, many products and dozens of measures with a named owner: here a drop can hide in an average, and this worker finds it. Owners hear about the week while it can still be corrected.",
       "systems": [
         "Data warehouse or reporting database",
         "BI tool and its KPI definitions",
@@ -305,12 +305,12 @@
           "a": "It does the first hour of checking before it writes to you. A threshold alert says a line was crossed. This says whether the data is complete, where the misses sit and which records they are, or it stays silent and logs why."
         },
         {
-          "q": "Will managers see it as surveillance?",
-          "a": "They might, so decide early what it may break down to. Site, shift, product and customer are usually enough to act on. If you do not want results by named employee, that becomes a fixed rule and the worker cannot report them."
+          "q": "How far down does it break the results?",
+          "a": "As far as you decide. Site, shift, product and customer are usually enough to act on. If you do not want results by named employee, that becomes a fixed rule and the worker cannot report them. Settle this early and tell your managers."
         },
         {
-          "q": "Can it tell us the true root cause?",
-          "a": "No. It tells you where the misses are and what they have in common. Zone C may be short of people, badly slotted or waiting on a broken lift. Someone still has to walk over there and look."
+          "q": "How close does it get to the root cause?",
+          "a": "It finds where the misses are, what they have in common and which records they are. The manager walks over to zone C knowing what to look for: people, slotting or a broken lift. What they find is recorded with the action."
         }
       ],
       "evidence": [],
@@ -379,11 +379,11 @@
         },
         {
           "when": "The total will not tie to the control figure",
-          "then": "It does not send the file with a footnote. It reports the size of the gap and what it has ruled out, then passes the case to an analyst."
+          "then": "It holds the file, reports the size of the gap and what it has ruled out, and passes the case to an analyst with the query attached."
         },
         {
           "when": "The data asked for was never recorded",
-          "then": "It says so and names the closest field you do have, including what that field cannot tell you. It will not estimate the missing column."
+          "then": "It says so and names the closest field you do have, including what that field covers, so the requester can choose. Every figure in the report comes from recorded data."
         }
       ],
       "keeps": [
@@ -391,7 +391,7 @@
         "Granting anyone access to pay, margin or personal data",
         "Drawing the conclusion from the report"
       ],
-      "notFor": "If your users already build their own reports on a clean semantic model, you do not need this. If every request is a new research question, hire an analyst. This suits repeat questions with small variations.",
+      "bestFit": "A queue of similar requests with small variations is its best ground: margin by customer, by region, by quarter. The gain is quickest where analysts answer the same question several times a month.",
       "systems": [
         "SQL database or data warehouse",
         "Semantic model in Power BI, Looker or similar",
@@ -421,8 +421,8 @@
       ],
       "faqs": [
         {
-          "q": "Can it write a bad query and take down production?",
-          "a": "It should have no way to. It reads from a warehouse or a replica through an account your team controls, with read-only rights and the time limits you set. Discovery will flag any case where the live ERP is the only source."
+          "q": "How is our production system protected from heavy queries?",
+          "a": "It reads from a warehouse or a replica through an account your team controls, with read-only rights and the time limits you set. If the live ERP is the only source, Discovery flags it and we agree a safe way to read from it."
         },
         {
           "q": "Do our analysts still see what it did?",
@@ -430,7 +430,7 @@
         },
         {
           "q": "What happens when the request is vague?",
-          "a": "It asks. The questions are short and specific, such as invoice date or order date. If the requester does not answer, the request stays open and visible instead of turning into a file built on a guess."
+          "a": "It asks short, specific questions, such as invoice date or order date, and builds the report from the answers. Until the requester replies, the request stays open and visible in the queue."
         }
       ],
       "evidence": [],
@@ -494,12 +494,12 @@
       },
       "exceptions": [
         {
-          "when": "The model does no better than repeating last year",
-          "then": "It says so and recommends the simple method. You get the comparison, and nothing more complicated is put into use."
+          "when": "A simple method does as well as the complex model",
+          "then": "It recommends the simple one and shows you the comparison, so planners work with a forecast they can explain."
         },
         {
           "when": "There is too little history to learn from",
-          "then": "It declines to fit a model and explains what is missing. For a new product or site it can show a comparable one, clearly marked as your assumption."
+          "then": "It lists the data it needs to fit a model. For a new product or site it can show a comparable one in the meantime, clearly marked as your assumption."
         },
         {
           "when": "Actual figures drift outside the range",
@@ -511,7 +511,7 @@
         "Setting the staffing, stock or budget that follows from the forecast",
         "Overriding the forecast, with the reason written down"
       ],
-      "notFor": "If you have under two years of steady history, or a few large deals drive the whole figure, a planner's judgment will serve you better. For stock by item, look at the Demand Planning Agent instead.",
+      "bestFit": "Weekly volumes with two years or more of history, and a staffing or budget decision that depends on them, give the fastest result. You get a tested forecast with a range. For stock by item, see the Demand Planning Agent.",
       "systems": [
         "Data warehouse or ERP history",
         "Planning spreadsheets",
@@ -523,11 +523,11 @@
       "measures": [
         {
           "name": "Error compared with the simple baseline",
-          "why": "A forecast that cannot beat last year's figure is adding work and nothing else."
+          "why": "Shows what the model adds over simply repeating last year."
         },
         {
           "name": "Actuals that landed inside the range",
-          "why": "Tells planners whether the range is honest or only there for decoration."
+          "why": "Tells planners how far they can rely on the range when they set staff or stock."
         },
         {
           "name": "Gain or loss from manual overrides",
@@ -542,15 +542,15 @@
       "faqs": [
         {
           "q": "How accurate will it be on our data?",
-          "a": "Nobody can say before testing it on your history. The first result is a backtest: the error of the model beside the error of a plain baseline, on weeks it was not shown. You decide from that whether it is worth using."
+          "a": "You see that on your own history before you use it. The first result is a backtest: the error of the model beside the error of a plain baseline, on weeks it was not shown. The worker then scores itself every week as real figures come in."
         },
         {
-          "q": "Is this just a language model guessing the future?",
-          "a": "No. The numbers come from statistical models run on your history. The language model helps read the request, describe what was found and explain the result in words. The backtest is stored, so your analyst can rerun it."
+          "q": "Where do the numbers in the forecast come from?",
+          "a": "From statistical models run on your history. The language model reads the request, describes what was found and explains the result in words. The backtest is stored, so your analyst can rerun it."
         },
         {
-          "q": "Can we use it to predict which staff will quit?",
-          "a": "We advise against starting there. Predictions about individual people raise legal and works council questions, and the history is usually thin. Volumes, workload and late payments are better first subjects, since you can check them every week."
+          "q": "What should we forecast first?",
+          "a": "Volumes, workload and late payments are strong first subjects, since you can check them every week and act on them. Predictions about individual people, such as who may quit, raise legal and works council questions, so we advise against starting there."
         }
       ],
       "evidence": [],
@@ -631,7 +631,7 @@
         "Approving mappings, definitions and any change to history",
         "Merging code into the production pipeline"
       ],
-      "notFor": "If you report from a single ERP with built-in analytics, you may not need a warehouse, let alone a worker for it. If you have one with no tests or owner at all, get those basics in place first.",
+      "bestFit": "Several source systems, a nightly load and reports that people open at eight in the morning make this the natural first worker. New plants, renamed fields and half-empty files are found during the night.",
       "systems": [
         "Data warehouse, such as Snowflake, BigQuery or SQL Server",
         "ETL tools and schedulers, such as ADF or Airflow",
@@ -662,11 +662,11 @@
       "faqs": [
         {
           "q": "We already have dbt tests and job alerts. What does this add?",
-          "a": "It works the alert after it fires. Your tests say that something broke. The worker finds the rows, checks the source, looks up which reports are affected, proposes a fix and tells the users. Keep the tests, since it relies on them."
+          "a": "It works the alert after it fires. Your tests say that something broke. The worker finds the rows, checks the source, looks up which reports are affected, proposes a fix and tells the users. Your dbt tests stay in place and feed it."
         },
         {
-          "q": "Will it change our production code by itself?",
-          "a": "No. It can prepare a change on a branch and explain it, and your engineer reviews and merges as with any colleague. Reruns and holding back rows can be allowed under fixed rules you write."
+          "q": "How do changes reach our production code?",
+          "a": "The worker prepares the change on a branch and explains it, and your engineer reviews and merges as with any colleague. Reruns and holding back rows can run without asking, under fixed rules you write."
         },
         {
           "q": "Does our data have to move to your cloud?",

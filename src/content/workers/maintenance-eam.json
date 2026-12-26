@@ -36,15 +36,15 @@
   "faqs": [
     {
       "q": "We bought maintenance tools before and unplanned downtime did not move. Why is this different?",
-      "a": "We make no promise about downtime. In many plants the software is fine and the coordination around it is what slips: kitting jobs, chasing parts, coding closed tickets, turning sensor alerts into work orders. These workers take on that coordination inside the CMMS you already run, and you can see every planner override from the first week."
+      "a": "These workers take on the coordination around the software: kitting jobs, chasing parts, coding closed tickets and turning sensor alerts into work orders. They do it inside the CMMS you already run. You can see every action and planner override from the first week, and measure the change on your own numbers."
     },
     {
       "q": "My technicians refuse to learn another app on the shop floor. Will they have to?",
       "a": "No. The workers read and update the CMMS, email, radio log or kiosk forms your crew already uses. During Discovery we sit with technicians and planners on the floor, not only managers, so nothing adds extra clicks to closing a job."
     },
     {
-      "q": "Can a worker change a safety permit, override LOTO or pull a machine off a running line?",
-      "a": "No. Fixed rules you set decide what the worker may prepare and what waits for a named person. Lockout/tagout sign-off, hot-work permits and line-stop decisions stay with your supervisors and authorized employees, and every preparation step is logged."
+      "q": "Who decides on safety permits, LOTO and line stops?",
+      "a": "Your supervisors and authorized employees do. Safety rules require a person for lockout/tagout sign-off and hot-work permits, and line stops stay with your team too. The worker prepares the job around them, within fixed rules you set, and logs every step."
     },
     {
       "q": "How do we test this on our plant without committing to a multi-site rollout?",
@@ -149,7 +149,7 @@
         "Signing off LOTO isolation and confined-space permits",
         "Negotiating major shutdown dates with production management"
       ],
-      "notFor": "A plant with fewer than 40 PM work orders a month, simple calendar intervals and one crib shelf can stay with the scheduler in its CMMS. The case is stronger when parts, meters and line windows collide every week.",
+      "bestFit": "Several hundred PM work orders a month, run-hour meters and line windows that keep moving are where planners feel it first. Each job reaches the weekly meeting with its parts, LOTO sheet and slot checked.",
       "systems": [
         "CMMS / EAM, such as SAP PM, Maximo, MaintainX or Fiix",
         "ERP MRO inventory and purchasing",
@@ -187,11 +187,11 @@
         },
         {
           "q": "What if our asset BOMs and spare parts lists are incomplete?",
-          "a": "Discovery shows which critical assets lack a usable parts list. Where a PM has none, the worker looks at past closed work orders on that asset and suggests candidate spares for the planner to confirm."
+          "a": "The worker helps you fill them in. Where a PM has no parts list, it looks at past closed work orders on that asset and suggests candidate spares for the planner to confirm. Discovery shows which critical assets to start with."
         },
         {
-          "q": "Can it reschedule a regulatory or safety-critical inspection without approval?",
-          "a": "No. You tag the jobs that carry a legal or insurer deadline, such as pressure vessels, fire systems and cranes. For those the worker can only remind and escalate; a named supervisor decides, and the reason is logged."
+          "q": "How does it treat regulatory and safety-critical inspections?",
+          "a": "It reminds and escalates early, so the date stays in view. You tag the jobs that carry a legal or insurer deadline, such as pressure vessels, fire systems and cranes. A named supervisor decides on any change to those, and the reason is logged."
         }
       ],
       "evidence": [],
@@ -284,7 +284,7 @@
         "Diagnosing mechanical or electrical faults on the equipment",
         "Approving temporary workarounds or running an asset in degraded mode"
       ],
-      "notFor": "Three technicians in one bay who hear every line stop do not need a dispatcher. This is for multi-shift plants where fault calls arrive by radio, email and kiosk at once and keep breaking into planned work.",
+      "bestFit": "Multi-shift plants where fault calls arrive by radio, email and kiosk at the same time get the quickest return. Duplicates are merged, and planned PM work is interrupted only when the supervisor agrees.",
       "systems": [
         "CMMS / EAM work order queue",
         "Operator HMI or shop-floor request kiosk",
@@ -317,12 +317,12 @@
       ],
       "faqs": [
         {
-          "q": "Will it override my shift supervisor and move technicians around on its own?",
-          "a": "No. Your rules set which routine requests can auto-queue into the ready backlog and which break-in calls wait for the supervisor. Pulling a technician off a planned job or calling overtime always waits for a named person."
+          "q": "How much can it dispatch without asking the shift supervisor?",
+          "a": "As much as your rules allow. You set which routine requests go straight into the ready backlog and which break-in calls wait for the supervisor. In the setup described here, pulling a technician off a planned job or calling overtime goes to a named person."
         },
         {
-          "q": "Our operators write terrible ticket descriptions. Can it still find the right machine?",
-          "a": "Often. It maps shop nicknames, line numbers and zone names to your CMMS asset hierarchy. When a report could mean two machines it asks the shift lead, and the answer is kept so the same nickname is understood next time."
+          "q": "Our operators write very short ticket descriptions. Can it still find the right machine?",
+          "a": "Yes. It maps shop nicknames, line numbers and zone names to your CMMS asset hierarchy. When a report could mean two machines it asks the shift lead, and the answer is kept so the same nickname is understood next time."
         },
         {
           "q": "How does it help with missing failure codes at closeout?",
@@ -419,7 +419,7 @@
         "Negotiating warranty settlements or OEM service agreements",
         "Setting replacement asset values and depreciation policies"
       ],
-      "notFor": "With a dozen standard machines and one repair ledger, a quarterly look by hand does the job. This suits plants with hundreds of maintained assets and regular arguments over whether to rebuild or replace.",
+      "bestFit": "Plants with hundreds of maintained assets, OEM warranties and a yearly capex round benefit first. The full cost of each machine is on the table before the next rebuild order goes out.",
       "systems": [
         "CMMS / EAM asset register",
         "ERP accounts payable and fixed asset ledger",
@@ -452,12 +452,12 @@
       ],
       "faqs": [
         {
-          "q": "Can it retire an asset or post a write-off to our fixed asset ledger?",
-          "a": "No. It compiles the cost history, links decommissioning records and prepares the retirement request for finance. Any ledger write-off or capital approval stays with your controller and plant leadership."
+          "q": "How far does it take an asset retirement or write-off?",
+          "a": "All the way to the decision. It compiles the cost history, links the decommissioning records and prepares the retirement request for finance. Your controller and plant leadership approve the capital and the ledger entry."
         },
         {
           "q": "Our CMMS asset register is messy and has duplicate equipment tags. Will this still work?",
-          "a": "It can start, on part of the register. Discovery samples your highest-spend assets to see how much cost is miscoded or duplicated and writes the cleanup rules. Totals for assets that fail those rules are marked as unreliable until someone fixes the tag."
+          "a": "Yes. It starts with your highest-spend assets, where Discovery samples how much cost is miscoded or duplicated and writes the cleanup rules. Assets with an open tag question are marked, so you know which totals are ready to use and which tag to fix next."
         },
         {
           "q": "How does it find OEM warranty terms buried in old purchase PDFs?",
@@ -554,7 +554,7 @@
         "Deciding whether to stop a running line early or run to the next outage",
         "Setting alarm thresholds and P-F criticality rules"
       ],
-      "notFor": "Without condition sensors, oil sampling or inspection routes there is nothing for it to read. Get basic PMs and a measurement route going first, then come back to this one.",
+      "bestFit": "If you already collect vibration, temperature or oil data, this puts it to work. Rotating equipment with many start-ups and long-lead spares is the best first area, because each early warning leaves time to order.",
       "systems": [
         "Vibration, thermography or IIoT monitoring portals",
         "Oil-analysis lab reports (PDF or CSV)",
@@ -588,15 +588,15 @@
       "faqs": [
         {
           "q": "Does this replace our vibration analyst or build custom machine-learning models?",
-          "a": "No. It sits between the condition data you already collect and your CMMS. Your analyst still interprets spectra and sets alarm limits. The worker sets aside known operating noise, looks up history and spares, and drafts the work order."
+          "a": "It makes your analyst's work go further. It sits between the condition data you collect and your CMMS, sets aside known operating noise, looks up history and spares, and drafts the work order. Your analyst interprets the spectra and sets the alarm limits."
         },
         {
           "q": "What if our oil lab and thermography contractor only email PDF reports?",
           "a": "Reading emailed lab and route PDFs is part of the job. It extracts asset IDs, severity codes and abnormal readings, links them to the CMMS asset record and brings flagged machines to your engineer with the source page attached."
         },
         {
-          "q": "Can it trip a machine or write back to our PLC?",
-          "a": "No. It is set up to read monitoring feeds and historian data, with no path to plant controls. What it produces is a draft work order and a parts check in your CMMS, for an engineer to accept."
+          "q": "How is it connected to our PLCs and plant controls?",
+          "a": "It reads monitoring feeds and historian data, and has no path to plant controls. What it produces is a draft work order and a parts check in your CMMS, for an engineer to accept."
         }
       ],
       "evidence": [

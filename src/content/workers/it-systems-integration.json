@@ -1,7 +1,7 @@
 {
   "department": "IT & Systems Integration",
   "headline": "Fewer surprises on Monday, and a record of who approved what.",
-  "sub": "Four workers for accounts, interfaces, backups and alerts. They do the checking your team never gets to, and they ask before touching anything in production.",
+  "sub": "Four workers for accounts, interfaces, backups and alerts. They do the checking your team never gets to, from the first signal to the closed ticket, and they change production only as far as your rules allow.",
   "heard": [
     "He left in June and his account logged in last week",
     "The interface is green, but the orders are not in the ERP",
@@ -35,20 +35,20 @@
   ],
   "faqs": [
     {
-      "q": "Why would I give an AI admin rights?",
-      "a": "You should not, and it does not need them. Your team decides which account each worker uses and what that account can reach. Begin with read-only. Where it may act, fixed rules list the allowed actions, and everything else waits for a named person."
+      "q": "Which rights does a worker need, and who controls them?",
+      "a": "Your team controls them. You decide which account each worker uses and what that account can reach. Begin with read-only and add actions as you see the results. Fixed rules list what it may do alone, and everything else goes to a named person. Full admin rights are not needed."
     },
     {
-      "q": "Can someone trick it with a cleverly worded ticket?",
-      "a": "People will try, so the text of a ticket never decides what is allowed. The rules sit outside the AI. A message claiming that the CEO approved something is still only a request, and approval has to come from the named approver through the agreed route."
+      "q": "How is it protected against a cleverly worded ticket?",
+      "a": "The rules sit outside the AI, so the text of a ticket never decides what is allowed. A message claiming that the CEO approved something is still only a request. Approval has to come from the named approver through the agreed route."
     },
     {
       "q": "Where does it run, and what leaves our network?",
       "a": "It runs on your servers or in your cloud account, and documents, memory and logs stay there. Only model calls go out, to the provider you pick. With a local model nothing goes out for that either. Passwords and keys should never be part of a model call."
     },
     {
-      "q": "We have scripts and a ticketing tool. Is this just another layer?",
-      "a": "Keep the scripts that work. They suit steps that are the same each time. The worker reads the odd request, collects evidence from several systems and decides which script applies, within your rules. If a script covers the whole job, you do not need a worker for it."
+      "q": "We have scripts and a ticketing tool. What does a worker add?",
+      "a": "It handles everything around the script. It reads the odd request, collects evidence from several systems, decides which script applies within your rules and records the result. Your scripts keep doing the steps that are the same each time."
     }
   ],
   "evidence": [
@@ -145,7 +145,7 @@
         "Approving administrator rights and exceptions with an end date",
         "Deciding when to cut access at once for a sensitive departure"
       ],
-      "notFor": "If nearly all your applications sit behind one directory and roles are clean, use its built-in lifecycle rules. If nobody has agreed what each role should have, do that first. The worker can list what exists, but the decision is yours.",
+      "bestFit": "Companies with many applications, regular joiners and movers, and an audit on the calendar see the value first. Systems outside single sign-on are on the same list, so old rights surface there too.",
       "systems": [
         "Directory, such as Entra ID, Active Directory or Okta",
         "HR system of record",
@@ -175,16 +175,16 @@
       ],
       "faqs": [
         {
-          "q": "Does the worker itself become a privileged account?",
-          "a": "Only as far as you allow. It can start with no write access and prepare changes for an administrator to run. If you later let it act, keep it to standard roles and exclude admin groups, its own account and its own rules."
+          "q": "How are the worker's own rights kept small?",
+          "a": "It starts with no write access and prepares changes for an administrator to run. When you let it act, give it the standard roles and exclude admin groups, its own account and its own rules. You widen that list at your own pace."
         },
         {
-          "q": "Will this satisfy our auditors?",
-          "a": "That is for your auditor to say, and we claim no certification. What you will have is a record per change: the HR event, the request, the rule applied, the approver, the time and the result read back from the system."
+          "q": "What will our auditors get from this?",
+          "a": "A record per change: the HR event, the request, the rule applied, the approver, the time and the result read back from the system. Your auditor decides what satisfies the audit. We claim no certification."
         },
         {
           "q": "HR data is often late or wrong. What then?",
-          "a": "The worker cannot act on a departure nobody recorded. It can compare signals, such as an expired contract date or an account with no recent sign-in, and ask HR about them. Discovery usually has to look at the HR handoff as well."
+          "a": "It compares signals and asks. An expired contract date or an account with no recent sign-in goes to HR as a question, so a departure nobody recorded can still come to light. Discovery looks at the HR handoff as well."
         }
       ],
       "evidence": [],
@@ -269,7 +269,7 @@
         "Deciding which system is the master for each field",
         "Agreeing formats and cutover dates with partners"
       ],
-      "notFor": "If you have two cloud applications and a standard connector that rarely fails, its own error mails are enough. This will not repair a badly designed interface either. If the same mapping breaks each week, rebuild it.",
+      "bestFit": "A webshop, an ERP, a warehouse and partners who exchange messages all day: here every lost order counts, and this worker counts both ends. It helps soonest where the error queue is cleared by hand.",
       "systems": [
         "ERP interfaces, such as IDoc, API or file import",
         "Middleware, such as Boomi, MuleSoft or SAP PI/PO",
@@ -299,16 +299,16 @@
       ],
       "faqs": [
         {
-          "q": "Does it replace our middleware?",
-          "a": "No. Your middleware keeps moving the messages. The worker does what a support person does around it: counts both ends, reads the errors, checks master data, prepares the fix and confirms the document arrived."
+          "q": "How does it work with our middleware?",
+          "a": "Your middleware keeps moving the messages, and the worker runs the support around it. It counts both ends, reads the errors, checks master data, prepares the fix and confirms the document arrived."
         },
         {
-          "q": "Can it build a new interface for us?",
-          "a": "It can draft a field mapping, sample messages and test cases from the documentation on both sides. An engineer still reviews, tests and releases it. Expect the arguing over who owns the customer number to take longer than the draft."
+          "q": "Can it help us build a new interface?",
+          "a": "Yes. It drafts the field mapping, sample messages and test cases from the documentation on both sides. Your engineer reviews, tests and releases it, and your process owners agree which system holds the customer number."
         },
         {
-          "q": "Our ERP is old and has no API. Is that the end of it?",
-          "a": "Often not. Many older systems exchange files, database views or batch imports well enough to work with. Discovery checks your version and tells you plainly if a system cannot be connected in a safe way."
+          "q": "Our ERP is old and has no API. Can it still connect?",
+          "a": "In many cases, yes. Older systems often exchange files, database views or batch imports, and the worker can use those. Discovery checks your version and tells you which safe route is available."
         }
       ],
       "evidence": [],
@@ -389,7 +389,7 @@
         "Declaring a disaster and ordering a production restore",
         "Holding the keys to the offline or immutable copy"
       ],
-      "notFor": "If your backup product already runs verified restores of each critical system and someone reads the results, you have this covered. If you have no backup product or offline copy yet, buy those first. This does not replace them.",
+      "bestFit": "Several critical systems, written recovery times and an auditor or insurer who asks for proof make this the one to start with. Each restore test ends with a date, a measured time and the evidence.",
       "systems": [
         "Backup software, such as Veeam or Commvault",
         "SQL Server, Oracle or other database backups",
@@ -419,8 +419,8 @@
       ],
       "faqs": [
         {
-          "q": "Isn't it risky to let an AI near the backups?",
-          "a": "Yes, if it can delete or change them, so it should not have those rights. It needs to read reports and restore into an isolated area. Retention, deletion and the offline copy stay under separate accounts that the worker cannot use."
+          "q": "How do our backups stay protected while it works?",
+          "a": "It reads the reports and restores into an isolated area, and that is all its account can do. Retention, deletion and the offline copy stay under separate accounts that the worker cannot use."
         },
         {
           "q": "Our backup tool already verifies the files. Why test more?",
@@ -428,7 +428,7 @@
         },
         {
           "q": "Would it help during a ransomware attack?",
-          "a": "In a limited way. It can show which copies were last proven and what the runbook says comes next. People lead the response, and compromised systems may include the one it runs on, so keep an offline copy of the runbook and the test records."
+          "a": "Yes. It shows which copies were last proven and what the runbook says comes next, so the people leading the response can choose quickly. Keep an offline copy of the runbook and the test records, so they are at hand even when your systems are not."
         }
       ],
       "evidence": [
@@ -520,7 +520,7 @@
         "Setting which systems justify waking someone",
         "Fixing the underlying fault, and accepting the risk if you do not"
       ],
-      "notFor": "If you run mostly cloud software and few servers, vendor status pages and simple uptime checks will do. If nothing is monitored yet, set that up first, because this worker reads signals and cannot invent them.",
+      "bestFit": "Dozens of servers, several monitoring tools and a small on-call team are the ideal start. The more alerts one fault sets off, the more it helps to receive a single ticket with the cause.",
       "systems": [
         "Monitoring, such as Zabbix, PRTG or Datadog",
         "Windows and Linux event logs",
@@ -551,15 +551,15 @@
       "faqs": [
         {
           "q": "What if the server it runs on goes down?",
-          "a": "Then it is down too, so it must never be your only alarm. Keep your basic monitoring and paging independent of it, and have that monitoring check the worker as well. Losing the worker should cost you the analysis and leave the alert in place."
+          "a": "Your basic monitoring keeps paging you. We keep it independent of the worker and recommend that it checks the worker as well. The alert stays in place, and the analysis continues when the server is back."
         },
         {
           "q": "Will it restart things in the middle of the day?",
-          "a": "Only if you wrote a rule that says so. You can start by allowing harmless steps, such as clearing a temp folder, and keeping restarts behind the person on call. The rule names the system, the action and the hours."
+          "a": "Yes, if you wrote a rule that says so. You can start by allowing harmless steps, such as clearing a temp folder, and add restarts when you are ready. The rule names the system, the action and the hours."
         },
         {
-          "q": "Our documentation is out of date. Does that sink it?",
-          "a": "No, but it slows the start. The worker compares runbooks with what it sees and lists where they disagree. Your engineers correct those points as real incidents come up, which beats a documentation project nobody finishes."
+          "q": "Our documentation is out of date. Can it start anyway?",
+          "a": "Yes, and it helps you bring it up to date. The worker compares runbooks with what it sees and lists where they disagree. Your engineers correct those points as real incidents come up."
         }
       ],
       "evidence": [],

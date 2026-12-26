@@ -36,15 +36,15 @@
   "faqs": [
     {
       "q": "Do we have to replace our ERP or buy a new MES?",
-      "a": "No. The workers run on your own servers or cloud and use the ERP, MES and email you have. Documents, memory and the audit trail stay there. Only model calls leave, to a provider you choose, or none with a local model. If you have no MES, some of this work can start from ERP data alone."
+      "a": "No. The workers run on your own servers or cloud and use the ERP, MES and email you have. Work orders, BOM changes and MRP messages can start from ERP data alone. Documents, memory and the audit trail stay with you. Only model calls leave, to a provider you choose, or none with a local model."
     },
     {
       "q": "Can a worker release a job or change a live BOM on its own?",
-      "a": "Only inside limits you write down. You might let it close orders with no variance, and have a named person approve anything that touches an active revision, the frozen schedule or scrap above your limit. Every action is logged with the rule behind it."
+      "a": "Yes, inside the limits you write down, and you can widen them as far as you like. You might let it close orders with no variance, and have a named person approve anything that touches an active revision, the frozen schedule or scrap above your limit. Every action is logged with the rule behind it."
     },
     {
       "q": "Half our floor data is on paper. Should we wait?",
-      "a": "It depends on the process. BOM changes, MRP messages and subcontractor stock live mostly in the ERP and in email, so paper is no obstacle there. Downtime and yield need a signal or a count from the floor. Discovery tells you which case you are in."
+      "a": "Start now. BOM changes, MRP messages and subcontractor stock live mostly in the ERP and in email, so the workers can take them on as they are. Downtime and yield use a signal or a count from the floor, and Discovery shows the shortest way to get one."
     },
     {
       "q": "What does the first step cost?",
@@ -145,7 +145,7 @@
         "Choosing between scrap, rework and use-up",
         "Signing deviations with customers or authorities"
       ],
-      "notFor": "If you make twenty stable products and change them twice a year, updating the ERP by hand takes less time than describing your rules to a worker.",
+      "bestFit": "Plants with a steady flow of ECOs, open orders and kitted jobs see the difference first. Every released change is checked against each mBOM, purchase order and kit before the line builds the next unit.",
       "systems": [
         "PLM or PDM, such as Windchill, Teamcenter or Arena",
         "ERP bills of material and item master",
@@ -179,7 +179,7 @@
       "faqs": [
         {
           "q": "Our mBOM looks nothing like the eBOM. Can it cope?",
-          "a": "That is normal, and the worker should not try to make them equal. It carries over what changed and leaves your phantoms, packaging and stations alone. The mapping between the two has to be written down first, and that takes your engineer."
+          "a": "Yes. It carries over what changed and leaves your phantoms, packaging and stations alone, because the two structures are meant to differ. Your engineer explains the mapping once, we write it down, and the worker applies it to every ECO."
         },
         {
           "q": "Two of our plants use different alternates for one part. What happens?",
@@ -187,7 +187,7 @@
         },
         {
           "q": "Is this a replacement for PLM?",
-          "a": "No. PLM stays the record of the design and the ERP the record of what you build. The worker carries released changes from one to the other. If you have no PLM, a controlled ECO form can be the starting point."
+          "a": "It works beside PLM. PLM stays the record of the design and the ERP the record of what you build, and the worker carries released changes from one to the other. If you have no PLM, a controlled ECO form can be the starting point."
         }
       ],
       "evidence": [],
@@ -276,7 +276,7 @@
         "Finding out why a line keeps using more than the standard",
         "Approving stock write-offs and recounts"
       ],
-      "notFor": "If you run one continuous line with no separate orders or kits, there is little here to release or close. Look at Yield Tracking first.",
+      "bestFit": "Hundreds of orders a month, many components per kit and a costing team waiting at period close: this is where it earns its place soonest. Each order is checked before release and explained before it closes.",
       "systems": [
         "ERP production orders, such as SAP, Epicor or Infor",
         "MES or barcode terminals on the floor",
@@ -314,11 +314,11 @@
         },
         {
           "q": "We use paper travelers. Does that rule this out?",
-          "a": "No. The release check and the comparison at close work from ERP data. What is written on the traveler stays invisible until somebody enters it, so agree on who does that at the end of the shift."
+          "a": "Paper travelers are fine. The release check and the comparison at close work from ERP data. Agree who enters the notes from the traveler at the end of the shift, and the worker includes those in the comparison too."
         },
         {
           "q": "Does it change our standard costs?",
-          "a": "No. It reads the BOM and routing standards to find variances. If a standard looks wrong, it tells costing, and they decide."
+          "a": "It reads the BOM and routing standards, finds the variances and tells costing when a standard looks wrong. Costing decides on the change, so your standards move only when they say so."
         }
       ],
       "evidence": [],
@@ -407,7 +407,7 @@
         "Setting safety stock, lot sizes and the frozen period",
         "Changing vendors and lead times in the master data"
       ],
-      "notFor": "If you build to order from a short list of standard materials with flat BOMs, reorder points in your ERP are simpler and good enough.",
+      "bestFit": "Deep BOMs, long supplier lead times and a nightly list of several hundred messages are its home ground. The planner starts the day with the few shortages that threaten a customer order.",
       "systems": [
         "ERP planning run and exception list",
         "Open purchase orders and shipping notices",
@@ -441,15 +441,15 @@
       "faqs": [
         {
           "q": "Does it recalculate requirements itself?",
-          "a": "No. Your ERP still does the netting and the BOM explosion. The worker reads the messages that come out, looks at receipts and open orders, and prepares what a planner would do next."
+          "a": "Your ERP does the netting and the BOM explosion. The worker takes it from there: it reads every message that comes out, looks at receipts and open orders, and prepares what a planner would do next."
         },
         {
           "q": "Will it email our suppliers?",
-          "a": "Not by default. It prepares the request and the buyer sends it. If you are comfortable with it, you can set a rule for small push-outs with suppliers you name."
+          "a": "It prepares each request, and the buyer sends it. When you are ready, set a rule that lets it write to the suppliers you name, for example for small push-outs, and widen that rule as you like."
         },
         {
-          "q": "Our lead times are wrong. Will the advice be wrong as well?",
-          "a": "Some of it, yes, because MRP itself starts from those numbers. That is why it compares them with real receipts and lists the worst ones. Correcting twenty lead times may help you more than anything else on this page."
+          "q": "Our lead times are out of date. Can it work with them?",
+          "a": "Yes, and it helps you correct them. It compares planned lead times with real receipts, lists the ones that are furthest off and suggests new values to the buyer. Until a value is changed, the part is marked, so the planner knows which dates to check."
         }
       ],
       "evidence": [],
@@ -538,7 +538,7 @@
         "Talking to the crew about how the shift went",
         "Deciding what maintenance repairs first"
       ],
-      "notFor": "If your lines have no machine signals, no terminals and no tablets, there is nothing to read yet. Start with the Work Order Agent, or with one sensor on the machine that limits you.",
+      "bestFit": "It pays off first on lines with frequent short stops, two or three shifts and a machine that limits output. Signals from the MES, a terminal or one sensor on that machine are enough to begin.",
       "systems": [
         "MES, such as Opcenter, Plex or Tulip",
         "Machine data through a historian or OPC UA",
@@ -572,15 +572,15 @@
       "faqs": [
         {
           "q": "Will it send commands to our machines?",
-          "a": "No. It needs read access only, and we recommend connecting it that way, through a historian or gateway. Controls, interlocks and lockout stay outside its reach."
+          "a": "It reads, and your controls stay in charge. We recommend a read-only connection through a historian or gateway. Controls, interlocks and lockout stay with your people."
         },
         {
-          "q": "We bought an OEE dashboard and downtime did not move. Will this?",
-          "a": "Not by itself. It improves the record of why machines stopped, and it gets repeat faults to maintenance. Downtime falls when somebody repairs the feeder."
+          "q": "We already have an OEE dashboard. What does this add?",
+          "a": "It adds the reason. Each stop is matched with its fault code and confirmed by the operator while it is recent, and a repeat fault becomes a draft maintenance ticket. Maintenance then knows which feeder to repair and how many minutes it cost."
         },
         {
-          "q": "Will operators feel watched?",
-          "a": "They might, so talk to them before the first shift. The questions are about the machine, there are few of them, and the stop time is already filled in. Agree in the open that the log is not used to rate people."
+          "q": "How do we introduce this to our operators?",
+          "a": "Show them the first shift log. The questions are short and about the machine, and the stop time is already filled in, so there is less to write at the end of the shift. Agree in the open that the log describes machines and is not used to rate people."
         }
       ],
       "evidence": [],
@@ -669,7 +669,7 @@
         "Agreeing on a later date with a customer",
         "Buying a machine or sending work outside for good"
       ],
-      "notFor": "If the plant runs well below capacity with short setups and a steady mix, the rough-cut report in your ERP tells you enough.",
+      "bestFit": "A busy bottleneck, long color or die changes and a few certified operators make this an easy yes. The more rush orders reach your scheduler, the sooner a plan built on real hours shows its value.",
       "systems": [
         "ERP routings, work centers and orders",
         "Schedule board, Excel plan or APS tool",
@@ -703,7 +703,7 @@
       "faqs": [
         {
           "q": "Do we need an APS system for this?",
-          "a": "Not to begin with. It can read routings, open orders and shift calendars from the ERP. If you already own an APS tool, let that do the calculation and use the worker to keep its input current."
+          "a": "You can start with what you have. It reads routings, open orders and shift calendars from the ERP and builds the plan from those. If you own an APS tool, the worker keeps its input current and the tool does the calculation."
         },
         {
           "q": "A machine breaks down on Wednesday. What happens to the plan?",
@@ -711,7 +711,7 @@
         },
         {
           "q": "Can sales ask it for a delivery date?",
-          "a": "It can work out a date from the current load. Planning or customer service checks and confirms it before the customer hears anything."
+          "a": "Yes. It works out a date from the current load, so sales gets an answer based on real hours. Planning or customer service confirms it before it goes to the customer."
         }
       ],
       "evidence": [
@@ -807,7 +807,7 @@
         "Approving a claim or a write-off",
         "Approving or dropping a processor"
       ],
-      "notFor": "If you send out a handful of orders a quarter, a shared spreadsheet and a careful count at receiving are enough.",
+      "bestFit": "Material at several platers, heat treaters or machine shops, with certificates and partial returns to follow, is where it helps soonest. Every lot gets a balance, a due date and an invoice check.",
       "systems": [
         "ERP subcontracting and stock at vendor",
         "Receiving and inspection records",
@@ -836,7 +836,7 @@
       "discovery": [
         "Ask two processors for a stock statement and compare it with your ERP",
         "Trace five outside operations from dispatch to paid invoice",
-        "Collect the scrap allowances from your contracts, or find out that there are none"
+        "Collect the scrap allowances from your contracts, and list the vendors where one still has to be agreed"
       ],
       "faqs": [
         {
@@ -845,11 +845,11 @@
         },
         {
           "q": "Can it follow heat numbers over several deliveries?",
-          "a": "Yes, if the heat number is recorded when the parts leave. If a vendor mixes two heats in one crate without saying so, no system will separate them afterwards."
+          "a": "Yes. It records the heat number when the parts leave and reduces the balance for that heat with each return. If a delivery arrives with mixed or missing heat numbers, it goes to blocked stock and the vendor is asked at once."
         },
         {
           "q": "Would it start a dispute with a vendor on its own?",
-          "a": "No. It asks for documents and dates by itself if you allow that. A claim, a debit note or a refused invoice goes to the buyer first, who knows the relationship."
+          "a": "It asks for documents and dates by itself if you allow that. A claim, a debit note or a refused invoice goes to the buyer first with the evidence ready, because the buyer knows the relationship."
         }
       ],
       "evidence": [],
@@ -938,7 +938,7 @@
         "Deciding whether parts are reworked, downgraded or scrapped",
         "Raising a complaint with the resin supplier"
       ],
-      "notFor": "If you assemble with little scrap and keep no lot or batch records, the variance report in your ERP will tell you as much.",
+      "bestFit": "Where you mix, mould or extrude in batches and buy material by the lot, it shows results from the first weeks. The rework bench, the regrind bin and the resin lot all end up in one calculation.",
       "systems": [
         "MES or batch records",
         "ERP stock and lot history",
@@ -972,11 +972,11 @@
       "faqs": [
         {
           "q": "We assemble units and do not run batches. Is this for us?",
-          "a": "It can be. Per unit, it follows how many pass each station at the first attempt and how many come back. The weight comparison is only useful where you mix, mould or extrude."
+          "a": "Yes. For assembled units it follows how many pass each station at the first attempt and how many come back, and traces the returns to a lot, tool or shift. Plants that mix, mould or extrude also get the weight comparison."
         },
         {
           "q": "Can it block stock without asking?",
-          "a": "A fixed rule can cover the clear cases, such as a failed lab value. When the evidence is a pattern, as in the example above, a process engineer should make the call."
+          "a": "Yes, where you give it a fixed rule, such as a failed lab value. When the evidence is a pattern, as in the example above, it brings the finding to the process engineer, who makes the call. You decide how far the rule reaches."
         },
         {
           "q": "How do you count a part that was repaired and then passed?",

@@ -113,7 +113,7 @@ export const roster = {
 export const path = {
   kicker: "How it starts",
   title: ["From a first audit", "to a full AI team."],
-  lede: "You never sign up for a big-bang project. Each step proves itself before the next one begins.",
+  lede: "You never sign up for a big-bang project. Start with one process, then let AI take over department after department.",
   phases: engagementPhases,
 };
 
@@ -122,8 +122,8 @@ export const hire = {
   title: ["We run it.", "Inside your walls."],
   body: "AI digital workers that execute your real business processes end to end, on the ERP, CRM and email you already run. We deploy them inside your environment, on-prem or in your own cloud. Start with the research: we deliver first and you pay after delivery.",
   dialTitle: "You set the autonomy dial.",
-  dialBody: "Choose how much the workers do on their own. Nothing irreversible happens above your line.",
-  dialDefault: 2,
+  dialBody: "Choose how much the workers do on their own, from a helping hand to running the whole process.",
+  dialDefault: 0,
 };
 
 export const dialLevels = humanInLoopLevels;
@@ -132,7 +132,7 @@ export const beliefs = [
   { title: "On-prem or your cloud", body: "Deployed on your on-prem servers or in your own cloud account. Nothing runs on ours." },
   { title: "Your data stays put", body: "Documents, memory and the audit trail stay in your environment. Only model calls go out, to the provider you choose, or none with a local model." },
   { title: "Your model, your call", body: "Use the model you already trust, or opt in to a local one that we install or fine-tune for you." },
-  { title: "A human on the risky calls", body: "You set where approval is required, and every decision is logged on your side." },
+  { title: "You stay in control", body: "You decide what needs your approval, and every step is logged on your side." },
 ];
 
 export const where = {
@@ -190,7 +190,7 @@ export const services = {
     {
       id: "discovery-sme",
       name: "SME Discovery",
-      body: "For small and mid-sized businesses: we discover how the business really runs and chart every process, with process documentation and an org chart. Research only.",
+      body: "For small and mid-sized businesses: we discover how the business really runs and chart every process, with process documentation and an org chart.",
       pay: "Pay after delivery",
       links: [{ label: "See what you receive", href: "/workforce#delivery" }],
     },

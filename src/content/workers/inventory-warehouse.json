@@ -35,20 +35,20 @@
   ],
   "faqs": [
     {
-      "q": "Our WMS is old and nobody wants to touch it. Does that rule us out?",
-      "a": "Not by itself. Many older systems can still export a file, print to a queue or be read through the database, and that can be enough for a first worker. Discovery checks what yours can do. If it cannot be connected safely, the report says so."
+      "q": "Our WMS is old and nobody wants to touch it. Can the workers still use it?",
+      "a": "The workers can use what an old system already offers: an exported file, a print queue or a read of the database. That can be enough for a first worker while the WMS stays as it is. Discovery finds the safest route into yours and writes it down."
     },
     {
       "q": "Will my pickers have to learn another app?",
-      "a": "No, the aim is that they keep the scanners and screens they have. These workers sit behind the floor, on the WMS, the ERP and the supervisor's inbox. Where a better scan step would remove a problem, you get that as a recommendation and decide yourself."
+      "a": "No. They keep the scanners and screens they have. These workers sit behind the floor, on the WMS, the ERP and the supervisor's inbox. Where a better scan step would remove a problem, you get that as a recommendation and decide yourself."
     },
     {
       "q": "Can a worker change stock on its own?",
-      "a": "Only inside limits you set. You might let it post bin moves and small count differences, and hold every write-off above a value for the warehouse manager. The limit is a fixed rule. The AI cannot talk itself past it, and each posting shows who or what approved it."
+      "a": "Yes, inside the limits you set. It can post bin moves and small count differences, and hold write-offs above a value for the warehouse manager. You raise the limit whenever you want, and each posting shows who or what approved it."
     },
     {
-      "q": "We are changing WMS next year. Should we wait?",
-      "a": "Wait with implementation if the change is already signed. The process work is still useful before then: your real receiving, counting and hold rules, written down, are what the new WMS project will ask you for. Build workers once the new system has settled."
+      "q": "We are changing WMS next year. What can we do now?",
+      "a": "Start with the process work. Your real receiving, counting and hold rules, written down, are what the new WMS project will ask you for. The workers are then built on the new system once it has settled, with their rules already agreed."
     }
   ],
   "evidence": [
@@ -139,7 +139,7 @@
         "Setting buffers for each sales channel",
         "Choosing which customers go short when there is not enough"
       ],
-      "notFor": "One warehouse, one system and a shop plugged straight into it: use the built-in connector. You need this when a 3PL, a second site or a marketplace has its own idea of what available means.",
+      "bestFit": "Companies that sell from a 3PL, a second site or a marketplace, each with its own idea of what available means. Fast movers and promotions are where one agreed figure helps soonest.",
       "systems": [
         "ERP inventory module",
         "Warehouse management system",
@@ -173,11 +173,11 @@
       "faqs": [
         {
           "q": "We already have an integration between ERP and web shop. What does this add?",
-          "a": "It deals with what the integration passes on without question. A connector moves a number from one field to another. This worker checks whether the number makes sense against holds, open orders and the other sites, and stops when it does not."
+          "a": "It checks whether the number makes sense against holds, open orders and the other sites, and stops an update when it does not. A connector moves a number from one field to another. This worker understands what the number means."
         },
         {
           "q": "Is it real time?",
-          "a": "It is as current as your slowest source. If the 3PL sends one file a day, no worker can know what happened there at noon. It can add orders taken since the file, and it shows the age of each figure so you can choose a sensible buffer."
+          "a": "It updates as often as your sources do and adds the orders taken since the last file. Each figure shows its age, so you can set a sensible buffer for a 3PL that sends one file a day."
         },
         {
           "q": "Which system wins when two disagree?",
@@ -270,7 +270,7 @@
         "Approving changes to pack sizes and item data",
         "Refusing a delivery at the dock"
       ],
-      "notFor": "If your suppliers label well and your WMS already reads GS1 codes, leave it alone. This is for docks with mixed suppliers, relabelling and a steady supply of codes nobody recognises.",
+      "bestFit": "Docks with mixed suppliers, relabelling and a steady supply of codes nobody recognises. The more receipt lines your team keys in by hand today, the sooner they notice.",
       "systems": [
         "Handheld scanners and label printers",
         "Warehouse management system",
@@ -304,15 +304,15 @@
       "faqs": [
         {
           "q": "Do we need new scanners?",
-          "a": "Probably not for the decoding, since it works on what the scanner already sends. Reading printed text or damaged labels does need a camera on some device at the dock. Discovery looks at the devices you own before anyone talks about buying more."
+          "a": "It decodes what your scanners already send, so you start with the devices you own. For printed text and damaged labels it uses a camera on one device at the dock. Discovery looks at what you have before anyone talks about buying more."
         },
         {
           "q": "Will it slow down receiving?",
-          "a": "It should not get in the way of a clean pallet, because clean scans pass without a question. It stops the odd one while it is still on the dock. That costs a carton opened now, against a search through the racks later."
+          "a": "Clean pallets pass without a question. The worker stops the odd one while it is still on the dock, so someone opens a carton now and nobody has to search the racks for the error later."
         },
         {
           "q": "What about suppliers with no barcodes at all?",
-          "a": "It can read the delivery note and the carton text, propose the matching order lines and prepare a label for you to print. The receiver confirms the match. For a supplier who ships weekly, asking for proper labels is still the better cure."
+          "a": "It reads the delivery note and the carton text, proposes the matching order lines and prepares a label for you to print. The receiver confirms the match, and the goods go into the racks with a barcode of your own."
         }
       ],
       "evidence": [],
@@ -405,7 +405,7 @@
         "Deciding write-downs and provisions for slow stock",
         "Signing off the stock value at period end"
       ],
-      "notFor": "If you buy locally, delivered, at a fixed price, your ERP's costing already does this. It fits importers and manufacturers whose freight, duty and purchase prices keep moving after the goods arrive.",
+      "bestFit": "Importers and manufacturers whose freight, duty and purchase prices keep moving after the goods arrive. The more shipments with a late forwarder invoice, the sooner your margins show the real cost.",
       "systems": [
         "ERP inventory and costing modules",
         "General ledger",
@@ -442,12 +442,12 @@
           "a": "Yes, it follows the method you already use. With standard cost, the freight difference is prepared as a variance and not as a change to the item cost. The method is an accounting policy, so the worker reads it and never changes it."
         },
         {
-          "q": "Will our auditors accept entries prepared by AI?",
-          "a": "That is your auditor's call, and worth asking them early. What you can show is the source invoices, the allocation rule, the calculation and the person who approved each entry. The sums follow fixed rules, so anyone can work them through again."
+          "q": "What can we show our auditors?",
+          "a": "For each entry you have the source invoices, the allocation rule, the calculation and the person who approved it. The sums follow fixed rules, so anyone can work them through again. Show your auditor a sample early and agree the format together."
         },
         {
           "q": "Our item costs are already a mess. Will it clean them up?",
-          "a": "Partly. It can list the items whose cost no longer agrees with recent receipts, largest value first, and show the posting that caused it. Correcting them is a one-time project you approve entry by entry."
+          "a": "Yes. It lists the items whose cost no longer agrees with recent receipts, largest value first, and shows the posting that caused each one. The correction is a one-time project that you approve entry by entry."
         }
       ],
       "evidence": [],
@@ -540,7 +540,7 @@
         "Approving write-offs above your limit",
         "Handling suspected theft"
       ],
-      "notFor": "If you can count the whole building in an afternoon, do that and skip this. If moves are not recorded at all, fix that habit first, because counting only shows you the same mess again.",
+      "bestFit": "Hundreds of bins to count each month and gaps that keep coming back. Large sites with fast movers gain first, because the list goes straight to the bins behind yesterday's short picks.",
       "systems": [
         "Warehouse management system or ERP bin records",
         "Handhelds or printed count sheets",
@@ -574,11 +574,11 @@
       "faqs": [
         {
           "q": "Can we drop the annual physical count?",
-          "a": "Ask your auditor before you plan on it. Many accept a cycle count programme if it is documented, covers the stock over the year and shows good accuracy. The worker keeps the records you would need for that conversation. It cannot give the permission."
+          "a": "The worker builds the case for it: a documented programme, coverage of the stock over the year and the result of each count. Many auditors accept cycle counts on that basis. The decision is theirs, so bring them the records early."
         },
         {
           "q": "Who does the counting?",
-          "a": "Your people do. The worker chooses the bins, sends the task, checks the result and does the detective work in the system. A person still climbs the reach truck, opens the carton and notices that the label is on the wrong pallet."
+          "a": "The worker chooses the bins, sends the task, checks the result and does the detective work in the system. Your people walk to the bin, open the carton and count. Each walk goes to a bin that is worth checking."
         },
         {
           "q": "Our supervisors never have time for counts. Why would this change it?",
@@ -675,7 +675,7 @@
         "Choosing suppliers and negotiating minimums",
         "Approving extra freight and large orders"
       ],
-      "notFor": "A stable range with a few hundred items and steady suppliers runs well on the ERP's own min and max, if someone reviews it twice a year. Do that first.",
+      "bestFit": "Hundreds of order proposals a month, supplier lead times that have moved, and planners who delete half the list. Start with the A items and the suppliers behind your air freight bills.",
       "systems": [
         "ERP purchasing and inventory modules",
         "Supplier order confirmations by email or portal",
@@ -709,15 +709,15 @@
       "faqs": [
         {
           "q": "Will it place orders without us?",
-          "a": "Only if you allow it, and only inside the limits you set. A common start is that it drafts and the buyer releases. Later you might let it release repeat orders below a value with approved suppliers, and keep the rest for a person."
+          "a": "Yes, when you allow it, inside the limits you set. A common start is that it drafts and the buyer releases. Then you let it release repeat orders below a value with approved suppliers, and raise that value as far as you like."
         },
         {
           "q": "How is this different from the MRP run we have?",
-          "a": "MRP calculates from the parameters it is given and does not ask if they are still true. This worker checks lead times, use and stock accuracy first, and explains each proposal in words. For parts driven by a bill of materials it works next to MRP and does not replace it."
+          "a": "This worker checks lead times, use and stock accuracy first, and explains each proposal in words. MRP calculates from the parameters it is given, and the worker tells you when they need to change. For parts driven by a bill of materials the two work side by side."
         },
         {
           "q": "Our demand is lumpy. Can it cope?",
-          "a": "Partly. It can recognise lumpy items and stop treating them like steady ones, which avoids the worst orders. It cannot predict a customer who calls twice a year. For those it shows the cost of holding stock against the cost of running out, and you choose."
+          "a": "Yes. It recognises lumpy items and plans them apart from the steady ones. For a customer who calls twice a year, it shows the cost of holding stock against the cost of running out, and you choose."
         }
       ],
       "evidence": [],
@@ -806,7 +806,7 @@
         "Contacting customers and the authority",
         "Releasing stock from quarantine"
       ],
-      "notFor": "If you do not record lots at receipt and at issue, no worker can invent the trail. Start with scanning. If your ERP already traces a lot cleanly in one screen, you do not need this either.",
+      "bestFit": "Food, chemicals, medical products and other goods where one supplier lot spreads over many batches and customers. When a supplier notice arrives, one worker follows the whole trail and prepares the customer list.",
       "systems": [
         "ERP lot and batch records",
         "Warehouse management system",
@@ -841,15 +841,15 @@
       "faqs": [
         {
           "q": "Will it start a recall by itself?",
-          "a": "No. It gathers the facts, proposes the scope and prepares the notices. Whether to hold, withdraw or recall is decided by the person you name. You can allow it to block stock in your own warehouse at once, since that is easy to undo."
+          "a": "It prepares everything for one: the facts, the proposed scope and the notices. The decision to hold, withdraw or recall belongs to the person you name. You can let it block stock in your own warehouse at once, since that is easy to undo."
         },
         {
-          "q": "Our batch records are on paper. Can it still help?",
-          "a": "Yes, if the sheets are scanned and the lot numbers can be read. It takes them from the page and flags the ones it is unsure about. Handwriting is the weak spot, so expect a person to confirm some of them."
+          "q": "Our batch records are on paper. Can it use them?",
+          "a": "Yes. It reads scanned batch sheets, takes the lot numbers from the page and links them to your ERP records. Unclear handwriting is marked and shown to a person to confirm."
         },
         {
-          "q": "Does this make us compliant with food or medical device rules?",
-          "a": "No tool does that by itself. It keeps the records linked and produces them quickly when asked. Which records your rules demand, and whether your procedure meets them, stays with your quality or regulatory lead."
+          "q": "Does this help us with food or medical device rules?",
+          "a": "It keeps the records linked and produces them quickly when a customer or an inspector asks. Your quality or regulatory lead decides which records your rules demand and confirms that the procedure meets them."
         }
       ],
       "evidence": [],
@@ -938,7 +938,7 @@
         "Anything to do with safety on the floor",
         "Approving overtime and temporary staff"
       ],
-      "notFor": "With one shift, one door and a handful of pickers, a good supervisor and a whiteboard are quicker. If your WMS has labour planning that you pay for and never set up, try that before you call us.",
+      "bestFit": "Busy sites with several doors, fixed carrier cut-offs and a plan that changes before ten. Monday peaks and days with people out sick are when supervisors notice it first.",
       "systems": [
         "Warehouse management system",
         "ERP sales orders",
@@ -973,11 +973,11 @@
       "faqs": [
         {
           "q": "Will this be used to track my pickers?",
-          "a": "It does not need to be, and we advise against it. Planning works with rates per zone or team. If you leave names out, the worker never sees them. Decide this before you start and tell your people, because they will ask on the first day."
+          "a": "It plans with rates per zone or team, so names can stay out of it completely. That is the setup we advise. Agree it before you start and tell your people, because they will ask on the first day."
         },
         {
           "q": "Does it control the conveyors or robots?",
-          "a": "No. Equipment stays under its own control system with its own safety rules. This worker plans orders, people and doors, and releases tasks through the WMS the way a planner would."
+          "a": "It plans orders, people and doors, and releases tasks through the WMS the way a planner would. Conveyors and robots stay under their own control system with its own safety rules."
         },
         {
           "q": "What if the supervisor disagrees with the plan?",
@@ -1070,7 +1070,7 @@
         "Accepting losses between sites, and who bears them",
         "Approving special trips outside the normal truck runs"
       ],
-      "notFor": "Two sites with one truck a week can manage with a shared list and a phone. You want this once branches trade stock daily, or when your in-transit balance is a number nobody can explain.",
+      "bestFit": "Branches that trade stock daily, and an in-transit balance nobody can explain. The oldest open transfers are the first to get an answer and a closing date.",
       "systems": [
         "ERP transfer orders",
         "Warehouse management system at each site",
@@ -1104,15 +1104,15 @@
       "faqs": [
         {
           "q": "Can it clear out our old in-transit balance?",
-          "a": "It can do the research and you approve the clearing. For each old transfer it looks for the receipt, the later counts and any adjustment that may already have covered it. That last check matters, since clearing without it can book the same loss twice."
+          "a": "Yes. It does the research and you approve the clearing. For each old transfer it looks for the receipt, the later counts and any adjustment that may already have covered it, so the same loss is not booked twice."
         },
         {
-          "q": "Our branches do not scan. Is that a problem?",
-          "a": "It is a limit. Without a scan at loading and at receipt, the worker can tell that a carton is missing but not where it was last seen. It can still chase receipts by email and keep the open list short."
+          "q": "Our branches do not scan yet. Can we still use it?",
+          "a": "Yes. It compares shipped and received quantities, chases receipts by email and keeps the open list short. Once you add a scan at loading and at receipt, it can also show where a missing carton was last seen."
         },
         {
-          "q": "Will branch managers lose control of their stock?",
-          "a": "Only as far as you decide. You set how much each branch keeps for itself and when it is asked first. A request that would take a branch below its own cover goes to that manager for a yes or no."
+          "q": "Do branch managers keep control of their stock?",
+          "a": "Yes. You set how much each branch keeps for itself and when it is asked first. A request that would take a branch below its own cover goes to that manager for a yes or no."
         }
       ],
       "evidence": [],
@@ -1201,7 +1201,7 @@
         "Claiming losses from the 3PL under your contract",
         "Deciding what difference is small enough to accept"
       ],
-      "notFor": "If one system holds both your bins and your books, there is little to reconcile, and a cycle count programme will help you more. This is for companies with a 3PL, a separate WMS or several legal entities.",
+      "bestFit": "Companies with a 3PL, a separate WMS or several legal entities, where month end means hundreds of differing lines. The first close already separates timing from the few gaps that need a signature.",
       "systems": [
         "ERP stock and general ledger",
         "Warehouse management system",
@@ -1239,11 +1239,11 @@
         },
         {
           "q": "Our 3PL only sends a spreadsheet by email. Is that enough?",
-          "a": "Yes, as long as it shows item, quantity, unit, status and the time it was run. A movement report as well makes a large difference, because without it timing gaps have to be guessed. Asking for that report is often the first fix."
+          "a": "Yes. A file with item, quantity, unit, status and the time it was run is enough to start. With a movement report as well, it can trace the timing gaps to single movements, so asking the 3PL for that report is a good first step."
         },
         {
           "q": "Can it net off gains against losses?",
-          "a": "Not without telling you. It shows gross gains and gross losses next to the net figure, because a small net number can hide two large problems. How you post them follows your own accounting policy."
+          "a": "It shows gross gains and gross losses next to the net figure, so two large problems cannot hide behind a small net number. How you post them follows your own accounting policy."
         }
       ],
       "evidence": [],

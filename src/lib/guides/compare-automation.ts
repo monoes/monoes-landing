@@ -13,7 +13,7 @@ export const automationComparisons: Guide[] = [
     slug: "mono-agent-vs-n8n",
     title: "Mono Agent vs n8n: a local-first n8n alternative in a single Go binary",
     description:
-      "Honest comparison of Mono Agent and n8n: licensing, install footprint, integrations, human-in-the-loop approvals, AI agent support, and when n8n is the better choice.",
+      "Mono Agent and n8n compared: licensing, install footprint, integrations, approvals, AI agent support, and what each one does best.",
     summary:
       "Mono Agent is a free workflow automation tool (proprietary license, free of charge for now) that ships as one static Go binary with embedded SQLite, a desktop app, a built-in human-approval step and an MCP server for AI agents. Its AI steps run on the agent CLI you already pay for, such as Claude Code or Codex, so it stores no AI keys and sells no AI credits. n8n is a far more mature platform with 1,500+ integrations, a hosted cloud, team features and source you can read. Pick Mono Agent for local-first, CLI- and agent-driven automation with approvals; pick n8n for broad SaaS coverage, team use or source access.",
     updated: UPDATED,
@@ -202,7 +202,7 @@ export const automationComparisons: Guide[] = [
         ],
       },
       {
-        heading: "Where UiPath is the better choice",
+        heading: "What UiPath does best",
         bullets: [
           "Automating legacy desktop, mainframe or Citrix applications with no API.",
           "High-volume document understanding and OCR pipelines.",

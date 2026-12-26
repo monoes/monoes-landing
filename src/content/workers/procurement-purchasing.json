@@ -36,19 +36,19 @@
   "faqs": [
     {
       "q": "Will it place orders without us?",
-      "a": "Only if you write a rule that says so. Many teams would allow a catalog reorder under a set value and nothing else. New suppliers, awards and contract terms wait for a named buyer, and the rule is fixed logic that the AI cannot talk its way around."
+      "a": "Yes, as soon as you write the rule, for example for catalog reorders under a set value. You can widen that rule whenever you like. New suppliers, awards and contract terms go to the buyer you name, and the rule is fixed logic that is checked before an order goes out."
     },
     {
       "q": "Our vendor master is a mess. Do we have to clean it first?",
-      "a": "No, but the mess decides where you start. Matching invoices to orders can work with duplicate vendor records. Spend analysis and scorecards cannot be trusted until the duplicates are mapped, so that mapping becomes the first piece of the work."
+      "a": "No, the cleaning is part of the work. The workers group duplicate vendor records, list the pairs that need your yes and keep the mapping. Invoice matching can start in the meantime, and spend analysis and scorecards build on the mapped list."
     },
     {
       "q": "People here go around procurement. Will this stop them?",
-      "a": "It will not stop someone with a company card and a deadline. It does make the correct route shorter, and it shows you which teams, suppliers and amounts are going around you. What happens to a repeat offender is still a management decision."
+      "a": "It makes the correct route the short one. A loose email becomes a complete requisition, and the contracted item turns up first. You also see which teams, suppliers and amounts still go around you, so management can act on facts."
     },
     {
       "q": "We already have a purchasing suite. Why add this?",
-      "a": "Keep the suite. It holds the order and runs the workflow. The workers handle what your people do around it, such as reading a PDF quote, asking the warehouse for a missing receipt or finding a clause in an amendment. If your suite already does one of these well, leave that worker out."
+      "a": "Keep the suite. It holds the order and runs the workflow. The workers handle what your people do around it, such as reading a PDF quote, asking the warehouse for a missing receipt or finding a clause in an amendment."
     }
   ],
   "evidence": [
@@ -135,7 +135,7 @@
         "Putting a supplier on a corrective action plan or ending the relationship",
         "Running the review meeting and the conversation with the account manager"
       ],
-      "notFor": "If you review fewer than about ten suppliers and your ERP already reports receipts against confirmed dates, use that report. A scorecard also cannot help until planners record date changes somewhere it can read.",
+      "bestFit": "Dozens of suppliers to review each quarter, with receipts in the ERP and rejections in another file. The worker scores all of them, including the small ones that never got a meeting.",
       "systems": [
         "ERP purchase orders and goods receipts",
         "Quality system or rejection log",
@@ -146,7 +146,7 @@
       "measures": [
         { "name": "Late lines by cause", "why": "Separates supplier failures from your own reschedules and late receipt bookings, which need different fixes." },
         { "name": "Share of spend that gets scored", "why": "Shows how much of your supply base is still judged by memory." },
-        { "name": "Scores disputed by suppliers", "why": "If disputes keep coming, the definition or the receipt data is wrong and needs work before the next round." }
+        { "name": "Scores disputed by suppliers", "why": "Each dispute points to a definition or a receipt record you can correct before the next round." }
       ],
       "discovery": [
         "Take one supplier's last quarter and rebuild the on-time figure line by line with the buyer",
@@ -160,11 +160,11 @@
         },
         {
           "q": "Should we measure against the requested or the confirmed date?",
-          "a": "Pick one as the score and keep the other visible. The confirmed date is fairer to the supplier. The requested date shows whether they can meet your need at all. The worker can report both, but your team has to decide which one carries consequences."
+          "a": "The worker reports both, and your team picks the one that counts as the score. The confirmed date is fairer to the supplier. The requested date shows whether they can meet your need at all."
         },
         {
           "q": "Can it include things that are not in the ERP, like responsiveness?",
-          "a": "Yes, as long as a person gives the rating. It can ask buyers for a short score each quarter and show it apart from the measured figures. It does not invent a responsiveness score from the tone of emails."
+          "a": "Yes. It asks your buyers for a short rating each quarter and shows it beside the measured figures, marked as a person's opinion. That way a supplier can see which part is counted and which part is judged."
         }
       ],
       "evidence": [],
@@ -249,7 +249,7 @@
         "Negotiating, including any second round",
         "Awarding the business and signing the agreement"
       ],
-      "notFor": "Leave it if you run a handful of RFQs a year, or if each one is a one-off project where the specification is half the work. It pays where you quote similar parts, materials or services again and again.",
+      "bestFit": "Teams that quote similar parts, materials or services again and again feel it first. With several suppliers per request, each new RFQ reuses the same cost elements and the comparison is ready while the quotes are still valid.",
       "systems": [
         "ERP item master and sourcing module",
         "Purchasing inbox",
@@ -273,12 +273,12 @@
           "a": "No. They can answer by email with their own PDF or spreadsheet, as they do now. If you already use a sourcing portal, the worker collects responses from there and handles the ones that arrive by email anyway."
         },
         {
-          "q": "Could it leak one supplier's price to another?",
+          "q": "How does it keep each supplier's price confidential?",
           "a": "Each supplier runs in a separate thread with no access to competing quotes, and you can require a buyer to release every outgoing message. All messages stay filed with the RFQ."
         },
         {
           "q": "Who answers a technical question from a supplier?",
-          "a": "Your engineer does. The worker answers only from the pack you sent, such as volume, delivery address or closing date. Anything about tolerance, finish or substitutes goes to the named engineer, and the reply is shared with all bidders."
+          "a": "The worker answers whatever the pack covers, such as volume, delivery address or closing date. Questions about tolerance, finish or substitutes go to your named engineer, and the reply is shared with all bidders."
         }
       ],
       "evidence": [],
@@ -359,7 +359,7 @@
         "Accepting a technical substitute for the part that was requested",
         "Approving a new supplier and releasing the order"
       ],
-      "notFor": "If most of what you buy already comes from a well-kept catalog with fixed codes, there is little left to fill in. The same goes for a company where one buyer knows all the requesters and handles a few requests a day.",
+      "bestFit": "Hundreds of requests a month from many teams, half of them free text by email or chat. Buyers get their mornings back as soon as part numbers and cost centers arrive filled in.",
       "systems": [
         "ERP purchasing module",
         "Item master and stock records",
@@ -379,12 +379,12 @@
       ],
       "faqs": [
         {
-          "q": "Will our people fill in even less if a machine tidies up after them?",
-          "a": "Some will. The worker answers that by asking the requester, never by guessing a cost center or a specification. The request waits for the reply, and you can see which teams regularly send blanks."
+          "q": "What happens when people send half-empty requests?",
+          "a": "It fills in what your past orders and records already hold, then asks the requester one short question about the rest. The request waits for the reply, and you can see which teams regularly send blanks."
         },
         {
-          "q": "What if it picks the wrong part?",
-          "a": "The requester confirms the part whenever the match is not exact. A discontinued item, a changed specification or two similar numbers always produce a question. The answer is saved, so the next request for that machine starts from it."
+          "q": "How does it make sure it has the right part?",
+          "a": "It searches past orders, the item master and equipment records, and the requester confirms whenever the match is not exact. A discontinued item or two similar numbers always produce a question. The answer is saved, so the next request for that machine starts from it."
         },
         {
           "q": "Can people keep sending requests by email?",
@@ -473,7 +473,7 @@
         "Accepting a price that differs from the order",
         "Writing off a GR/IR balance"
       ],
-      "notFor": "It will not help where nobody books goods receipts, or where most invoices have no PO. Settle those habits first. If your ERP clears nearly everything within tolerance already, the remaining handful is not worth a worker.",
+      "bestFit": "A long blocked list with mixed causes: units, freight, partial deliveries, receipts still on a clipboard. Results show quickly where suppliers are already asking for payment and month end is close.",
       "systems": [
         "ERP purchasing and accounts payable",
         "Warehouse system or receiving log",
@@ -502,7 +502,7 @@
         },
         {
           "q": "Does it change purchase orders to make them fit?",
-          "a": "No. Editing a PO to fit an invoice defeats the control. It proposes the change with the evidence, the buyer who owns the order accepts or refuses, and both versions stay on record."
+          "a": "It finds which document is wrong and proposes the correction with the evidence. The buyer who owns the order accepts or refuses, and both versions stay on record, so the match remains a real control."
         }
       ],
       "evidence": [],
@@ -583,7 +583,7 @@
         "Deciding to renew, renegotiate or leave",
         "Signing and sending any notice"
       ],
-      "notFor": "If you have a couple of dozen supplier contracts, one careful afternoon and a shared calendar will do. It also cannot replace legal review of new terms. It suits a few hundred agreements that nobody has read since signature.",
+      "bestFit": "It suits a few hundred agreements that nobody has read since signature, with amendments spread over folders and inboxes. The next notice date and the next price increase are the first things it catches.",
       "systems": [
         "Contract folder, SharePoint or CLM tool",
         "ERP purchasing agreements and invoices",
@@ -603,16 +603,16 @@
       ],
       "faqs": [
         {
-          "q": "Can we trust its reading of a clause?",
-          "a": "Check it against the page, which it always shows next to the extract. Dates and figures are straightforward to verify. Where wording is ambiguous it says so and sends the clause to a person. It does not give you a legal opinion."
+          "q": "How do we check its reading of a clause?",
+          "a": "Every extract shows the page it came from, so you can verify a date or a figure on the spot. Ambiguous wording is marked and sent to the person you name. Legal opinions stay with your lawyer."
         },
         {
           "q": "Our contracts are confidential. Where do they go?",
-          "a": "The files, the extracted terms and the audit trail stay in your environment. Text is sent only to the model provider you choose for reading. If that is not acceptable for some agreements, a local model keeps those calls inside as well."
+          "a": "The files, the extracted terms and the audit trail stay in your environment. Text is sent only to the model provider you choose for reading. For your most sensitive agreements, a local model keeps those calls inside as well."
         },
         {
           "q": "Is this the same as contract lifecycle software?",
-          "a": "No. That software manages drafting, approval and signature. This worker looks after what you have already signed: dates, prices and entitlements. It can read from a contract tool if you have one, or from a folder if you do not."
+          "a": "It covers the part after signature: dates, prices and entitlements in contracts you already have. Lifecycle software manages drafting, approval and signing. The worker reads from your contract tool, or straight from a folder."
         }
       ],
       "evidence": [
@@ -700,7 +700,7 @@
         "Deciding which suppliers to consolidate and which to keep local",
         "Merging or blocking records in the vendor master"
       ],
-      "notFor": "If a few suppliers make up most of your spend, you already know the answer. It also cannot recover detail that was never captured. If most invoices are posted as a single total, start with line-level capture.",
+      "bestFit": "Several sites, thousands of invoice lines a month and one supplier spelled five ways. The first clean month already shows who buys off contract and where the same item has different prices.",
       "systems": [
         "ERP invoices, POs and vendor master",
         "Corporate card export",
@@ -721,15 +721,15 @@
       "faqs": [
         {
           "q": "How accurate is the classification?",
-          "a": "You find out on your own data before you rely on it. A buyer reviews a sample of lines, the corrections become rules, and lines it is unsure of are left visible in their own group. Any single accuracy figure quoted in advance would mean little for your descriptions."
+          "a": "You measure it on your own data from the first sample. A buyer reviews the lines, the corrections become rules, and any line it is unsure of stays visible in its own group with its value. The total is tied back to your ledger."
         },
         {
           "q": "We did a spend cube two years ago. Why again?",
-          "a": "That one aged the day after it was delivered. This worker keeps the supplier grouping and the category rules and applies them to each month's lines, so you see off-contract buying while the order is still recent enough to discuss."
+          "a": "This worker keeps the picture current. It holds on to the supplier grouping and the category rules and applies them to each month's lines, so you see off-contract buying while the order is still recent enough to discuss."
         },
         {
           "q": "Will it find us savings?",
-          "a": "It finds places to look, such as one item at three prices or a contract that two sites ignore. Whether that turns into a saving depends on your buyer, the supplier and the reason the site went elsewhere. We do not promise an amount."
+          "a": "It shows your buyers where to look: one item at three prices, a contract that two sites ignore, spend that sits with local distributors. Each finding opens to the invoice lines, so the buyer goes into the negotiation with proof."
         }
       ],
       "evidence": [],
@@ -810,7 +810,7 @@
         "Approving a substitute where safety, quality or a customer specification is involved",
         "Making the final choice of item, which belongs to the requester"
       ],
-      "notFor": "If you have a small catalog that people already find their way around, better descriptions will do more than a worker. The same applies if you buy mainly direct material against a BOM, where no one is choosing.",
+      "bestFit": "Large catalogs with coded descriptions, used by people who buy only now and then. Labs, plants and offices that paste web shop links get the contracted item from their first request.",
       "systems": [
         "ERP item master and price records",
         "Procurement catalog or punchout",
@@ -835,7 +835,7 @@
         },
         {
           "q": "Will it push people to the cheapest item?",
-          "a": "Only if that is the rule you set. You can rank by contract, stock on hand, lead time or price. It shows the requester the differences that matter for use, because an unsuitable item gets bought twice."
+          "a": "It ranks by the rule you choose: contract, stock on hand, lead time or price. It also shows the requester the differences that matter for use, because an unsuitable item gets bought twice."
         },
         {
           "q": "What happens when a contract price expires?",
@@ -920,7 +920,7 @@
         "Owning the authority matrix and who may delegate",
         "Judging whether a split was an honest mistake or a workaround"
       ],
-      "notFor": "If your ERP already routes by amount and approvers answer the same day, the built-in workflow is enough. If nobody has agreed who may approve what, write the authority matrix first. A worker cannot settle that for you.",
+      "bestFit": "Hundreds of requests a month, several approval levels and managers who approve from a phone. Approvers feel the change with the first brief, because budget, contract and earlier orders are on one page.",
       "systems": [
         "ERP purchasing workflow",
         "Budget and cost center reports",
@@ -931,7 +931,7 @@
       "measures": [
         { "name": "Hours waiting per approver", "why": "Shows whether the delay is the process or two particular inboxes." },
         { "name": "Related requests found under a limit", "why": "Most have an innocent reason. The pattern by team or supplier tells you which do not." },
-        { "name": "Requests sent back for information", "why": "If approvers still have to ask, the brief is missing something and should change." }
+        { "name": "Requests sent back for information", "why": "Each question an approver still asks shows you what to add to the brief." }
       ],
       "discovery": [
         "Compare the authority matrix in your policy with the one your ERP enforces",
@@ -941,15 +941,15 @@
       "faqs": [
         {
           "q": "Does the AI approve purchases?",
-          "a": "Not unless you write a rule for it, for example a contracted reorder under a small amount with budget available. That is a fixed rule you can read, not a judgment by the model. All other requests need the person your matrix names."
+          "a": "It can, under the rules you write, for example a contracted reorder under a set amount with budget available. Each rule is fixed logic you can read, and you can widen it at any time. All other requests go to the person your matrix names, with the facts attached."
         },
         {
-          "q": "Will it accuse people of splitting orders?",
-          "a": "No. It puts related requests side by side and states the total. A forgotten size and a deliberate split look the same in the data, so a person asks the question and decides. The wording of the note is yours to set."
+          "q": "How does it handle orders that look split?",
+          "a": "It puts related requests side by side, states the total and sends them to the person your policy names. That person asks the question and decides whether it was a forgotten size or a workaround. The wording of the note is yours to set."
         },
         {
           "q": "Can approvers answer from email or chat?",
-          "a": "Yes, if your policy accepts it. The brief and the two choices arrive where they work, and the decision is written back to the ERP with name and time. For larger amounts you can insist that they sign in to the ERP."
+          "a": "Yes. The brief and the two choices arrive where they work, and the decision is written back to the ERP with name and time. For larger amounts you can require that they sign in to the ERP."
         }
       ],
       "evidence": [
@@ -1021,7 +1021,7 @@
       "exceptions": [
         {
           "when": "There is no public index for what you buy",
-          "then": "It uses your quotes and price history only and says that the basis is thinner. It does not borrow an index for a different material to fill the gap."
+          "then": "It builds the case from your quotes and price history, and states that basis next to the result. An index for a different material is never borrowed to fill the gap."
         },
         {
           "when": "The two quotes being compared are for different volumes",
@@ -1037,7 +1037,7 @@
         "Agreeing the material share and the index used for a category",
         "Speaking to the supplier and closing the negotiation"
       ],
-      "notFor": "It adds little for branded items with a list price and one distributor, or for custom work you buy once. It is meant for repeat parts, packaging, materials and freight, where a history and a market both exist.",
+      "bestFit": "Repeat parts, packaging, materials and freight, where you have a price history and a market to compare with. When eleven increase letters arrive at once, all eleven get a proper answer.",
       "systems": [
         "ERP purchase history and price records",
         "Quote and tender files",
@@ -1058,15 +1058,15 @@
       "faqs": [
         {
           "q": "Where do the market prices come from?",
-          "a": "From sources you pick: published indices, a subscription you already pay for, and your own quotes. The worker names the source and date beside each figure. We do not bring a hidden price database or data from other clients."
+          "a": "From sources you pick: published indices, a subscription you already pay for, and your own quotes. The worker names the source and date beside each figure, so you can show the supplier where it comes from. Data from other clients is never used."
         },
         {
           "q": "Is this a should-cost model?",
-          "a": "It is a lighter version. It works from a material share, an index and your history, which is enough to test an increase. A full should-cost with machine hours and scrap needs your engineers, and it can use their figures when they exist."
+          "a": "It tests an increase with a material share, an index and your own history, which gives the buyer a clear position to answer from. When your engineers have a full should-cost with machine hours and scrap, it uses their figures too."
         },
         {
-          "q": "Will suppliers resent being answered with a formula?",
-          "a": "Some will push back, and a good supplier will answer with evidence. That usually makes for a shorter discussion. The buyer sees each draft first and can drop the calculation where the relationship calls for a phone call."
+          "q": "How will suppliers take an answer built on figures?",
+          "a": "The draft shows the calculation and asks for their evidence, so the talk is about specific costs. The buyer sees each draft first and can choose a phone call where the relationship calls for one."
         }
       ],
       "evidence": [],

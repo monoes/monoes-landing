@@ -39,16 +39,16 @@
       "a": "Price changes pass fixed limits before they are published. You set the largest allowed move and the lowest margin, and anything outside waits for a named person. Start with every price change held if you like, then release the harmless kinds as you gain confidence."
     },
     {
-      "q": "We are on Shopify, Magento or something older. Does that matter?",
-      "a": "It affects how the connection is made, and the workers are set up for each client. Shop, ERP and marketplace usually offer an API or a file exchange. Discovery checks your actual setup and says plainly if something cannot be connected."
+      "q": "We are on Shopify, Magento or something older. Will it work?",
+      "a": "Yes, the workers are set up around the systems each client has. Shop, ERP and marketplace usually offer an API or a file exchange. Discovery checks your actual setup and tells you how each connection would be made, and where a system needs another route."
     },
     {
-      "q": "Can it cope with peak season?",
-      "a": "Do not find out in November. Bring it in during a normal month, run it beside your team and set limits for peak: how many orders it may release, which price changes are frozen and who is on call. Your shop and ERP still set the ceiling on throughput."
+      "q": "How do we get ready for peak season?",
+      "a": "Bring it in during a normal month and run it beside your team. Then set your limits for peak: how many orders it may release, which price changes are frozen and who is on call. It works within the throughput of your shop and ERP, and the routine is settled before the rush."
     },
     {
-      "q": "Do shoppers end up talking to a robot?",
-      "a": "Not through these four. They work on listings, checkout faults, orders and suggestions behind the shop. Where a message goes to a customer, such as a delay notice, you approve the wording and decide which kinds may be sent without review."
+      "q": "What do shoppers notice?",
+      "a": "A shop that shows the right price, checks out and ships. These four work on listings, checkout faults, orders and suggestions behind the scenes. Where a message goes to a customer, such as a delay notice, you approve the wording and decide which kinds are sent directly."
     }
   ],
   "evidence": [
@@ -145,7 +145,7 @@
         "Deciding which products go on which channel",
         "Approving claims about safety, origin or materials"
       ],
-      "notFor": "If you sell a few hundred steady products on one shop, the connector from your ERP or platform will do. If the product data is missing in the first place, start with the data. A sync only spreads what you already have.",
+      "bestFit": "Sellers with thousands of price and stock changes a week across a shop and two or more marketplaces. Rejected listings are a good first job, because each one it repairs is a product people can buy again.",
       "systems": [
         "ERP item, price and stock records",
         "Shop platform, such as Shopify or WooCommerce",
@@ -175,16 +175,16 @@
       ],
       "faqs": [
         {
-          "q": "Isn't this what our connector app does?",
-          "a": "Partly. A connector copies fields on a timer, and copies mistakes just as faithfully. The worker questions a change before it goes out, reads the live listing afterwards and works through the rejections. You can keep the connector and run the worker around it."
+          "q": "We have a connector app. What does this add?",
+          "a": "Judgment around the copying. A connector moves fields on a timer. The worker questions a change before it goes out, reads the live listing afterwards and works through the rejections. You can keep the connector and run the worker around it."
         },
         {
-          "q": "Will it prevent overselling?",
-          "a": "It reduces the causes it can see, and it cannot rule overselling out. Channels update at different speeds, so two people can buy the last item. The worker keeps buffers per channel by your rules and flags items whose buffer is too thin."
+          "q": "How does it help against overselling?",
+          "a": "It keeps a stock buffer for each channel by your rules, reads the live values back and flags items whose buffer is too thin. Channels update at different speeds, so when two people do buy the last item, the Order Fulfillment Agent picks it up and finds a solution."
         },
         {
           "q": "Can it write our product descriptions?",
-          "a": "It can draft them from facts in your product data, for a person to approve. It flags a missing dimension or material and leaves the gap open. If you mainly need copy, the Content Generation Agent is the closer fit."
+          "a": "Yes. It drafts them from the facts in your product data, for a person to approve, and asks the product owner for any missing dimension or material. For larger volumes of copy, it works well next to the Content Generation Agent."
         }
       ],
       "evidence": [],
@@ -265,7 +265,7 @@
         "Approving any change to the live checkout",
         "Deciding on refunds and suspected fraud"
       ],
-      "notFor": "If you run a standard checkout in one country with a handful of orders a day, a weekly test purchase will do. It also will not rescue a checkout where shoppers leave because delivery costs too much. That is a pricing decision.",
+      "bestFit": "Shops that sell to several countries, with several payment methods and apps in the checkout, while ads run every day. Each country and device it tests is a corner your team would otherwise have to check by hand.",
       "systems": [
         "Shop platform and checkout settings",
         "Payment provider, such as Stripe, Adyen or PayPal",
@@ -296,15 +296,15 @@
       "faqs": [
         {
           "q": "Does it see our customers' card numbers?",
-          "a": "No. Card entry stays with your payment provider. The worker reads payment status, decline codes and amounts, plus order data you allow. Your team should confirm that scope against your PCI obligations before it is connected."
+          "a": "No, card entry stays with your payment provider. The worker reads payment status, decline codes and amounts, plus the order data you allow. Your team confirms that scope against your PCI obligations before it is connected."
         },
         {
-          "q": "Will it pester people who left a cart?",
-          "a": "Not unless you ask for reminders, and then only within the consent customers gave. It can also hold them back when the cart failed through your fault. An apology with a working link reads better than a discount code."
+          "q": "Can it follow up with people who left a cart?",
+          "a": "Yes, if you switch reminders on, and within the consent customers gave. It also knows when the cart failed through a fault on your side. Then it can wait until the fault is fixed and send an apology with a working link."
         },
         {
-          "q": "Can it raise our conversion rate?",
-          "a": "We make no promise on that. It finds faults that stop willing buyers and shows how many were affected. Shoppers also leave over price, delivery time or because they were only browsing, and this worker cannot change those."
+          "q": "How does it help our conversion rate?",
+          "a": "It finds the faults that stop willing buyers, shows how many were affected and brings you the fix. It also breaks completion down by country, device and payment method. That tells you what is a fault and what is a question of price or delivery time."
         }
       ],
       "evidence": [
@@ -392,7 +392,7 @@
         "Clearing orders held for suspected fraud",
         "Approving refunds and goodwill above your limit"
       ],
-      "notFor": "If you ship a few dozen orders a day from one stockroom, your shop platform and carrier app can handle it. If stock records are wrong at the shelf, fix counting first, or this will allocate goods that are not there.",
+      "bestFit": "Shops with hundreds of orders a month that need a hand, several stock locations and marketplaces selling the same items. The daily list of paid but unshipped orders is where you see the change first.",
       "systems": [
         "Shop platform and marketplace orders",
         "ERP sales orders and stock",
@@ -422,16 +422,16 @@
       ],
       "faqs": [
         {
-          "q": "We use a 3PL. Can it still help?",
-          "a": "Yes, as far as the 3PL shares status. The worker compares what you sent with what they confirm and chases the gaps by portal, file or email. It cannot see inside their building, so scan and cut-off data matter a great deal."
+          "q": "We use a 3PL. Does it work with them?",
+          "a": "Yes. It compares what you sent with what the 3PL confirms and chases the gaps by portal, file or email. The more scan and cut-off data they share, the earlier it can act, so Discovery looks at what they can send you."
         },
         {
-          "q": "Could it ship an order twice?",
-          "a": "That is the risk it checks for first. It looks up the shop's order number in the ERP and WMS before releasing anything, and an unclear result is held. Any resend after an interface fault runs through that same check before anything reaches the warehouse."
+          "q": "How does it make sure an order ships once?",
+          "a": "It looks up the shop's order number in the ERP and WMS before releasing anything, and holds an unclear result. Any resend after an interface fault goes through that same check before it reaches the warehouse."
         },
         {
           "q": "Who talks to an unhappy customer?",
-          "a": "Your people do. The worker sends factual updates in wording you approved, such as a delay with a new date and a choice. Complaints, repeat problems and anything outside the pattern go to your service team with the order history attached."
+          "a": "Your people do, with the full story ready. The worker sends the factual updates in wording you approved, such as a delay with a new date and a choice. Complaints and repeat problems go to your service team with the order history attached."
         }
       ],
       "evidence": [],
@@ -512,7 +512,7 @@
         "Confirming compatibility where safety or warranty depends on it",
         "Deciding what customer data may be used for suggestions"
       ],
-      "notFor": "With a small range or few repeat orders there is little to learn from, and a merchandiser with a list does it better. If your platform's own recommendations already respect stock and fit, keep them.",
+      "bestFit": "Large ranges with accessories, sizes or parts that have to fit, and enough orders to learn from. Where a wrong pairing comes back as a return, filtering by fit and return notes helps from the first list.",
       "systems": [
         "Shop platform and product blocks",
         "ERP orders, stock and margin",
@@ -542,16 +542,16 @@
       ],
       "faqs": [
         {
-          "q": "Our platform already has recommendations. Why change?",
-          "a": "Maybe you should not. Check whether it skips sold-out items, respects compatibility rules, and drops pairings with high return rates. If it already handles those, keep it. This worker is for ranges where a wrong pairing causes a return or a complaint."
+          "q": "Our platform already has recommendations. What does this add?",
+          "a": "It checks each pairing for fit, stock, margin and return rate, and reads the return notes to find out why a pair fails. Your platform can go on showing the blocks. The worker supplies better pairings and keeps them current."
         },
         {
-          "q": "Is this going to be a privacy problem?",
-          "a": "It does not have to be. Pairings can be built from orders without any names, and that covers most product pages. Personal suggestions need the consent your policy promises. Your privacy lead decides on the data before anything is connected."
+          "q": "How does it handle customer privacy?",
+          "a": "Pairings can be built from orders without any names, and that covers most product pages. Personal suggestions use only the consent your policy describes. Your privacy lead decides on the data before anything is connected."
         },
         {
-          "q": "How will we know it did anything?",
-          "a": "Keep a group of shoppers who see your current suggestions and compare the two. The report covers order value, margin and returns. If the difference is too small to tell from chance, the worker says so, and you may decide to stop."
+          "q": "How will we see what it brings?",
+          "a": "A group of shoppers keeps seeing your current suggestions, and the report compares the two on order value, margin and returns. You get a fair figure from your own shop, including how sure it is, and you decide where to use it next."
         }
       ],
       "evidence": [],

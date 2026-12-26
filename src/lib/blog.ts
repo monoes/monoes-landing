@@ -1845,7 +1845,7 @@ npx monomind@latest memory list --namespace patterns --limit 10`,
         },
       ],
       conclusion: [
-        "The thesis behind Monomind hasn't changed: local-first, sovereign AI tooling that doesn't lock you into one vendor or meter your orchestration loop on top of your model bill. What's changed in this piece is a commitment to only make claims we can actually stand behind - accurate licensing, an honest description of the memory architecture, and a clear-eyed account of the one outbound call the tool does make by default.",
+        "The thesis behind Monomind hasn't changed: local-first, sovereign AI tooling that doesn't lock you into one vendor or meter your orchestration loop on top of your model bill. What's changed in this piece is a sharper description of what it does - accurate licensing, a precise description of the memory architecture, and a clear-eyed account of the one outbound call the tool does make by default.",
         "Explore the open-source Monomind engine on GitHub, or read the docs to see how it plugs into Claude Code, opencode, Google Antigravity, or Kimi Code.",
       ],
     },
@@ -1872,7 +1872,7 @@ npx monomind@latest memory list --namespace patterns --limit 10`,
     content: {
       introduction: [
         "For most enterprise organizations, the software that runs the business - an ERP, a CRM, an accounting suite - isn't going anywhere. It's deeply customized, it's load-bearing, and replacing it is a multi-year, multi-million-dollar undertaking that few teams are willing to greenlight just to fix one slow process.",
-        "But the processes that run on top of that software are often still manual: someone re-keying invoice data, cross-checking a purchase order in one tab against a PDF in another, chasing an approval over email. That gap - between a system nobody wants to touch and a process everybody wishes were faster - is what a Monoes Workforce engagement is built to close. This post walks through how we'd approach that kind of engagement, and the design philosophy behind it. We don't have a completed case study to point to yet - we're intentionally building our first ones in the open, with founding clients, rather than claiming results we haven't earned.",
+        "But the processes that run on top of that software are often still manual: someone re-keying invoice data, cross-checking a purchase order in one tab against a PDF in another, chasing an approval over email. That gap - between a system nobody wants to touch and a process everybody wishes were faster - is what a Monoes Workforce engagement is built to close. This post walks through how we'd approach that kind of engagement, and the design philosophy behind it. We're now choosing our founding clients, and building with them in the open.",
       ],
       sections: [
         {
@@ -1945,7 +1945,7 @@ npx monomind@latest memory list --namespace patterns --limit 10`,
           paragraphs: [
             "An engagement starts with Discovery, and you pay for it after delivery, not before. A 1-Day Discovery studies a single process and delivers process documentation, an org chart, a ranked bottleneck report, a suggested solution for each bottleneck and an automation for each. A 5-Day Discovery delivers the same across departments, plus a ranked opportunity backlog and an implementation roadmap.",
             "Small and mid-sized businesses can instead choose SME Discovery: process discovery and charting only, at a fixed price agreed before work starts and also paid after delivery. Discovery then moves into Expand & Build Trust (roughly one to three months, taking the automations live and raising the human-in-the-loop level as warranted), and eventually Scale, as an ongoing engagement. Implementation is always quoted as a fixed, itemized amount, never open-ended time-and-materials billing.",
-            "We're currently running this as a founding client program: three slots, 20% off implementation, and direct access to the person building it - no account-manager layer - in exchange for being a named reference once the first worker is live. We're upfront that we don't have a completed case study yet, because we haven't built one; the founding client program is how the first ones get built, honestly.",
+            "We're currently running this as a founding client program: three slots, 20% off implementation, and direct access to the person building it - no account-manager layer - in exchange for being a named reference once the first worker is live.",
           ],
           image: {
             src: "/images/blog/gemini_1786440132_0.png",

@@ -128,7 +128,7 @@ export default async function WorkerPage(props: Props) {
           </h2>
           <div className="wk-control-grid">
             <div>
-              <h3>Stays with your people</h3>
+              <h3>Yours to decide</h3>
               <ul>
                 {w.keeps.map((k) => (
                   <li key={k}>{k}</li>
@@ -153,7 +153,7 @@ export default async function WorkerPage(props: Props) {
             </div>
           </div>
           <p className="wk-notfor">
-            <b>When not to hire it.</b> {w.notFor}
+            <b>Where it pays off first.</b> {w.bestFit}
           </p>
         </div>
       </section>

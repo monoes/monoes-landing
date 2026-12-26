@@ -40,7 +40,7 @@
     },
     {
       "q": "Our schedules, tasks and costs live in different tools. Do we need to migrate to one PPM suite?",
-      "a": "No. The workers use the PSA, ERP, task board, scheduling tool and email you have today. How each one can be read or written depends on your versions and licenses, so Discovery checks that before we quote any implementation."
+      "a": "No. The workers use the PSA, ERP, task board, scheduling tool and email you have today. Discovery checks how each one is read and written in your versions and licenses, and the implementation quote is built on that."
     },
     {
       "q": "Where do project budgets, rate cards and client contracts go?",
@@ -145,7 +145,7 @@
         "Paying overtime to crash a critical activity",
         "Negotiating extension-of-time claims with clients or subcontractors"
       ],
-      "notFor": "Five small internal projects on a Kanban board, with no hard dependencies and no contract milestones, do not need this. It suits multi-stage schedules where one late delivery can move a handover.",
+      "bestFit": "Multi-stage projects with outside suppliers, contract milestones and more than a hundred linked activities gain first. One late delivery is traced to the handover date while there is still time to recover it.",
       "systems": [
         "Oracle Primavera P6",
         "Microsoft Project",
@@ -179,16 +179,16 @@
       ],
       "faqs": [
         {
-          "q": "Can it rewrite our contract baseline without asking?",
-          "a": "Do not give it that right. The usual setup is an account that can edit the working schedule and only read the baseline. A revised baseline is then saved by your scheduler, once the change order is signed."
+          "q": "How is our contract baseline protected?",
+          "a": "The worker edits the working schedule and only reads the baseline. That is the account setup we recommend. Your scheduler saves a revised baseline once the change order is signed, and the worker lists every date that moved."
         },
         {
           "q": "Engineering uses Primavera P6 and client rollouts use MS Project. Does that matter?",
-          "a": "It matters for how files are read and how calendars convert, since the two tools handle lags and working time differently. Discovery looks at your versions and exports. We would keep each schedule in its own tool and compare them at the milestones."
+          "a": "It reads both. Each schedule stays in its own tool, and the worker compares them at the milestones. The two tools handle lags and working time differently, so Discovery looks at your versions and exports and sets the conversion rules."
         },
         {
           "q": "What if site notes are messy or incomplete?",
-          "a": "A note that says nearly done is not a percentage. The worker logs the gap, asks the site lead for remaining duration and leaves the activity at its last confirmed status until someone answers."
+          "a": "It asks for what is missing. When a note says nearly done, the worker asks the site lead for the remaining duration, and keeps the activity at its last confirmed status until the answer arrives."
         }
       ],
       "evidence": [],
@@ -277,7 +277,7 @@
         "Deciding which active task pauses when urgent work jumps the queue",
         "Reviewing performance when work repeatedly fails QA"
       ],
-      "notFor": "A five-person team that picks its own tasks at a ten-minute stand-up does not need this. It fits several teams handing work to each other, where nobody sees the whole queue.",
+      "bestFit": "Several teams that hand work to each other, scarce specialists and hundreds of handoffs a month are where it helps soonest. Every task arrives with its files, its criteria and one owner who has room.",
       "systems": [
         "Jira or Azure DevOps",
         "Asana or Monday.com",
@@ -311,8 +311,8 @@
       ],
       "faqs": [
         {
-          "q": "Will senior engineers feel micromanaged?",
-          "a": "They may, if you use it to watch people. Set it up to look at tasks: is this ready, and does the owner have room? For seniors the visible change should be fewer half-specified tickets arriving on their desk."
+          "q": "What changes for our senior engineers?",
+          "a": "Fewer half-specified tickets land on their desk. The worker checks whether each task is ready and whether the owner has room, and urgent work goes to other qualified people as well. It looks at tasks, and is not set up to rate people."
         },
         {
           "q": "What if two tasks look alike but need different knowledge?",
@@ -320,7 +320,7 @@
         },
         {
           "q": "Can we keep Jira or Asana as our main board?",
-          "a": "Yes, the board stays where your team works and there is no extra app to open. Discovery looks at your workflow states and required fields, because heavily customized boards take more setup."
+          "a": "Yes, the board stays where your team works and there is no extra app to open. Discovery reads your workflow states and required fields, so the worker follows the board as you have customized it."
         }
       ],
       "evidence": [],
@@ -409,7 +409,7 @@
         "Approving rate exceptions and unusual overtime billing",
         "Setting the cutoff dates for payroll and month-end WIP"
       ],
-      "notFor": "If your people are salaried, work on internal projects and nobody bills or costs by project code, an ordinary HR attendance record is enough.",
+      "bestFit": "Consultancies and service firms that bill by the hour, with client POs and a weekly billing run, see it on the first Monday. Missing hours are chased and capped POs are checked before finance starts.",
       "systems": [
         "Deltek, Kantata, Harvest or NetSuite OpenAir",
         "ERP general ledger and WIP module",
@@ -443,15 +443,15 @@
       "faqs": [
         {
           "q": "Will it send the whole company Friday reminders?",
-          "a": "No. It looks at who is on leave and who has already submitted, then writes to the people with hours missing. You choose the channel and how many reminders someone gets before their manager is copied."
+          "a": "It writes only to the people with hours missing, after checking who is on leave and who has already submitted. You choose the channel and how many reminders someone gets before their manager is copied."
         },
         {
           "q": "Can it approve hours without a project manager?",
-          "a": "If you allow it. A common first rule clears hours that match the planned allocation and fit the budget. Overtime, unplanned work and anything past a PO cap go to the PM."
+          "a": "Yes, if you allow it. A common first rule clears hours that match the planned allocation and fit the budget. Overtime, unplanned work and anything past a PO cap go to the PM, and you can widen the rule later."
         },
         {
           "q": "Do unbillable hours still get paid?",
-          "a": "Yes, and the two should never be mixed. Payroll receives the hours people worked. Billing receives the hours the client agreed to pay for. The worker sends them down separate paths, so a PO dispute does not hold up anyone's pay."
+          "a": "Yes. Payroll receives the hours people worked, and billing receives the hours the client agreed to pay for. The worker sends them down separate paths, so a PO dispute does not hold up anyone's pay."
         }
       ],
       "evidence": [],
@@ -540,7 +540,7 @@
         "Approving contractor spend or a new hire",
         "Giving someone a stretch assignment"
       ],
-      "notFor": "If people stay on one team all year and nobody is shared between projects, a holiday calendar is plenty.",
+      "bestFit": "Firms that share specialists between projects, regions and likely deals feel this first. The more certifications and soft bookings you juggle, the earlier a double booking comes to light.",
       "systems": [
         "PSA resource planner (Kantata, Deltek, Runn or Float)",
         "CRM opportunity pipeline",
@@ -574,15 +574,15 @@
       "faqs": [
         {
           "q": "Our skills matrix is half maintained. Can this still work?",
-          "a": "Partly, and it will show you the gaps early. Discovery looks at which skills and certifications you have on record. For the ones that are missing, team leads confirm the match by hand until the data is filled in."
+          "a": "Yes. It works with the skills and certifications you have on record and lists the ones that are missing. Team leads confirm those matches, each answer fills the matrix, and the proposals improve as it grows."
         },
         {
           "q": "Will it book people to full capacity every week?",
-          "a": "Only if you set the ceiling there. Many firms use a lower one for senior leads, for example four billable days a week, because they also review work and help with presales. Anything above your ceiling is shown as a clash."
+          "a": "It books up to the ceiling you set. Many firms use a lower one for senior leads, for example four billable days a week, because they also review work and help with presales. Anything above your ceiling is shown as a clash."
         },
         {
           "q": "Does it see HR files or performance reviews?",
-          "a": "It needs availability, leave dates and agreed skill tags. Leave reasons, pay and performance notes should stay outside its account, and your IT team can set the permissions that way."
+          "a": "It uses availability, leave dates and agreed skill tags, and that is all it needs. Leave reasons, pay and performance notes stay outside its account, and your IT team sets the permissions that way."
         }
       ],
       "evidence": [],
@@ -671,7 +671,7 @@
         "Pricing and negotiating client change orders",
         "Signing off percentage-of-completion revenue at close"
       ],
-      "notFor": "Small fixed-price jobs with no subcontractors, no POs and no WIP carried over month end are covered by the job report in your accounting software.",
+      "bestFit": "Projects with subcontractors, open POs and work that runs over several month ends are where it matters most. Committed cost is in the forecast from the day the PO is raised.",
       "systems": [
         "ERP job costing (SAP, NetSuite, Dynamics 365 or Viewpoint)",
         "Procurement and PO register",
@@ -704,8 +704,8 @@
       ],
       "faqs": [
         {
-          "q": "Can it post to our general ledger or recognize revenue?",
-          "a": "Keep it out of revenue recognition. It prepares the cost and percent-complete figures, and your controller makes the entry. If you later want it to draft journals, they can be parked for review like any other manual entry."
+          "q": "What does it prepare for the general ledger and revenue recognition?",
+          "a": "It prepares the cost and percent-complete figures, and your controller makes the entry. If you want it to draft journals as well, they can be parked for review like any other manual entry. Revenue recognition is signed off by your finance team."
         },
         {
           "q": "Our PMs and finance calculate EAC differently. Which one does it use?",
@@ -713,7 +713,7 @@
         },
         {
           "q": "How does it treat subcontract retention?",
-          "a": "As cost you have committed and not yet paid. It should stay in the forecast until it is released, even though it is missing from the invoices. Tell us how your ERP books it, because some job-cost reports leave it out."
+          "a": "As cost you have committed and not yet paid. It keeps retention in the forecast until it is released, even while it is missing from the invoices. Discovery records how your ERP books it, so the two views agree."
         }
       ],
       "evidence": [],
@@ -802,7 +802,7 @@
         "Deciding which projects get more money, less scope or a pause",
         "Telling a sponsor or a client board that a date is lost"
       ],
-      "notFor": "With two or three projects and a short weekly call, everyone already knows the status. A reporting worker would only add setup and upkeep.",
+      "bestFit": "A portfolio of ten or more projects, a monthly steering committee and a PMO that collects slides by hand: this is the place to start. Every project is rated by the same rule from live dates and costs.",
       "systems": [
         "Primavera P6, MS Project or Smartsheet",
         "ERP project cost ledger",
@@ -835,16 +835,16 @@
       ],
       "faqs": [
         {
-          "q": "Could a Red rating reach the board before the PMO has seen it?",
-          "a": "Only if you choose to skip the review. In the setup described here the PMO lead sees every rating, mismatch and summary first, and the pack is not sent until that person approves it."
+          "q": "Who sees a Red rating before it reaches the board?",
+          "a": "The PMO lead sees every rating, mismatch and summary first, and the pack is sent once that person approves it. You can shorten or skip the review for the packs you choose."
         },
         {
           "q": "Our executives insist on the current PowerPoint layout. Can we keep it?",
-          "a": "Usually. Bring the template to Discovery. Slides with fixed tables and text boxes are simple to fill from source data. Hand-drawn timelines and linked Excel objects take more work, and some are better replaced."
+          "a": "Yes. Bring the template to Discovery. Tables and text boxes are filled from source data in your layout. For hand-drawn timelines and linked Excel objects, we agree with you how each one should be rebuilt."
         },
         {
           "q": "What if the project really is recovering?",
-          "a": "Then the PM should say how, in writing, with a date. The PMO lead can approve the override, and the pack shows the rating from the rule next to the reason for changing it."
+          "a": "Then the pack says so. The PM writes how it recovers, with a date, and the PMO lead can approve the override. The board sees the rating from the rule next to the reason for changing it."
         }
       ],
       "evidence": [

@@ -20,10 +20,10 @@ export default function WorkforceHowItWorksPage() {
         label="How Workforce works"
         title={
           <>
-            The model <b>isn&apos;t in charge.</b>
+            AI does the work. <b>You are in charge.</b>
           </>
         }
-        sub="It is one part of the machine. Workflow, agent, policy and connector are separate, so we can swap a model, a process or an ERP without breaking what comes after it."
+        sub="A worker has four parts: a workflow, an AI agent, your rules and connectors. Each can be swapped on its own, so when a better model arrives, your workers get better too."
       >
         <div className="wk-ctas">
           <Link className="btn btn-primary" href="/workforce#discovery" data-cta="how-discovery">
@@ -40,7 +40,7 @@ export default function WorkforceHowItWorksPage() {
           <h2 id="layers">
             Four layers, <b>each with one job.</b>
           </h2>
-          <p>Keeping these separate is deliberate. A reasoning model should never be the thing deciding what&apos;s allowed.</p>
+          <p>The AI brings the thinking. Your rules decide what it may do. Together they can run a whole process, start to finish.</p>
         </div>
         <dl className="st-rows">
           {architectureLayers.map((layer) => (
@@ -61,7 +61,7 @@ export default function WorkforceHowItWorksPage() {
             <h2 id="levels">
               You choose <b>how much it does alone.</b>
             </h2>
-            <p>People should spend their time on judgment, not data entry. Every engagement starts at level 2 and earns its way up as trust builds.</p>
+            <p>We start at level 2 and climb with you, all the way to workers that handle the exceptions themselves.</p>
           </div>
           <dl className="st-rows">
             {humanInLoopLevels.map((lvl) => (
@@ -92,7 +92,7 @@ export default function WorkforceHowItWorksPage() {
             <h2>
               Every worker is held <b>to a scorecard.</b>
             </h2>
-            <p>Your past cases become the test for each new version, before it runs live. The figures are measured on your engagement, so this example leaves them open.</p>
+            <p>Your past cases become the test for each new version, before it runs live. The figures come from your own cases, so you see exactly how good it is and watch it improve.</p>
           </div>
           <Terminal title="Accounts payable scorecard" code={evaluationMetricsExample} />
         </div>

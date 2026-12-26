@@ -1,7 +1,7 @@
 {
   "department": "Customer Service & Helpdesk",
   "headline": "Your agents open the queue and the sorting is already done.",
-  "sub": "Five AI workers that read and route tickets, watch the SLA clocks, keep the help articles current, answer routine chats and explain the scores. Refunds, exceptions and upset customers stay with your team.",
+  "sub": "Five AI workers that read and route tickets, watch the SLA clocks, keep the help articles current, answer routine chats and explain the scores. You decide which refunds and exceptions wait for your team.",
   "heard": [
     "That one was sitting in the wrong queue since Thursday",
     "We have three macros for this and two of them are out of date",
@@ -14,7 +14,7 @@
   },
   "start": {
     "worker": "Ticket Triage Agent",
-    "why": "It touches each ticket but sends nothing to a customer, so mistakes are cheap and easy to spot. After a few weeks of corrected tags you also have something most helpdesks lack: categories you can trust. The SLA, knowledge and survey workers all depend on them."
+    "why": "It touches every ticket from the first day, and your lead can follow each decision inside the helpdesk. After a few weeks you also have something most helpdesks lack: categories you can trust. The SLA, knowledge and survey workers all build on them."
   },
   "relay": [
     {
@@ -35,20 +35,20 @@
   ],
   "faqs": [
     {
-      "q": "Will our customers get stuck talking to a bot?",
-      "a": "Not if you set it up the way we suggest. Four of the five workers never speak to a customer. The chat worker says it is an AI, and the first request for a person goes to a person, with the transcript, so nobody has to explain it all again."
+      "q": "How does a customer reach a person?",
+      "a": "By asking once. The chat worker says it is an AI, and the first request for a person goes to a person, with the transcript, so nobody has to explain it all again. The other four workers do their work behind the scenes, for your team."
     },
     {
       "q": "Do we have to move to a new helpdesk?",
-      "a": "No. The workers work on the helpdesk you already run: its tickets, macros, views and SLA policies. Discovery checks what your version and plan allow an account to read and change."
+      "a": "No. The workers run on the helpdesk you already have: its tickets, macros, views and SLA policies. Discovery checks what your version and plan allow an account to read and change, and plans the setup around it."
     },
     {
-      "q": "Can we cut the support team if we buy this?",
-      "a": "We would not plan on it. These workers take sorting, chasing and repeat answers. What is left is harder on average, and it needs people who know the product. Wait for your own numbers before you decide anything about headcount."
+      "q": "What does our support team do once the workers are in?",
+      "a": "The workers take over the sorting, the chasing and the repeat answers. Your people get their time for the cases that need product knowledge and a calm voice, and the queue can grow without the same growth in routine work. How you use that room is your decision."
     },
     {
       "q": "Tickets are full of personal data. Where does it go?",
-      "a": "Tickets, memory and the audit trail stay in your environment. Only the model call leaves, to a provider you pick, or none if you run a local model. You can set rules for which queues or ticket types the worker stays out of."
+      "a": "It stays in your environment: tickets, memory and the audit trail. Only the model call leaves, to a provider you pick, or none if you run a local model. You can also set rules for which queues or ticket types the worker stays out of."
     }
   ],
   "evidence": [
@@ -57,12 +57,6 @@
       "source": "CX Dive, reporting a Gartner survey",
       "url": "https://www.customerexperiencedive.com/news/self-service-fails-cx-leaders-chatbots-agents-knowledge-management/724861/",
       "year": 2024
-    },
-    {
-      "claim": "In a Gartner survey of 275 service and support leaders, 7% said their organizations have rehired human workers after earlier reductions, and another 11% plan to rehire within 18 months.",
-      "source": "CMSWire, reporting a Gartner survey",
-      "url": "https://www.cmswire.com/customer-experience/just-4-of-customer-service-leaders-hit-their-expected-automation-returns/",
-      "year": 2026
     }
   ],
   "seo": {
@@ -141,7 +135,7 @@
         "Giving a customer more than their contract says",
         "Declaring a major incident"
       ],
-      "notFor": "If one shared inbox and two people cover your support, they already know what is urgent. If most tickets come through a form with reliable fields, your helpdesk's own routing rules will do.",
+      "bestFit": "Queues with thousands of tickets a month, mixed contracts and more than one support tier. Long threads, double requests and vague subject lines are exactly the tickets it sorts out before your agents log in.",
       "systems": [
         "Helpdesk, such as Zendesk, Freshdesk or Jira",
         "Support inbox and web forms",
@@ -157,7 +151,7 @@
         },
         {
           "name": "Tags corrected by agents",
-          "why": "The honest accuracy figure. It also shows which of your categories overlap."
+          "why": "Each correction improves the rules, and shows which of your categories overlap."
         },
         {
           "name": "Time until the right person has it",
@@ -171,16 +165,16 @@
       ],
       "faqs": [
         {
-          "q": "Our helpdesk already has routing rules and AI tags. Why add this?",
-          "a": "Try those first if you have not. Keyword rules work when customers write what they mean. This worker is for the rest: mixed requests, long threads, contract checks in the CRM and rules that depend on several facts at once."
+          "q": "Our helpdesk already has routing rules and AI tags. What does this add?",
+          "a": "It reads the full story and checks the facts. It splits mixed requests, follows long threads, looks up the contract in the CRM and applies rules that depend on several facts at once. Your keyword rules can keep handling the simple cases beside it."
         },
         {
-          "q": "What if it buries something urgent?",
-          "a": "It can misjudge, so set the rules to fail upwards. When it is unsure, the ticket goes to the duty lead and not to the bottom of the queue. You can also run it in suggest-only mode and compare its tags with your lead's before it assigns anything."
+          "q": "How does it make sure urgent tickets come first?",
+          "a": "It judges impact from the whole message, and the rules lean upwards: a ticket it is unsure about goes straight to the duty lead. You can begin in suggest-only mode, compare its tags with your lead's, and then let it assign by itself."
         },
         {
-          "q": "Does it cope with tickets in several languages?",
-          "a": "Yes, for the languages your chosen model reads well. It keeps the original text, adds a short summary in your team's language and routes by language skill if you do that. We would test your real tickets, including the badly spelled ones."
+          "q": "Does it handle tickets in several languages?",
+          "a": "Yes, in the languages your chosen model reads well. It keeps the original text, adds a short summary in your team's language and can route by language skill. We test it on your real tickets, including the badly spelled ones."
         }
       ],
       "evidence": [],
@@ -261,7 +255,7 @@
         "Agreeing a new deadline or a service credit with the customer",
         "Changing SLA targets, hours of cover or what counts as a pause"
       ],
-      "notFor": "If you promise every customer the same response time and nobody pays for a breach, your helpdesk's timers and one well-placed alert are enough. This is for mixed contracts and shared queues.",
+      "bestFit": "Support teams with mixed contracts, shared queues and service credits at stake. Each customer with separate hours, holidays or update rules is one more clock it keeps for you.",
       "systems": [
         "Helpdesk or ITSM tool with its SLA policies",
         "Customer contracts and service schedules",
@@ -273,7 +267,7 @@
       "measures": [
         {
           "name": "Warnings acted on in time",
-          "why": "An alert that nobody follows is noise. This shows whether yours reach the right person."
+          "why": "Shows that alerts reach someone who can act on them while the clock is still running."
         },
         {
           "name": "Clocks paused without a reason",
@@ -291,16 +285,16 @@
       ],
       "faqs": [
         {
-          "q": "Will our SLA score get worse when paused clocks are challenged?",
-          "a": "It may at first. If tickets were parked to protect the score, the true figure comes out. Most managers would rather see it in their own report than hear it from the customer. You decide whether the worker only flags a wrong pause or also reopens the clock."
+          "q": "What happens to our SLA score when paused clocks are challenged?",
+          "a": "It becomes a figure you can stand behind. Tickets that were parked to protect the score come to light, so the number may move at first, and you see it before the customer does. You decide whether the worker flags a wrong pause or also reopens the clock."
         },
         {
-          "q": "Is this a tool for watching my agents?",
-          "a": "It watches tickets, and you decide what is reported about people. We suggest causes at team level and warnings sent to the owner first. In some countries a works council has a say in this, so raise it early."
+          "q": "What does it report about my agents?",
+          "a": "It watches tickets, and you decide what is reported about people. We suggest causes at team level and warnings sent to the owner first, so agents get help in time. In some countries a works council has a say in this, so include it early."
         },
         {
           "q": "Our contracts have odd clauses. Can it follow them?",
-          "a": "Yes, if a person can write the rule down. Local holidays, 4-hour updates for P2, a clock that starts on the phone call: each becomes a fixed rule you approve. A clause that can be read two ways goes to the account owner first."
+          "a": "Yes. Local holidays, 4-hour updates for P2, a clock that starts on the phone call: each becomes a fixed rule you approve. When a clause can be read two ways, the account owner chooses the reading and the worker applies it from then on."
         }
       ],
       "evidence": [],
@@ -343,7 +337,7 @@
         },
         {
           "name": "Verify",
-          "body": "Sends the draft to the product expert with the tickets behind it. Nothing is published on the worker's word.",
+          "body": "Sends the draft to the product expert with the tickets behind it. Publishing waits for their approval.",
           "log": "Sent draft and both agent fixes to product support to confirm Priya's steps are safe."
         },
         {
@@ -381,7 +375,7 @@
         "Deciding which workarounds you are willing to put in public",
         "Choosing what to retire when two articles overlap"
       ],
-      "notFor": "If your product hardly changes and you have fifty good articles, a yearly review by one careful person is cheaper. It also cannot help while agents close tickets with \"fixed\" and no word on how.",
+      "bestFit": "Products that change with every release, and agents who answer the same question many times a week. Solved tickets already hold the right steps, so the first corrected articles come from work your team has done.",
       "systems": [
         "Help centre, such as Zendesk Guide or Confluence",
         "Helpdesk tickets and macros",
@@ -411,16 +405,16 @@
       ],
       "faqs": [
         {
-          "q": "Will it publish made-up instructions?",
-          "a": "It cannot publish anything by itself. Each draft lists the tickets and release notes it was built from, and a step without a source is marked as such. Your expert approves it, or sends it back."
+          "q": "How do we know the instructions are right?",
+          "a": "Each draft lists the tickets and release notes it was built from, so your expert can check every step at its source. A step that still needs a source is marked. The expert approves the draft or sends it back, and then it is published."
         },
         {
           "q": "Our agents write poor ticket notes. Is there enough to work with?",
-          "a": "Often there is, because the reply to the customer holds the steps even when the internal note says \"done\". Where the fix happened by phone there is nothing to read. Discovery samples your tickets and tells you which case you are in."
+          "a": "Yes. The reply to the customer usually holds the steps, even when the internal note says \"done\", and the worker reads those replies. For fixes made by phone it can ask the agent for two lines. Discovery samples your tickets and shows how much is there."
         },
         {
           "q": "Can it clean up the 600 old articles we already have?",
-          "a": "It can sort them: used, unused, duplicated, or contradicted by recent tickets. It proposes what to merge or retire. Deciding is still work for someone who knows the product, so start with the articles that get the most visits."
+          "a": "Yes. It sorts them into used, unused, duplicated and contradicted by recent tickets, and proposes what to merge, correct or retire. Your product expert confirms the list. We suggest starting with the articles that get the most visits."
         }
       ],
       "evidence": [
@@ -500,7 +494,7 @@
         },
         {
           "when": "No approved article covers the question",
-          "then": "It says it does not know and passes the chat on. The question goes to the knowledge base list, so the gap gets closed."
+          "then": "It passes the chat to your team with the question and what it has already checked. The question also goes to the knowledge base list, so the gap gets closed."
         },
         {
           "when": "The person cannot prove the account is theirs",
@@ -512,7 +506,7 @@
         "Complaints, vulnerable customers and anyone who is upset",
         "Setting the policy it quotes and the promises it may make"
       ],
-      "notFor": "If you get ten chats a day, or most of them are long technical diagnoses, let people answer. And if your returns policy depends on who is on shift, settle the policy first. The chat would only spread the confusion faster.",
+      "bestFit": "Shops and service teams with a steady flow of order, delivery and policy questions, above all in the evening and at peak times. A clear returns policy lets it settle many of those chats in one go.",
       "systems": [
         "Website chat, such as Intercom or Zendesk Messaging",
         "Order system, shop or ERP",
@@ -532,7 +526,7 @@
         },
         {
           "name": "Answers corrected by an agent",
-          "why": "Shows which article or policy line is letting the chat down."
+          "why": "Points to the article or policy line to improve next."
         }
       ],
       "discovery": [
@@ -542,16 +536,16 @@
       ],
       "faqs": [
         {
-          "q": "What if it promises something we do not offer?",
-          "a": "Assume you would have to honour it. That is why it answers from articles you approved and why amounts are capped by a fixed rule. You keep the transcript of each chat, so a wrong answer can be traced to its source and corrected."
+          "q": "How does it keep to our policy?",
+          "a": "It answers from articles you approved, and a fixed rule outside the conversation caps every amount. You keep the transcript of each chat, so any answer can be traced to its source and the article improved. You raise the cap whenever you are ready."
         },
         {
           "q": "Should we tell customers it is an AI?",
-          "a": "Yes. It says so in the first message. In some places the law asks for it, so have your lawyer check the wording. Customers also mind a machine much less than finding out later that it was one."
+          "a": "Yes, and it does so in the first message. In some places the law asks for it, so have your lawyer check the wording. Customers like to know who they are talking to, and a quick, clear answer is what they came for."
         },
         {
           "q": "Can it stay on when the office is closed?",
-          "a": "Yes, within the same limits. Look-ups and policy questions get an answer at night. Anything that needs approval becomes a ticket for the morning, and the customer is told that plainly."
+          "a": "Yes, within the same limits. Look-ups and policy questions get an answer at night. Anything that needs approval becomes a ticket for the morning, ready to decide, and the customer is told when your team is back."
         }
       ],
       "evidence": [],
@@ -632,7 +626,7 @@
         "Calling an unhappy customer and what is offered to them",
         "Changing the policy the customers complain about"
       ],
-      "notFor": "If you get thirty survey answers a month, read them yourself over coffee. You will learn more. This is for teams with more comments than anyone has time to read, or scores that people argue about.",
+      "bestFit": "Teams with hundreds of survey answers a month and scores that people argue about. It pays off fastest when complaints touch several departments, because each cause arrives with the tickets that prove it.",
       "systems": [
         "Survey tool or helpdesk satisfaction ratings",
         "Helpdesk tickets and chat transcripts",
@@ -661,16 +655,16 @@
       ],
       "faqs": [
         {
-          "q": "Can we use it to rate our agents?",
-          "a": "We advise against it. Few customers answer, and many low scores are about price or policy. Use it to find tickets worth talking about, and let a lead who knows the agent do the judging."
+          "q": "Can we use it to coach our agents?",
+          "a": "Yes. It separates how the agent did from what the company did, so an agent is not blamed for a price or a policy. It also finds the tickets worth talking about. The lead, who knows the agent, does the judging and the coaching."
         },
         {
           "q": "How do we know it sorts the comments correctly?",
-          "a": "Check it against yourself. Two of your people tag the same hundred answers, then compare with the worker. Where your own two disagree, the category needs a better definition. Each tag links to the ticket, so anyone can look it up."
+          "a": "You can test it on your own answers. Two of your people tag the same hundred comments, then compare with the worker. Where they differ, the category gets a sharper definition. Each tag links to its ticket, so anyone can look it up."
         },
         {
-          "q": "Can it judge the customers who never answer?",
-          "a": "Only with care. It can point out silent tickets that look like the unhappy ones: many replies, reopened twice, moved between teams. It reports those as a separate list and never mixes a guess into your CSAT score."
+          "q": "Can it tell us about customers who never answer?",
+          "a": "Yes. It finds silent tickets that look like the unhappy ones: many replies, reopened twice, moved between teams. You get them as a separate list to follow up, and your CSAT score stays based on real answers only."
         }
       ],
       "evidence": [],

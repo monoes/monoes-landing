@@ -14,7 +14,7 @@
   },
   "start": {
     "worker": "Quote-to-Order Agent",
-    "why": "It has a clear right answer: the order either agrees with the PO and the quote or it doesn't. You can judge it on a stack of real orders, and anyone in order entry can tell you if it got one wrong. It also exposes the lapsed prices and missing part numbers that cause trouble in invoicing and commission later."
+    "why": "It has a clear right answer: the order agrees with the PO and the quote, or the difference is on the table. You can check it on a stack of real orders with your order entry team. It also clears up the lapsed prices and missing part numbers that cause trouble in invoicing and commission later."
   },
   "relay": [
     {
@@ -35,31 +35,25 @@
   ],
   "faqs": [
     {
-      "q": "Will it embarrass us in front of a key account?",
-      "a": "Not if you keep key accounts behind a person, which is how we would set it up. You name the accounts, and nothing goes to them until their owner has approved it. For other customers you decide which messages may be sent and which stay as drafts."
+      "q": "How does it treat our key accounts?",
+      "a": "With the care you set. You name the accounts, and each message to them is drafted, checked and handed to the account owner for approval. For all other customers you decide which messages go out directly, and you can widen that list whenever you like."
     },
     {
       "q": "Our CRM is a mess. Should we clean it first?",
-      "a": "No need to clean all of it. Pick one process and Discovery will show which fields that process depends on. Those are worth fixing. A full clean-up with no purpose tends to wear off by the next quarter, and we do not offer to repair years of data."
+      "a": "You can start with the CRM you have. Pick one process and Discovery shows which fields it depends on, so any cleaning is short and aimed. From then on the workers keep those fields current as part of the daily work."
     },
     {
-      "q": "Is this meant to replace our salespeople?",
-      "a": "No, it takes on the checking, retyping and chasing around the sale. Judgment about a customer, a price below the floor or a legal position stays with named people. What you do with the time is your decision, and we would tell the team early."
+      "q": "What changes for our salespeople?",
+      "a": "The workers do the checking, retyping and chasing around the sale, from the first lead to the commission statement. Your salespeople get that time back for customers. They keep the relationships, and named people decide prices below the floor and legal positions."
     },
     {
-      "q": "Can we see results from other sales teams?",
-      "a": "No, we have no client case studies yet, and we won't dress up examples as if we had. The cases on these pages are illustrations. A 1-Day Discovery looks at your own process, and you pay after delivery."
+      "q": "Can we see what it would do for our team?",
+      "a": "We show you on your own process. A 1-Day Discovery documents it, ranks the bottlenecks and suggests a solution and an automation for each, and you pay after delivery. The cases on these pages are illustrations, and our founding clients will be the first published ones."
     }
   ],
   "evidence": [
     {
       "claim": "The average seller spends 40% of their time selling, in a 2025 survey of 4,050 sales professionals by Salesforce, which sells CRM and sales software.",
-      "source": "Salesforce, State of Sales 2026",
-      "url": "https://www.salesforce.com/news/stories/state-of-sales-report-announcement-2026/",
-      "year": 2026
-    },
-    {
-      "claim": "Over half of sales leaders with AI (51%) say disconnected systems are slowing down their AI initiatives, in a 2025 survey by Salesforce, which sells CRM and sales software.",
       "source": "Salesforce, State of Sales 2026",
       "url": "https://www.salesforce.com/news/stories/state-of-sales-report-announcement-2026/",
       "year": 2026
@@ -145,7 +139,7 @@
         "Settling account ownership when two reps have a claim",
         "Changing the weights and the cut-off"
       ],
-      "notFor": "If a rep can read every lead that comes in before lunch, let them. You also need some won and lost deals to learn from. With a new product and no history, start with a written fit checklist.",
+      "bestFit": "Teams with hundreds of new leads a month from forms, chat, email and trade shows see the difference first. A few quarters of won and lost deals give it a strong start, and a written fit checklist works for a new product.",
       "systems": [
         "CRM, such as Salesforce, HubSpot or Dynamics 365",
         "Marketing automation, such as Marketo or Pardot",
@@ -160,7 +154,7 @@
       "measures": [
         {
           "name": "Leads accepted by sales",
-          "why": "If reps keep rejecting the top band, the model is wrong, whatever the number of MQLs says."
+          "why": "When reps accept the top band, the score matches how you sell. Each rejection shows which weight to adjust."
         },
         {
           "name": "Time from form fill to first call",
@@ -179,15 +173,15 @@
       "faqs": [
         {
           "q": "We already have lead scoring in our CRM. What does this add?",
-          "a": "Reasons, duplicate checks and routing. Built-in scoring gives a number. This worker also finds the parent account, reads what the person wrote in the message box and tells the rep why the lead is worth a call. If your current score is trusted and used, keep it."
+          "a": "Reasons, duplicate checks and routing. Built-in scoring gives a number. This worker also finds the parent account, reads what the person wrote in the message box and tells the rep why the lead is worth a call. Your current score can stay as one of its signals."
         },
         {
-          "q": "How do we know it isn't burying good leads?",
-          "a": "You sample the low band. We suggest a rep reads a handful of the rejected leads each week and marks the ones it got wrong. Those marks feed the next change to the weights, which you approve."
+          "q": "How does it keep good leads from being missed?",
+          "a": "It writes a reason beside every score, high or low, so any lead can be checked in seconds. A rep reads a handful from the low band each week and marks the ones worth a call. Those marks feed the next change to the weights, which you approve."
         },
         {
-          "q": "Will it contact leads by itself?",
-          "a": "Only if you allow it. Many teams would start with ranking and routing, with reps doing all the talking. If you later let it send a first reply, the wording and the types of lead it may answer are set by you."
+          "q": "Can it contact leads by itself?",
+          "a": "Yes, when you switch that on. It can send the first reply in your wording, to the types of lead you choose. Many teams would begin with ranking and routing, then let it answer more kinds of lead one at a time."
         }
       ],
       "evidence": [],
@@ -264,7 +258,7 @@
         },
         {
           "when": "The buyer says the project is cancelled",
-          "then": "It drafts the closed-lost entry with the buyer's own words as the reason and asks the rep to confirm. It does not close a deal by itself."
+          "then": "It drafts the closed-lost entry with the buyer's own words as the reason and asks the rep to confirm. The record is closed as soon as they do."
         },
         {
           "when": "A key account is involved",
@@ -276,7 +270,7 @@
         "Every message to a named key account",
         "Setting how long a deal may sit in each stage"
       ],
-      "notFor": "A team of three with twenty open deals should talk to each other. It is also the wrong tool if your stages have no exit criteria yet: agree those first, or it will nag people about rules nobody accepted.",
+      "bestFit": "Pipelines with a hundred or more open deals, several reps and a weekly review spent on updating records. With a clear test for each stage, it can check every deal against it and bring the stalled ones forward.",
       "systems": [
         "CRM, such as Salesforce, HubSpot or Pipedrive",
         "Outlook or Gmail",
@@ -299,7 +293,7 @@
         },
         {
           "name": "Nudges ignored",
-          "why": "If reps dismiss most of them, the rules are wrong. You want to see that early."
+          "why": "Each dismissed nudge comes with a reason, and that reason sharpens the rule for the whole team."
         }
       ],
       "discovery": [
@@ -313,12 +307,12 @@
           "a": "Because it brings the work half done. A reminder says a deal is overdue. This says the buyer left, here is the deputy and here is the email. Reps who dismiss it can say why, and the rule gets changed."
         },
         {
-          "q": "Is this a way to spy on salespeople?",
-          "a": "It reads deal activity, so tell your team exactly what it checks before turn-on. You pick which mailboxes and folders are in scope, and whether managers see single nudges or only updated deal records. Depending on where your staff work, employment rules may require consulting employee representatives first."
+          "q": "What does it read, and what do managers see?",
+          "a": "It reads deal activity in the mailboxes, folders and calendars you put in scope. You choose whether managers see single nudges or only the updated deal records, and you tell the team what is checked before turn-on. In some countries employment rules ask you to consult staff representatives first."
         },
         {
           "q": "What if reps work deals by phone and barely use email?",
-          "a": "Then the worker has less thread history to read, so it falls back to calendar entries, stage age and a short check-in with the rep. If most of your selling happens over unlogged phone calls, Discovery will test whether enough signals exist to make nudges useful."
+          "a": "It works from calendar entries, stage age and a short check-in with the rep. One question, a one-line answer, and the call is on the record. Discovery looks at how your team sells and sets the mix of signals that suits it."
         }
       ],
       "evidence": [],
@@ -411,7 +405,7 @@
         "Releasing a credit hold",
         "Creating or changing a customer's delivery address"
       ],
-      "notFor": "If most of your orders already come through EDI or a web shop, this has little left to do. It suits companies whose customers still send POs by email in their own format, a few hundred or more each month.",
+      "bestFit": "Companies whose customers send a few hundred or more POs a month by email, each in its own format. The more part numbers, units and price dates there are to compare, the sooner order entry feels the relief.",
       "systems": [
         "ERP, such as SAP, NetSuite, Dynamics 365 or Infor",
         "CPQ or quoting tool",
@@ -445,16 +439,16 @@
       ],
       "faqs": [
         {
-          "q": "Our customers use their own part numbers. Can it cope?",
-          "a": "Yes, as long as there is a cross-reference or a past order to learn from. The first time it meets an unknown number it proposes a match and asks. Once your team confirms, the pair is saved for next time."
+          "q": "Our customers use their own part numbers. Can it read them?",
+          "a": "Yes. It works from your cross-references and past orders. When it meets a new number it proposes a match and asks. Your team confirms once, and the pair is saved for every order after that."
         },
         {
-          "q": "What if it enters the wrong quantity?",
-          "a": "It can happen, so start with orders entered as drafts that a person releases. Units and pack sizes are checked against your item master and past orders, and anything unusual is held. Each order keeps the PO it was built from."
+          "q": "How does it check quantities?",
+          "a": "It compares units and pack sizes with your item master and the customer's past orders, and holds anything unusual for a person. You can begin with orders entered as drafts that your team releases, then let matching orders go straight through. Each order keeps the PO it was built from."
         },
         {
           "q": "Do we need a CPQ system first?",
-          "a": "No. It can work from quotes in your ERP, CRM or even a spreadsheet, provided each quote has a number and a validity date. If quotes live only in reps' sent mail, Discovery will point to that as the first thing to fix."
+          "a": "No. It works from quotes in your ERP, CRM or even a spreadsheet, as long as each quote has a number and a validity date. If quotes live in reps' sent mail, Discovery shows how to bring them into one place first."
         }
       ],
       "evidence": [
@@ -538,11 +532,11 @@
         },
         {
           "when": "The order form and the master agreement contradict each other",
-          "then": "It shows both passages, says which one the order of precedence clause favours, and asks counsel. It does not pick a winner by itself."
+          "then": "It shows both passages, says which one the order of precedence clause favours, and asks counsel to settle it."
         },
         {
           "when": "The contract is in a language or under a law your playbook does not cover",
-          "then": "It summarizes what it can, says the playbook does not apply, and sends the whole document to counsel. No fallback wording is proposed."
+          "then": "It summarizes the document, marks it as outside the playbook and sends all of it to counsel. Once counsel sets positions for that language or law, they can join the playbook."
         }
       ],
       "keeps": [
@@ -550,7 +544,7 @@
         "Signing, and deciding who may sign",
         "Writing and updating the playbook itself"
       ],
-      "notFor": "If customers nearly always sign your standard terms, a template and an e-signature tool will do. Without a written playbook, or a lawyer willing to spend time on one, there is nothing for it to compare against.",
+      "bestFit": "Sales teams that receive customers' own paper or heavy redlines most weeks, with one or two lawyers to cover them all. A written playbook is the fuel, and Discovery helps counsel get theirs onto paper.",
       "systems": [
         "Word and shared contract folders",
         "CRM",
@@ -584,16 +578,16 @@
       ],
       "faqs": [
         {
-          "q": "Is this giving legal advice?",
-          "a": "No. It compares text with positions your lawyers approved and points out the differences. Anything the playbook does not cover goes to counsel. Your lawyers remain responsible for the position you take, and the page reference is there so they can check the source."
+          "q": "How does it work with our lawyers?",
+          "a": "It compares each clause with positions your lawyers approved, drafts the agreed fallback and sends counsel the open points with page references. Legal advice and the final position stay with your lawyers, who start from a short list and not from page one."
         },
         {
           "q": "Our contracts are confidential. Where do they go?",
-          "a": "The files, the playbook and the log stay in your environment. Text sent to a language model goes to the provider you pick, under your agreement with them. If that is unacceptable for some contracts, a model can run locally and nothing leaves."
+          "a": "They stay with you: the files, the playbook and the log are all kept in your environment. Text sent to a language model goes to the provider you pick, under your agreement with them. For your most sensitive contracts a model can run locally, so nothing leaves."
         },
         {
-          "q": "What if it misses a bad clause?",
-          "a": "That is a real risk, so it reports what it could not find as well as what it found. If a contract has no liability cap at all, that shows as missing. Counsel can read contracts above a value you set in full, whatever the worker says."
+          "q": "How thorough is the review?",
+          "a": "It goes through the whole document and reports what is missing as well as what is there. A contract with no liability cap shows up as exactly that. You can also set a contract value above which counsel always reads the full text."
         }
       ],
       "evidence": [
@@ -689,7 +683,7 @@
         "Any price for a named key account",
         "General price increases and when customers are told"
       ],
-      "notFor": "If you sell from a fixed price list and rarely bend, you do not need this. It also will not suit you if item costs in the ERP are unreliable, because each margin it shows would be wrong. Fix costing first.",
+      "bestFit": "Distributors and manufacturers that answer hundreds of price requests a month, with customer agreements, supplier increases and several branches quoting. Every request gets today's cost and the margin beside it.",
       "systems": [
         "ERP price lists and customer agreements",
         "CPQ or quoting tool",
@@ -723,16 +717,16 @@
       ],
       "faqs": [
         {
-          "q": "Will prices change without us knowing?",
-          "a": "No. It suggests prices on requests and prepares list changes for approval. Despite the name, nothing has to move by itself. You can allow it to answer requests inside the floor alone, and that is a rule you set and can withdraw."
+          "q": "How much can it decide alone?",
+          "a": "As much as you allow. It suggests prices on requests and prepares list changes for approval. You can let it answer every request inside the floor by itself, and widen or withdraw that rule at any time. Each price is saved with its reason and owner."
         },
         {
-          "q": "Our reps know their customers. Why should they listen to a system?",
-          "a": "They still decide what to ask for. The worker makes sure they see today's cost and the margin before they do. If a rep has a good reason to go lower, that reason travels with the request, and the approver sees both sides."
+          "q": "Our reps know their customers. What does it give them?",
+          "a": "Today's cost, the customer's agreement and the margin, before they name a price. The rep still decides what to ask for. When there is a good reason to go lower, that reason travels with the request and the approver sees both sides."
         },
         {
           "q": "Can it track competitors' prices?",
-          "a": "It can use the competitor quotes your reps attach and market data you are allowed to use. Most B2B prices are not published, so be careful with anyone who says they can see them all. Win and loss reasons in your CRM are often the better source."
+          "a": "It uses the competitor quotes your reps attach, the market data you are allowed to use and the win and loss reasons in your CRM. Together they show where you lose on price and to whom, drawn from your own deals."
         }
       ],
       "evidence": [
@@ -828,7 +822,7 @@
         "Overruling the evidence on a particular deal, with a reason",
         "Deciding what counts as commit, best case and pipeline"
       ],
-      "notFor": "With fewer than about thirty open deals, a good manager and a whiteboard will beat it. If you sell mostly repeat orders from stock, look at the Demand Planning Agent instead, which works from products and order history.",
+      "bestFit": "Teams with several reps, a hundred or more open deals and a forecast that finance and operations plan against. The weekly snapshot helps from the first call, because everyone looks at one version.",
       "systems": [
         "CRM, such as Salesforce, HubSpot or Dynamics 365",
         "ERP orders and invoices",
@@ -861,16 +855,16 @@
       ],
       "faqs": [
         {
-          "q": "Our CRM data is poor. Does that make this pointless?",
-          "a": "No, but it limits what the forecast can say at first. The worker reports which deals it could not test and why, and that list is worth having by itself. If most deals fail the test for lack of records, begin with the Opportunity Nudge Agent."
+          "q": "Our CRM data is poor. Where does it start?",
+          "a": "With the deals it can test today, and a list of the ones that need more records, each with the reason. That list is useful in week one. The Opportunity Nudge Agent can then fill the gaps with the reps, so the forecast can cover more of the pipeline."
         },
         {
           "q": "How accurate will it be?",
-          "a": "We will not give you a figure before seeing your history. What we can do is rebuild past quarters where the CRM kept enough history, and compare the result with what your team called at the time. You judge from that."
+          "a": "You can see it on your own history before you rely on it. Where the CRM kept enough records, it rebuilds past quarters and sets the result beside what your team called at the time. After that it tracks forecast against actual every week."
         },
         {
-          "q": "Does it replace the forecast call?",
-          "a": "No. It changes what the call is about. The roll-up and the list of changes are ready beforehand, so you spend the time on the few deals where the evidence and the rep disagree."
+          "q": "What happens to the forecast call?",
+          "a": "It becomes a talk about deals. The roll-up and the list of changes are ready beforehand, so you spend the time on the few deals where the evidence and the rep disagree, and leave with one agreed number."
         }
       ],
       "evidence": [
@@ -966,7 +960,7 @@
         "Any change that alters a customer's price, terms or service",
         "Naming strategic accounts that the numbers would miss"
       ],
-      "notFor": "If you serve under a hundred customers, your sales team can sort them in an afternoon. It is also wasted effort if no price, visit plan or campaign depends on the segment. Decide what will change first.",
+      "bestFit": "Hundreds or thousands of accounts whose segment drives prices, terms, delivery or visits. If the codes date from the last ERP migration, the first review already shows who has grown and who has gone quiet.",
       "systems": [
         "ERP customer master and invoices",
         "CRM",
@@ -1000,16 +994,16 @@
       ],
       "faqs": [
         {
-          "q": "Can't our BI team do this with a query?",
-          "a": "They can, and the grouping itself may only take them a day. The work is in joining duplicates, asking account managers about odd cases, writing the changes to CRM and ERP, and doing it again next quarter. If your BI team has time for that, use them."
+          "q": "What does it add to our BI team's reports?",
+          "a": "It takes the grouping all the way into daily work. It joins the duplicates, asks account managers about odd cases, writes approved changes to CRM and ERP, and does it again next quarter. Your BI team can supply the query and the rules it runs on."
         },
         {
           "q": "What will customers notice?",
           "a": "Only what you approve. The segment is a label until someone ties it to a price list or a service level. The review step lists those effects by account before anything changes, so you can warn a customer or leave them where they are."
         },
         {
-          "q": "Does it use personal data?",
-          "a": "Mostly company records, though contacts and sole traders are personal data under many privacy laws. Your team chooses which fields are in scope, data and logs stay on your servers, and you can run a local model so nothing leaves your environment."
+          "q": "How does it handle personal data?",
+          "a": "It works mostly with company records, and your team chooses which fields are in scope. Contacts and sole traders count as personal data under many privacy laws, so they follow your rules. Data and logs stay on your servers, and with a local model nothing leaves your environment."
         }
       ],
       "evidence": [],
@@ -1098,7 +1092,7 @@
         "Goodwill credits above your limit",
         "The breakage estimate and the accounting treatment"
       ],
-      "notFor": "If your till or shop platform runs a simple stamp or points scheme and few people complain, leave it alone. This is for schemes where returns, several accounts or trade customers make balances hard to keep right.",
+      "bestFit": "Schemes with trade customers, returns, several accounts per member and regular promotions. Where the points desk answers more than a hundred queries a month, each one now ends with the sum shown.",
       "systems": [
         "Loyalty platform",
         "POS or web shop",
@@ -1132,16 +1126,16 @@
       ],
       "faqs": [
         {
-          "q": "Does it design the loyalty scheme for us?",
-          "a": "No. It runs the scheme you have and shows you where the rules cost money or cause queries. Whether a point should be worth more, or whether you need a scheme at all, is a commercial decision for you."
+          "q": "Can it help us improve the loyalty scheme?",
+          "a": "Yes. It runs the scheme you have and shows which rules cost money, cause queries or confuse customers, with the cases behind each one. You use that to decide what a point is worth and what to change next."
         },
         {
-          "q": "Could it give points away by mistake?",
-          "a": "A wrong credit is possible, so credits have a limit per case and per customer, set by you. Each posting carries the purchase it came from and can be reversed. Anything without a matching invoice goes to a person."
+          "q": "How are point credits controlled?",
+          "a": "Each credit is tied to the purchase it came from, stays within a limit per case and per customer that you set, and can be reversed. A claim without a matching invoice goes to a person. You raise the limits as you see fit."
         },
         {
-          "q": "Will customers be talking to a bot?",
-          "a": "Only if you want that. It can draft the answer for your staff to send, or reply directly to simple balance questions. A customer who asks for a person gets one, with the history attached."
+          "q": "Can customers ask it about their balance?",
+          "a": "Yes, if you switch that on. It can reply directly to balance questions, or draft the answer for your staff to send. A customer who asks for a person gets one, with the history attached."
         }
       ],
       "evidence": [],
@@ -1234,7 +1228,7 @@
         "Settling splits that were never recorded",
         "Releasing the amounts to payroll"
       ],
-      "notFor": "Ten reps on one flat rate need a tidy spreadsheet. If managers renegotiate terms deal by deal, no calculation will hold still long enough. Get the plan in writing and signed before you automate it.",
+      "bestFit": "Dozens of reps, split deals, accelerators and clawbacks, all due before one payroll cut-off. With a signed plan in place, every rep can get a line-by-line statement instead of a single total.",
       "systems": [
         "ERP invoices and credit notes",
         "CRM deal ownership and splits",
@@ -1268,12 +1262,12 @@
       ],
       "faqs": [
         {
-          "q": "Can we trust an AI with pay?",
-          "a": "Fixed rules do the arithmetic while the language model reads plan documents and drafts the plain-word explanation. A person approves every run, and you can run it alongside your workbook for several periods before relying on it."
+          "q": "How does it work out each rep's pay?",
+          "a": "Fixed rules do the arithmetic, in the order your plan sets out. The language model reads the plan documents and writes the plain-word explanation. You can run it beside your workbook for several periods, and a person signs off each run before payroll."
         },
         {
-          "q": "Our plan has forty special cases. Is it too complicated?",
-          "a": "Probably not, provided each case is written down. Special cases usually turn out to be a few rules and some old favours. Discovery sorts one from the other, and you decide which favours to keep."
+          "q": "Our plan has forty special cases. Can it handle them?",
+          "a": "Yes, once each case is written down, and Discovery helps with that. Special cases usually turn out to be a few rules and some old favours. We sort one from the other with you, and you decide which favours to keep."
         },
         {
           "q": "Who sees what each rep earns?",
@@ -1373,7 +1367,7 @@
         "Settling ownership disputes and commission splits",
         "Telling a rep that an account is moving"
       ],
-      "notFor": "If your patches are plain postcodes and rarely change, the assignment rules in your CRM are enough. You probably need this when named accounts, parent companies and overlays sit on top of geography, or when people move often.",
+      "bestFit": "Sales teams where named accounts, parent companies and overlays sit on top of geography, or where people move often. One resignation can leave more than a hundred accounts to place, and it proposes an owner for each.",
       "systems": [
         "CRM ownership and assignment rules",
         "ERP customer and ship-to addresses",
@@ -1410,8 +1404,8 @@
           "a": "You set the handover rule. Open quotes, tasks and active deals can stay with the previous owner until a cutoff date, move to the new owner with context attached, or go to the manager to assign one by one. Nothing shifts mid-deal without the rule you chose."
         },
         {
-          "q": "What about reps who lose accounts?",
-          "a": "They should hear it from their manager, before the CRM changes. The worker prepares the list with reasons and waits. It can also record a handover period or a commission split, if you grant one."
+          "q": "How are reps told that an account is moving?",
+          "a": "The worker prepares the list with a reason for every account, so the manager can tell the rep in person before the CRM changes. It then records any handover period or commission split you grant and drafts the introduction to the customer."
         },
         {
           "q": "How does it handle parent companies with sites in different patches?",
@@ -1504,7 +1498,7 @@
         "Setting quotas and targets",
         "Deciding what is shared with the rep and how"
       ],
-      "notFor": "A manager with four reps who sits in on calls already knows this. It is also the wrong purchase if you want surveillance, because reps will learn to feed it and your data will get worse.",
+      "bestFit": "Managers with a large team, mixed tenure and more lost deals than anyone has time to read. It explains a moved number while the quarter is still open and there is time to coach.",
       "systems": [
         "CRM deals and activity history",
         "Quota and territory sheets",
@@ -1519,7 +1513,7 @@
       "measures": [
         {
           "name": "Findings that managers acted on",
-          "why": "If they are read and ignored, they are too vague or too late."
+          "why": "Shows which kinds of finding change a conversation, so the next ones are chosen the same way."
         },
         {
           "name": "Stage conversion by tenure",
@@ -1538,7 +1532,7 @@
       "faqs": [
         {
           "q": "What if a rep's drop is just a rough quarter, not a habit?",
-          "a": "That is why it checks deal counts, patch history and stage definitions before raising a flag, and asks the rep for context first. When a sample is too small to mean anything, it says so. It prepares coaching notes for managers and never makes employment or pay recommendations."
+          "a": "It checks deal counts, patch history and stage definitions first, and asks the rep for context, so a rough quarter is reported as one. Where the sample is small, it says how many deals it has. Decisions about pay and employment stay with the manager and HR."
         },
         {
           "q": "How do you compare a rep on a mature patch with a new hire?",
@@ -1546,7 +1540,7 @@
         },
         {
           "q": "Can it listen to sales calls?",
-          "a": "It can work from transcripts if you record calls lawfully and your staff know. Consent rules differ by country and by state, so your legal team decides. It is useful without them: most findings start with dates, stages and emails."
+          "a": "It works from transcripts, where you record calls lawfully and your staff know. Consent rules differ by country and state, so your legal team confirms the scope. Dates, stages and emails already give it plenty to find, and calls add the customer's own words."
         }
       ],
       "evidence": [],
@@ -1635,7 +1629,7 @@
         "The conversation with the customer",
         "Deciding to let an unprofitable account go"
       ],
-      "notFor": "If you have forty customers and speak to each of them every month, you will know before it does. It also needs a pattern to compare with, so one-off project sales are a poor fit.",
+      "bestFit": "Account managers who look after a hundred or more customers with repeat orders or subscriptions. The regular rhythm of those accounts lets it notice a change while there is still time before the notice date.",
       "systems": [
         "ERP orders and invoices",
         "CRM",
@@ -1651,11 +1645,11 @@
       "measures": [
         {
           "name": "Warnings that proved right",
-          "why": "Count the lost accounts it never flagged as well. Those teach you more than the hits."
+          "why": "Compares each warning, and each lost account, with what happened next, and tunes the signals to your customers."
         },
         {
           "name": "Days between first warning and notice date",
-          "why": "A correct warning a week before notice is of little use to anyone."
+          "why": "More days here mean more room for the account manager to put things right."
         },
         {
           "name": "Real reasons for leaving",
@@ -1670,15 +1664,15 @@
       "faqs": [
         {
           "q": "How is this different from the health score we have?",
-          "a": "It reads the evidence and says what probably happened. Many health scores add up points from one system. If yours has predicted your last few losses in time to act, keep it. If those accounts were green when they left, look here."
+          "a": "It reads the evidence behind the score. Orders, tickets, payments and contacts come together for each account, and it says what probably happened and how long you have. It then drafts the next conversation. Your health score can feed in as one more signal."
         },
         {
           "q": "What if our ERP and helpdesk do not share customer IDs?",
-          "a": "That is common, and Discovery checks how tightly your records can be linked by company name, domain, address or billing code. Accounts that cannot be matched reliably are flagged for a person to link rather than guessed, so signals do not land on the wrong customer."
+          "a": "It links the records by company name, domain, address or billing code, and Discovery checks how tightly yours fit together. Pairs it is unsure about go to a person to confirm once, so each signal lands on the right customer."
         },
         {
-          "q": "How many customers will this save?",
-          "a": "We can't tell you, and be wary of anyone who gives a figure before seeing your accounts. Discovery looks back at customers you lost to see whether the signs were there. If they were not, this is the wrong place to spend."
+          "q": "How will we know it helps us keep customers?",
+          "a": "Discovery starts with customers you lost and finds the first sign each one gave in orders, tickets or email. That shows how early you could have acted. After that you track the days between warning and notice, and which accounts came back."
         }
       ],
       "evidence": [],

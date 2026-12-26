@@ -16,6 +16,8 @@ Showcase Monoes' open-source AI tooling, and, via the Monoes Workforce line, sel
 ## Positioning
 "Autonomous AI teams you can run yourself for free, or hire us to run for your business." One engine (Monomind), two audiences: developers who self-host, companies who buy outcomes.
 
+**Message on AI (user decision 2026-12-26):** AI can run every digital part of a business, fully and end to end, and one person leads it. Copy is positive throughout: no "does AI help?", no "when not to hire it", no apologies for being new. Explain with simple science and animation, never with controls that do nothing. Facts, sources, license terms and scope stay true; the full-automation claim is stated as Monoes' own position.
+
 ## Brand Personality
 Confident, technical-but-human, tactical/terminal aesthetic (scanlines, tactical-grid backgrounds, monospace for anything code- or command-shaped). Manifesto-style copy ("Your company can run itself"). Warm, non-corporate palette (espresso/gold/ivory) instead of cold SaaS blue. Direct, declarative sentences; no filler adjectives.
 
