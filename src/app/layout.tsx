@@ -58,7 +58,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${satoshi.variable} ${jetbrainsMono.variable}`}>
+    // data-scroll-behavior tells Next to jump, not glide, to the top of a new page
+    <html lang="en" data-scroll-behavior="smooth" className={`${satoshi.variable} ${jetbrainsMono.variable}`}>
       <body>
         {children}
         <WebMcpRegistration />
