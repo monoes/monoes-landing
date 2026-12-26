@@ -10,7 +10,7 @@ export function SmoothScroll() {
     gsap.registerPlugin(ScrollTrigger);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const lenis = new Lenis({ autoRaf: false, anchors: true });
+    const lenis = new Lenis({ autoRaf: false, anchors: true, stopInertiaOnNavigate: true });
     const tick = (time: number) => lenis.raf(time * 1000);
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(tick);
