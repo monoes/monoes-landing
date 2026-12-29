@@ -80,7 +80,8 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong className="text-espresso">Cloudflare</strong> — hosts the site, database, and file storage
-              (avatars, org uploads) on its global edge network. Your data may be processed in any Cloudflare
+              (avatars, org uploads) on its global edge network, and runs the security check (Turnstile) that keeps
+              bots out of registration and password reset. Your data may be processed in any Cloudflare
               region as a result.
             </li>
             <li>

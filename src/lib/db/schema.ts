@@ -461,6 +461,20 @@ export const emailClaimRequest = sqliteTable("email_claim_request", {
   createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
 });
 
+// One row per email sent, read by the limits in src/lib/email.ts, which also keep it small (at most
+// 100 rows a day). Hashes only: neither the address nor the IP is kept.
+export const emailSend = sqliteTable(
+  "email_send",
+  {
+    id: text("id").primaryKey(),
+    kind: text("kind").notNull(),
+    recipientHash: text("recipient_hash").notNull(),
+    ipHash: text("ip_hash").notNull(),
+    createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
+  },
+  (table) => [index("email_send_kind_created_idx").on(table.kind, table.createdAt)],
+);
+
 // Build First applications: one row per submitted application, reviewed by hand.
 // status: new | waitlist | qualified | declined | building | accepted | not_accepted
 export const buildFirstApplication = sqliteTable(

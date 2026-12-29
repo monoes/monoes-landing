@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { GoogleSignInButton } from "@/components/community/auth/GoogleSignInButton";
+import { Turnstile } from "@/components/community/auth/Turnstile";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -11,6 +12,8 @@ export function RegisterForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [captcha, setCaptcha] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -20,10 +23,12 @@ export function RegisterForm() {
       email,
       password,
       name: email.split("@")[0],
+      fetchOptions: { headers: { "x-captcha-response": captcha ?? "" } },
     });
     setSubmitting(false);
     if (signUpError) {
       setError(signUpError.message ?? "Could not create account.");
+      setAttempt((n) => n + 1);
       return;
     }
     router.push("/community/onboarding");
@@ -69,6 +74,7 @@ export function RegisterForm() {
             At least 8 characters.
           </p>
         </div>
+        <Turnstile key={attempt} onToken={setCaptcha} />
         {error && (
           <p role="alert" className="text-sm text-red-700">
             {error}
@@ -76,7 +82,7 @@ export function RegisterForm() {
         )}
         <button
           type="submit"
-          disabled={submitting}
+          disabled={submitting || !captcha}
           aria-busy={submitting}
           className="w-full rounded-md bg-espresso px-5 py-2 text-sm font-medium text-ivory transition-opacity hover:opacity-80 disabled:opacity-50"
         >

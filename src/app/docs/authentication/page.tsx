@@ -292,8 +292,8 @@ export default function AuthenticationPage() {
           <code className="rounded bg-ivory-parchment px-1.5 py-0.5 font-mono text-[13px]">
             POST /api/auth/agent/claim
           </code>{" "}
-          : body <code>{`{ email, client_id, scope }`}</code>. Rate limited to 3 outstanding requests per email
-          per hour.
+          : body <code>{`{ email, client_id, scope }`}</code>. Rate limited to 3 emails per address
+          per hour and 10 per day, 10 per IP address per hour, and a daily total for the whole site.
         </li>
         <li>If the email matched an account, a 6-digit code arrives by email. The user relays it to you.</li>
         <li>
@@ -339,7 +339,7 @@ curl -X POST https://monoes.me/api/auth/agent/claim/verify \\
           <code className="rounded bg-ivory-parchment px-1.5 py-0.5 font-mono text-[13px]">
             429 {`{ "error": "rate_limited" }`}
           </code>{" "}
-          — 4th outstanding claim for the same email within an hour. (<code>/claim</code> only.)
+          — one of the limits above was reached. Wait an hour before trying again. (<code>/claim</code> only.)
         </li>
         <li>
           <code className="rounded bg-ivory-parchment px-1.5 py-0.5 font-mono text-[13px]">

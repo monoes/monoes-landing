@@ -1,5 +1,5 @@
 import { betterAuth } from "better-auth";
-import { jwt, oneTap } from "better-auth/plugins";
+import { captcha, jwt, oneTap } from "better-auth/plugins";
 import { oauthProvider } from "@better-auth/oauth-provider";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { eq } from "drizzle-orm";
@@ -9,6 +9,8 @@ import { accessTokenClaims } from "@/lib/access-token-claims";
 import { PREVIOUS_KEY_ENV, SIGNING_KEY_ENV, signingKeyAdapter } from "@/lib/signing-key";
 import { createAuthMiddleware } from "better-auth/api";
 import { endReplayedFamily } from "@/lib/refresh-family";
+import { reserveEmail, sendEmail } from "@/lib/email";
+import { CAPTCHA_ENDPOINTS, turnstileConfig } from "@/lib/turnstile";
 
 export const OAUTH_SCOPES = [
   "openid",
@@ -39,24 +41,13 @@ export function getAuth(db: Db = getDb()) {
       enabled: true,
       requireEmailVerification: false,
       minPasswordLength: 8,
-      sendResetPassword: async ({ user, url }) => {
-        try {
-          await fetch("https://api.resend.com/emails", {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              from: "monoes.me <noreply@monoes.me>",
-              to: user.email,
-              subject: "Reset your monoes.me password",
-              text: `We received a request to reset your password.\n\nReset it here: ${url}\n\nThis link expires in 1 hour. If you didn't request this, ignore this email.`,
-            }),
-          });
-        } catch (error) {
-          console.error("Failed to send reset password email", error);
-        }
+      sendResetPassword: async ({ user, url }, request) => {
+        if (!(await reserveEmail(db.$client, "reset-password", user.email, request?.headers))) return;
+        await sendEmail(
+          user.email,
+          "Reset your monoes.me password",
+          `We received a request to reset your password.\n\nReset it here: ${url}\n\nThis link expires in 1 hour. If you didn't request this, ignore this email.`,
+        );
       },
     },
     socialProviders: {
@@ -78,6 +69,14 @@ export function getAuth(db: Db = getDb()) {
       },
     },
     plugins: [
+      // Registration sends no email itself, but an account made for someone else's address is one the
+      // email routes will write to. The sign-in code route is called by programs and cannot show a
+      // captcha: src/lib/email.ts limits it instead.
+      captcha({
+        provider: "cloudflare-turnstile",
+        endpoints: CAPTCHA_ENDPOINTS,
+        ...turnstileConfig(process.env.TURNSTILE_SECRET_KEY, (url ?? "").startsWith("https://")),
+      }),
       jwt({
         adapter: signingKey,
         jwks: signingKey ? { disablePrivateKeyEncryption: true } : undefined,

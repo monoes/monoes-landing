@@ -4,12 +4,12 @@ import { releaseRedirects } from "./src/lib/release-redirects";
 
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://plausible.io https://www.googletagmanager.com https://accounts.google.com https://*.clarity.ms https://c.bing.com",
+  "script-src 'self' 'unsafe-inline' https://plausible.io https://www.googletagmanager.com https://accounts.google.com https://*.clarity.ms https://c.bing.com https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://www.google-analytics.com https://*.clarity.ms https://c.bing.com",
   "font-src 'self'",
   "connect-src 'self' https://plausible.io https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://accounts.google.com https://*.clarity.ms https://c.bing.com",
-  "frame-src 'self' https://cal.com https://accounts.google.com",
+  "frame-src 'self' https://cal.com https://accounts.google.com https://challenges.cloudflare.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
