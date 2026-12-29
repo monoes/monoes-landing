@@ -32,7 +32,8 @@ const cookiesOf = (res: Response) => res.headers.getSetCookie().map((c) => c.spl
 async function webAuth(baseURL: string, path: string, body: object, email: string): Promise<{ status: number; account?: Account }> {
   const res = await fetch(new URL(path, baseURL), {
     method: "POST",
-    headers: { "Content-Type": "application/json", Origin: new URL(baseURL).origin },
+    // Any captcha token passes locally: the dev server uses Turnstile's always-pass test key.
+    headers: { "Content-Type": "application/json", Origin: new URL(baseURL).origin, "x-captcha-response": "test" },
     body: JSON.stringify(body),
   });
   if (!res.ok) return { status: res.status };

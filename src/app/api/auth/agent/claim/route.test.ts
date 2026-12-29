@@ -12,6 +12,9 @@ register(
     if (specifier === "@/lib/community/hash-token") {
       return { url: "data:text/javascript,export const sha256Base64Url = async (v) => 'hash:' + v;", shortCircuit: true };
     }
+    if (specifier === "@/lib/email") {
+      return { url: "data:text/javascript,export const reserveEmail = async () => true; export const sendEmail = async () => {};", shortCircuit: true };
+    }
     if (specifier === "@/lib/db") {
       return { url: "data:text/javascript,export const getDb = () => ({});", shortCircuit: true };
     }

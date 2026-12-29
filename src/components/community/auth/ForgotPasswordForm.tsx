@@ -2,12 +2,15 @@
 
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { Turnstile } from "@/components/community/auth/Turnstile";
 
 export function ForgotPasswordForm() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+  const [captcha, setCaptcha] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -17,6 +20,7 @@ export function ForgotPasswordForm() {
       const { error: requestError } = await authClient.requestPasswordReset({
         email,
         redirectTo: "/community/reset-password",
+        fetchOptions: { headers: { "x-captcha-response": captcha ?? "" } },
       });
       if (requestError) {
         setError(requestError.message ?? "Something went wrong. Please try again.");
@@ -27,6 +31,7 @@ export function ForgotPasswordForm() {
       setError("Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
+      setAttempt((n) => n + 1);
     }
   }
 
@@ -53,6 +58,7 @@ export function ForgotPasswordForm() {
           className="w-full rounded-md border border-espresso/30 px-3 py-2 text-sm"
         />
       </div>
+      <Turnstile key={attempt} onToken={setCaptcha} />
       {error && (
         <p role="alert" className="text-sm text-red-700">
           {error}
@@ -60,7 +66,7 @@ export function ForgotPasswordForm() {
       )}
       <button
         type="submit"
-        disabled={submitting}
+        disabled={submitting || !captcha}
         aria-busy={submitting}
         className="w-full rounded-md bg-espresso px-5 py-2 text-sm font-medium text-ivory transition-opacity hover:opacity-80 disabled:opacity-50"
       >

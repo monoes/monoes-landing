@@ -4,6 +4,7 @@ import { getDb } from "@/lib/db";
 import { emailClaimRequest, oauthClient, user } from "@/lib/db/schema";
 import { OAUTH_SCOPES } from "@/lib/auth";
 import { sha256Base64Url } from "@/lib/community/hash-token";
+import { reserveEmail, sendEmail } from "@/lib/email";
 
 const CLAIM_TTL_MS = 10 * 60 * 1000;
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
@@ -33,26 +34,6 @@ export function generateCode(): string {
     value = buffer[0];
   } while (value >= MAX_VALID);
   return String(value % 1_000_000).padStart(6, "0");
-}
-
-async function sendClaimEmail(email: string, code: string): Promise<void> {
-  try {
-    await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: "monoes.me <noreply@monoes.me>",
-        to: email,
-        subject: "Your monoes.me verification code",
-        text: `Your verification code is: ${code}\n\nThis code expires in 10 minutes. If you didn't request this, ignore this email.`,
-      }),
-    });
-  } catch (error) {
-    console.error("Failed to send claim email", error);
-  }
 }
 
 export async function POST(request: Request) {
@@ -98,6 +79,10 @@ export async function POST(request: Request) {
   const [matchedUser] = await db.select({ id: user.id }).from(user).where(eq(user.email, email)).limit(1);
 
   if (matchedUser) {
+    // The count above forgets used and expired codes; this one counts every email sent.
+    if (!(await reserveEmail(db.$client, "sign-in-code", email, request.headers))) {
+      return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+    }
     const code = generateCode();
     const codeHash = await sha256Base64Url(code);
     await db.insert(emailClaimRequest).values({
@@ -110,7 +95,11 @@ export async function POST(request: Request) {
       expiresAt: new Date(now.getTime() + CLAIM_TTL_MS),
       createdAt: now,
     });
-    await sendClaimEmail(email, code);
+    await sendEmail(
+      email,
+      "Your monoes.me verification code",
+      `Your verification code is: ${code}\n\nThis code expires in 10 minutes. If you didn't request this, ignore this email.`,
+    );
   }
 
   return NextResponse.json({ message: "If this email is registered, a verification code has been sent." });
